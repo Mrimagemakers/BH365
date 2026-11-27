@@ -1,0 +1,11 @@
+{
+  "name": "bh365-immersive-companion",
+  "private": true,
+  "description": "BH365 x PenGame Publishing immersive learning companion (independent concept demo)",
+  "scripts": {
+    "build:css": "tailwindcss -c tools/tailwind.config.js -i tools/tailwind.input.css -o tools/.tailwind.out.css --minify && python3 tools/inline-css.py"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.0"
+  }
+}
