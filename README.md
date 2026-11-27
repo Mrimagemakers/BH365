@@ -19,6 +19,21 @@ Single-file WebXR / Three.js site (`index.html`) designed to pair with the Black
 `https://mrimagemakers.github.io/BH365/?grade=elementary|middle|high|prek&exhibit=<id>&tab=<tab>`
 Exhibit ids: `underground-railroad`, `garrett-morgan`, `montgomery-boycott`, `black-inventors`, `harlem-renaissance`, `african-civilizations`.
 
+## Realism & assets (v0.2.1)
+- Physically based rendering: ACES tone mapping, soft shadows, image-based lighting (RoomEnvironment + Poly Haven HDRIs).
+- Rotunda: clearcoat marble, brick drum wall, dome with oculus, gallery spotlights, glass vitrines.
+- Sankoré stage: real-time desert sky, dunes, mud-brick mosque façade and minarets with toron stakes, live open-book pages, fire braziers.
+- Presentation Hall: hardwood floor, brick wall, live slide screen, audience sofas.
+- Trivia Arena: night starfield, polished tile floor, stadium bowl, spotlights.
+- Free glTF models in `assets/models` (Khronos sample assets, CC0 / CC BY). Credits: `assets/CREDITS.md`.
+- Assets load over http(s) only; opening `index.html` straight from disk falls back to procedural materials.
+
+## Editing styles
+Tailwind CSS is compiled and inlined (no CDN). After changing classes in `index.html`, run `npm install` once, then `npm run build:css`.
+
+## BH365 store links
+Grade-matched book links in the exhibit guide, plus a full "BH365 Books & Products" section (Videos & Media tab) linking to blackhistory365education.shop collections.
+
 ## Deploying
 GitHub Pages → Settings → Pages → Deploy from branch `main`, folder `/`. **This repo is private; Pages on a private repo needs a paid GitHub plan** (or make the repo public).
 

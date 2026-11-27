@@ -1,0 +1,23 @@
+# Asset Credits
+
+All assets were downloaded from their original sources and resized/compressed for the web
+(glTF models: textures resized to 1024 px and converted to WebP, geometry quantized with glTF-Transform).
+
+## 3D models — Khronos glTF Sample Assets (github.com/KhronosGroup/glTF-Sample-Assets)
+| File | Model | Author / Owner | License |
+|---|---|---|---|
+| models/Lantern.glb | Lantern | sbtron / Microsoft (2017) | CC0 1.0 |
+| models/TrafficCone.glb | Traffic Cone | hinndia (2024) | CC BY 4.0 (with CC0 parts) |
+| models/GlamVelvetSofa.glb | Glam Velvet Sofa | Eric Chadwick / Wayfair, LLC (2021) | CC BY 4.0 |
+| models/SheenWoodLeatherSofa.glb | Sheen Wood Leather Sofa | Eric Chadwick / Darmstadt Graphics Group GmbH (2024) and contributors | CC BY 4.0 (with CC0 parts) |
+
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/ — CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
+
+## HDR environments — Poly Haven (polyhaven.com), CC0
+hdr/venice_sunset_1k.hdr, hdr/moonless_golf_1k.hdr (via the three.js examples repository)
+
+## Textures — three.js examples (github.com/mrdoob/three.js, MIT License)
+textures/hardwood2_*, brick_*, FloorsCheckerboard_S_*, disturb (converted to WebP)
+
+## Procedural
+Marble floor, sand, mud-brick plaster, braziers, minarets, exhibit artifacts and all other geometry are generated in code.
