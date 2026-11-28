@@ -9,6 +9,10 @@ All assets were downloaded from their original sources and resized/compressed fo
 | models/Lantern.glb | Lantern | sbtron / Microsoft (2017) | CC0 1.0 |
 | models/TrafficCone.glb | Traffic Cone | hinndia (2024) | CC BY 4.0 (with CC0 parts) |
 | models/GlamVelvetSofa.glb | Glam Velvet Sofa | Eric Chadwick / Wayfair, LLC (2021) | CC BY 4.0 |
+| models/AntiqueCamera.glb | Antique Camera | Maximilian Kamps / UX3D | CC0 1.0 |
+| models/BoomBox.glb | BoomBox | Microsoft | CC0 1.0 |
+| models/SheenChair.glb | Sheen Chair | Eric Chadwick / Wayfair, LLC | CC0 1.0 |
+| models/ChairDamaskPurplegold.glb | Chair Damask Purplegold | Eric Chadwick / Wayfair, LLC | CC BY 4.0 |
 | models/SheenWoodLeatherSofa.glb | Sheen Wood Leather Sofa | Eric Chadwick / Darmstadt Graphics Group GmbH (2024) and contributors | CC BY 4.0 (with CC0 parts) |
 
 CC BY 4.0: https://creativecommons.org/licenses/by/4.0/ — CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/

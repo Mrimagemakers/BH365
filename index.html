@@ -3237,6 +3237,9 @@
       [-2.2, -0.75, 0.75, 2.2].forEach(x => placeGLB(root, 'Lantern', { height: 0.55, pos: [x, 0.7, -0.9] }));
       placeGLB(root, 'Lantern', { height: 1.4, pos: [-6.2, 0, -2.2] });
       placeGLB(root, 'Lantern', { height: 1.4, pos: [6.2, 0, -2.2] });
+      placeGLB(root, 'SheenChair', { height: 0.95, pos: [0, 0.7, -2.4], rotY: 0 });
+      placeGLB(root, 'ChairDamaskPurplegold', { height: 0.95, pos: [-1.5, 0.7, -2.6], rotY: 0.35 });
+      placeGLB(root, 'ChairDamaskPurplegold', { height: 0.95, pos: [1.5, 0.7, -2.6], rotY: -0.35 });
       [-3.4, 3.4].forEach(x => {
         const coal = new THREE.PointLight(0xFF6A1A, 5, 6, 2);
         coal.position.set(x, 1.8, -1.6);
@@ -3358,6 +3361,7 @@
       placeGLB(root, 'SheenWoodLeatherSofa', { height: 0.85, pos: [-3.3, 0, 2.2], rotY: Math.PI });
       placeGLB(root, 'SheenWoodLeatherSofa', { height: 0.85, pos: [3.3, 0, 2.2], rotY: Math.PI });
       placeGLB(root, 'TrafficCone', { height: 0.5, pos: [-6.5, 0, -6.5] });
+      placeGLB(root, 'AntiqueCamera', { height: 1.75, pos: [5.4, 0, -3.6], rotY: -2.4 });
 
       return root;
     }
@@ -3429,6 +3433,7 @@
       root.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xFFF4E8, size: 0.12, fog: false })));
       placeGLB(root, 'TrafficCone', { height: 0.55, pos: [-6, 0, -1] });
       placeGLB(root, 'TrafficCone', { height: 0.55, pos: [6, 0, -1] });
+      placeGLB(root, 'BoomBox', { height: 0.9, pos: [0, 0, 1.6], rotY: 0 });
 
       for (let i = 0; i < 48; i++) {
         const p = new THREE.Mesh(new THREE.PlaneGeometry(0.14, 0.09), new THREE.MeshStandardMaterial({ color: teamColors[i % 3], metalness: 0.6, roughness: 0.3, side: THREE.DoubleSide }));
@@ -3771,7 +3776,8 @@
       const container = document.getElementById('lab-canvas-container');
       const sel = document.getElementById('lab-artifact-select');
       if (sel) {
-        sel.innerHTML = EXHIBITS.map(ex => `<option value="${ex.id}">${ex.title}</option>`).join('');
+        sel.innerHTML = `<optgroup label="BH365 Exhibit Artifacts">${EXHIBITS.map(ex => `<option value="${ex.id}">${ex.title}</option>`).join('')}</optgroup>`
+          + `<optgroup label="Free 3D Models (CC0 / CC BY)">${FREE_MODELS.map(m => `<option value="glb:${m.file}">${m.title}</option>`).join('')}</optgroup>`;
       }
       if (!container) return;
 
@@ -3812,11 +3818,36 @@
       labRenderer.setAnimationLoop(renderLabLoop);
     }
 
+    // Free glTF models bundled in assets/models (see assets/CREDITS.md)
+    const FREE_MODELS = [
+      { file: 'Lantern', title: 'Street Lantern (CC0)', height: 1.1, note: 'A 19th-century-style wooden street lantern. Ask: how did people find their way at night before electric streetlights?', credit: 'sbtron / Microsoft, CC0' },
+      { file: 'AntiqueCamera', title: 'Antique Tripod Camera (CC0)', height: 1.1, note: 'Large-format cameras like this captured portraits of the Harlem Renaissance. Photographer James Van Der Zee documented Harlem life for decades.', credit: 'Maximilian Kamps, CC0' },
+      { file: 'BoomBox', title: 'Boombox (CC0)', height: 0.6, note: 'Portable stereos carried hip-hop from block parties to the world. Compare how music spread in the 1920s (records, radio) and the 1980s.', credit: 'Microsoft, CC0' },
+      { file: 'SheenChair', title: 'Velvet Reading Chair (CC0)', height: 0.9, note: 'Use this chair in AR to set up a storytelling corner for read-alouds.', credit: 'Eric Chadwick, CC0' },
+      { file: 'ChairDamaskPurplegold', title: 'Damask Parlor Chair (CC BY 4.0)', height: 0.9, note: 'Parlor furniture like this filled Harlem salons where writers and artists gathered.', credit: 'Eric Chadwick / Wayfair, CC BY 4.0' },
+      { file: 'GlamVelvetSofa', title: 'Velvet Sofa (CC BY 4.0)', height: 0.9, note: 'A lounge sofa from the Presentation Hall.', credit: 'Eric Chadwick / Wayfair, CC BY 4.0' },
+      { file: 'SheenWoodLeatherSofa', title: 'Wood & Leather Sofa (CC BY 4.0)', height: 0.9, note: 'A museum-bench style sofa from the Presentation Hall.', credit: 'Eric Chadwick / DGG, CC BY 4.0 (with CC0 parts)' },
+      { file: 'TrafficCone', title: 'Traffic Cone (CC BY 4.0)', height: 0.6, note: 'Pair with the Garrett Morgan exhibit: how do modern cones, signs, and signals build on his safety ideas?', credit: 'hinndia, CC BY 4.0' }
+    ];
+
     function selectLabArtifact(exhibitId) {
       state.selectedLabExhibitId = exhibitId;
       const sel = document.getElementById('lab-artifact-select');
       if (sel) sel.value = exhibitId;
       if (labCurrentMesh) labScene.remove(labCurrentMesh);
+      if (String(exhibitId).startsWith('glb:')) {
+        const m = FREE_MODELS.find(f => f.file === exhibitId.slice(4)) || FREE_MODELS[0];
+        labCurrentMesh = new THREE.Group();
+        labCurrentMesh.scale.setScalar(state.labScale);
+        labScene.add(labCurrentMesh);
+        placeGLB(labCurrentMesh, m.file, { height: m.height });
+        buildLabHotspots(null);
+        document.getElementById('lab-hotspot-title').textContent = m.title;
+        document.getElementById('lab-hotspot-desc').textContent = ASSETS_OK
+          ? `${m.note} Model credit: ${m.credit}.`
+          : 'Free 3D models load when the site is served from the web (GitHub Pages), not from a downloaded file.';
+        return;
+      }
 
       labCurrentMesh = createExhibit3DModel(exhibitId);
       enableShadows(labCurrentMesh, true, false);
