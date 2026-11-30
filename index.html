@@ -1488,7 +1488,7 @@
                         class="w-full rounded-xl bg-ink-950 border border-slate-700 px-3 py-2 text-parchment-50">
                   <option value="underground-railroad">Underground Railroad Lantern &amp; Compass</option>
                   <option value="garrett-morgan">Garrett Morgan 1923 Traffic Signal</option>
-                  <option value="montgomery-boycott">Montgomery Bus #2857 Cutaway</option>
+                  <option value="montgomery-boycott">Montgomery Bus Boycott: 1950s City Bus</option>
                   <option value="black-inventors">Black Inventors Showcase</option>
                   <option value="harlem-renaissance">Harlem Renaissance Phonograph</option>
                   <option value="african-civilizations">Great Zimbabwe &amp; Timbuktu</option>
@@ -1914,16 +1914,16 @@
           middle: 'The boycott was planned and kept going by organizers. Jo Ann Robinson and the Women’s Political Council printed thousands of flyers overnight, and the Montgomery Improvement Association, led by a young Dr. Martin Luther King Jr., ran a carpool system. Browder v. Gayle, decided in 1956 and affirmed by the U.S. Supreme Court, ended segregated seating.',
           high: 'Examine the boycott as a coordinated economic and legal strategy: mass refusal cut transit revenue while attorney Fred Gray pursued Browder v. Gayle for Aurelia Browder, Claudette Colvin, Mary Louise Smith, and Susie McDonald. Compare the roles of local institutions (churches, the WPC, the MIA) with national narratives that center individual figures.'
         },
-        caseItems: 'Cutaway model of a 1950s GM transit coach numbered 2857, the bus on which Rosa Parks was arrested. The original is preserved at The Henry Ford museum; this model is symbolic.',
+        caseItems: 'Model of a 1950s city transit bus like No. 2857, the Cleveland Avenue bus on which Rosa Parks was arrested. The original is preserved at The Henry Ford museum; this model is an artist’s reconstruction.',
         quote: 'There comes a time when people get tired of being trampled over by the iron feet of oppression.',
         cite: '— Dr. Martin Luther King Jr., Holt Street Baptist Church, December 5, 1955',
         wikiSlug: 'Montgomery_bus_boycott',
         simpleWikiSlug: 'Montgomery_bus_boycott',
         wikisourceUrl: 'https://en.wikisource.org/w/index.php?search=Browder+v.+Gayle',
         hotspots: [
-          { title: '381 Days of Refusal', desc: 'From December 5, 1955 to December 20, 1956, most Black riders stayed off city buses, walking or using an organized carpool network.', pos: [0, 0.47, 0.23] },
-          { title: 'Cleveland Avenue Route', desc: 'Rosa Parks was riding the Cleveland Avenue line home from work when she was arrested.', pos: [0.32, 0.56, 0.24] },
-          { title: 'Chassis & Wheels', desc: 'Transit revenue depended heavily on Black riders, which made the boycott an economic as well as moral pressure campaign.', pos: [-0.36, 0.12, 0.26] }
+          { title: '381 Days of Refusal', desc: 'From December 5, 1955 to December 20, 1956, most Black riders stayed off city buses, walking or using an organized carpool network.', pos: [0, 0.3, 0.15] },
+          { title: 'Cleveland Avenue Route', desc: 'Rosa Parks was riding the Cleveland Avenue line home from work when she was arrested.', pos: [0.4, 0.32, 0.14] },
+          { title: 'Chassis & Wheels', desc: 'Transit revenue depended heavily on Black riders, which made the boycott an economic as well as moral pressure campaign.', pos: [-0.33, 0.07, 0.15] }
         ]
       },
       {
@@ -1939,16 +1939,16 @@
           middle: 'Each invention solved an industrial problem. McCoy’s lubricator meant engines no longer had to stop for oiling. Latimer’s carbon-filament process (patented 1882) made bulbs cheaper and longer lasting, and he later worked as a draftsman and patent expert for Edison’s company. Woods’s multiplex railway telegraph (1887) connected stations with moving trains.',
           high: 'Use patent records as primary sources: compare claims, drawings, and assignees to see who profited from each invention. Many Black inventors assigned patents to employers or partners. The popular “Real McCoy” origin story is debated by etymologists, which makes it a good case for separating documented history from legend.'
         },
-        caseItems: 'A carbon-filament lamp, an induction telegraph key, and a sight-glass lubricator on a wooden riser (symbolic models).',
+        caseItems: 'A carbon-filament lamp (Latimer), a sight-glass oil-cup lubricator (McCoy), and a telegraph key (Woods era) on a wooden riser (artist’s models).',
         quote: '“Improvement in Lubricators for Steam-Engines.”',
         cite: '— Elijah McCoy, U.S. Patent No. 129,843, July 23, 1872',
         wikiSlug: 'Elijah_McCoy',
         simpleWikiSlug: 'Elijah_McCoy',
         wikisourceUrl: 'https://en.wikisource.org/w/index.php?search=Lewis+Latimer',
         hotspots: [
-          { title: 'Automatic Lubricator', desc: 'McCoy’s cup dripped oil into moving engine parts, so locomotives and factory engines no longer had to stop for hand oiling.', pos: [0, 0.42, 0.14] },
-          { title: 'Carbon Filament', desc: 'Latimer’s 1882 process for making carbon filaments helped incandescent bulbs last longer and cost less.', pos: [-0.3, 0.42, 0] },
-          { title: 'Induction Telegraph', desc: 'Granville T. Woods’s railway telegraph let dispatchers and moving trains exchange messages, improving safety.', pos: [0.3, 0.34, 0] }
+          { title: 'Automatic Lubricator', desc: 'McCoy’s cup dripped oil into moving engine parts, so locomotives and factory engines no longer had to stop for hand oiling.', pos: [0, 0.4, 0.12] },
+          { title: 'Carbon Filament', desc: 'Latimer’s 1882 process for making carbon filaments helped incandescent bulbs last longer and cost less.', pos: [-0.3, 0.44, 0] },
+          { title: 'Induction Telegraph', desc: 'Granville T. Woods’s railway telegraph let dispatchers and moving trains exchange messages, improving safety.', pos: [0.3, 0.27, 0] }
         ]
       },
       {
@@ -2529,6 +2529,7 @@
         const chassis = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.22, 0.46), emeraldMat);
         chassis.position.y = 0.22;
         registerPart(chassis, new THREE.Vector3(0, -0.05, 0));
+        (root.userData.busParts = root.userData.busParts || []).push(chassis);
 
         const cabin = new THREE.Mesh(
           new THREE.BoxGeometry(1.08, 0.24, 0.44),
@@ -2536,10 +2537,12 @@
         );
         cabin.position.y = 0.45;
         registerPart(cabin, new THREE.Vector3(0, 0.22, 0));
+        (root.userData.busParts = root.userData.busParts || []).push(cabin);
 
         const roof = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.06, 0.46), new THREE.MeshStandardMaterial({ color: 0xF3EFE6, roughness: 0.3 }));
         roof.position.y = 0.59;
         registerPart(roof, new THREE.Vector3(0, 0.45, 0));
+        (root.userData.busParts = root.userData.busParts || []).push(roof);
 
         const sign = new THREE.Mesh(
           new THREE.BoxGeometry(0.46, 0.07, 0.04),
@@ -2547,6 +2550,7 @@
         );
         sign.position.set(0.32, 0.54, 0.23);
         registerPart(sign, new THREE.Vector3(0.15, 0.5, 0.2));
+        (root.userData.busParts = root.userData.busParts || []).push(sign);
 
         // 4 Whitewall Tires
         [[-0.36, 0.24], [0.36, 0.24], [-0.36, -0.24], [0.36, -0.24]].forEach(([wx, wz]) => {
@@ -2554,6 +2558,7 @@
           wheel.rotation.x = Math.PI / 2;
           wheel.position.set(wx, 0.11, wz);
           registerPart(wheel, new THREE.Vector3(wx * 0.3, -0.08, wz * 0.5));
+          (root.userData.busParts = root.userData.busParts || []).push(wheel);
         });
       } else if (exhibitId === 'black-inventors') {
         // Two-Tiered Velvet Riser + Latimer Lamp + Woods Telegraph + McCoy Lubricator
@@ -2576,6 +2581,7 @@
         filament.position.y = 0.25;
         lampGroup.add(socket, bulb, filament);
         registerPart(lampGroup, new THREE.Vector3(-0.35, 0.3, 0.15));
+        root.userData.lamp = lampGroup;
 
         // Woods Induction Telegraph
         const teleGroup = new THREE.Group();
@@ -2589,11 +2595,13 @@
         keyBar.position.set(0, 0.16, 0);
         teleGroup.add(teleBase, coil1, coil2, keyBar);
         registerPart(teleGroup, new THREE.Vector3(0.35, 0.28, 0.15));
+        root.userData.tele = teleGroup;
 
         // McCoy Sight-Glass Lubricator
         const mccoy = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.06, 0.24, 18), brassMat);
         mccoy.position.set(0, 0.26, 0.14);
         registerPart(mccoy, new THREE.Vector3(0, 0.35, 0.3));
+        root.userData.mccoy = mccoy;
       } else if (exhibitId === 'harlem-renaissance') {
         // Carved Mahogany Victrola with Spinning Record & Morning-Glory Horn + Saxophone
         const cabinet = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.34, 0.42), woodMat);
@@ -2662,6 +2670,12 @@
         // PenGame-made Meshy AI models replace the procedural compass and star chart once loaded
         placeGLB(root, 'MeshyCompass', { height: 0.34, pos: [0.28, 0.02, 0.22], rotY: -0.35, explode: [0.35, 0.2, 0.25], hide: root.userData.compassGroup });
         placeGLB(root, 'MeshyStarChart', { height: 0.46, pos: [0.02, 0.02, -0.26], explode: [0, 0.15, -0.35], hide: root.userData.scroll });
+      } else if (exhibitId === 'black-inventors') {
+        placeGLB(root, 'MeshyLatimerBulb', { height: 0.36, pos: [-0.3, 0.14, 0], explode: [-0.35, 0.3, 0.15], hide: root.userData.lamp });
+        placeGLB(root, 'MeshyMcCoyLubricator', { height: 0.26, pos: [0, 0.14, 0.12], explode: [0, 0.35, 0.3], hide: root.userData.mccoy });
+        placeGLB(root, 'MeshyTelegraphKey', { height: 0.14, pos: [0.3, 0.14, 0], rotY: -0.3, explode: [0.35, 0.28, 0.15], hide: root.userData.tele });
+      } else if (exhibitId === 'montgomery-boycott') {
+        placeGLB(root, 'MeshyTransitBus', { height: 0.37, pos: [0, 0.01, 0], explode: [0, 0.2, 0], hide: root.userData.busParts });
       } else if (exhibitId === 'african-civilizations') {
         placeGLB(root, 'MeshyTimbuktuTower', { height: 0.5, pos: [0.27, 0.01, -0.3], rotY: -0.4, explode: [0.35, 0.25, -0.1], hide: root.userData.minaret });
         placeGLB(root, 'MeshyZimbabweBird', { height: 0.62, pos: [0, 0.01, -0.06], explode: [0, 0.3, -0.3] });
@@ -4199,6 +4213,10 @@
     // Free glTF models bundled in assets/models (see assets/CREDITS.md)
     const FREE_MODELS = [
       { file: 'MeshyTrafficSignal', title: 'Garrett Morgan Traffic Signal (PenGame / Meshy AI)', height: 1.2, note: 'An artist’s 3D model inspired by Morgan’s 1923 three-position signal. Sign plates on the arms show STOP and GO.', credit: 'PenGame Publishing, made with Meshy AI' },
+      { file: 'MeshyLatimerBulb', title: 'Carbon-Filament Light Bulb (PenGame / Meshy AI)', height: 0.8, note: 'Lewis Latimer patented an improved way to make carbon filaments in 1882, helping bulbs last longer and cost less.', credit: 'PenGame Publishing, made with Meshy AI' },
+      { file: 'MeshyMcCoyLubricator', title: 'Oil-Cup Lubricator (PenGame / Meshy AI)', height: 0.7, note: 'Elijah McCoy’s 1872 lubricator dripped oil into moving engine parts, so trains no longer had to stop to be oiled.', credit: 'PenGame Publishing, made with Meshy AI' },
+      { file: 'MeshyTelegraphKey', title: 'Telegraph Key (PenGame / Meshy AI)', height: 0.4, note: 'Granville T. Woods patented railway telegraph systems that let stations and moving trains exchange messages.', credit: 'PenGame Publishing, made with Meshy AI' },
+      { file: 'MeshyTransitBus', title: '1950s City Transit Bus (PenGame / Meshy AI)', height: 0.6, note: 'Buses like this carried Montgomery’s riders until the 381-day boycott that began in December 1955.', credit: 'PenGame Publishing, made with Meshy AI' },
       { file: 'MeshyTimbuktuTower', title: 'Timbuktu Mud-Brick Building Model (PenGame / Meshy AI)', height: 0.9, note: 'A model in the Sudano-Sahelian style: sun-dried mud brick, a tapering tower, and wooden beams that support the walls and serve as scaffolding when communities replaster each year.', credit: 'PenGame Publishing, made with Meshy AI' },
       { file: 'MeshyZimbabweBird', title: 'Zimbabwe Bird (PenGame / Meshy AI)', height: 0.9, note: 'Eight soapstone birds were carved at Great Zimbabwe. Look for the bird on Zimbabwe’s national flag.', credit: 'PenGame Publishing, made with Meshy AI' },
       { file: 'MeshyTimbuktuManuscript', title: 'Timbuktu Manuscript (PenGame / Meshy AI)', height: 0.35, note: 'Timbuktu’s scholars wrote and copied works on astronomy, medicine, law and poetry. The script on these pages is decorative.', credit: 'PenGame Publishing, made with Meshy AI' },
