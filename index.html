@@ -1841,9 +1841,9 @@
         simpleWikiSlug: 'Underground_Railroad',
         wikisourceUrl: 'https://en.wikisource.org/w/index.php?search=William+Still+Underground+Rail+Road',
         hotspots: [
-          { title: 'Polaris Star Chart', desc: 'The two outer stars of the Big Dipper’s bowl, Dubhe and Merak, point toward Polaris, which stays nearly fixed above the northern horizon all night.', pos: [0.02, 0.12, -0.25] },
+          { title: 'Polaris Star Chart', desc: 'The two outer stars of the Big Dipper’s bowl, Dubhe and Merak, point toward Polaris, which stays nearly fixed above the northern horizon all night.', pos: [0.02, 0.32, -0.22] },
           { title: 'Storm Lantern', desc: 'Light could give travelers away, so conductors often moved in darkness and used lantern signals sparingly. Symbolic reconstruction.', pos: [-0.32, 0.4, 0.1] },
-          { title: 'Pocket Compass', desc: 'Compasses were scarce and costly. Most freedom seekers relied on the North Star, rivers, moss lines, and trusted guides.', pos: [0.28, 0.12, 0.22] }
+          { title: 'Pocket Compass', desc: 'Compasses were scarce and costly. Most freedom seekers relied on the North Star, rivers, moss lines, and trusted guides.', pos: [0.28, 0.24, 0.24] }
         ]
       },
       {
@@ -1866,9 +1866,9 @@
         simpleWikiSlug: 'Garrett_Morgan',
         wikisourceUrl: 'https://en.wikisource.org/w/index.php?search=Garrett+Morgan',
         hotspots: [
-          { title: 'Three-Position Logic', desc: 'Earlier signals switched straight from STOP to GO. Morgan added an all-directions stop so the intersection could clear before traffic changed.', pos: [0, 1.05, 0.12] },
-          { title: 'STOP / GO Arms', desc: 'Hand-cranked semaphore arms showed drivers which direction could move. The operator turned a crank at the base.', pos: [-0.22, 0.76, 0] },
-          { title: 'Cast-Iron Base', desc: 'The weighted base and column kept the signal steady at busy city intersections.', pos: [0, 0.16, 0.26] }
+          { title: 'Three-Position Logic', desc: 'Earlier signals switched straight from STOP to GO. Morgan added an all-directions stop so the intersection could clear before traffic changed.', pos: [0, 0.88, 0.14] },
+          { title: 'STOP / GO Arms', desc: 'Hand-cranked semaphore arms showed drivers which direction could move. The operator turned a crank at the base.', pos: [-0.36, 0.88, 0.06] },
+          { title: 'Cast-Iron Base', desc: 'The weighted base and column kept the signal steady at busy city intersections.', pos: [0, 0.08, 0.2] }
         ]
       },
       {
@@ -2434,6 +2434,7 @@
         lid.rotation.x = Math.PI / 3;
         compassGroup.add(caseBase, dial, needle, lid);
         registerPart(compassGroup, new THREE.Vector3(0.35, 0.2, 0.25));
+        root.userData.compassGroup = compassGroup;
 
         // 3. Polaris Star-Chart Scroll & Freedom Quilt Swatch
         const scroll = new THREE.Mesh(
@@ -2443,15 +2444,18 @@
         scroll.rotation.z = Math.PI / 2;
         scroll.position.set(0.02, 0.05, -0.25);
         registerPart(scroll, new THREE.Vector3(0, 0.15, -0.35));
+        root.userData.scroll = scroll;
       } else if (exhibitId === 'garrett-morgan') {
         // 1. Bolted Octagonal Cast-Iron Pedestal & Column
         const base = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.28, 0.16, 8), darkIronMat);
         base.position.y = 0.08;
         registerPart(base, new THREE.Vector3(0, -0.1, 0));
+        (root.userData.signalParts = root.userData.signalParts || []).push(base);
 
         const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.06, 0.85, 16), darkIronMat);
         pole.position.y = 0.52;
         registerPart(pole, new THREE.Vector3(0, 0.1, 0));
+        (root.userData.signalParts = root.userData.signalParts || []).push(pole);
 
         // 2. Opposing STOP & GO Semaphore Arms
         const stopArm = new THREE.Mesh(
@@ -2460,6 +2464,7 @@
         );
         stopArm.position.set(-0.22, 0.74, 0);
         registerPart(stopArm, new THREE.Vector3(-0.35, 0.25, 0));
+        (root.userData.signalParts = root.userData.signalParts || []).push(stopArm);
 
         const goArm = new THREE.Mesh(
           new THREE.BoxGeometry(0.34, 0.09, 0.02),
@@ -2467,6 +2472,7 @@
         );
         goArm.position.set(0.22, 0.74, 0);
         registerPart(goArm, new THREE.Vector3(0.35, 0.25, 0));
+        (root.userData.signalParts = root.userData.signalParts || []).push(goArm);
 
         // 3. 4-Way Hooded Lantern & Finial Spire
         const lanternBox = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.28, 0.22), brassMat);
@@ -2482,6 +2488,7 @@
         const headGroup = new THREE.Group();
         headGroup.add(lanternBox, redLens, amberLens, greenLens, spire);
         registerPart(headGroup, new THREE.Vector3(0, 0.42, 0));
+        (root.userData.signalParts = root.userData.signalParts || []).push(headGroup);
       } else if (exhibitId === 'montgomery-boycott') {
         // Montgomery Bus #2857 Two-Tone GM Transit Coach Cutaway
         const chassis = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.22, 0.46), emeraldMat);
@@ -2608,7 +2615,11 @@
       // Swap in / add free glTF models (CC0 / CC BY — see assets/CREDITS.md)
       if (exhibitId === 'underground-railroad') {
         placeGLB(root, 'Lantern', { height: 0.62, pos: [-0.32, 0.02, 0.1], explode: [-0.35, 0.25, 0.15], hide: root.userData.lanternGroup });
+        // PenGame-made Meshy AI models replace the procedural compass and star chart once loaded
+        placeGLB(root, 'MeshyCompass', { height: 0.34, pos: [0.28, 0.02, 0.22], rotY: -0.35, explode: [0.35, 0.2, 0.25], hide: root.userData.compassGroup });
+        placeGLB(root, 'MeshyStarChart', { height: 0.46, pos: [0.02, 0.02, -0.26], explode: [0, 0.15, -0.35], hide: root.userData.scroll });
       } else if (exhibitId === 'garrett-morgan') {
+        placeGLB(root, 'MeshyTrafficSignal', { height: 1.3, pos: [0, 0, 0], explode: [0, 0.25, 0], hide: root.userData.signalParts });
         placeGLB(root, 'TrafficCone', { height: 0.24, pos: [0.36, 0, 0.26], explode: [0.4, 0, 0.35] });
         placeGLB(root, 'TrafficCone', { height: 0.24, pos: [-0.36, 0, 0.26], explode: [-0.4, 0, 0.35] });
       }
@@ -2841,7 +2852,7 @@
         wrap.rotation.y = rotY;
         wrap.userData.isGLB = true;
         if (explode) wrap.userData.explodedOffset = new THREE.Vector3(explode[0], explode[1], explode[2]);
-        if (hide) hide.visible = false;
+        if (hide) [].concat(hide).forEach(h => { if (h) h.visible = false; });
         parent.add(wrap);
         if (typeof labCurrentMesh !== 'undefined' && parent === labCurrentMesh) applyLabVisualStates();
       }).catch(() => { /* keep the procedural version */ });
@@ -3777,7 +3788,7 @@
       const sel = document.getElementById('lab-artifact-select');
       if (sel) {
         sel.innerHTML = `<optgroup label="BH365 Exhibit Artifacts">${EXHIBITS.map(ex => `<option value="${ex.id}">${ex.title}</option>`).join('')}</optgroup>`
-          + `<optgroup label="Free 3D Models (CC0 / CC BY)">${FREE_MODELS.map(m => `<option value="glb:${m.file}">${m.title}</option>`).join('')}</optgroup>`;
+          + `<optgroup label="3D Model Library (PenGame originals + free CC0 / CC BY)">${FREE_MODELS.map(m => `<option value="glb:${m.file}">${m.title}</option>`).join('')}</optgroup>`;
       }
       if (!container) return;
 
@@ -3820,6 +3831,9 @@
 
     // Free glTF models bundled in assets/models (see assets/CREDITS.md)
     const FREE_MODELS = [
+      { file: 'MeshyTrafficSignal', title: 'Garrett Morgan Traffic Signal (PenGame / Meshy AI)', height: 1.2, note: 'An artist’s 3D model inspired by Morgan’s 1923 three-position signal. Lettering on the arms was generated by AI and is decorative.', credit: 'PenGame Publishing, made with Meshy AI' },
+      { file: 'MeshyCompass', title: 'Antique Pocket Compass (PenGame / Meshy AI)', height: 0.7, note: 'A brass pocket compass like those occasionally carried on the Underground Railroad. Most freedom seekers relied on the North Star instead.', credit: 'PenGame Publishing, made with Meshy AI' },
+      { file: 'MeshyStarChart', title: 'Polaris Star-Chart Scroll (PenGame / Meshy AI)', height: 0.9, note: 'Find the Big Dipper and follow its pointer stars to Polaris. Small text on the chart was generated by AI and is decorative.', credit: 'PenGame Publishing, made with Meshy AI' },
       { file: 'Lantern', title: 'Street Lantern (CC0)', height: 1.1, note: 'A 19th-century-style wooden street lantern. Ask: how did people find their way at night before electric streetlights?', credit: 'sbtron / Microsoft, CC0' },
       { file: 'AntiqueCamera', title: 'Antique Tripod Camera (CC0)', height: 1.1, note: 'Large-format cameras like this captured portraits of the Harlem Renaissance. Photographer James Van Der Zee documented Harlem life for decades.', credit: 'Maximilian Kamps, CC0' },
       { file: 'BoomBox', title: 'Boombox (CC0)', height: 0.6, note: 'Portable stereos carried hip-hop from block parties to the world. Compare how music spread in the 1920s (records, radio) and the 1980s.', credit: 'Microsoft, CC0' },
