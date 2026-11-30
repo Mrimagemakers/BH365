@@ -132,9 +132,12 @@
       #world-switcher, #world-camera-controls { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
       #world-switcher > button, #world-camera-controls > button { white-space: nowrap; flex: 0 0 auto; }
     }
-    #ar-dom-overlay { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding: 0 12px 28px; background: transparent !important; pointer-events: none; }
+    #ar-dom-overlay { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding: 0 12px 28px; background: transparent !important; pointer-events: auto; touch-action: none; }
+    #ar-dom-overlay .ar-zoom { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+    #ar-dom-overlay .ar-zoom button { width: 36px; height: 36px; border-radius: 10px; border: 1px solid rgba(247, 134, 30, 0.7); background: #161616; color: #FFFFFF; font: 700 20px/1 system-ui, sans-serif; }
+    #ar-dom-overlay .ar-zoom span { min-width: 42px; text-align: center; font: 600 12px/1 system-ui, sans-serif; color: #FFC58F; }
     #ar-dom-overlay.hidden { display: none; }
-    #ar-dom-overlay .ar-hint { pointer-events: auto; flex: 0 0 auto; display: flex; align-items: center; gap: 12px; max-width: 560px; padding: 10px 14px; border-radius: 16px; background: rgba(10, 10, 10, 0.7); border: 1px solid rgba(247, 134, 30, 0.55); color: #FFFFFF; font: 500 13px/1.35 "Space Grotesk", system-ui, sans-serif; }
+    #ar-dom-overlay .ar-hint { pointer-events: auto; flex: 0 0 auto; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 12px; max-width: 560px; padding: 10px 14px; border-radius: 16px; background: rgba(10, 10, 10, 0.7); border: 1px solid rgba(247, 134, 30, 0.55); color: #FFFFFF; font: 500 13px/1.35 "Space Grotesk", system-ui, sans-serif; }
     #ar-dom-overlay .ar-exit { flex: 0 0 auto; padding: 8px 12px; border-radius: 10px; background: #C2410C; color: #FFFFFF; font-weight: 700; border: 0; }
   </style>
 </head>
@@ -1738,6 +1741,11 @@
   <div id="ar-dom-overlay" class="hidden">
     <div class="ar-hint" onbeforexrselect="event.preventDefault()">
       <span id="ar-status">Move your phone slowly over a desk or the floor to find a surface…</span>
+      <div class="ar-zoom">
+        <button onclick="setARZoom(1 / 1.25)" aria-label="Smaller">−</button>
+        <span id="ar-zoom-val">100%</span>
+        <button onclick="setARZoom(1.25)" aria-label="Bigger">+</button>
+      </div>
       <button onclick="toggleARDeskSimulation()" class="ar-exit">Exit AR</button>
     </div>
   </div>
@@ -2731,7 +2739,7 @@
       museumRenderer.xr.addEventListener('sessionstart', () => {
         if (state.virtualEnv === 'rotunda') positionVRDollyAtExhibit(state.selectedExhibitId);
         else museumDolly.position.set(0, 0, 7);
-        showToast('VR Session Started', 'Pull the trigger to teleport to the next exhibit (or next world).');
+        showToast('VR Session Started', 'Trigger: next exhibit. Right stick forward/back: zoom in/out, left/right: turn. Left stick: walk.');
       });
       museumRenderer.xr.addEventListener('sessionend', () => {
         museumDolly.position.set(0, 0, 0);
@@ -3804,10 +3812,54 @@
       showToast('3D Floating Motion Updated', `Mode set to ${labels[next]} across 3D scenes & AR Lab.`);
     }
 
+    // VR thumbsticks: right stick forward/back moves you toward/away from what you're looking at (zoom),
+    // right stick left/right snap-turns 30 degrees, left stick walks/strafes.
+    let vrLastT = 0, vrSnapReady = true;
+    function updateVRLocomotion(dt) {
+      const session = museumRenderer.xr.getSession();
+      if (!session || !museumDolly) return;
+      const xrCam = museumRenderer.xr.getCamera();
+      const fwd = new THREE.Vector3();
+      xrCam.getWorldDirection(fwd);
+      fwd.y = 0;
+      if (fwd.lengthSq() < 1e-6) return;
+      fwd.normalize();
+      const right = new THREE.Vector3(-fwd.z, 0, fwd.x);
+      const speed = 2.2 * dt;
+      for (const src of session.inputSources) {
+        const gp = src.gamepad;
+        if (!gp || gp.axes.length < 4) continue;
+        const ax = Math.abs(gp.axes[2]) > 0.15 ? gp.axes[2] : 0;
+        const ay = Math.abs(gp.axes[3]) > 0.15 ? gp.axes[3] : 0;
+        if (src.handedness === 'right') {
+          if (ay) museumDolly.position.addScaledVector(fwd, -ay * speed);
+          if (Math.abs(ax) > 0.7 && vrSnapReady) {
+            vrSnapReady = false;
+            // rotate the dolly around the headset position so the view turns in place
+            const head = new THREE.Vector3().setFromMatrixPosition(xrCam.matrixWorld);
+            const ang = -Math.sign(ax) * Math.PI / 6;
+            museumDolly.position.sub(head).applyAxisAngle(new THREE.Vector3(0, 1, 0), ang).add(head);
+            museumDolly.rotation.y += ang;
+          } else if (Math.abs(ax) < 0.3) {
+            vrSnapReady = true;
+          }
+        } else {
+          if (ay) museumDolly.position.addScaledVector(fwd, -ay * speed);
+          if (ax) museumDolly.position.addScaledVector(right, ax * speed);
+        }
+      }
+      // stay inside the rotunda walls
+      const r = Math.hypot(museumDolly.position.x, museumDolly.position.z);
+      if (r > 13.5) museumDolly.position.multiplyScalar(13.5 / r);
+    }
+
     function renderMuseumLoop() {
       const xrOn = museumRenderer.xr.isPresenting;
       if (!xrOn && state.activeTab !== 'museum') return; // save battery on Chromebooks when tab hidden
       const t = performance.now() * 0.001;
+      const dt = Math.min(0.05, vrLastT ? t - vrLastT : 0);
+      vrLastT = t;
+      if (xrOn) updateVRLocomotion(dt);
       const floatScale = state.floatingMode === 'paused' ? 0 : (state.floatingMode === 'drift' ? 0.55 : 1.0);
 
       // WASD Keyboard Walk Support
@@ -4235,6 +4287,7 @@
       if (!state.arActive && state.activeTab !== 'arlab') return;
       const t = performance.now() * 0.001;
       const floatScale = state.floatingMode === 'paused' ? 0 : (state.floatingMode === 'drift' ? 0.55 : 1.0);
+      if (state.arActive) updateARThumbstick(1 / 60);
       if (state.arActive && frame && arHitTestSource) {
         const refSpace = labRenderer.xr.getReferenceSpace();
         const hits = frame.getHitTestResults(arHitTestSource);
@@ -4245,7 +4298,7 @@
           arReticle.visible = false;
         }
         setARStatus(arReticle.visible
-          ? (labCurrentMesh && labCurrentMesh.visible ? 'Placed! Tap the orange ring again to move it.' : 'Surface found — tap to place the artifact.')
+          ? (labCurrentMesh && labCurrentMesh.visible ? 'Placed! Pinch or use − / + to resize. Tap the ring to move it.' : 'Surface found — tap to place the artifact.')
           : 'Move your phone slowly over a desk or the floor to find a surface…');
       }
       if (labCurrentMesh) {
@@ -4322,6 +4375,52 @@
     }
 
     let arHitTestSource = null, arReticle = null, arController = null;
+    let arUserScale = 1, arPinchStartDist = 0, arPinchStartScale = 1, arLastPinchEnd = 0;
+    const AR_MIN_SCALE = 0.25, AR_MAX_SCALE = 4;
+
+    function applyARScale() {
+      if (labCurrentMesh && state.arActive && labCurrentMesh.visible) {
+        labCurrentMesh.scale.setScalar(0.45 * state.labScale * arUserScale);
+      }
+      const el = document.getElementById('ar-zoom-val');
+      if (el) el.textContent = `${Math.round(arUserScale * 100)}%`;
+    }
+    function setARZoom(mult) {
+      arUserScale = Math.min(AR_MAX_SCALE, Math.max(AR_MIN_SCALE, arUserScale * mult));
+      applyARScale();
+    }
+    function touchDist(e) {
+      const [a, b] = e.touches;
+      return Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+    }
+    function initARPinch() {
+      const root = document.getElementById('ar-dom-overlay');
+      if (!root || root.dataset.pinch) return;
+      root.dataset.pinch = '1';
+      root.addEventListener('touchstart', e => {
+        if (e.touches.length === 2) { arPinchStartDist = touchDist(e); arPinchStartScale = arUserScale; }
+      }, { passive: true });
+      root.addEventListener('touchmove', e => {
+        if (e.touches.length === 2 && arPinchStartDist > 0) {
+          arUserScale = Math.min(AR_MAX_SCALE, Math.max(AR_MIN_SCALE, arPinchStartScale * touchDist(e) / arPinchStartDist));
+          applyARScale();
+        }
+      }, { passive: true });
+      root.addEventListener('touchend', e => {
+        if (arPinchStartDist > 0 && e.touches.length < 2) { arPinchStartDist = 0; arLastPinchEnd = performance.now(); }
+      }, { passive: true });
+    }
+    // Quest 3 passthrough AR: thumbstick up/down resizes the placed artifact
+    function updateARThumbstick(dt) {
+      const session = labRenderer.xr.getSession();
+      if (!session) return;
+      for (const src of session.inputSources) {
+        const gp = src.gamepad;
+        if (!gp || gp.axes.length < 4) continue;
+        const ay = gp.axes[3];
+        if (Math.abs(ay) > 0.2) setARZoom(1 - ay * dt * 1.5);
+      }
+    }
 
     async function toggleARDeskSimulation() {
       if (state.arActive) {
@@ -4374,6 +4473,9 @@
       }
       arReticle.visible = false;
       arStatusText = '';
+      arUserScale = 1;
+      applyARScale();
+      initARPinch();
       if (labCurrentMesh) labCurrentMesh.visible = false;
       if (labShadowCatcher) labShadowCatcher.visible = false;
       arController = labRenderer.xr.getController(0);
@@ -4384,11 +4486,13 @@
     }
 
     function onARSelect() {
+      // a two-finger pinch also produces taps; don't move the artifact while zooming
+      if (arPinchStartDist > 0 || performance.now() - arLastPinchEnd < 400) return;
       if (!arReticle || !arReticle.visible || !labCurrentMesh) return;
       labCurrentMesh.position.setFromMatrixPosition(arReticle.matrix);
       labCurrentMesh.userData.arBaseY = labCurrentMesh.position.y;
-      labCurrentMesh.scale.setScalar(0.45 * state.labScale);
       labCurrentMesh.visible = true;
+      applyARScale();
     }
 
     function onAREnd() {
@@ -5589,6 +5693,7 @@
       closeEncyclopediaExplorerModal,
       renderLessonPlan,
       printLessonPlan,
+      setARZoom,
       playBH365Video,
       openBH365Shop,
       openMediaLightbox,
