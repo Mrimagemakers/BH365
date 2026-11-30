@@ -30,3 +30,8 @@ textures/hardwood2_*, brick_*, FloorsCheckerboard_S_*, disturb (converted to Web
 
 ## Procedural
 Marble floor, sand, mud-brick plaster, braziers, minarets, exhibit artifacts and all other geometry are generated in code.
+
+## Exhibit films and narration
+films/*.mp4 and audio/*.mp3 were produced by PenGame Publishing for this demo: narration scripts based on the exhibit text,
+visuals rendered from the exhibit's 3D models. Narration voice: Piper text-to-speech, "en-us-libritts-high" model,
+trained on the LibriTTS dataset (CC BY 4.0, http://www.openslr.org/60/).

@@ -133,6 +133,10 @@
       #world-switcher > button, #world-camera-controls > button { white-space: nowrap; flex: 0 0 auto; }
     }
     #ar-dom-overlay { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding: 0 12px 28px; background: transparent !important; pointer-events: auto; touch-action: none; }
+    #ar-dom-overlay .ar-media { display: flex; gap: 6px; flex: 0 0 auto; }
+    #ar-dom-overlay .ar-media button { padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(247, 134, 30, 0.7); background: #161616; color: #FFFFFF; font: 700 13px/1 system-ui, sans-serif; }
+    #ar-dom-overlay #ar-film { display: none; width: 100%; max-height: 34vh; border-radius: 12px; background: #000; }
+    #ar-dom-overlay #ar-film.show { display: block; }
     #ar-dom-overlay .ar-zoom { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
     #ar-dom-overlay .ar-zoom button { width: 36px; height: 36px; border-radius: 10px; border: 1px solid rgba(247, 134, 30, 0.7); background: #161616; color: #FFFFFF; font: 700 20px/1 system-ui, sans-serif; }
     #ar-dom-overlay .ar-zoom span { min-width: 42px; text-align: center; font: 600 12px/1 system-ui, sans-serif; color: #FFC58F; }
@@ -612,6 +616,12 @@
                 <i class="fa-solid fa-cube"></i>
                 <span>360° AR Lab</span>
               </button>
+            </div>
+
+            <!-- Narrated exhibit film -->
+            <div class="space-y-1.5">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-amber-300 font-bold">Exhibit Film (about 1 minute)</div>
+              <video id="drawer-film" controls playsinline preload="none" class="w-full rounded-xl border border-flame-500/40 bg-ink-950"></video>
             </div>
 
             <!-- BH365 book for the active grade band -->
@@ -1741,6 +1751,11 @@
   <div id="ar-dom-overlay" class="hidden">
     <div class="ar-hint" onbeforexrselect="event.preventDefault()">
       <span id="ar-status">Move your phone slowly over a desk or the floor to find a surface…</span>
+      <div class="ar-media">
+        <button onclick="arListen()">♪ Listen</button>
+        <button onclick="arFilm()">▶ Film</button>
+      </div>
+      <video id="ar-film" playsinline controls preload="none"></video>
       <div class="ar-zoom">
         <button onclick="setARZoom(1 / 1.25)" aria-label="Smaller">−</button>
         <span id="ar-zoom-val">100%</span>
@@ -2165,6 +2180,8 @@
       updateQRBookmarkPreview();
       updateTeacherDiscussionPrompt();
       renderLessonPlan();
+      narrationAudio.pause();
+      if (mediaStationExhibit) updateMediaStation(mediaStationExhibit);
       safeSet('bh365_grade', grade);
     }
 
@@ -2717,7 +2734,198 @@
       museumDolly.rotation.set(0, Math.atan2(-(ex.pedestalPos.x - sx), -(ex.pedestalPos.z - sz)), 0);
     }
 
-    function onVRSelect() {
+    // -----------------------------------------------------------------------
+    // EXHIBIT MEDIA: narrated films + recorded narration, shown on a 3D media
+    // station beside the focused exhibit (works in VR, on desktop and on phones)
+    // -----------------------------------------------------------------------
+    const FILM_URL = id => ASSET_BASE + 'films/' + id + '.mp4';
+    const POSTER_URL = id => ASSET_BASE + 'films/' + id + '.jpg';
+    const NARRATION_URL = (id, grade) => ASSET_BASE + 'audio/' + id + '-' + grade + '.mp3';
+    const filmVideo = document.createElement('video');
+    filmVideo.playsInline = true; filmVideo.preload = 'none'; filmVideo.crossOrigin = 'anonymous';
+    const narrationAudio = new Audio(); narrationAudio.preload = 'none';
+    let mediaStation = null, mediaStationExhibit = null, filmTexture = null;
+    const posterCache = {};
+
+    function stationPanelTexture(ex) {
+      const c = document.createElement('canvas'); c.width = 1024; c.height = 768;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = 'rgba(10,8,7,0.94)'; ctx.fillRect(0, 0, 1024, 768);
+      ctx.fillStyle = '#F7861E'; ctx.fillRect(0, 0, 1024, 10);
+      ctx.strokeStyle = 'rgba(247,134,30,0.6)'; ctx.lineWidth = 4; ctx.strokeRect(2, 2, 1020, 764);
+      ctx.fillStyle = '#F7861E'; ctx.font = '700 30px Inter, Arial, sans-serif';
+      ctx.fillText(`${ex.chapter} • ${GRADE_NAMES[state.gradeBand].toUpperCase()}`, 44, 64);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = '900 46px "Arial Black", Impact, sans-serif';
+      let y = 124;
+      const wrapDraw = (text, font, lh, maxLines, color) => {
+        ctx.font = font; ctx.fillStyle = color;
+        const words = text.split(' '); let line = '', n = 0;
+        for (const w of words) {
+          const t = line ? line + ' ' + w : w;
+          if (ctx.measureText(t).width > 936 && line) {
+            ctx.fillText(line, 44, y); y += lh; line = w; n++;
+            if (n >= maxLines) { return; }
+          } else line = t;
+        }
+        if (line && n < maxLines) { ctx.fillText(line, 44, y); y += lh; }
+      };
+      wrapDraw(ex.title, '900 44px "Arial Black", Impact, sans-serif', 52, 2, '#FFFFFF');
+      ctx.fillStyle = '#FFC58F'; ctx.font = '500 28px Inter, Arial, sans-serif'; ctx.fillText(ex.years, 44, y + 2); y += 54;
+      wrapDraw(ex.narratives[state.gradeBand], '400 29px Inter, Arial, sans-serif', 40, 8, '#F3EFE6');
+      y += 14;
+      wrapDraw('“' + ex.quote.replace(/^“|”$/g, '') + '”', 'italic 26px Georgia, serif', 34, 3, '#FFE4CC');
+      ctx.fillStyle = '#FFA552'; ctx.font = '500 22px Inter, Arial, sans-serif'; ctx.fillText(ex.cite, 44, Math.min(y + 6, 750));
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+      return t;
+    }
+
+    function stationButton(label, color, action) {
+      const c = document.createElement('canvas'); c.width = 512; c.height = 160;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = color; ctx.beginPath(); ctx.roundRect(6, 6, 500, 148, 40); ctx.fill();
+      ctx.fillStyle = '#FFFFFF'; ctx.font = '800 60px Inter, Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(label, 256, 84);
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.125), new THREE.MeshBasicMaterial({ map: t, transparent: true, toneMapped: false }));
+      m.userData.stationAction = action;
+      return m;
+    }
+
+    function buildMediaStation() {
+      const g = new THREE.Group();
+      const frameMat = new THREE.MeshStandardMaterial({ color: 0x141414, metalness: 0.6, roughness: 0.35 });
+      // stand
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.05, 1.2, 16), frameMat); pole.position.y = 0.6;
+      const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.36, 0.05, 32), frameMat); foot.position.y = 0.025;
+      // film screen (16:9) with bezel
+      const bezel = new THREE.Mesh(new THREE.BoxGeometry(1.36, 0.8, 0.04), frameMat); bezel.position.set(0, 2.25, -0.03);
+      const screen = new THREE.Mesh(new THREE.PlaneGeometry(1.28, 0.72), new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }));
+      screen.position.set(0, 2.25, 0); screen.userData.stationAction = 'film';
+      // info panel
+      const panel = new THREE.Mesh(new THREE.PlaneGeometry(1.28, 0.96), new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }));
+      panel.position.set(0, 1.3, 0);
+      const backing = new THREE.Mesh(new THREE.BoxGeometry(1.34, 1.02, 0.03), frameMat); backing.position.set(0, 1.3, -0.025);
+      // buttons
+      const bFilm = stationButton('▶  Play Film', '#C2410C', 'film'); bFilm.position.set(-0.43, 0.72, 0.01);
+      const bListen = stationButton('♪  Listen', '#E06A00', 'listen'); bListen.position.set(0, 0.72, 0.01);
+      const bStop = stationButton('■  Stop', '#2B2622', 'stop'); bStop.position.set(0.43, 0.72, 0.01);
+      g.add(pole, foot, bezel, screen, backing, panel, bFilm, bListen, bStop);
+      g.userData = { screen, panel, buttons: [screen, bFilm, bListen, bStop] };
+      g.visible = false;
+      return g;
+    }
+
+    function stopExhibitMedia() {
+      filmVideo.pause();
+      narrationAudio.pause();
+      if (mediaStation && mediaStationExhibit) setStationPoster(mediaStationExhibit);
+    }
+
+    function setStationPoster(id) {
+      const scr = mediaStation.userData.screen;
+      if (!posterCache[id]) posterCache[id] = new THREE.TextureLoader().load(POSTER_URL(id), t => { t.colorSpace = THREE.SRGBColorSpace; });
+      scr.material.map = posterCache[id]; scr.material.needsUpdate = true;
+    }
+
+    function updateMediaStation(exhibitId) {
+      if (!mediaStation) return;
+      const ex = EXHIBITS.find(e => e.id === exhibitId);
+      if (!ex) { mediaStation.visible = false; return; }
+      if (mediaStationExhibit !== exhibitId) stopExhibitMedia();
+      mediaStationExhibit = exhibitId;
+      // beside the case, on the walkway side, facing the center of the rotunda
+      const r = Math.hypot(ex.pedestalPos.x, ex.pedestalPos.z) || 1;
+      const ux = ex.pedestalPos.x / r, uz = ex.pedestalPos.z / r;
+      const tx = -uz, tz = ux; // tangent
+      const sx = ex.pedestalPos.x + tx * 2.05 - ux * 0.6, sz = ex.pedestalPos.z + tz * 2.05 - uz * 0.6;
+      mediaStation.position.set(sx, 0, sz);
+      // face the spot where visitors stand to view this case
+      const vx = ex.pedestalPos.x - ux * 3.1, vz = ex.pedestalPos.z - uz * 3.1;
+      mediaStation.rotation.y = Math.atan2(vx - sx, vz - sz);
+      const pm = mediaStation.userData.panel.material;
+      if (pm.map) pm.map.dispose();
+      pm.map = stationPanelTexture(ex); pm.needsUpdate = true;
+      setStationPoster(exhibitId);
+      mediaStation.visible = true;
+    }
+
+    function arExhibitId() {
+      const id = state.selectedLabExhibitId;
+      return EXHIBITS.some(e => e.id === id) ? id : null;
+    }
+    function arListen() {
+      const id = arExhibitId();
+      if (!id) { showToast('No narration', 'Narration is available for the six exhibit artifacts.'); return; }
+      playExhibitNarration(id);
+    }
+    function arFilm() {
+      const id = arExhibitId();
+      const v = document.getElementById('ar-film');
+      if (!id || !v) return;
+      narrationAudio.pause();
+      if (!v.src.endsWith(id + '.mp4')) { v.src = FILM_URL(id); v.poster = POSTER_URL(id); }
+      const show = !v.classList.contains('show');
+      v.classList.toggle('show', show);
+      if (show) v.play().catch(() => {}); else v.pause();
+    }
+
+    function playExhibitFilm() {
+      const id = mediaStationExhibit || state.selectedExhibitId;
+      narrationAudio.pause();
+      if (!filmVideo.src.endsWith(id + '.mp4')) filmVideo.src = FILM_URL(id);
+      if (!filmTexture) { filmTexture = new THREE.VideoTexture(filmVideo); filmTexture.colorSpace = THREE.SRGBColorSpace; }
+      if (filmVideo.paused) {
+        filmVideo.play().then(() => {
+          if (mediaStation) { const m = mediaStation.userData.screen.material; m.map = filmTexture; m.needsUpdate = true; }
+        }).catch(() => showToast('Film Unavailable', 'The film could not start. Tap Play Film again.'));
+      } else {
+        filmVideo.pause();
+      }
+    }
+
+    function playExhibitNarration(id = mediaStationExhibit || state.selectedExhibitId) {
+      filmVideo.pause();
+      if (mediaStation && mediaStationExhibit) setStationPoster(mediaStationExhibit);
+      const url = NARRATION_URL(id, state.gradeBand);
+      if (!narrationAudio.src.endsWith(url.split('/').pop())) narrationAudio.src = url;
+      if (!narrationAudio.paused) { narrationAudio.pause(); return; }
+      narrationAudio.currentTime = 0;
+      narrationAudio.play().catch(() => {
+        // fall back to the browser voice if the recording can't play
+        const ex = EXHIBITS.find(e => e.id === id);
+        if (ex && 'speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          window.speechSynthesis.speak(new SpeechSynthesisUtterance(`${ex.title}. ${ex.narratives[state.gradeBand]}`));
+        }
+      });
+    }
+
+    function runStationAction(action) {
+      if (action === 'film') playExhibitFilm();
+      else if (action === 'listen') playExhibitNarration();
+      else if (action === 'stop') { stopExhibitMedia(); if ('speechSynthesis' in window) window.speechSynthesis.cancel(); }
+    }
+
+    window.bh365Media = { run: a => runStationAction(a), film: filmVideo, narration: narrationAudio }; // handy for testing in the console
+    function hitStation(raycaster) {
+      if (!mediaStation || !mediaStation.visible || state.virtualEnv !== 'rotunda') return false;
+      const hit = raycaster.intersectObjects(mediaStation.userData.buttons, false)[0];
+      if (!hit) return false;
+      runStationAction(hit.object.userData.stationAction);
+      return true;
+    }
+
+    const vrRaycaster = new THREE.Raycaster();
+    const vrTmpMatrix = new THREE.Matrix4();
+    function onVRSelect(event) {
+      // Point at the media station's screen or buttons to control the film and narration
+      const ctrl = event && event.target;
+      if (ctrl && ctrl.matrixWorld) {
+        vrTmpMatrix.identity().extractRotation(ctrl.matrixWorld);
+        vrRaycaster.ray.origin.setFromMatrixPosition(ctrl.matrixWorld);
+        vrRaycaster.ray.direction.set(0, 0, -1).applyMatrix4(vrTmpMatrix);
+        if (hitStation(vrRaycaster)) return;
+      }
       if (state.virtualEnv === 'rotunda') {
         cycleMuseumExhibit(1);
       } else {
@@ -2786,6 +2994,8 @@
       worldRoots.amphitheater = buildAmphitheaterWorld();
       worldRoots.hall = buildPresentationHallWorld();
       worldRoots.trivia = buildTriviaArenaWorld();
+      mediaStation = buildMediaStation();
+      worldRoots.rotunda.add(mediaStation);
 
       Object.entries(worldRoots).forEach(([key, grp]) => {
         grp.visible = key === state.virtualEnv;
@@ -2805,6 +3015,7 @@
         pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
         pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
         raycaster.setFromCamera(pointer, museumCamera);
+        if (hitStation(raycaster)) return;
         const hits = raycaster.intersectObjects(worldRoots.rotunda.children, true);
         for (const h of hits) {
           let obj = h.object;
@@ -3809,6 +4020,7 @@
       document.getElementById('world-hall-controls').classList.toggle('hidden', worldId !== 'hall');
       document.getElementById('world-trivia-controls').classList.toggle('hidden', worldId !== 'trivia');
 
+      if (worldId !== 'rotunda') stopExhibitMedia();
       if (worldId !== 'rotunda' && state.docentDrawerOpen) toggleDocentDrawer(false);
       if (worldId === 'rotunda' && !state.docentDrawerOpen) toggleDocentDrawer(true);
       resetMuseumCamera();
@@ -4001,6 +4213,7 @@
       museumLookAtTarget.set(ex.pedestalPos.x, 1.85, ex.pedestalPos.z);
       museumIsFlying = true;
       if (museumRenderer && museumRenderer.xr.isPresenting) positionVRDollyAtExhibit(ex.id);
+      updateMediaStation(ex.id);
 
       if (!state.completedExhibits.has(ex.id)) {
         state.completedExhibits.add(ex.id);
@@ -4032,6 +4245,8 @@
     async function updateExhibitDocentDrawer(exhibitId) {
       const ex = EXHIBITS.find(e => e.id === exhibitId) || EXHIBITS[0];
       document.getElementById('drawer-exhibit-chapter').textContent = ex.chapter;
+      const df = document.getElementById('drawer-film');
+      if (df && !df.src.endsWith(ex.id + '.mp4')) { df.pause(); df.poster = POSTER_URL(ex.id); df.src = FILM_URL(ex.id); }
       const shop = BH365_SHOP_BY_GRADE[state.gradeBand] || BH365_SHOP_BY_GRADE.elementary;
       const bookLink = document.getElementById('drawer-book-link');
       if (bookLink) bookLink.href = shop.url;
@@ -4091,11 +4306,9 @@
 
     function speakCurrentExhibit() {
       const ex = EXHIBITS.find(e => e.id === state.selectedExhibitId);
-      if (!ex || !('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
-      const text = `${ex.title}. ${ex.narratives[state.gradeBand]}. Primary source quote: ${ex.quote} ${ex.cite}`;
-      window.speechSynthesis.speak(new SpeechSynthesisUtterance(text));
-      showToast('Audio Docent Active', `Reading "${ex.shortTitle}" aloud.`);
+      if (!ex) return;
+      playExhibitNarration(ex.id);
+      showToast('Audio Docent', `Narrating "${ex.shortTitle}" (${GRADE_NAMES[state.gradeBand]}). Tap again to pause.`);
     }
 
     function openExhibitInARLab() {
@@ -4528,6 +4741,8 @@
         labCurrentMesh.scale.setScalar(state.labScale);
       }
       document.getElementById('ar-dom-overlay')?.classList.add('hidden');
+      const arv = document.getElementById('ar-film'); if (arv) { arv.pause(); arv.classList.remove('show'); }
+      narrationAudio.pause();
       if (labShadowCatcher) labShadowCatcher.visible = true;
       document.getElementById('lab-hotspots-overlay').classList.remove('hidden');
       resizeLabRenderer();
@@ -5712,6 +5927,8 @@
       renderLessonPlan,
       printLessonPlan,
       setARZoom,
+      arListen,
+      arFilm,
       playBH365Video,
       openBH365Shop,
       openMediaLightbox,
