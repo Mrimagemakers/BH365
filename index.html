@@ -2822,10 +2822,222 @@
       return hdrPromises[name];
     }
 
+    // -----------------------------------------------------------------------
+    // Crisp sign plates over the AI-generated lettering on the Meshy signal
+    // (panel positions measured from the model; raw model units)
+    // -----------------------------------------------------------------------
+    function signPlateTexture(word, color) {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 192;
+      const ctx = c.getContext('2d');
+      const g = ctx.createLinearGradient(0, 0, 0, 192);
+      g.addColorStop(0, '#E9B949'); g.addColorStop(1, '#C8902A');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 512, 192);
+      ctx.strokeStyle = '#1A1612'; ctx.lineWidth = 14; ctx.strokeRect(7, 7, 498, 178);
+      ctx.fillStyle = color;
+      ctx.font = '900 132px "Arial Black", Impact, sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(20,10,5,0.55)'; ctx.strokeText(word, 256, 102);
+      ctx.fillText(word, 256, 102);
+      // light wear
+      for (let i = 0; i < 260; i++) {
+        ctx.fillStyle = `rgba(60,40,20,${Math.random() * 0.12})`;
+        ctx.fillRect(Math.random() * 512, Math.random() * 192, 2 + Math.random() * 6, 1 + Math.random() * 3);
+      }
+      const t = new THREE.CanvasTexture(c);
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.anisotropy = 8;
+      return t;
+    }
+
+    function addSignalPlates(scene) {
+      const plate = (word, color, cx, w, z, back) => {
+        const m = new THREE.Mesh(
+          new THREE.PlaneGeometry(w, 0.136),
+          new THREE.MeshStandardMaterial({ map: signPlateTexture(word, color), roughness: 0.7, metalness: 0, envMapIntensity: 0.6, polygonOffset: true, polygonOffsetFactor: -2 })
+        );
+        m.position.set(cx, 0.296, z);
+        if (back) m.rotation.y = Math.PI;
+        m.castShadow = false;
+        scene.add(m);
+      };
+      // Each arm carries one word on both faces
+      plate('STOP', '#7E0F0A', -0.332, 0.352, 0.1245, false);
+      plate('GO', '#0B3D1B', 0.474, 0.318, 0.1245, false);
+      plate('STOP', '#7E0F0A', -0.332, 0.352, -0.1275, true);
+      plate('GO', '#0B3D1B', 0.44, 0.388, -0.1275, true);
+    }
+
+    // -----------------------------------------------------------------------
+    // 1860s wooden boxcar (built in code: no download, no license needed)
+    // -----------------------------------------------------------------------
+    function boxcarPlankTexture() {
+      const c = document.createElement('canvas');
+      c.width = 1024; c.height = 512;
+      const ctx = c.getContext('2d');
+      const boards = 28, bw = 1024 / boards;
+      for (let i = 0; i < boards; i++) {
+        const shade = 0.82 + Math.random() * 0.22;
+        ctx.fillStyle = `rgb(${Math.round(128 * shade)},${Math.round(52 * shade)},${Math.round(34 * shade)})`;
+        ctx.fillRect(i * bw, 0, bw, 512);
+        // grain
+        for (let k = 0; k < 18; k++) {
+          ctx.strokeStyle = `rgba(40,16,8,${0.06 + Math.random() * 0.1})`;
+          ctx.lineWidth = 1 + Math.random() * 1.5;
+          ctx.beginPath();
+          const x = i * bw + Math.random() * bw;
+          ctx.moveTo(x, 0);
+          ctx.bezierCurveTo(x + (Math.random() - 0.5) * 6, 170, x + (Math.random() - 0.5) * 6, 340, x + (Math.random() - 0.5) * 4, 512);
+          ctx.stroke();
+        }
+        // board seam
+        ctx.fillStyle = 'rgba(15,6,3,0.75)';
+        ctx.fillRect(i * bw, 0, 2, 512);
+      }
+      // paint wear & grime
+      for (let i = 0; i < 900; i++) {
+        ctx.fillStyle = Math.random() < 0.5 ? `rgba(150,120,90,${Math.random() * 0.12})` : `rgba(20,12,8,${Math.random() * 0.15})`;
+        ctx.fillRect(Math.random() * 1024, Math.random() * 512, 2 + Math.random() * 12, 1 + Math.random() * 5);
+      }
+      const g = ctx.createLinearGradient(0, 0, 0, 512);
+      g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.8, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(40,25,15,0.45)');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 1024, 512);
+      const t = new THREE.CanvasTexture(c);
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.wrapS = t.wrapT = THREE.RepeatWrapping;
+      t.anisotropy = 8;
+      return t;
+    }
+
+    function makeBoxcar1860s() {
+      const car = new THREE.Group();
+      const L = 7.4, W = 2.45, H = 2.3, deckY = 1.0;
+      const planks = boxcarPlankTexture();
+      const sideTex = planks.clone(); sideTex.needsUpdate = true; sideTex.repeat.set(1, 1);
+      const endTex = planks.clone(); endTex.needsUpdate = true; endTex.repeat.set(W / L, 1);
+      const woodSide = new THREE.MeshStandardMaterial({ map: sideTex, roughness: 0.85, metalness: 0.02 });
+      const woodEnd = new THREE.MeshStandardMaterial({ map: endTex, roughness: 0.85, metalness: 0.02 });
+      const timber = new THREE.MeshStandardMaterial({ color: 0x3B2416, roughness: 0.9 });
+      const iron = new THREE.MeshStandardMaterial({ color: 0x1E1B19, roughness: 0.55, metalness: 0.75 });
+      const roofMat = new THREE.MeshStandardMaterial({ color: 0x2B2622, roughness: 0.8, metalness: 0.15 });
+      const add = (mesh, x, y, z) => { mesh.position.set(x, y, z); mesh.castShadow = true; mesh.receiveShadow = true; car.add(mesh); return mesh; };
+
+      // body: sides and ends get their own plank textures
+      add(new THREE.Mesh(new THREE.BoxGeometry(L, H, 0.08), woodSide), 0, deckY + H / 2, W / 2 - 0.04);
+      add(new THREE.Mesh(new THREE.BoxGeometry(L, H, 0.08), woodSide), 0, deckY + H / 2, -W / 2 + 0.04);
+      add(new THREE.Mesh(new THREE.BoxGeometry(0.08, H, W - 0.16), woodEnd), L / 2 - 0.04, deckY + H / 2, 0);
+      add(new THREE.Mesh(new THREE.BoxGeometry(0.08, H, W - 0.16), woodEnd), -L / 2 + 0.04, deckY + H / 2, 0);
+      add(new THREE.Mesh(new THREE.BoxGeometry(L + 0.2, 0.18, W + 0.1), timber), 0, deckY - 0.09, 0); // floor & sills
+
+      // outside framing: posts, X-braces, top and bottom rails (both sides)
+      [1, -1].forEach(sd => {
+        const z = sd * (W / 2 + 0.03);
+        add(new THREE.Mesh(new THREE.BoxGeometry(L + 0.1, 0.14, 0.07), timber), 0, deckY + H - 0.07, z);
+        add(new THREE.Mesh(new THREE.BoxGeometry(L + 0.1, 0.16, 0.07), timber), 0, deckY + 0.08, z);
+        const bays = [-L / 2 + 0.05, -L / 4 - 0.35, -0.75, 0.75, L / 4 + 0.35, L / 2 - 0.05];
+        bays.forEach(x => add(new THREE.Mesh(new THREE.BoxGeometry(0.12, H, 0.07), timber), x, deckY + H / 2, z));
+        [[bays[0], bays[1]], [bays[1], bays[2]], [bays[3], bays[4]], [bays[4], bays[5]]].forEach(([a, b]) => {
+          const len = Math.hypot(b - a, H - 0.3), ang = Math.atan2(H - 0.3, b - a);
+          [ang, -ang].forEach(r => {
+            const br = new THREE.Mesh(new THREE.BoxGeometry(len, 0.1, 0.05), timber);
+            br.rotation.z = r;
+            add(br, (a + b) / 2, deckY + H / 2, z + sd * 0.02);
+          });
+        });
+        // sliding door with rail and handle (centered)
+        const door = new THREE.Mesh(new THREE.BoxGeometry(1.5, H - 0.25, 0.06), woodSide);
+        add(door, 0.2, deckY + (H - 0.25) / 2 + 0.05, z + sd * 0.07);
+        add(new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.06, 0.06), iron), 0.2, deckY + H - 0.12, z + sd * 0.11);
+        add(new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.4, 0.05), iron), 0.85, deckY + 1.1, z + sd * 0.12);
+        // underframe truss rods with queen posts
+        [-0.55, 0.55].forEach(zz => {
+          const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, L - 0.6, 8), iron);
+          rod.rotation.z = Math.PI / 2;
+          add(rod, 0, deckY - 0.45, zz * sd);
+        });
+      });
+      [-1.1, 1.1].forEach(x => [-0.55, 0.55].forEach(zz => add(new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.36, 0.08), timber), x, deckY - 0.3, zz)));
+
+      // arched roof, running board, brake wheel
+      roofMat.side = THREE.DoubleSide;
+      const roof = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.2, L + 0.35, 48, 1, true, Math.PI / 2 - 0.42, 0.84), roofMat);
+      const roofWrap = new THREE.Group();
+      roofWrap.add(roof);
+      roof.rotation.set(0, 0, Math.PI / 2);
+      roofWrap.position.set(0, deckY + H - 3.05, 0);
+      car.add(roofWrap);
+      roof.castShadow = true;
+      add(new THREE.Mesh(new THREE.BoxGeometry(L + 0.2, 0.05, 0.5), timber), 0, deckY + H + 0.2, 0);
+      const wheel = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.02, 8, 24), iron);
+      wheel.rotation.x = Math.PI / 2;
+      add(wheel, L / 2 + 0.12, deckY + H + 0.35, 0);
+      const staff = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, H + 0.3, 8), iron);
+      add(staff, L / 2 + 0.12, deckY + H / 2 + 0.2, 0);
+
+      // archbar trucks with four wheels each, link-and-pin couplers
+      [-L / 2 + 1.25, L / 2 - 1.25].forEach(tx => {
+        add(new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.16, 0.12), iron), tx, 0.62, 0.82);
+        add(new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.16, 0.12), iron), tx, 0.62, -0.82);
+        add(new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.22, 1.8), timber), tx, 0.82, 0);
+        [-0.55, 0.55].forEach(dx => {
+          const axle = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.75, 10), iron);
+          axle.rotation.x = Math.PI / 2;
+          add(axle, tx + dx, 0.42, 0);
+          [-0.72, 0.72].forEach(dz => {
+            const w = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.1, 28), iron);
+            w.rotation.x = Math.PI / 2;
+            add(w, tx + dx, 0.42, dz);
+            const flange = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.46, 0.03, 28), iron);
+            flange.rotation.x = Math.PI / 2;
+            add(flange, tx + dx, 0.42, dz - Math.sign(dz) * 0.06);
+          });
+        });
+      });
+      [L / 2 + 0.2, -L / 2 - 0.2].forEach(x => add(new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.16, 0.24), iron), x, deckY - 0.1, 0));
+
+      // rails and ties under the car
+      const tieMat = new THREE.MeshStandardMaterial({ color: 0x3A2A1E, roughness: 0.95 });
+      for (let x = -L / 2 - 0.8; x <= L / 2 + 0.8; x += 0.6) add(new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.12, 2.5), tieMat), x, 0.06, 0);
+      [-0.72, 0.72].forEach(z => add(new THREE.Mesh(new THREE.BoxGeometry(L + 1.8, 0.1, 0.07), iron), 0, 0.17, z));
+      return car;
+    }
+
+    function makeBoxcarPlaque() {
+      const c = document.createElement('canvas');
+      c.width = 1024; c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#0E0B09'; ctx.fillRect(0, 0, 1024, 512);
+      ctx.strokeStyle = '#F7861E'; ctx.lineWidth = 12; ctx.strokeRect(10, 10, 1004, 492);
+      ctx.fillStyle = '#F7861E'; ctx.font = '900 58px "Arial Black", Impact, sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText('1860s WOODEN BOXCAR', 48, 108);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = '500 34px Arial, sans-serif';
+      const lines = [
+        'Railroads carried freight and people north and south.',
+        'Some freedom seekers hid aboard freight trains, and in 1849',
+        'Henry "Box" Brown escaped by having himself shipped',
+        'in a wooden crate from Richmond to Philadelphia.',
+        'Reconstruction model built for this exhibit.'
+      ];
+      lines.forEach((l, i) => ctx.fillText(l, 48, 190 + i * 58));
+      const t = new THREE.CanvasTexture(c);
+      t.colorSpace = THREE.SRGBColorSpace;
+      const g = new THREE.Group();
+      const board = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 0.8), new THREE.MeshStandardMaterial({ map: t, roughness: 0.6 }));
+      board.position.y = 1.15;
+      board.rotation.x = -0.25;
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.05, 1.1, 12), new THREE.MeshStandardMaterial({ color: 0x1E1B19, metalness: 0.8, roughness: 0.4 }));
+      post.position.y = 0.55;
+      g.add(board, post);
+      return g;
+    }
+
     function loadGLB(name) {
       if (!ASSETS_OK) return Promise.reject(new Error('file protocol'));
       if (!glbPromises[name]) {
-        glbPromises[name] = new Promise((resolve, reject) => gltfLoader.load(ASSET_BASE + 'models/' + name + '.glb', g => resolve(g.scene), undefined, reject));
+        glbPromises[name] = new Promise((resolve, reject) => gltfLoader.load(ASSET_BASE + 'models/' + name + '.glb', g => {
+          if (name === 'MeshyTrafficSignal') addSignalPlates(g.scene);
+          resolve(g.scene);
+        }, undefined, reject));
       }
       return glbPromises[name];
     }
@@ -3089,6 +3301,16 @@
         museumAnimatedParts.push({ type: 'artifact', mesh: artifactMesh, haloGroup, beaconNode, id: ex.id, phase: exIdx * 1.05 });
       });
 
+      // Walk-up 1860s boxcar behind the Underground Railroad exhibit
+      const boxcar = makeBoxcar1860s();
+      boxcar.position.set(0, 0, -11.0);
+      boxcar.userData.exhibitId = 'underground-railroad';
+      root.add(boxcar);
+      const boxcarPlaque = makeBoxcarPlaque();
+      boxcarPlaque.position.set(2.9, 0, -9.25);
+      boxcarPlaque.rotation.y = -0.35;
+      boxcarPlaque.userData.exhibitId = 'underground-railroad';
+      root.add(boxcarPlaque);
       return root;
     }
 
@@ -3788,7 +4010,7 @@
       const sel = document.getElementById('lab-artifact-select');
       if (sel) {
         sel.innerHTML = `<optgroup label="BH365 Exhibit Artifacts">${EXHIBITS.map(ex => `<option value="${ex.id}">${ex.title}</option>`).join('')}</optgroup>`
-          + `<optgroup label="3D Model Library (PenGame originals + free CC0 / CC BY)">${FREE_MODELS.map(m => `<option value="glb:${m.file}">${m.title}</option>`).join('')}</optgroup>`;
+          + `<optgroup label="3D Model Library (PenGame originals + free CC0 / CC BY)"><option value="proc:boxcar">1860s Wooden Boxcar (reconstruction)</option>${FREE_MODELS.map(m => `<option value="glb:${m.file}">${m.title}</option>`).join('')}</optgroup>`;
       }
       if (!container) return;
 
@@ -3831,7 +4053,7 @@
 
     // Free glTF models bundled in assets/models (see assets/CREDITS.md)
     const FREE_MODELS = [
-      { file: 'MeshyTrafficSignal', title: 'Garrett Morgan Traffic Signal (PenGame / Meshy AI)', height: 1.2, note: 'An artist’s 3D model inspired by Morgan’s 1923 three-position signal. Lettering on the arms was generated by AI and is decorative.', credit: 'PenGame Publishing, made with Meshy AI' },
+      { file: 'MeshyTrafficSignal', title: 'Garrett Morgan Traffic Signal (PenGame / Meshy AI)', height: 1.2, note: 'An artist’s 3D model inspired by Morgan’s 1923 three-position signal. Sign plates on the arms show STOP and GO.', credit: 'PenGame Publishing, made with Meshy AI' },
       { file: 'MeshyCompass', title: 'Antique Pocket Compass (PenGame / Meshy AI)', height: 0.7, note: 'A brass pocket compass like those occasionally carried on the Underground Railroad. Most freedom seekers relied on the North Star instead.', credit: 'PenGame Publishing, made with Meshy AI' },
       { file: 'MeshyStarChart', title: 'Polaris Star-Chart Scroll (PenGame / Meshy AI)', height: 0.9, note: 'Find the Big Dipper and follow its pointer stars to Polaris. Small text on the chart was generated by AI and is decorative.', credit: 'PenGame Publishing, made with Meshy AI' },
       { file: 'Lantern', title: 'Street Lantern (CC0)', height: 1.1, note: 'A 19th-century-style wooden street lantern. Ask: how did people find their way at night before electric streetlights?', credit: 'sbtron / Microsoft, CC0' },
@@ -3849,6 +4071,19 @@
       const sel = document.getElementById('lab-artifact-select');
       if (sel) sel.value = exhibitId;
       if (labCurrentMesh) labScene.remove(labCurrentMesh);
+      if (exhibitId === 'proc:boxcar') {
+        labCurrentMesh = new THREE.Group();
+        const car = makeBoxcar1860s();
+        car.scale.setScalar(0.16);
+        car.position.x = 0;
+        labCurrentMesh.add(car);
+        labCurrentMesh.scale.setScalar(state.labScale);
+        labScene.add(labCurrentMesh);
+        buildLabHotspots(null);
+        document.getElementById('lab-hotspot-title').textContent = '1860s Wooden Boxcar (reconstruction)';
+        document.getElementById('lab-hotspot-desc').textContent = 'Plank sides with outside timber bracing, iron truss rods, a sliding door, archbar trucks and a hand brake wheel. In 1849 Henry “Box” Brown escaped slavery by having himself shipped north in a crate. Built in code for this exhibit.';
+        return;
+      }
       if (String(exhibitId).startsWith('glb:')) {
         const m = FREE_MODELS.find(f => f.file === exhibitId.slice(4)) || FREE_MODELS[0];
         labCurrentMesh = new THREE.Group();
