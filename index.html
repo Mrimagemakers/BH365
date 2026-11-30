@@ -1969,7 +1969,7 @@
         hotspots: [
           { title: 'Dry-Stone Walls', desc: 'Granite blocks were shaped and stacked without mortar. The Great Enclosure’s outer wall reaches about 11 meters high.', pos: [-0.26, 0.14, -0.06] },
           { title: 'Conical Tower', desc: 'The solid tower inside the Great Enclosure has no interior room; archaeologists still debate its meaning.', pos: [-0.28, 0.46, -0.3] },
-          { title: 'Sudano-Sahelian Minaret', desc: 'Timbuktu’s mosques were built of sun-dried mud brick and need regular community replastering.', pos: [0.27, 0.52, -0.32] },
+          { title: 'Sudano-Sahelian Minaret', desc: 'Timbuktu’s mosques were built of sun-dried mud brick and need regular community replastering.', pos: [0.27, 0.42, -0.3] },
           { title: 'Astrolabe', desc: 'Astronomical works in Timbuktu’s manuscript collections show how scholars tracked time, prayer schedules, and the sky with instruments like this.', pos: [0.36, 0.22, 0.24] },
           { title: 'Zimbabwe Bird', desc: 'Eight carved soapstone birds were found at Great Zimbabwe. The bird is now a national emblem and appears on Zimbabwe’s flag.', pos: [0, 0.58, -0.06] },
           { title: 'Timbuktu Manuscript', desc: 'Scholars in Timbuktu copied manuscripts on astronomy, medicine, law and poetry. Families and librarians hid hundreds of thousands of them to protect them in 2012–2013.', pos: [-0.12, 0.12, 0.38] }
@@ -2616,6 +2616,7 @@
         minaret.position.set(0.27, 0.246, -0.32);
         minaret.scale.setScalar(0.6);
         registerPart(minaret, new THREE.Vector3(0.35, 0.25, -0.1));
+        root.userData.minaret = minaret;
 
         const astrolabe = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.015, 10, 28), brassMat);
         astrolabe.position.set(0.05, 0.18, 0.28);
@@ -2630,6 +2631,7 @@
         placeGLB(root, 'MeshyCompass', { height: 0.34, pos: [0.28, 0.02, 0.22], rotY: -0.35, explode: [0.35, 0.2, 0.25], hide: root.userData.compassGroup });
         placeGLB(root, 'MeshyStarChart', { height: 0.46, pos: [0.02, 0.02, -0.26], explode: [0, 0.15, -0.35], hide: root.userData.scroll });
       } else if (exhibitId === 'african-civilizations') {
+        placeGLB(root, 'MeshyTimbuktuTower', { height: 0.5, pos: [0.27, 0.01, -0.3], rotY: -0.4, explode: [0.35, 0.25, -0.1], hide: root.userData.minaret });
         placeGLB(root, 'MeshyZimbabweBird', { height: 0.62, pos: [0, 0.01, -0.06], explode: [0, 0.3, -0.3] });
         placeGLB(root, 'MeshyTimbuktuManuscript', { height: 0.13, pos: [-0.12, 0.01, 0.38], rotY: 0, explode: [0, 0.2, 0.3] });
         placeGLB(root, 'MeshyAstrolabe', { height: 0.3, pos: [0.36, 0.01, 0.24], rotY: -0.5, explode: [0.3, 0.25, 0.25], hide: root.userData.astrolabe });
@@ -4095,6 +4097,7 @@
     // Free glTF models bundled in assets/models (see assets/CREDITS.md)
     const FREE_MODELS = [
       { file: 'MeshyTrafficSignal', title: 'Garrett Morgan Traffic Signal (PenGame / Meshy AI)', height: 1.2, note: 'An artist’s 3D model inspired by Morgan’s 1923 three-position signal. Sign plates on the arms show STOP and GO.', credit: 'PenGame Publishing, made with Meshy AI' },
+      { file: 'MeshyTimbuktuTower', title: 'Timbuktu Mud-Brick Building Model (PenGame / Meshy AI)', height: 0.9, note: 'A model in the Sudano-Sahelian style: sun-dried mud brick, a tapering tower, and wooden beams that support the walls and serve as scaffolding when communities replaster each year.', credit: 'PenGame Publishing, made with Meshy AI' },
       { file: 'MeshyZimbabweBird', title: 'Zimbabwe Bird (PenGame / Meshy AI)', height: 0.9, note: 'Eight soapstone birds were carved at Great Zimbabwe. Look for the bird on Zimbabwe’s national flag.', credit: 'PenGame Publishing, made with Meshy AI' },
       { file: 'MeshyTimbuktuManuscript', title: 'Timbuktu Manuscript (PenGame / Meshy AI)', height: 0.35, note: 'Timbuktu’s scholars wrote and copied works on astronomy, medicine, law and poetry. The script on these pages is decorative.', credit: 'PenGame Publishing, made with Meshy AI' },
       { file: 'MeshyAstrolabe', title: 'Brass Astrolabe (PenGame / Meshy AI)', height: 0.7, note: 'Astrolabes measured the height of stars and the sun to tell time and find direction.', credit: 'PenGame Publishing, made with Meshy AI' },
