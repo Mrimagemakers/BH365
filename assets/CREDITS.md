@@ -18,7 +18,7 @@ All assets were downloaded from their original sources and resized/compressed fo
 CC BY 4.0: https://creativecommons.org/licenses/by/4.0/ — CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
 
 ## Original models — PenGame Publishing, LLC (made with Meshy AI, Nov 2026)
-models/MeshyTrafficSignal.glb, models/MeshyCompass.glb, models/MeshyStarChart.glb, models/MeshyStormLantern.glb, models/MeshyHarlemCollection.glb.
+models/MeshyTrafficSignal.glb, models/MeshyCompass.glb, models/MeshyStarChart.glb, models/MeshyStormLantern.glb, models/MeshyHarlemCollection.glb, models/MeshyZimbabweBird.glb, models/MeshyTimbuktuManuscript.glb, models/MeshyAstrolabe.glb.
 A third-party logo the AI reproduced on the phonograph cabinet is covered in code by a plain nameplate.
 Owned by PenGame Publishing; geometry simplified to ~25–75k triangles and textures reduced to 1024 px WebP for the web.
 

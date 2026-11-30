@@ -1960,17 +1960,19 @@
           middle: 'Great Zimbabwe (c. 1100–1450) grew rich from cattle and from gold and ivory trade that reached the Indian Ocean coast; its Great Enclosure wall stands about 11 meters high. In the Mali Empire, Mansa Musa’s 1324 pilgrimage to Mecca displayed West African wealth, and Timbuktu’s Sankoré Mosque became a center of learning.',
           high: 'For decades, colonial writers falsely credited Great Zimbabwe to outsiders; archaeology confirmed African builders. Timbuktu’s manuscripts, many saved by local families and librarians during the 2012–2013 occupation, are primary sources on astronomy, law, and trade. Analyze how they challenge narratives that framed Africa as lacking written history.'
         },
-        caseItems: 'Granite conical tower and curved dry-stone wall (Great Zimbabwe), a mud-brick minaret form (Timbuktu), and a brass astrolabe (symbolic models).',
+        caseItems: 'A soapstone Zimbabwe Bird on its pillar, a granite conical tower and curved dry-stone wall (Great Zimbabwe), a mud-brick minaret form, an open manuscript on a reading stand (Timbuktu), and a brass astrolabe (artist’s models).',
         quote: 'There is complete security in their country.',
         cite: '— Ibn Battuta on the Mali Empire, c. 1352 (trans. H. A. R. Gibb)',
         wikiSlug: 'Great_Zimbabwe',
         simpleWikiSlug: 'Great_Zimbabwe',
         wikisourceUrl: 'https://en.wikisource.org/w/index.php?search=Ibn+Battuta+Mali',
         hotspots: [
-          { title: 'Dry-Stone Walls', desc: 'Granite blocks were shaped and stacked without mortar. The Great Enclosure’s outer wall reaches about 11 meters high.', pos: [-0.24, 0.22, 0.36] },
-          { title: 'Conical Tower', desc: 'The solid tower inside the Great Enclosure has no interior room; archaeologists still debate its meaning.', pos: [-0.3, 0.76, 0] },
-          { title: 'Sudano-Sahelian Minaret', desc: 'Timbuktu’s mosques were built of sun-dried mud brick and need regular community replastering.', pos: [0.28, 0.86, -0.05] },
-          { title: 'Astrolabe', desc: 'Astronomical works in Timbuktu’s manuscript collections show how scholars tracked time, prayer schedules, and the sky.', pos: [0.05, 0.32, 0.28] }
+          { title: 'Dry-Stone Walls', desc: 'Granite blocks were shaped and stacked without mortar. The Great Enclosure’s outer wall reaches about 11 meters high.', pos: [-0.26, 0.14, -0.06] },
+          { title: 'Conical Tower', desc: 'The solid tower inside the Great Enclosure has no interior room; archaeologists still debate its meaning.', pos: [-0.28, 0.46, -0.3] },
+          { title: 'Sudano-Sahelian Minaret', desc: 'Timbuktu’s mosques were built of sun-dried mud brick and need regular community replastering.', pos: [0.27, 0.52, -0.32] },
+          { title: 'Astrolabe', desc: 'Astronomical works in Timbuktu’s manuscript collections show how scholars tracked time, prayer schedules, and the sky with instruments like this.', pos: [0.36, 0.22, 0.24] },
+          { title: 'Zimbabwe Bird', desc: 'Eight carved soapstone birds were found at Great Zimbabwe. The bird is now a national emblem and appears on Zimbabwe’s flag.', pos: [0, 0.58, -0.06] },
+          { title: 'Timbuktu Manuscript', desc: 'Scholars in Timbuktu copied manuscripts on astronomy, medicine, law and poetry. Families and librarians hid hundreds of thousands of them to protect them in 2012–2013.', pos: [-0.12, 0.12, 0.38] }
         ]
       }
     ];
@@ -2600,21 +2602,25 @@
         const adobeMat = new THREE.MeshStandardMaterial({ color: 0xC28B56, roughness: 0.8 });
 
         const tower = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.22, 0.72, 24), graniteMat);
-        tower.position.set(-0.3, 0.36, 0);
+        tower.position.set(-0.28, 0.216, -0.3);
+        tower.scale.setScalar(0.6);
         registerPart(tower, new THREE.Vector3(-0.35, 0.2, 0));
 
         const wall = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.06, 10, 24, Math.PI * 1.1), graniteMat);
         wall.rotation.x = Math.PI / 2;
-        wall.position.set(-0.24, 0.14, 0.05);
+        wall.position.set(-0.26, 0.084, -0.26);
+        wall.scale.setScalar(0.6);
         registerPart(wall, new THREE.Vector3(-0.25, -0.05, 0.25));
 
         const minaret = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.82, 4), adobeMat);
-        minaret.position.set(0.28, 0.41, -0.05);
+        minaret.position.set(0.27, 0.246, -0.32);
+        minaret.scale.setScalar(0.6);
         registerPart(minaret, new THREE.Vector3(0.35, 0.25, -0.1));
 
         const astrolabe = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.015, 10, 28), brassMat);
         astrolabe.position.set(0.05, 0.18, 0.28);
         registerPart(astrolabe, new THREE.Vector3(0.05, 0.3, 0.35));
+        root.userData.astrolabe = astrolabe;
       }
 
       // Swap in / add free glTF models (CC0 / CC BY — see assets/CREDITS.md)
@@ -2623,6 +2629,10 @@
         // PenGame-made Meshy AI models replace the procedural compass and star chart once loaded
         placeGLB(root, 'MeshyCompass', { height: 0.34, pos: [0.28, 0.02, 0.22], rotY: -0.35, explode: [0.35, 0.2, 0.25], hide: root.userData.compassGroup });
         placeGLB(root, 'MeshyStarChart', { height: 0.46, pos: [0.02, 0.02, -0.26], explode: [0, 0.15, -0.35], hide: root.userData.scroll });
+      } else if (exhibitId === 'african-civilizations') {
+        placeGLB(root, 'MeshyZimbabweBird', { height: 0.62, pos: [0, 0.01, -0.06], explode: [0, 0.3, -0.3] });
+        placeGLB(root, 'MeshyTimbuktuManuscript', { height: 0.13, pos: [-0.12, 0.01, 0.38], rotY: 0, explode: [0, 0.2, 0.3] });
+        placeGLB(root, 'MeshyAstrolabe', { height: 0.3, pos: [0.36, 0.01, 0.24], rotY: -0.5, explode: [0.3, 0.25, 0.25], hide: root.userData.astrolabe });
       } else if (exhibitId === 'harlem-renaissance') {
         placeGLB(root, 'MeshyHarlemCollection', { height: 0.62, pos: [0, 0.01, 0], explode: [0, 0.3, 0], hide: root.userData.victrolaParts });
       } else if (exhibitId === 'garrett-morgan') {
@@ -4085,6 +4095,9 @@
     // Free glTF models bundled in assets/models (see assets/CREDITS.md)
     const FREE_MODELS = [
       { file: 'MeshyTrafficSignal', title: 'Garrett Morgan Traffic Signal (PenGame / Meshy AI)', height: 1.2, note: 'An artist’s 3D model inspired by Morgan’s 1923 three-position signal. Sign plates on the arms show STOP and GO.', credit: 'PenGame Publishing, made with Meshy AI' },
+      { file: 'MeshyZimbabweBird', title: 'Zimbabwe Bird (PenGame / Meshy AI)', height: 0.9, note: 'Eight soapstone birds were carved at Great Zimbabwe. Look for the bird on Zimbabwe’s national flag.', credit: 'PenGame Publishing, made with Meshy AI' },
+      { file: 'MeshyTimbuktuManuscript', title: 'Timbuktu Manuscript (PenGame / Meshy AI)', height: 0.35, note: 'Timbuktu’s scholars wrote and copied works on astronomy, medicine, law and poetry. The script on these pages is decorative.', credit: 'PenGame Publishing, made with Meshy AI' },
+      { file: 'MeshyAstrolabe', title: 'Brass Astrolabe (PenGame / Meshy AI)', height: 0.7, note: 'Astrolabes measured the height of stars and the sun to tell time and find direction.', credit: 'PenGame Publishing, made with Meshy AI' },
       { file: 'MeshyStormLantern', title: 'Storm Lantern (PenGame / Meshy AI)', height: 0.8, note: 'A 19th-century kerosene storm lantern. Conductors used light sparingly: a lantern could signal a safe house, or give travelers away.', credit: 'PenGame Publishing, made with Meshy AI' },
       { file: 'MeshyHarlemCollection', title: 'Harlem Renaissance Collection (PenGame / Meshy AI)', height: 0.8, note: 'A phonograph, trumpet, inkwell and books by Langston Hughes, Zora Neale Hurston, Claude McKay, Countee Cullen and James Weldon Johnson. Which of these writers have you read?', credit: 'PenGame Publishing, made with Meshy AI' },
       { file: 'MeshyCompass', title: 'Antique Pocket Compass (PenGame / Meshy AI)', height: 0.7, note: 'A brass pocket compass like those occasionally carried on the Underground Railroad. Most freedom seekers relied on the North Star instead.', credit: 'PenGame Publishing, made with Meshy AI' },
