@@ -114,6 +114,14 @@
       display: none !important;
     }
   </style>
+  <style>
+    /* WebXR DOM overlay: the browser makes this root full screen during camera AR, so it must stay
+       transparent and only the small hint bar at the bottom may have a background. */
+    #ar-dom-overlay { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding: 0 12px 28px; background: transparent !important; pointer-events: none; }
+    #ar-dom-overlay.hidden { display: none; }
+    #ar-dom-overlay .ar-hint { pointer-events: auto; flex: 0 0 auto; display: flex; align-items: center; gap: 12px; max-width: 560px; padding: 10px 14px; border-radius: 16px; background: rgba(10, 10, 10, 0.7); border: 1px solid rgba(247, 134, 30, 0.55); color: #FFFFFF; font: 500 13px/1.35 "Space Grotesk", system-ui, sans-serif; }
+    #ar-dom-overlay .ar-exit { flex: 0 0 auto; padding: 8px 12px; border-radius: 10px; background: #C2410C; color: #FFFFFF; font-weight: 700; border: 0; }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col font-sans selection:bg-rust-600 selection:text-white">
 
@@ -1712,11 +1720,10 @@
   </div>
 
   <!-- WebXR AR DOM Overlay (shown only during a camera AR session) -->
-  <div id="ar-dom-overlay" class="hidden fixed inset-x-0 bottom-6 z-50 flex justify-center pointer-events-none">
-    <div class="pointer-events-auto museum-glass rounded-2xl px-4 py-3 text-xs text-parchment-50 flex items-center gap-3 mx-3"
-         onbeforexrselect="event.preventDefault()">
-      <span>Point at a desk or floor until the turquoise ring appears, then tap to place the artifact.</span>
-      <button onclick="toggleARDeskSimulation()" class="px-3 py-1.5 rounded-lg bg-rust-600 text-white font-bold shrink-0">Exit AR</button>
+  <div id="ar-dom-overlay" class="hidden">
+    <div class="ar-hint" onbeforexrselect="event.preventDefault()">
+      <span id="ar-status">Move your phone slowly over a desk or the floor to find a surface…</span>
+      <button onclick="toggleARDeskSimulation()" class="ar-exit">Exit AR</button>
     </div>
   </div>
 
@@ -4194,6 +4201,9 @@
         } else {
           arReticle.visible = false;
         }
+        setARStatus(arReticle.visible
+          ? (labCurrentMesh && labCurrentMesh.visible ? 'Placed! Tap the orange ring again to move it.' : 'Surface found — tap to place the artifact.')
+          : 'Move your phone slowly over a desk or the floor to find a surface…');
       }
       if (labCurrentMesh) {
         if (state.labAutoSpin) labCurrentMesh.rotation.y += 0.008;
@@ -4291,6 +4301,14 @@
         : 'Returned to Studio Backdrop.');
     }
 
+    let arStatusText = '';
+    function setARStatus(text) {
+      if (text === arStatusText) return;
+      arStatusText = text;
+      const el = document.getElementById('ar-status');
+      if (el) el.textContent = text;
+    }
+
     async function startRealAR() {
       const overlay = document.getElementById('ar-dom-overlay');
       const opts = { requiredFeatures: ['hit-test'], optionalFeatures: ['dom-overlay'] };
@@ -4312,6 +4330,7 @@
         labScene.add(arReticle);
       }
       arReticle.visible = false;
+      arStatusText = '';
       if (labCurrentMesh) labCurrentMesh.visible = false;
       if (labShadowCatcher) labShadowCatcher.visible = false;
       arController = labRenderer.xr.getController(0);
