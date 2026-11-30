@@ -117,6 +117,21 @@
   <style>
     /* WebXR DOM overlay: the browser makes this root full screen during camera AR, so it must stay
        transparent and only the small hint bar at the bottom may have a background. */
+    /* Phones: header scrolls away instead of covering half the screen; trim overlays */
+    @media (max-width: 767px) {
+      #site-header { position: relative !important; }
+      #site-header h1 { font-size: 15px !important; }
+      #hdr-subtitle { display: none; }
+      #site-header .grade-btn { padding: 4px 8px !important; font-size: 11px !important; }
+      #museum-hint { display: none; }
+      #trivia-world-blurb { display: none; }
+      #world-trivia-controls, #world-hall-controls, #world-amphitheater-controls { padding: 10px 12px !important; }
+      #museum-canvas-container { min-height: 62vh; }
+      #bh365-hero-banner .space-y-1 { display: none; }
+      #bh365-hero-banner > div { padding-top: 10px !important; padding-bottom: 10px !important; }
+      #world-switcher, #world-camera-controls { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+      #world-switcher > button, #world-camera-controls > button { white-space: nowrap; flex: 0 0 auto; }
+    }
     #ar-dom-overlay { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding: 0 12px 28px; background: transparent !important; pointer-events: none; }
     #ar-dom-overlay.hidden { display: none; }
     #ar-dom-overlay .ar-hint { pointer-events: auto; flex: 0 0 auto; display: flex; align-items: center; gap: 12px; max-width: 560px; padding: 10px 14px; border-radius: 16px; background: rgba(10, 10, 10, 0.7); border: 1px solid rgba(247, 134, 30, 0.55); color: #FFFFFF; font: 500 13px/1.35 "Space Grotesk", system-ui, sans-serif; }
@@ -131,7 +146,7 @@
   <!-- ===================================================================== -->
   <!-- TOP NAVIGATION & GLOBAL GRADE-LEVEL SWITCHER                          -->
   <!-- ===================================================================== -->
-  <header class="sticky top-0 z-40 museum-glass border-b border-flame-500/25">
+  <header id="site-header" class="sticky top-0 z-40 museum-glass border-b border-flame-500/25">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-col gap-2.5">
       <!-- Brand + Legal Notice + Grade Switcher -->
       <div class="flex flex-wrap items-center justify-between gap-3">
@@ -151,7 +166,7 @@
                 Independent Concept Demo
               </span>
             </div>
-            <p class="text-[11px] text-slate-300">
+            <p id="hdr-subtitle" class="text-[11px] text-slate-300">
               From Page to Presence • WebXR, Three.js &amp; Grade-Specific QR Bookmark Companion
             </p>
           </div>
@@ -427,7 +442,7 @@
       <div class="bg-ink-900/95 border-b border-slate-800 px-3 sm:px-6 py-2.5">
         <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
           <!-- 4 Switchable 3D Environments -->
-          <div class="flex flex-wrap items-center gap-1.5">
+          <div id="world-switcher" class="flex flex-wrap items-center gap-1.5">
             <button data-world="rotunda" onclick="switchVirtualEnvironment('rotunda')"
                     class="world-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-flame-600 text-white border border-flame-400/60 flex items-center gap-1.5 transition">
               <i class="fa-solid fa-landmark"></i> 1. Heritage Rotunda Museum
@@ -447,7 +462,7 @@
           </div>
 
           <!-- Camera, Floating Motion & WebXR Headset Controls -->
-          <div class="flex flex-wrap items-center gap-1.5">
+          <div id="world-camera-controls" class="flex flex-wrap items-center gap-1.5">
             <button onclick="resetMuseumCamera()"
                     class="px-3 py-1.5 rounded-xl museum-glass text-xs font-semibold text-parchment-100 hover:text-flame-300 flex items-center gap-1.5 transition">
               <i class="fa-solid fa-compass"></i> Center View
@@ -475,7 +490,7 @@
         <div id="museum-canvas-container" class="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing"></div>
 
         <!-- Top-Left Navigation Hint Badge -->
-        <div class="absolute top-3 left-3 z-20 museum-glass rounded-xl px-3 py-2 text-[11px] text-slate-200 max-w-xs pointer-events-none">
+        <div id="museum-hint" class="absolute top-3 left-3 z-20 museum-glass rounded-xl px-3 py-2 text-[11px] text-slate-200 max-w-xs pointer-events-none">
           <div class="font-bold text-amber-300 flex items-center gap-1.5">
             <i class="fa-solid fa-hand-pointer"></i> Interactive 3D Space
           </div>
@@ -546,7 +561,7 @@
               <h3 class="font-serif font-bold text-base text-parchment-50">
                 Room PIN: BH-3658 • 4 Team Podiums Active
               </h3>
-              <p class="text-xs text-slate-200 mt-1">
+              <p id="trivia-world-blurb" class="text-xs text-slate-200 mt-1">
                 Team Sankofa, Team Harambee, Team Ubuntu, and Team Griot rise in real time as players score points in the VR Trivia Showdown!
               </p>
             </div>
@@ -2110,6 +2125,7 @@
       });
 
       if (tabId === 'museum') resizeMuseumRenderer();
+      if (tabId === 'globalmap') renderGlobalMapPins();
       if (tabId === 'arlab') resizeLabRenderer();
     }
 
@@ -2259,14 +2275,15 @@
         return matchReg && matchEra;
       });
 
+      const smallMap = (document.getElementById('global-diaspora-svg')?.clientWidth || 1000) < 640;
       layer.innerHTML = visible.map(f => {
         const isSelected = f.id === state.selectedMapFigureId;
         const pinColor = f.era.includes('Royal') ? '#FF9A3D' : (f.era.includes('Abolition') ? '#E85D25' : '#F7861E');
         return `
           <g class="cursor-pointer" onclick="selectGlobalHistoricalFigure('${f.id}')">
-            <circle cx="${f.x}" cy="${f.y}" r="${isSelected ? 13 : 7}" fill="${pinColor}" fill-opacity="0.28" />
-            <circle cx="${f.x}" cy="${f.y}" r="${isSelected ? 6.5 : 4.5}" fill="${pinColor}" stroke="#FAF8F5" stroke-width="1.5" />
-            <text x="${f.x}" y="${f.y - 9}" text-anchor="middle" fill="#FAF8F5" font-size="${isSelected ? 10 : 8.5}" font-family=""Space Grotesk", sans-serif" font-weight="700">
+            <circle cx="${f.x}" cy="${f.y}" r="${isSelected ? 15 : (smallMap ? 12 : 7)}" fill="${pinColor}" fill-opacity="0.28" />
+            <circle cx="${f.x}" cy="${f.y}" r="${isSelected ? 7.5 : (smallMap ? 6.5 : 4.5)}" fill="${pinColor}" stroke="#FAF8F5" stroke-width="1.5" />
+            <text x="${f.x}" y="${f.y - (smallMap ? 14 : 9)}" text-anchor="middle" fill="#FAF8F5" stroke="#0A0A0A" stroke-width="${smallMap ? 4 : 2.5}" paint-order="stroke" display="${smallMap && !isSelected ? 'none' : 'inline'}" font-size="${smallMap ? 26 : (isSelected ? 10 : 8.5)}" font-family="Space Grotesk, sans-serif" font-weight="700">
               ${f.name}
             </text>
           </g>
@@ -3689,11 +3706,36 @@
       const teamColors = [0xC2410C, 0xF7861E, 0xFFFFFF, 0x3A3A3A];
       [-4.2, -1.4, 1.4, 4.2].forEach((px, idx) => {
         const h = 0.8 + idx * 0.25;
-        const pod = new THREE.Mesh(new THREE.BoxGeometry(1.6, h, 1.6), new THREE.MeshPhysicalMaterial({ color: teamColors[idx], roughness: 0.25, clearcoat: 0.8 }));
-        pod.position.set(px, h / 2, -2.5);
-        pod.castShadow = pod.receiveShadow = true;
-        const totem = new THREE.Mesh(new THREE.OctahedronGeometry(0.32, 0), new THREE.MeshStandardMaterial({ color: 0xFFE4CC, metalness: 0.9, roughness: 0.15 }));
-        totem.position.set(px, 1.6 + idx * 0.25, -2.5);
+        const teamNames = ['SANKOFA', 'HARAMBEE', 'UBUNTU', 'GRIOT'];
+        // Game-show style podium: tapered body, dark trim, glowing rim, team nameplate
+        const pod = new THREE.Group();
+        pod.position.set(px, 0, -2.5);
+        const body = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.78, h, 48), new THREE.MeshPhysicalMaterial({ color: teamColors[idx], roughness: 0.3, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.15 }));
+        body.position.y = h / 2;
+        const base = new THREE.Mesh(new THREE.CylinderGeometry(0.86, 0.9, 0.12, 48), new THREE.MeshStandardMaterial({ color: 0x111111, metalness: 0.7, roughness: 0.3 }));
+        base.position.y = 0.06;
+        const top = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.66, 0.1, 48), new THREE.MeshStandardMaterial({ color: 0x161616, metalness: 0.6, roughness: 0.25 }));
+        top.position.y = h + 0.05;
+        const rim = new THREE.Mesh(new THREE.TorusGeometry(0.69, 0.025, 12, 64), new THREE.MeshStandardMaterial({ color: 0xFFB870, emissive: 0xF7861E, emissiveIntensity: 2.2 }));
+        rim.rotation.x = Math.PI / 2;
+        rim.position.y = h + 0.1;
+        const pc = document.createElement('canvas'); pc.width = 512; pc.height = 128;
+        const pctx = pc.getContext('2d');
+        pctx.fillStyle = '#0A0A0A'; pctx.fillRect(0, 0, 512, 128);
+        pctx.strokeStyle = '#F7861E'; pctx.lineWidth = 8; pctx.strokeRect(4, 4, 504, 120);
+        pctx.fillStyle = '#FFFFFF'; pctx.font = '900 62px "Arial Black", Impact, sans-serif'; pctx.textAlign = 'center'; pctx.textBaseline = 'middle';
+        pctx.fillText(teamNames[idx], 256, 68);
+        const ptex = new THREE.CanvasTexture(pc); ptex.colorSpace = THREE.SRGBColorSpace;
+        const plate = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.25), new THREE.MeshStandardMaterial({ map: ptex, emissive: 0xFFFFFF, emissiveMap: ptex, emissiveIntensity: 0.6, roughness: 0.4 }));
+        plate.position.set(0, h * 0.62, 0.74);
+        [body, base, top].forEach(m => { m.castShadow = m.receiveShadow = true; });
+        pod.add(body, base, top, rim, plate);
+        // Floating team emblem: glowing core inside a spinning ring
+        const totem = new THREE.Group();
+        totem.position.set(px, h + 0.75, -2.5);
+        const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.18, 2), new THREE.MeshStandardMaterial({ color: 0xFFFFFF, emissive: teamColors[idx] === 0xFFFFFF ? 0xFFE4CC : teamColors[idx], emissiveIntensity: 1.6, metalness: 0.3, roughness: 0.2 }));
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.03, 12, 48), new THREE.MeshStandardMaterial({ color: 0xFFE4CC, metalness: 0.95, roughness: 0.15 }));
+        totem.add(core, ring);
         totem.castShadow = true;
         arenaTeamTotems.push({ pod, totem });
         const beam = new THREE.SpotLight(idx % 2 ? 0xFF9A3D : 0xFFFFFF, 60, 16, Math.PI / 12, 0.4, 2);
@@ -3852,6 +3894,7 @@
       if (!container || !museumRenderer || !museumCamera) return;
       if (container.clientWidth === 0 || container.clientHeight === 0) return;
       museumCamera.aspect = container.clientWidth / container.clientHeight;
+      museumCamera.fov = museumCamera.aspect < 0.9 ? 66 : 50;
       museumCamera.updateProjectionMatrix();
       museumRenderer.setSize(container.clientWidth, container.clientHeight);
     }
@@ -3885,9 +3928,9 @@
 
       const angle = Math.atan2(ex.pedestalPos.z, ex.pedestalPos.x);
       museumCamTargetPos.set(
-        ex.pedestalPos.x - Math.cos(angle) * 3.1,
-        2.6,
-        ex.pedestalPos.z - Math.sin(angle) * 3.1
+        ex.pedestalPos.x - Math.cos(angle) * (museumCamera && museumCamera.aspect < 0.9 ? 3.6 : 3.1),
+        2.5,
+        ex.pedestalPos.z - Math.sin(angle) * (museumCamera && museumCamera.aspect < 0.9 ? 3.6 : 3.1)
       );
       museumLookAtTarget.set(ex.pedestalPos.x, 1.85, ex.pedestalPos.z);
       museumIsFlying = true;
