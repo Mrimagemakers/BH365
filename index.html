@@ -1464,7 +1464,7 @@
                   <option value="garrett-morgan">Garrett Morgan 1923 Traffic Signal</option>
                   <option value="montgomery-boycott">Montgomery Bus #2857 Cutaway</option>
                   <option value="black-inventors">Black Inventors Showcase</option>
-                  <option value="harlem-renaissance">Harlem Renaissance Victrola</option>
+                  <option value="harlem-renaissance">Harlem Renaissance Phonograph</option>
                   <option value="african-civilizations">Great Zimbabwe &amp; Timbuktu</option>
                 </select>
               </div>
@@ -1934,16 +1934,17 @@
           middle: 'The Great Migration brought hundreds of thousands of Black Southerners to Northern cities, and Harlem became a cultural capital. Alain Locke’s 1925 anthology The New Negro, magazines like The Crisis and Opportunity, and venues like the Savoy Ballroom gave artists new audiences.',
           high: 'Debate the movement’s tensions: patronage by white donors versus artistic independence, and W. E. B. Du Bois’s view of art as a tool for uplift versus Langston Hughes’s 1926 essay “The Negro Artist and the Racial Mountain.” Assess the Renaissance’s legacy in later movements such as the Black Arts Movement.'
         },
-        caseItems: 'A Victrola phonograph with a spinning record and horn, and an alto saxophone (symbolic models).',
+        caseItems: 'A horn phonograph, trumpet, inkwell and pen, and books by Langston Hughes, Zora Neale Hurston, Claude McKay, Countee Cullen and James Weldon Johnson (artist’s models).',
         quote: 'In the very process of being transplanted, the Negro is becoming transformed.',
         cite: '— Alain Locke, “The New Negro,” 1925',
         wikiSlug: 'Harlem_Renaissance',
         simpleWikiSlug: 'Harlem_Renaissance',
         wikisourceUrl: 'https://en.wikisource.org/w/index.php?search=The+New+Negro+Alain+Locke',
         hotspots: [
-          { title: '78 RPM Record', desc: 'Records and radio carried jazz and blues from Harlem clubs to listeners across the country and overseas.', pos: [-0.18, 0.4, 0] },
-          { title: 'Morning-Glory Horn', desc: 'Acoustic phonographs amplified sound through a flared horn, with no electricity needed.', pos: [-0.3, 0.72, -0.2] },
-          { title: 'Alto Saxophone', desc: 'The saxophone became a signature voice of 1920s jazz bands in venues like the Savoy Ballroom.', pos: [0.3, 0.46, 0.1] }
+          { title: '78 RPM Record', desc: 'Records and radio carried jazz and blues from Harlem clubs to listeners across the country and overseas.', pos: [0.11, 0.24, 0.05] },
+          { title: 'Phonograph Horn', desc: 'Acoustic phonographs amplified sound through a flared horn, with no electricity needed.', pos: [0.07, 0.5, 0] },
+          { title: 'Trumpet', desc: 'Trumpeters like Louis Armstrong, who played in Harlem and New York in the 1920s, helped make the solo a centerpiece of jazz.', pos: [0.29, 0.2, 0.15] },
+          { title: 'Books of the Renaissance', desc: 'Langston Hughes, Zora Neale Hurston, Claude McKay, Countee Cullen and James Weldon Johnson wrote poems, novels and essays that defined the era.', pos: [-0.25, 0.2, 0.07] }
         ]
       },
       {
@@ -2564,11 +2565,13 @@
         const cabinet = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.34, 0.42), woodMat);
         cabinet.position.set(-0.18, 0.17, 0);
         registerPart(cabinet, new THREE.Vector3(-0.2, -0.05, 0));
+        (root.userData.victrolaParts = root.userData.victrolaParts || []).push(cabinet);
 
         const record = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.012, 28), darkIronMat);
         record.position.set(-0.18, 0.35, 0);
         record.userData.isSpinningRecord = true;
         registerPart(record, new THREE.Vector3(-0.2, 0.25, 0));
+        (root.userData.victrolaParts = root.userData.victrolaParts || []).push(record);
 
         const hornPts = [
           new THREE.Vector2(0.02, 0), new THREE.Vector2(0.05, 0.18),
@@ -2578,6 +2581,7 @@
         horn.position.set(-0.22, 0.42, -0.08);
         horn.rotation.x = Math.PI / 3;
         registerPart(horn, new THREE.Vector3(-0.25, 0.5, -0.2));
+        (root.userData.victrolaParts = root.userData.victrolaParts || []).push(horn);
 
         // Upright Brass Alto Saxophone
         const saxGroup = new THREE.Group();
@@ -2589,6 +2593,7 @@
         saxBell.rotation.z = -0.5;
         saxGroup.add(saxTube, saxBell);
         registerPart(saxGroup, new THREE.Vector3(0.35, 0.25, 0.2));
+        (root.userData.victrolaParts = root.userData.victrolaParts || []).push(saxGroup);
       } else {
         // Great Zimbabwe Granite Conical Tower + Timbuktu Minaret + Brass Astrolabe
         const graniteMat = new THREE.MeshStandardMaterial({ color: 0x6B7280, roughness: 0.85, metalness: 0.1 });
@@ -2614,10 +2619,12 @@
 
       // Swap in / add free glTF models (CC0 / CC BY — see assets/CREDITS.md)
       if (exhibitId === 'underground-railroad') {
-        placeGLB(root, 'Lantern', { height: 0.62, pos: [-0.32, 0.02, 0.1], explode: [-0.35, 0.25, 0.15], hide: root.userData.lanternGroup });
+        placeGLB(root, 'MeshyStormLantern', { height: 0.46, pos: [-0.32, 0.02, 0.1], rotY: 0.3, explode: [-0.35, 0.25, 0.15], hide: root.userData.lanternGroup });
         // PenGame-made Meshy AI models replace the procedural compass and star chart once loaded
         placeGLB(root, 'MeshyCompass', { height: 0.34, pos: [0.28, 0.02, 0.22], rotY: -0.35, explode: [0.35, 0.2, 0.25], hide: root.userData.compassGroup });
         placeGLB(root, 'MeshyStarChart', { height: 0.46, pos: [0.02, 0.02, -0.26], explode: [0, 0.15, -0.35], hide: root.userData.scroll });
+      } else if (exhibitId === 'harlem-renaissance') {
+        placeGLB(root, 'MeshyHarlemCollection', { height: 0.62, pos: [0, 0.01, 0], explode: [0, 0.3, 0], hide: root.userData.victrolaParts });
       } else if (exhibitId === 'garrett-morgan') {
         placeGLB(root, 'MeshyTrafficSignal', { height: 1.3, pos: [0, 0, 0], explode: [0, 0.25, 0], hide: root.userData.signalParts });
         placeGLB(root, 'TrafficCone', { height: 0.24, pos: [0.36, 0, 0.26], explode: [0.4, 0, 0.35] });
@@ -2850,6 +2857,29 @@
       return t;
     }
 
+    // Plain nameplate covering a third-party logo that the AI reproduced on the phonograph cabinet
+    function addPhonographNameplate(scene) {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 320;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#15100C'; ctx.fillRect(0, 0, 512, 320);
+      const g = ctx.createLinearGradient(0, 0, 512, 320);
+      g.addColorStop(0, '#E2B866'); g.addColorStop(0.5, '#B8862F'); g.addColorStop(1, '#E2B866');
+      ctx.strokeStyle = g; ctx.lineWidth = 22; ctx.strokeRect(14, 14, 484, 292);
+      ctx.fillStyle = g; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = '700 58px Georgia, serif'; ctx.fillText('HARLEM', 256, 128);
+      ctx.font = 'italic 44px Georgia, serif'; ctx.fillText('1920s', 256, 206);
+      const t = new THREE.CanvasTexture(c);
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.anisotropy = 8;
+      const m = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.215, 0.135),
+        new THREE.MeshStandardMaterial({ map: t, roughness: 0.45, metalness: 0.3, polygonOffset: true, polygonOffsetFactor: -2 })
+      );
+      m.position.set(0.319, -0.514, 0.2605);
+      scene.add(m);
+    }
+
     function addSignalPlates(scene) {
       const plate = (word, color, cx, w, z, back) => {
         const m = new THREE.Mesh(
@@ -3036,6 +3066,7 @@
       if (!glbPromises[name]) {
         glbPromises[name] = new Promise((resolve, reject) => gltfLoader.load(ASSET_BASE + 'models/' + name + '.glb', g => {
           if (name === 'MeshyTrafficSignal') addSignalPlates(g.scene);
+          if (name === 'MeshyHarlemCollection') addPhonographNameplate(g.scene);
           resolve(g.scene);
         }, undefined, reject));
       }
@@ -4054,6 +4085,8 @@
     // Free glTF models bundled in assets/models (see assets/CREDITS.md)
     const FREE_MODELS = [
       { file: 'MeshyTrafficSignal', title: 'Garrett Morgan Traffic Signal (PenGame / Meshy AI)', height: 1.2, note: 'An artist’s 3D model inspired by Morgan’s 1923 three-position signal. Sign plates on the arms show STOP and GO.', credit: 'PenGame Publishing, made with Meshy AI' },
+      { file: 'MeshyStormLantern', title: 'Storm Lantern (PenGame / Meshy AI)', height: 0.8, note: 'A 19th-century kerosene storm lantern. Conductors used light sparingly: a lantern could signal a safe house, or give travelers away.', credit: 'PenGame Publishing, made with Meshy AI' },
+      { file: 'MeshyHarlemCollection', title: 'Harlem Renaissance Collection (PenGame / Meshy AI)', height: 0.8, note: 'A phonograph, trumpet, inkwell and books by Langston Hughes, Zora Neale Hurston, Claude McKay, Countee Cullen and James Weldon Johnson. Which of these writers have you read?', credit: 'PenGame Publishing, made with Meshy AI' },
       { file: 'MeshyCompass', title: 'Antique Pocket Compass (PenGame / Meshy AI)', height: 0.7, note: 'A brass pocket compass like those occasionally carried on the Underground Railroad. Most freedom seekers relied on the North Star instead.', credit: 'PenGame Publishing, made with Meshy AI' },
       { file: 'MeshyStarChart', title: 'Polaris Star-Chart Scroll (PenGame / Meshy AI)', height: 0.9, note: 'Find the Big Dipper and follow its pointer stars to Polaris. Small text on the chart was generated by AI and is decorative.', credit: 'PenGame Publishing, made with Meshy AI' },
       { file: 'Lantern', title: 'Street Lantern (CC0)', height: 1.1, note: 'A 19th-century-style wooden street lantern. Ask: how did people find their way at night before electric streetlights?', credit: 'sbtron / Microsoft, CC0' },
