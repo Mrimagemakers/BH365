@@ -29,6 +29,7 @@
     }
   </script>
   <style>
+    #world-trivia-controls { max-width: 34rem; margin-inline: auto; }
     * { box-sizing: border-box; }
     body {
       background-color: #070707;
@@ -124,7 +125,6 @@
       #hdr-subtitle { display: none; }
       #site-header .grade-btn { padding: 4px 8px !important; font-size: 11px !important; }
       #museum-hint { display: none; }
-      #trivia-world-blurb { display: none; }
       #world-trivia-controls, #world-hall-controls, #world-amphitheater-controls { padding: 10px 12px !important; }
       #museum-canvas-container { min-height: 62vh; }
       #bh365-hero-banner .space-y-1 { display: none; }
@@ -467,7 +467,7 @@
                     class="px-3 py-1.5 rounded-xl museum-glass text-xs font-semibold text-parchment-100 hover:text-flame-300 flex items-center gap-1.5 transition">
               <i class="fa-solid fa-compass"></i> Center View
             </button>
-            <button onclick="cycleMuseumExhibit(1)"
+            <button id="next-museum-exhibit-btn" onclick="cycleMuseumExhibit(1)"
                     class="px-3 py-1.5 rounded-xl museum-glass text-xs font-semibold text-parchment-100 hover:text-rust-300 flex items-center gap-1.5 transition">
               <i class="fa-solid fa-forward-step"></i> Next Exhibit
             </button>
@@ -554,20 +554,12 @@
         </div>
 
         <!-- World 4 VR Trivia Arena Quick-Launch Controls -->
-        <div id="world-trivia-controls" class="hidden absolute bottom-3 left-3 right-3 z-20 museum-glass rounded-2xl p-4 border-t-4 border-flame-500 max-w-3xl">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <span class="text-[10px] font-mono uppercase text-amber-300 font-bold">VR Trivia Dome • Live Team Podiums Synced</span>
-              <h3 class="font-serif font-bold text-base text-parchment-50">
-                Room PIN: BH-3658 • 4 Team Podiums Active
-              </h3>
-              <p id="trivia-world-blurb" class="text-xs text-slate-200 mt-1">
-                Team Sankofa, Team Harambee, Team Ubuntu, and Team Griot rise in real time as players score points in the VR Trivia Showdown!
-              </p>
-            </div>
+        <div id="world-trivia-controls" class="hidden absolute bottom-3 left-3 right-3 z-20 museum-glass rounded-xl px-3 py-2 border border-amber-400/40 max-w-lg mx-auto">
+          <div class="flex items-center justify-between gap-3">
+            <h3 class="font-serif font-bold text-sm text-parchment-50">VR Trivia Arena</h3>
             <button onclick="switchTab('stemlab'); switchLearningSubtab('trivia');"
-                    class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-rust-600 to-flame-600 text-white text-xs font-extrabold shadow-lg shrink-0">
-              Open Trivia Buzzers <i class="fa-solid fa-bolt ml-1"></i>
+                    class="px-3 py-2 rounded-lg bg-gradient-to-r from-rust-600 to-flame-600 text-white text-xs font-extrabold shadow shrink-0">
+              Open Trivia Controls <i class="fa-solid fa-bolt ml-1"></i>
             </button>
           </div>
         </div>
@@ -1009,7 +1001,7 @@
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div>
               <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase bg-amber-400/20 text-amber-300 border border-amber-400/40">
-                Live VR Arena Sync • Room PIN: BH-3658
+                VR Arena Scoreboard
               </span>
               <h2 class="font-serif font-extrabold text-xl sm:text-2xl text-parchment-50 mt-1">
                 BH365 VR Trivia Showdown — Solo &amp; Classroom Team Battle
@@ -1982,7 +1974,7 @@
           middle: 'Great Zimbabwe (c. 1100–1450) grew rich from cattle and from gold and ivory trade that reached the Indian Ocean coast; its Great Enclosure wall stands about 11 meters high. In the Mali Empire, Mansa Musa’s 1324 pilgrimage to Mecca displayed West African wealth, and Timbuktu’s Sankoré Mosque became a center of learning.',
           high: 'For decades, colonial writers falsely credited Great Zimbabwe to outsiders; archaeology confirmed African builders. Timbuktu’s manuscripts, many saved by local families and librarians during the 2012–2013 occupation, are primary sources on astronomy, law, and trade. Analyze how they challenge narratives that framed Africa as lacking written history.'
         },
-        caseItems: 'Artist’s models of a Zimbabwe Bird, granite conical tower and dry-stone wall, a Timbuktu minaret and manuscript, a brass astrolabe, and a seated terracotta figure inspired by sculpture from the Inland Niger Delta.',
+        caseItems: 'Artist’s models of a Zimbabwe Bird and dry-stone wall, a Timbuktu minaret and manuscript, a brass astrolabe, and a seated terracotta figure inspired by sculpture from the Inland Niger Delta.',
         quote: 'There is complete security in their country.',
         cite: '— Ibn Battuta on the Mali Empire, c. 1352 (trans. H. A. R. Gibb)',
         wikiSlug: 'Great_Zimbabwe',
@@ -2404,7 +2396,7 @@
       return new THREE.CanvasTexture(c);
     }
 
-    function createExhibit3DModel(exhibitId) {
+    function createExhibit3DModel(exhibitId, { showConicalTower = true } = {}) {
       const root = new THREE.Group();
       const brassMat = new THREE.MeshStandardMaterial({ color: 0xD4AF37, metalness: 0.85, roughness: 0.22 });
       const darkIronMat = new THREE.MeshStandardMaterial({ color: 0x222222, metalness: 0.72, roughness: 0.35 });
@@ -2638,10 +2630,13 @@
         const graniteMat = new THREE.MeshStandardMaterial({ color: 0x6B7280, roughness: 0.85, metalness: 0.1 });
         const adobeMat = new THREE.MeshStandardMaterial({ color: 0xC28B56, roughness: 0.8 });
 
-        const tower = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.22, 0.72, 24), graniteMat);
-        tower.position.set(-0.28, 0.216, -0.3);
-        tower.scale.setScalar(0.6);
-        registerPart(tower, new THREE.Vector3(-0.35, 0.2, 0));
+        if (showConicalTower) {
+          const tower = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.22, 0.72, 24), graniteMat);
+          tower.name = 'Great Zimbabwe Conical Tower';
+          tower.position.set(-0.28, 0.216, -0.3);
+          tower.scale.setScalar(0.6);
+          registerPart(tower, new THREE.Vector3(-0.35, 0.2, 0));
+        }
 
         const wall = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.06, 10, 24, Math.PI * 1.1), graniteMat);
         wall.rotation.x = Math.PI / 2;
@@ -2698,8 +2693,7 @@
     let worldRoots = {};
     let museumPedestalGroups = {};
     let museumAnimatedParts = [];
-    let arenaTeamTotems = [];
-    let arenaConfettiParticles = [];
+    let arenaStageDisplay = null;
     let museumCamTargetPos = new THREE.Vector3(0, 4.2, 13.5);
     let museumLookAtTarget = new THREE.Vector3(0, 1.5, 0);
     let museumIsFlying = false;
@@ -3227,7 +3221,7 @@
       rotunda: { bg: 0x0B0907, fog: () => new THREE.FogExp2(0x0B0907, 0.016), env: 'room', exposure: 1.05 },
       amphitheater: { bg: null, fog: () => new THREE.Fog(0xC98B5A, 28, 110), env: 'venice_sunset_1k', exposure: 0.85 },
       hall: { bg: 0x0B0908, fog: () => new THREE.FogExp2(0x0B0908, 0.018), env: 'room', exposure: 1.0 },
-      trivia: { bg: 0x03040A, fog: () => null, env: 'moonless_golf_1k', exposure: 1.15 }
+      trivia: { bg: 0x0B1021, fog: () => null, env: 'room', exposure: 1.05 }
     };
 
     function applyWorldAtmosphere(worldId) {
@@ -3363,7 +3357,7 @@
         glassLid.rotation.x = -Math.PI / 2;
         glassLid.position.y = 3.05;
 
-        const artifactMesh = createExhibit3DModel(ex.id);
+        const artifactMesh = createExhibit3DModel(ex.id, { showConicalTower: false });
         artifactMesh.position.y = 1.42;
         enableShadows(artifactMesh);
 
@@ -3688,108 +3682,255 @@
       return root;
     }
 
-    // ---------------- World 4: VR Trivia Arena Dome (night stadium) ----------------
+    // ---------------- World 4: VR Trivia Arena ----------------
     function buildTriviaArenaWorld() {
       const root = new THREE.Group();
-      root.add(new THREE.HemisphereLight(0xCFD8FF, 0x0A0A0A, 0.35));
-      const floorMat = applyPBR(new THREE.MeshPhysicalMaterial({ color: 0x2A2A2A, roughness: 0.3, clearcoat: 0.9, clearcoatRoughness: 0.08 }),
-        { map: 'FloorsCheckerboard_S_Diffuse.webp', normalMap: 'FloorsCheckerboard_S_Normal.webp' }, [10, 10]);
-      const floor = new THREE.Mesh(new THREE.CircleGeometry(16, 96), floorMat);
+      root.name = 'BH365 Trivia Arena';
+      const unitBox = new THREE.BoxGeometry(1, 1, 1);
+      const slate = new THREE.MeshStandardMaterial({ color: 0x171E34, metalness: 0.32, roughness: 0.43 });
+      const steel = new THREE.MeshStandardMaterial({ color: 0x384967, metalness: 0.48, roughness: 0.32 });
+      const stageDeck = new THREE.MeshStandardMaterial({ color: 0x222956, metalness: 0.22, roughness: 0.38 });
+      const gold = new THREE.MeshBasicMaterial({ color: 0xFBC678, toneMapped: false });
+      const blue = new THREE.MeshBasicMaterial({ color: 0x668EFF, toneMapped: false });
+      const teamAccents = ['#F38362', '#FFC66B', '#70C9FF', '#73E4B7'];
+      const box = (parent, size, position, material) => {
+        const mesh = new THREE.Mesh(unitBox, material);
+        mesh.scale.set(...size);
+        mesh.position.set(...position);
+        parent.add(mesh);
+        return mesh;
+      };
+      const screen = (parent, width, height, position, resolution) => {
+        const canvas = document.createElement('canvas');
+        [canvas.width, canvas.height] = resolution;
+        const texture = new THREE.CanvasTexture(canvas);
+        texture.colorSpace = THREE.SRGBColorSpace;
+        texture.anisotropy = 4;
+        const material = new THREE.MeshBasicMaterial({ map: texture, toneMapped: false });
+        const panel = new THREE.Mesh(new THREE.PlaneGeometry(width, height), material);
+        panel.position.set(...position);
+        parent.add(panel);
+        return { canvas, texture };
+      };
+
+      root.add(new THREE.HemisphereLight(0xDDE6FF, 0x3A2141, 1.15));
+      const key = new THREE.DirectionalLight(0xFFF0D7, 2.0);
+      key.position.set(-4, 8, 6);
+      const rim = new THREE.DirectionalLight(0x8BA6FF, 1.3);
+      rim.position.set(6, 7, -8);
+      root.add(key, rim);
+
+      const floor = new THREE.Mesh(new THREE.CircleGeometry(19, 64), new THREE.MeshStandardMaterial({
+        color: 0x070F25, metalness: 0.18, roughness: 0.62
+      }));
       floor.rotation.x = -Math.PI / 2;
-      floor.receiveShadow = true;
+      floor.position.z = -3;
       root.add(floor);
-
-      // Stadium bowl
-      const bowlPts = [];
-      for (let i = 0; i < 6; i++) bowlPts.push(new THREE.Vector2(16 + i * 1.1, i * 0.7), new THREE.Vector2(16 + i * 1.1, (i + 1) * 0.7));
-      bowlPts.push(new THREE.Vector2(23, 4.2), new THREE.Vector2(23, 0));
-      const bowl = new THREE.Mesh(new THREE.LatheGeometry(bowlPts, 96), new THREE.MeshStandardMaterial({ color: 0x161616, roughness: 0.7, side: THREE.DoubleSide }));
-      bowl.receiveShadow = true;
-      root.add(bowl);
-      const ledRing = new THREE.Mesh(new THREE.TorusGeometry(16.05, 0.06, 8, 128), new THREE.MeshBasicMaterial({ color: 0xF7861E }));
-      ledRing.rotation.x = Math.PI / 2;
-      ledRing.position.y = 0.72;
-      root.add(ledRing);
-
-      const jumbotron = new THREE.Mesh(
-        new THREE.CylinderGeometry(2.6, 2.6, 2.2, 4),
-        (() => {
-          const tex = createCanvasLabelTexture('TRIVIA ARENA • BH-3658', '#0A0A0A', '#FFF4E8', '#F7861E');
-          tex.colorSpace = THREE.SRGBColorSpace;
-          tex.wrapS = THREE.RepeatWrapping;
-          tex.repeat.set(4, 1); // full label on each of the 4 faces
-          return new THREE.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: 0xFFFFFF, emissiveIntensity: 0.9, roughness: 0.4 });
-        })()
+      const arenaWall = new THREE.Mesh(
+        new THREE.CylinderGeometry(19, 19, 9.8, 64, 1, true),
+        new THREE.MeshStandardMaterial({ color: 0x10152D, roughness: 0.75, side: THREE.BackSide })
       );
-      jumbotron.position.set(0, 5.2, -2);
-      jumbotron.rotation.y = Math.PI / 4;
-      root.add(jumbotron);
+      arenaWall.position.set(0, 4.9, -3);
+      root.add(arenaWall);
+      for (const y of [2.75, 7.1]) {
+        const wallTrim = new THREE.Mesh(new THREE.TorusGeometry(18.91, 0.034, 5, 64), blue);
+        wallTrim.rotation.x = Math.PI / 2;
+        wallTrim.position.set(0, y, -3);
+        root.add(wallTrim);
+      }
 
-      const teamColors = [0xC2410C, 0xF7861E, 0xFFFFFF, 0x3A3A3A];
-      [-4.2, -1.4, 1.4, 4.2].forEach((px, idx) => {
-        const h = 0.8 + idx * 0.25;
-        const teamNames = ['SANKOFA', 'HARAMBEE', 'UBUNTU', 'GRIOT'];
-        // Game-show style podium: tapered body, dark trim, glowing rim, team nameplate
-        const pod = new THREE.Group();
-        pod.position.set(px, 0, -2.5);
-        const body = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.78, h, 48), new THREE.MeshPhysicalMaterial({ color: teamColors[idx], roughness: 0.3, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.15 }));
-        body.position.y = h / 2;
-        const base = new THREE.Mesh(new THREE.CylinderGeometry(0.86, 0.9, 0.12, 48), new THREE.MeshStandardMaterial({ color: 0x111111, metalness: 0.7, roughness: 0.3 }));
-        base.position.y = 0.06;
-        const top = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.66, 0.1, 48), new THREE.MeshStandardMaterial({ color: 0x161616, metalness: 0.6, roughness: 0.25 }));
-        top.position.y = h + 0.05;
-        const rim = new THREE.Mesh(new THREE.TorusGeometry(0.69, 0.025, 12, 64), new THREE.MeshStandardMaterial({ color: 0xFFB870, emissive: 0xF7861E, emissiveIntensity: 2.2 }));
-        rim.rotation.x = Math.PI / 2;
-        rim.position.y = h + 0.1;
-        const pc = document.createElement('canvas'); pc.width = 512; pc.height = 128;
-        const pctx = pc.getContext('2d');
-        pctx.fillStyle = '#0A0A0A'; pctx.fillRect(0, 0, 512, 128);
-        pctx.strokeStyle = '#F7861E'; pctx.lineWidth = 8; pctx.strokeRect(4, 4, 504, 120);
-        pctx.fillStyle = '#FFFFFF'; pctx.font = '900 62px "Arial Black", Impact, sans-serif'; pctx.textAlign = 'center'; pctx.textBaseline = 'middle';
-        pctx.fillText(teamNames[idx], 256, 68);
-        const ptex = new THREE.CanvasTexture(pc); ptex.colorSpace = THREE.SRGBColorSpace;
-        const plate = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.25), new THREE.MeshStandardMaterial({ map: ptex, emissive: 0xFFFFFF, emissiveMap: ptex, emissiveIntensity: 0.6, roughness: 0.4 }));
-        plate.position.set(0, h * 0.62, 0.74);
-        [body, base, top].forEach(m => { m.castShadow = m.receiveShadow = true; });
-        pod.add(body, base, top, rim, plate);
-        // Floating team emblem: glowing core inside a spinning ring
-        const totem = new THREE.Group();
-        totem.position.set(px, h + 0.75, -2.5);
-        const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.18, 2), new THREE.MeshStandardMaterial({ color: 0xFFFFFF, emissive: teamColors[idx] === 0xFFFFFF ? 0xFFE4CC : teamColors[idx], emissiveIntensity: 1.6, metalness: 0.3, roughness: 0.2 }));
-        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.03, 12, 48), new THREE.MeshStandardMaterial({ color: 0xFFE4CC, metalness: 0.95, roughness: 0.15 }));
-        totem.add(core, ring);
-        totem.castShadow = true;
-        arenaTeamTotems.push({ pod, totem });
-        const beam = new THREE.SpotLight(idx % 2 ? 0xFF9A3D : 0xFFFFFF, 60, 16, Math.PI / 12, 0.4, 2);
-        beam.position.set(px * 1.4, 9, 3);
-        beam.target = pod;
-        if (idx === 1) {
-          beam.castShadow = true;
-          beam.shadow.mapSize.set(1024, 1024);
+      box(root, [14, 0.4, 7.6], [0, 0.19, -4], slate);
+      box(root, [13.8, 0.075, 7.42], [0, 0.41, -4], stageDeck);
+      box(root, [14.02, 0.055, 0.045], [0, 0.28, -0.18], gold);
+      box(root, [4.2, 0.16, 0.86], [0, 0.08, 0.22], steel);
+      box(root, [4.2, 0.055, 0.04], [0, 0.11, 0.64], blue);
+      box(root, [2.9, 0.012, 4.4], [0, 0.457, -2.65], slate);
+      for (const side of [-1, 1]) {
+        box(root, [0.035, 0.016, 4.1], [side * 1.45, 0.466, -2.7], blue);
+      }
+
+      // LED video wall, vertical light bars, and overhead lighting gantry.
+      box(root, [14, 6.4, 0.36], [0, 3.55, -7.84], slate);
+      box(root, [7.8, 3.56, 0.28], [0, 4.24, -7.52], steel);
+      box(root, [8.15, 0.065, 0.07], [0, 6.11, -7.32], gold);
+      box(root, [13.9, 0.19, 0.54], [0, 6.85, -7.62], steel);
+      const main = screen(root, 7.5, 3.27, [0, 4.24, -7.36], [1024, 446]);
+
+      for (const side of [-1, 1]) {
+        box(root, [0.20, 6.42, 0.45], [side * 6.94, 3.54, -7.5], steel);
+        for (let i = 0; i < 5; i++) {
+          const x = side * (4.28 + 0.49 * i);
+          box(root, [0.29, 4.9, 0.11], [x, 3.39, -7.56], steel);
+          box(root, [0.047, 4.52, 0.028], [x, 3.39, -7.484], i === 0 || i === 4 ? gold : blue);
         }
-        root.add(pod, totem, beam);
-      });
-      // Night sky starfield
-      const starPos = new Float32Array(1500 * 3);
-      for (let i = 0; i < 1500; i++) {
-        const v = new THREE.Vector3().setFromSphericalCoords(48, Math.acos(Math.random() * 0.9), Math.random() * Math.PI * 2);
-        starPos.set([v.x, v.y, v.z], i * 3);
+        for (let i = 0; i < 4; i++) {
+          const x = side * (1.2 + i * 1.55);
+          box(root, [0.43, 0.27, 0.51], [x, 6.65, -7.32], slate);
+          box(root, [0.29, 0.13, 0.023], [x, 6.64, -7.05], i % 2 ? blue : gold);
+        }
       }
-      const starGeo = new THREE.BufferGeometry();
-      starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
-      root.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xFFF4E8, size: 0.12, fog: false })));
-      placeGLB(root, 'TrafficCone', { height: 0.55, pos: [-6, 0, -1] });
-      placeGLB(root, 'TrafficCone', { height: 0.55, pos: [6, 0, -1] });
-      placeGLB(root, 'BoomBox', { height: 0.9, pos: [0, 0, 1.6], rotY: 0 });
 
-      for (let i = 0; i < 48; i++) {
-        const p = new THREE.Mesh(new THREE.PlaneGeometry(0.14, 0.09), new THREE.MeshStandardMaterial({ color: teamColors[i % 3], metalness: 0.6, roughness: 0.3, side: THREE.DoubleSide }));
-        p.position.set(((i * 37) % 12) - 6, 2 + (i % 6), ((i * 23) % 10) - 5);
-        p.userData.velY = 0.012 + (i % 4) * 0.004;
-        arenaConfettiParticles.push(p);
-        root.add(p);
+      const host = new THREE.Group();
+      host.name = 'Host Podium';
+      host.position.set(0, 0.45, -4.7);
+      box(host, [1.9, 0.12, 1.08], [0, 0.06, 0], steel);
+      box(host, [1.42, 1.29, 0.64], [0, 0.68, 0], slate);
+      box(host, [1.77, 0.15, 0.94], [0, 1.40, 0], steel);
+      box(host, [1.78, 0.042, 0.035], [0, 1.33, 0.477], gold);
+      box(host, [1.36, 0.82, 0.035], [0, 0.76, 0.336], steel);
+      const hostSign = screen(host, 1.22, 0.65, [0, 0.76, 0.36], [480, 256]);
+      const hostText = hostSign.canvas.getContext('2d');
+      hostText.fillStyle = '#101729';
+      hostText.fillRect(0, 0, 480, 256);
+      hostText.textAlign = 'center';
+      hostText.fillStyle = '#FFD084';
+      hostText.font = '900 40px system-ui';
+      hostText.fillText('BH365', 240, 90);
+      hostText.fillStyle = '#F3F6FF';
+      hostText.font = '900 82px system-ui';
+      hostText.fillText('HOST', 240, 185);
+      hostSign.texture.needsUpdate = true;
+      const mic = box(host, [0.036, 0.37, 0.036], [0.43, 1.61, -0.17], steel);
+      mic.rotation.z = 0.22;
+      box(host, [0.13, 0.105, 0.15], [0.39, 1.79, -0.14], slate).rotation.x = 0.22;
+      root.add(host);
+
+      const buzzerGeometry = new THREE.CylinderGeometry(0.16, 0.19, 0.10, 16);
+      const stands = [-5.15, -2.7, 2.7, 5.15].map((x, i) => {
+        const stand = new THREE.Group();
+        stand.name = `${triviaState.teams[i].name} Contestant Stand`;
+        stand.position.set(x, 0.45, i === 0 || i === 3 ? -2.65 : -1.95);
+        stand.rotation.y = -x * 0.026;
+        const accent = teamAccents[i];
+        const edge = new THREE.MeshBasicMaterial({ color: accent, toneMapped: false });
+        const lamp = new THREE.MeshBasicMaterial({ color: 0x46516B, toneMapped: false });
+        box(stand, [2.13, 0.10, 0.98], [0, 0.05, 0], steel);
+        box(stand, [1.88, 1.04, 0.72], [0, 0.58, 0], slate);
+        box(stand, [2.12, 0.13, 0.97], [0, 1.14, 0], steel);
+        box(stand, [2.12, 0.045, 0.025], [0, 1.097, 0.491], edge);
+        box(stand, [0.065, 0.84, 0.036], [-0.87, 0.6, 0.376], edge);
+        box(stand, [0.065, 0.84, 0.036], [0.87, 0.6, 0.376], edge);
+        box(stand, [1.68, 0.043, 0.036], [0, 0.15, 0.36], lamp);
+        const buzzer = new THREE.Mesh(buzzerGeometry, lamp);
+        buzzer.position.set(0, 1.25, 0.19);
+        stand.add(buzzer);
+        const panel = screen(stand, 1.58, 0.69, [0, 0.63, 0.375], [512, 224]);
+        root.add(stand);
+        return { ...panel, accent, lamp };
+      });
+
+      // Tiered spectator sections flank the stage, with an open center aisle.
+      const rows = 4;
+      const seatsPerSide = 12;
+      const seatMaterial = new THREE.MeshStandardMaterial({ color: 0x2C3757, roughness: 0.74 });
+      const tierMaterial = new THREE.MeshStandardMaterial({ color: 0x20283F, roughness: 0.8, side: THREE.DoubleSide });
+      const seats = new THREE.InstancedMesh(unitBox, seatMaterial, rows * seatsPerSide * 6);
+      seats.name = 'Audience Seating';
+      const pose = new THREE.Object3D();
+      let index = 0;
+      for (const side of [-1, 1]) {
+        for (let row = 0; row < rows; row++) {
+          const radius = 9 + row * 1.23;
+          const deckY = 0.22 + row * 0.39;
+          const start = side === 1 ? 0.09 : Math.PI - 1.10;
+          const tier = new THREE.Mesh(new THREE.RingGeometry(radius - 0.47, radius + 0.58, 24, 1, start, 1.01), steel);
+          tier.rotation.x = -Math.PI / 2;
+          tier.position.set(0, deckY, -4);
+          const fascia = new THREE.Mesh(
+            new THREE.CylinderGeometry(radius - 0.47, radius - 0.47, deckY, 24, 1, true, start + Math.PI / 2, 1.01),
+            tierMaterial
+          );
+          fascia.position.set(0, deckY / 2, -4);
+          root.add(tier, fascia);
+          for (let i = 0; i < seatsPerSide; i++) {
+            const angle = 0.13 + (i / (seatsPerSide - 1)) * 0.91;
+            const x = side * Math.cos(angle) * radius;
+            const z = -Math.sin(angle) * radius - 4;
+            pose.rotation.set(0, Math.atan2(-x, -4 - z), 0);
+            pose.position.set(x, deckY + 0.38, z);
+            pose.scale.set(0.61, 0.14, 0.57);
+            pose.updateMatrix();
+            seats.setMatrixAt(index++, pose.matrix);
+            pose.position.set(x + side * Math.cos(angle) * 0.21, deckY + 0.65, z - Math.sin(angle) * 0.21);
+            pose.scale.set(0.61, 0.47, 0.12);
+            pose.updateMatrix();
+            seats.setMatrixAt(index++, pose.matrix);
+            pose.position.set(x, deckY + 0.17, z);
+            pose.scale.set(0.32, 0.34, 0.31);
+            pose.updateMatrix();
+            seats.setMatrixAt(index++, pose.matrix);
+          }
+        }
       }
+      seats.instanceMatrix.needsUpdate = true;
+      root.add(seats);
+      arenaStageDisplay = { main, stands };
       return root;
+    }
+
+    function drawTriviaArenaDisplay() {
+      if (!arenaStageDisplay) return;
+      const { main, stands } = arenaStageDisplay;
+      const solo = document.getElementById('trivia-mode-select')?.value === 'solo';
+      const finished = triviaState.qIdx >= TRIVIA_QUESTIONS.length;
+      const question = triviaState.active ? TRIVIA_QUESTIONS[triviaState.qIdx] : null;
+      const turn = solo ? 0 : triviaState.turnIdx % stands.length;
+      const winner = finished ? triviaState.teams.reduce((lead, team) => team.score > lead.score ? team : lead) : null;
+      const ctx = main.canvas.getContext('2d');
+      const { width, height } = main.canvas;
+      const background = ctx.createLinearGradient(0, 0, width, height);
+      background.addColorStop(0, '#111B33');
+      background.addColorStop(1, '#222248');
+      ctx.fillStyle = background;
+      ctx.fillRect(0, 0, width, height);
+      ctx.strokeStyle = '#E9AD66';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(24, 24, width - 48, height - 48);
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#FFD18E';
+      ctx.font = '800 36px system-ui';
+      ctx.fillText('BH365', width / 2, 91);
+      ctx.fillStyle = '#F4F7FF';
+      if (question) {
+        ctx.font = '800 48px system-ui';
+        wrapCanvasText(ctx, question.q, width / 2, 165, width - 170, 55);
+      } else {
+        ctx.font = '900 75px system-ui';
+        ctx.fillText(finished ? 'MATCH COMPLETE' : 'TRIVIA ARENA', width / 2, 231);
+      }
+      ctx.fillStyle = '#A8C6FF';
+      ctx.font = '700 32px system-ui';
+      const footer = question
+        ? `QUESTION ${triviaState.qIdx + 1} OF ${TRIVIA_QUESTIONS.length}  •  ${triviaState.timeLeft}s  •  ${solo ? 'Solo Scholar' : triviaState.teams[turn].name}`
+        : (winner ? `${solo ? 'Solo Scholar' : winner.name}  •  ${winner.score} PTS` : 'BLACK HISTORY TRIVIA SHOWDOWN');
+      ctx.fillText(footer, width / 2, 355);
+      main.texture.needsUpdate = true;
+
+      stands.forEach((stand, i) => {
+        const { canvas, texture, accent, lamp } = stand;
+        const active = Boolean(question && i === turn);
+        const inPlay = !solo || i === 0;
+        const team = triviaState.teams[i];
+        const panel = canvas.getContext('2d');
+        panel.fillStyle = '#0D172B';
+        panel.fillRect(0, 0, canvas.width, canvas.height);
+        panel.strokeStyle = active ? accent : '#344467';
+        panel.lineWidth = active ? 9 : 5;
+        panel.strokeRect(5, 5, canvas.width - 10, canvas.height - 10);
+        panel.textAlign = 'center';
+        panel.fillStyle = inPlay ? accent : '#A3AFC3';
+        panel.font = '900 44px system-ui';
+        const name = solo && i === 0 ? 'SOLO SCHOLAR' : team.name.replace('Team ', '').toUpperCase();
+        panel.fillText(name, 256, 70);
+        panel.fillStyle = '#F4F7FF';
+        panel.font = '900 72px system-ui';
+        panel.fillText(inPlay ? String(team.score) : '—', 256, 154);
+        panel.fillStyle = '#B6C6E6';
+        panel.font = '700 24px system-ui';
+        panel.fillText(active ? 'ACTIVE TURN' : inPlay ? 'POINTS' : 'STANDBY', 256, 195);
+        texture.needsUpdate = true;
+        lamp.color.set(active ? accent : 0x46516B);
+      });
     }
 
     function switchVirtualEnvironment(worldId) {
@@ -3808,8 +3949,10 @@
       document.getElementById('world-amphitheater-controls').classList.toggle('hidden', worldId !== 'amphitheater');
       document.getElementById('world-hall-controls').classList.toggle('hidden', worldId !== 'hall');
       document.getElementById('world-trivia-controls').classList.toggle('hidden', worldId !== 'trivia');
+      document.getElementById('museum-hint').classList.toggle('hidden', worldId === 'trivia');
+      document.getElementById('next-museum-exhibit-btn').classList.toggle('hidden', worldId !== 'rotunda');
 
-      if (worldId !== 'rotunda' && state.docentDrawerOpen) toggleDocentDrawer(false);
+      if (worldId !== 'rotunda') toggleDocentDrawer(false);
       if (worldId === 'rotunda' && !state.docentDrawerOpen) toggleDocentDrawer(true);
       resetMuseumCamera();
     }
@@ -3888,19 +4031,6 @@
         }
       });
 
-      if (state.virtualEnv === 'trivia') {
-        arenaTeamTotems.forEach((item, idx) => {
-          item.totem.rotation.y = t * (1.1 + idx * 0.15);
-          item.totem.position.y += Math.sin(t * 2.4 + idx) * 0.004 * floatScale;
-        });
-        arenaConfettiParticles.forEach((p, idx) => {
-          p.position.y -= p.userData.velY;
-          p.rotation.x += 0.04;
-          p.rotation.y += 0.05;
-          if (p.position.y < 0.2) p.position.y = 7.5 + (idx % 3);
-        });
-      }
-
       if (museumIsFlying && !xrOn) {
         museumCamera.position.lerp(museumCamTargetPos, 0.08);
         museumControls.target.lerp(museumLookAtTarget, 0.08);
@@ -3972,8 +4102,14 @@
     }
 
     function resetMuseumCamera() {
-      museumCamTargetPos.set(0, 4.2, 13.5);
-      museumLookAtTarget.set(0, 1.5, 0);
+      if (state.virtualEnv === 'trivia') {
+        const narrow = museumCamera?.aspect < 0.9;
+        museumCamTargetPos.set(0, narrow ? 4.4 : 4.1, narrow ? 13.6 : 10.2);
+        museumLookAtTarget.set(0, 2.9, -4.4);
+      } else {
+        museumCamTargetPos.set(0, 4.2, 13.5);
+        museumLookAtTarget.set(0, 1.5, 0);
+      }
       museumIsFlying = true;
     }
 
@@ -3982,7 +4118,7 @@
       const drawer = document.getElementById('museum-docent-drawer');
       const reopen = document.getElementById('reopen-drawer-btn');
       if (drawer) drawer.classList.toggle('hidden', !state.docentDrawerOpen);
-      if (reopen) reopen.classList.toggle('hidden', state.docentDrawerOpen);
+      if (reopen) reopen.classList.toggle('hidden', state.docentDrawerOpen || state.virtualEnv !== 'rotunda');
     }
 
     async function updateExhibitDocentDrawer(exhibitId) {
@@ -4493,6 +4629,7 @@
       qIdx: 0,
       timeLeft: 20,
       timerId: null,
+      advanceId: null,
       turnIdx: 0,
       teams: [
         { name: 'Team Sankofa', score: 0, color: 'border-rust-500 text-rust-300' },
@@ -4525,10 +4662,14 @@
           <span class="font-mono font-extrabold text-sm text-amber-300">${t.score} pts</span>
         </div>
       `).join('');
+      drawTriviaArenaDisplay();
     }
 
     function resetTriviaMatch() {
       clearInterval(triviaState.timerId);
+      clearTimeout(triviaState.advanceId);
+      triviaState.timerId = null;
+      triviaState.advanceId = null;
       triviaState.active = false;
       triviaState.qIdx = 0;
       triviaState.turnIdx = 0;
@@ -4544,10 +4685,13 @@
 
     function loadTriviaQuestion() {
       clearInterval(triviaState.timerId);
+      triviaState.timerId = null;
+      triviaState.advanceId = null;
       if (triviaState.qIdx >= TRIVIA_QUESTIONS.length) {
         triviaState.active = false;
         const winner = [...triviaState.teams].sort((a, b) => b.score - a.score)[0];
         document.getElementById('trivia-question-text').textContent = `Match Complete! Champion: ${winner.name} (${winner.score} pts)`;
+        drawTriviaArenaDisplay();
         awardScholarXP(150, `Completed BH365 VR Trivia Showdown!`, 'VR Trivia Champion');
         return;
       }
@@ -4563,20 +4707,23 @@
 
       const labels = document.querySelectorAll('.trivia-opt-label');
       qObj.opts.forEach((optText, i) => { if (labels[i]) labels[i].textContent = optText; });
+      drawTriviaArenaDisplay();
 
       triviaState.timerId = setInterval(() => {
         triviaState.timeLeft--;
         document.getElementById('trivia-timer').textContent = String(triviaState.timeLeft);
         if (triviaState.timeLeft <= 0) {
-          clearInterval(triviaState.timerId);
           submitTriviaAnswer(-1);
+        } else {
+          drawTriviaArenaDisplay();
         }
       }, 1000);
     }
 
     function submitTriviaAnswer(choiceIdx) {
-      if (!triviaState.active) return;
+      if (!triviaState.active || triviaState.timerId === null) return;
       clearInterval(triviaState.timerId);
+      triviaState.timerId = null;
       const qObj = TRIVIA_QUESTIONS[triviaState.qIdx];
       const mode = document.getElementById('trivia-mode-select')?.value || 'teams';
       const teamIdx = mode === 'solo' ? 0 : (triviaState.turnIdx % 4);
@@ -4596,7 +4743,7 @@
       renderTriviaScoreboard();
       triviaState.qIdx++;
       triviaState.turnIdx++;
-      setTimeout(loadTriviaQuestion, 1500);
+      triviaState.advanceId = setTimeout(loadTriviaQuestion, 1500);
     }
 
     // 6 Structured Grade-Adaptive Learning Modules + Flip Flashcards
@@ -5675,12 +5822,14 @@
       const qGrade = params.get('grade');
       const qExhibit = params.get('exhibit');
       const qTab = params.get('tab');
+      const qWorld = params.get('world');
       if (qGrade && ['prek', 'elementary', 'middle', 'high'].includes(qGrade)) {
         setGradeBand(qGrade);
       }
       if (qTab && ['museum', 'globalmap', 'arlab', 'stemlab', 'videos', 'dashboard', 'teachers'].includes(qTab)) {
         switchTab(qTab);
       }
+      if (qTab === 'museum' && WORLD_ORDER.includes(qWorld)) switchVirtualEnvironment(qWorld);
       if (qExhibit && EXHIBITS.some(e => e.id === qExhibit)) {
         switchTab('museum');
         focusMuseumExhibit(qExhibit);
