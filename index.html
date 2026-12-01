@@ -133,7 +133,14 @@
       #world-switcher > button, #world-camera-controls > button { white-space: nowrap; flex: 0 0 auto; }
     }
     #ar-dom-overlay { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding: 0 12px 28px; background: transparent !important; pointer-events: auto; touch-action: none; }
-    #ar-dom-overlay .ar-media { display: flex; gap: 6px; flex: 0 0 auto; }
+    #ar-dom-overlay .ar-media { display: flex; gap: 6px; flex: 0 0 auto; flex-wrap: wrap; }
+    #ar-dom-overlay .ar-media button.is-active { background: #F7861E; color: #111; }
+    .bh-audio { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px; border-radius: 12px; background: #141210; border: 1px solid rgba(247, 134, 30, 0.45); }
+    .bh-audio-label { font-weight: 800; color: #FFB870; margin-right: auto; white-space: nowrap; }
+    .bh-audio button { padding: 6px 10px; border-radius: 9px; background: #2A231E; color: #fff; font-weight: 700; border: 1px solid rgba(247, 134, 30, 0.5); }
+    .bh-audio button:hover { background: #3A2E25; }
+    .bh-audio button.is-active { background: #F7861E; color: #111; border-color: #F7861E; }
+    .bh-audio-status { width: 100%; font: 600 11px/1.2 ui-monospace, monospace; color: #D6CFC4; }
     #ar-dom-overlay .ar-media button { padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(247, 134, 30, 0.7); background: #161616; color: #FFFFFF; font: 700 13px/1 system-ui, sans-serif; }
     #ar-dom-overlay #ar-film { display: none; width: 100%; max-height: 34vh; border-radius: 12px; background: #000; }
     #ar-dom-overlay #ar-film.show { display: block; }
@@ -605,11 +612,18 @@
 
           <div class="flex-1 overflow-y-auto p-4 space-y-4 text-xs">
             <!-- Audio Docent & AR Lab Launch Buttons -->
+            <div class="bh-audio" role="group" aria-label="Exhibit narration">
+              <span class="bh-audio-label"><i class="fa-solid fa-headphones"></i> Audio Docent</span>
+              <button data-audio-btn="play" onclick="audioCtl('play','drawer')" aria-label="Play narration"><i class="fa-solid fa-play"></i> Play</button>
+              <button data-audio-btn="pause" onclick="audioCtl('pause','drawer')" aria-label="Pause narration"><i class="fa-solid fa-pause"></i> Pause</button>
+              <button data-audio-btn="stop" onclick="audioCtl('stop','drawer')" aria-label="Stop narration"><i class="fa-solid fa-stop"></i> Stop</button>
+              <span class="bh-audio-status" data-audio-status aria-live="polite">Ready</span>
+            </div>
             <div class="grid grid-cols-2 gap-2">
-              <button id="btn-docent-speak" onclick="speakCurrentExhibit()"
+              <button id="btn-docent-film" onclick="playDrawerFilm()"
                       class="px-3 py-2 rounded-xl bg-flame-600 hover:bg-flame-500 text-white font-bold flex items-center justify-center gap-1.5 transition">
-                <i class="fa-solid fa-volume-high"></i>
-                <span>Audio Docent</span>
+                <i class="fa-solid fa-film"></i>
+                <span>Watch Film</span>
               </button>
               <button onclick="openExhibitInARLab()"
                       class="px-3 py-2 rounded-xl bg-rust-600 hover:bg-rust-500 text-white font-bold flex items-center justify-center gap-1.5 transition">
@@ -1752,8 +1766,10 @@
     <div class="ar-hint" onbeforexrselect="event.preventDefault()">
       <span id="ar-status">Move your phone slowly over a desk or the floor to find a surface…</span>
       <div class="ar-media">
-        <button onclick="arListen()">♪ Listen</button>
-        <button onclick="arFilm()">▶ Film</button>
+        <button data-audio-btn="play" onclick="audioCtl('play','ar')">▶ Play</button>
+        <button data-audio-btn="pause" onclick="audioCtl('pause','ar')">❚❚ Pause</button>
+        <button data-audio-btn="stop" onclick="audioCtl('stop','ar')">■ Stop</button>
+        <button onclick="arFilm()">Film</button>
       </div>
       <video id="ar-film" playsinline controls preload="none"></video>
       <div class="ar-zoom">
@@ -2180,7 +2196,7 @@
       updateQRBookmarkPreview();
       updateTeacherDiscussionPrompt();
       renderLessonPlan();
-      narrationAudio.pause();
+      narrationStop(); narration.key = null;
       if (mediaStationExhibit) updateMediaStation(mediaStationExhibit);
       safeSet('bh365_grade', grade);
     }
@@ -2365,10 +2381,9 @@
 
     function speakSelectedMapFigure() {
       const fig = GLOBAL_FIGURES.find(f => f.id === state.selectedMapFigureId);
-      if (!fig || !('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(`${fig.name}, ${fig.years}, ${fig.loc}. ${fig.bio}`);
-      window.speechSynthesis.speak(utter);
+      if (!fig) return;
+      narrationLoad(`fig:${fig.id}`, ASSET_BASE + 'audio/figure-' + fig.id + '.mp3', fig.name, `${fig.name}, ${fig.years}, ${fig.loc}. ${fig.bio}`);
+      narrationPlay();
     }
 
     function jumpFromMapTo3DExhibit() {
@@ -2668,6 +2683,7 @@
         wall.position.set(-0.26, 0.084, -0.26);
         wall.scale.setScalar(0.6);
         registerPart(wall, new THREE.Vector3(-0.25, -0.05, 0.25));
+        root.userData.zimbabweGranite = [tower, wall];
 
         const minaret = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.82, 4), adobeMat);
         minaret.position.set(0.27, 0.246, -0.32);
@@ -2695,7 +2711,7 @@
         placeGLB(root, 'MeshyTransitBus', { height: 0.37, pos: [0, 0.01, 0], explode: [0, 0.2, 0], hide: root.userData.busParts });
       } else if (exhibitId === 'african-civilizations') {
         placeGLB(root, 'MeshyTimbuktuTower', { height: 0.5, pos: [0.27, 0.01, -0.3], rotY: -0.4, explode: [0.35, 0.25, -0.1], hide: root.userData.minaret });
-        placeGLB(root, 'MeshyZimbabweBird', { height: 0.62, pos: [0, 0.01, -0.06], explode: [0, 0.3, -0.3] });
+        placeGLB(root, 'MeshyZimbabweBird', { height: 0.62, pos: [0, 0.01, -0.06], explode: [0, 0.3, -0.3], hide: root.userData.zimbabweGranite });
         placeGLB(root, 'MeshyTimbuktuManuscript', { height: 0.13, pos: [-0.12, 0.01, 0.38], rotY: 0, explode: [0, 0.2, 0.3] });
         placeGLB(root, 'MeshyAstrolabe', { height: 0.3, pos: [0.36, 0.01, 0.24], rotY: -0.5, explode: [0.3, 0.25, 0.25], hide: root.userData.astrolabe });
       } else if (exhibitId === 'harlem-renaissance') {
@@ -2779,14 +2795,24 @@
       return t;
     }
 
-    function stationButton(label, color, action) {
-      const c = document.createElement('canvas'); c.width = 512; c.height = 160;
+    function stationButton(label, color, action, icon) {
+      const c = document.createElement('canvas'); c.width = 480; c.height = 176;
       const ctx = c.getContext('2d');
-      ctx.fillStyle = color; ctx.beginPath(); ctx.roundRect(6, 6, 500, 148, 40); ctx.fill();
-      ctx.fillStyle = '#FFFFFF'; ctx.font = '800 60px Inter, Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(label, 256, 84);
+      ctx.fillStyle = color; ctx.beginPath(); ctx.roundRect(6, 6, 468, 164, 44); ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      // icons are drawn as shapes so they look the same in every browser and headset
+      const ix = 92, iy = 88;
+      if (icon === 'play') { ctx.beginPath(); ctx.moveTo(ix - 22, iy - 30); ctx.lineTo(ix + 30, iy); ctx.lineTo(ix - 22, iy + 30); ctx.closePath(); ctx.fill(); }
+      else if (icon === 'pause') { ctx.fillRect(ix - 24, iy - 30, 16, 60); ctx.fillRect(ix + 8, iy - 30, 16, 60); }
+      else if (icon === 'stop') { ctx.fillRect(ix - 26, iy - 26, 52, 52); }
+      else if (icon === 'film') {
+        ctx.fillRect(ix - 34, iy - 26, 50, 52);
+        ctx.beginPath(); ctx.moveTo(ix + 20, iy); ctx.lineTo(ix + 40, iy - 22); ctx.lineTo(ix + 40, iy + 22); ctx.closePath(); ctx.fill();
+      }
+      ctx.font = '800 58px Inter, Arial, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillText(label, 150, 92);
       const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
-      const m = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.125), new THREE.MeshBasicMaterial({ map: t, transparent: true, toneMapped: false }));
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.11), new THREE.MeshBasicMaterial({ map: t, transparent: true, toneMapped: false }));
       m.userData.stationAction = action;
       return m;
     }
@@ -2806,18 +2832,19 @@
       panel.position.set(0, 1.3, 0);
       const backing = new THREE.Mesh(new THREE.BoxGeometry(1.34, 1.02, 0.03), frameMat); backing.position.set(0, 1.3, -0.025);
       // buttons
-      const bFilm = stationButton('▶  Play Film', '#C2410C', 'film'); bFilm.position.set(-0.43, 0.72, 0.01);
-      const bListen = stationButton('♪  Listen', '#E06A00', 'listen'); bListen.position.set(0, 0.72, 0.01);
-      const bStop = stationButton('■  Stop', '#2B2622', 'stop'); bStop.position.set(0.43, 0.72, 0.01);
-      g.add(pole, foot, bezel, screen, backing, panel, bFilm, bListen, bStop);
-      g.userData = { screen, panel, buttons: [screen, bFilm, bListen, bStop] };
+      const bFilm = stationButton('Film', '#C2410C', 'film', 'film'); bFilm.position.set(-0.48, 0.72, 0.01);
+      const bPlay = stationButton('Play', '#E06A00', 'listen', 'play'); bPlay.position.set(-0.16, 0.72, 0.01);
+      const bPause = stationButton('Pause', '#8A3B0C', 'pause', 'pause'); bPause.position.set(0.16, 0.72, 0.01);
+      const bStop = stationButton('Stop', '#2B2622', 'stop', 'stop'); bStop.position.set(0.48, 0.72, 0.01);
+      g.add(pole, foot, bezel, screen, backing, panel, bFilm, bPlay, bPause, bStop);
+      g.userData = { screen, panel, buttons: [screen, bFilm, bPlay, bPause, bStop] };
       g.visible = false;
       return g;
     }
 
     function stopExhibitMedia() {
       filmVideo.pause();
-      narrationAudio.pause();
+      narrationStop();
       if (mediaStation && mediaStationExhibit) setStationPoster(mediaStationExhibit);
     }
 
@@ -2862,7 +2889,7 @@
       const id = arExhibitId();
       const v = document.getElementById('ar-film');
       if (!id || !v) return;
-      narrationAudio.pause();
+      narrationPause();
       if (!v.src.endsWith(id + '.mp4')) { v.src = FILM_URL(id); v.poster = POSTER_URL(id); }
       const show = !v.classList.contains('show');
       v.classList.toggle('show', show);
@@ -2871,7 +2898,7 @@
 
     function playExhibitFilm() {
       const id = mediaStationExhibit || state.selectedExhibitId;
-      narrationAudio.pause();
+      narrationPause();
       if (!filmVideo.src.endsWith(id + '.mp4')) filmVideo.src = FILM_URL(id);
       if (!filmTexture) { filmTexture = new THREE.VideoTexture(filmVideo); filmTexture.colorSpace = THREE.SRGBColorSpace; }
       if (filmVideo.paused) {
@@ -2883,30 +2910,96 @@
       }
     }
 
-    function playExhibitNarration(id = mediaStationExhibit || state.selectedExhibitId) {
+    // ---- Narration controller: one player for the whole site with Play / Pause / Stop ----
+    // Recordings first; if a file can't play, the browser's own voice reads the same text.
+    const narration = { key: null, label: '', text: '', speech: false };
+
+    function narrationLoad(key, url, label, text) {
+      if (narration.key === key) return;
+      narrationStop();
+      narration.key = key; narration.label = label; narration.text = text; narration.speech = false;
+      narrationAudio.src = url;
+    }
+    function narrationPlay() {
+      if (!narration.key) return;
       filmVideo.pause();
       if (mediaStation && mediaStationExhibit) setStationPoster(mediaStationExhibit);
-      const url = NARRATION_URL(id, state.gradeBand);
-      if (!narrationAudio.src.endsWith(url.split('/').pop())) narrationAudio.src = url;
-      if (!narrationAudio.paused) { narrationAudio.pause(); return; }
-      narrationAudio.currentTime = 0;
-      narrationAudio.play().catch(() => {
-        // fall back to the browser voice if the recording can't play
-        const ex = EXHIBITS.find(e => e.id === id);
-        if (ex && 'speechSynthesis' in window) {
-          window.speechSynthesis.cancel();
-          window.speechSynthesis.speak(new SpeechSynthesisUtterance(`${ex.title}. ${ex.narratives[state.gradeBand]}`));
-        }
+      if (narration.speech && 'speechSynthesis' in window) {
+        if (speechSynthesis.paused) speechSynthesis.resume();
+        else if (!speechSynthesis.speaking) speakFallback();
+        syncAudioControls(); return;
+      }
+      if (narrationAudio.ended) narrationAudio.currentTime = 0;
+      narrationAudio.play().catch(() => { narration.speech = true; speakFallback(); });
+    }
+    function speakFallback() {
+      if (!('speechSynthesis' in window) || !narration.text) return;
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(narration.text);
+      u.onend = u.onerror = () => syncAudioControls();
+      speechSynthesis.speak(u);
+      syncAudioControls();
+    }
+    function narrationPause() {
+      narrationAudio.pause();
+      if (narration.speech && 'speechSynthesis' in window && speechSynthesis.speaking) speechSynthesis.pause();
+      filmVideo.pause();
+      const arv = document.getElementById('ar-film'); if (arv) arv.pause();
+      syncAudioControls();
+    }
+    function narrationStop() {
+      narrationAudio.pause();
+      try { narrationAudio.currentTime = 0; } catch {}
+      if ('speechSynthesis' in window) speechSynthesis.cancel();
+      syncAudioControls();
+    }
+    function narrationStatus() {
+      if (!narration.key) return 'idle';
+      if (narration.speech && 'speechSynthesis' in window) return speechSynthesis.paused ? 'paused' : speechSynthesis.speaking ? 'playing' : 'idle';
+      if (!narrationAudio.paused) return 'playing';
+      return narrationAudio.currentTime > 0 && !narrationAudio.ended ? 'paused' : 'idle';
+    }
+    const fmtTime = t => isFinite(t) ? `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}` : '0:00';
+    function syncAudioControls() {
+      const st = narrationStatus();
+      const time = narration.speech ? '' : ` ${fmtTime(narrationAudio.currentTime)} / ${fmtTime(narrationAudio.duration)}`;
+      const msg = st === 'playing' ? `Playing${time}` : st === 'paused' ? `Paused${time}` : 'Ready';
+      document.querySelectorAll('[data-audio-status]').forEach(el => { el.textContent = msg; });
+      document.querySelectorAll('[data-audio-btn]').forEach(b => {
+        const a = b.dataset.audioBtn;
+        b.classList.toggle('is-active', (a === 'play' && st === 'playing') || (a === 'pause' && st === 'paused'));
       });
+    }
+    ['play', 'pause', 'ended', 'timeupdate', 'loadedmetadata'].forEach(ev => narrationAudio.addEventListener(ev, syncAudioControls));
+
+    // exhibit narration for the current grade band
+    function loadExhibitNarration(id) {
+      const ex = EXHIBITS.find(e => e.id === id);
+      if (!ex) return false;
+      narrationLoad(`ex:${id}:${state.gradeBand}`, NARRATION_URL(id, state.gradeBand), ex.shortTitle || ex.title, `${ex.title}. ${ex.narratives[state.gradeBand]}`);
+      return true;
+    }
+    function playExhibitNarration(id = mediaStationExhibit || state.selectedExhibitId) {
+      if (loadExhibitNarration(id)) narrationPlay();
+    }
+    // context-aware buttons: drawer & station use the selected exhibit, AR uses the AR artifact
+    function audioCtl(action, scope) {
+      if (action === 'play') {
+        const id = scope === 'ar' ? arExhibitId() : (scope === 'station' ? (mediaStationExhibit || state.selectedExhibitId) : state.selectedExhibitId);
+        if (!id) { showToast('No narration', 'Narration is available for the six exhibit artifacts.'); return; }
+        playExhibitNarration(id);
+      } else if (action === 'pause') narrationPause();
+      else if (action === 'stop') { narrationStop(); filmVideo.pause(); if (mediaStation && mediaStationExhibit) setStationPoster(mediaStationExhibit); }
     }
 
     function runStationAction(action) {
       if (action === 'film') playExhibitFilm();
-      else if (action === 'listen') playExhibitNarration();
-      else if (action === 'stop') { stopExhibitMedia(); if ('speechSynthesis' in window) window.speechSynthesis.cancel(); }
+      else if (action === 'listen') audioCtl('play', 'station');
+      else if (action === 'pause') audioCtl('pause', 'station');
+      else if (action === 'stop') audioCtl('stop', 'station');
     }
 
-    window.bh365Media = { run: a => runStationAction(a), film: filmVideo, narration: narrationAudio }; // handy for testing in the console
+    window.bh365Media = { run: a => runStationAction(a), film: filmVideo, narration: narrationAudio, status: () => narrationStatus() }; // handy for testing in the console
     function hitStation(raycaster) {
       if (!mediaStation || !mediaStation.visible || state.virtualEnv !== 'rotunda') return false;
       const hit = raycaster.intersectObjects(mediaStation.userData.buttons, false)[0];
@@ -4307,8 +4400,16 @@
     function speakCurrentExhibit() {
       const ex = EXHIBITS.find(e => e.id === state.selectedExhibitId);
       if (!ex) return;
+      if (narrationStatus() === 'playing' && narration.key === `ex:${ex.id}:${state.gradeBand}`) { narrationPause(); return; }
       playExhibitNarration(ex.id);
-      showToast('Audio Docent', `Narrating "${ex.shortTitle}" (${GRADE_NAMES[state.gradeBand]}). Tap again to pause.`);
+    }
+
+    function playDrawerFilm() {
+      const v = document.getElementById('drawer-film');
+      if (!v) return;
+      narrationPause();
+      v.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      v.play().catch(() => {});
     }
 
     function openExhibitInARLab() {
@@ -4350,10 +4451,8 @@
 
     function readStageBookAloud() {
       const p = STAGE_BOOK_PAGES[state.stageBookPage];
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        window.speechSynthesis.speak(new SpeechSynthesisUtterance(`${p.title}. ${p.excerpt}`));
-      }
+      narrationLoad(`book:${state.stageBookPage}`, ASSET_BASE + 'audio/stage-book-' + (state.stageBookPage + 1) + '.mp3', p.title, `${p.title}. ${p.excerpt}`);
+      narrationPlay();
     }
 
     const HALL_SLIDES = [
@@ -4742,7 +4841,7 @@
       }
       document.getElementById('ar-dom-overlay')?.classList.add('hidden');
       const arv = document.getElementById('ar-film'); if (arv) { arv.pause(); arv.classList.remove('show'); }
-      narrationAudio.pause();
+      narrationStop();
       if (labShadowCatcher) labShadowCatcher.visible = true;
       document.getElementById('lab-hotspots-overlay').classList.remove('hidden');
       resizeLabRenderer();
@@ -5929,6 +6028,8 @@
       setARZoom,
       arListen,
       arFilm,
+      audioCtl,
+      playDrawerFilm,
       playBH365Video,
       openBH365Shop,
       openMediaLightbox,
