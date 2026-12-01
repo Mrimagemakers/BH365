@@ -109,8 +109,7 @@
       background-size: 36px 36px;
     }
     /* Classroom Presentation Mode */
-    body.presentation-active header,
-    body.presentation-active #bh365-hero-banner,
+    body.presentation-active #site-header,
     body.presentation-active footer {
       display: none !important;
     }
@@ -122,13 +121,9 @@
     @media (max-width: 767px) {
       #site-header { position: relative !important; }
       #site-header h1 { font-size: 15px !important; }
-      #hdr-subtitle { display: none; }
-      #site-header .grade-btn { padding: 4px 8px !important; font-size: 11px !important; }
       #museum-hint { display: none; }
       #world-trivia-controls, #world-hall-controls, #world-amphitheater-controls { padding: 10px 12px !important; }
       #museum-canvas-container { min-height: 62vh; }
-      #bh365-hero-banner .space-y-1 { display: none; }
-      #bh365-hero-banner > div { padding-top: 10px !important; padding-bottom: 10px !important; }
       #world-switcher, #world-camera-controls { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
       #world-switcher > button, #world-camera-controls > button { white-space: nowrap; flex: 0 0 auto; }
     }
@@ -136,6 +131,96 @@
     #ar-dom-overlay.hidden { display: none; }
     #ar-dom-overlay .ar-hint { pointer-events: auto; flex: 0 0 auto; display: flex; align-items: center; gap: 12px; max-width: 560px; padding: 10px 14px; border-radius: 16px; background: rgba(10, 10, 10, 0.7); border: 1px solid rgba(247, 134, 30, 0.55); color: #FFFFFF; font: 500 13px/1.35 "Space Grotesk", system-ui, sans-serif; }
     #ar-dom-overlay .ar-exit { flex: 0 0 auto; padding: 8px 12px; border-radius: 10px; background: #C2410C; color: #FFFFFF; font-weight: 700; border: 0; }
+  </style>
+  <style>
+    #site-header { position: sticky; top: 0; z-index: 40; border-bottom: 1px solid #473323; }
+    .bh365-header-inner { max-width: 1280px; margin: auto; padding: .78rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: .7rem 1.2rem; flex-wrap: wrap; }
+    .bh365-brand, .bh365-nav, .bh365-header-tools, .bh365-grade { display: flex; align-items: center; gap: .45rem; }
+    .bh365-brand { gap: .6rem; text-decoration: none; color: #fff5e4; white-space: nowrap; }
+    .bh365-brand > span { width: 2.25rem; height: 2.25rem; display: grid; place-items: center; border: 1px solid #c98745; border-radius: .58rem; color: #ffd082; background: #381b12; font-weight: 850; font-size: .85rem; }
+    .bh365-brand strong { font-size: .95rem; }
+    .bh365-brand small { font-size: .77rem; font-weight: 500; color: #d2c4b7; }
+    .bh365-nav [data-tab], .bh365-more summary { min-height: 2.45rem; padding: .5rem .75rem; border-radius: .53rem; color: #f3eadd; font-weight: 650; font-size: .86rem; cursor: pointer; white-space: nowrap; }
+    .bh365-nav [data-tab]:hover, .bh365-more summary:hover, .bh365-more-menu button:hover { background: #30241d; }
+    .bh365-nav [aria-current="page"], .bh365-more-menu [aria-current="page"] { background: #71391e; color: #fff4dd; }
+    .bh365-grade { font-size: .8rem; color: #dccdb8; }
+    .bh365-grade select, .bh365-field select { padding: .5rem .65rem; border: 1px solid #526270; border-radius: .52rem; background: #12212c; color: #f9f9f4; min-height: 2.5rem; max-width: 100%; }
+    .bh365-more { position: relative; }
+    .bh365-more-menu { position: absolute; right: 0; top: calc(100% + .35rem); z-index: 43; width: 13rem; padding: .35rem; border: 1px solid #74573f; border-radius: .6rem; background: #171412; box-shadow: 0 12px 28px #0009; }
+    .bh365-more-menu button { display: block; width: 100%; padding: .6rem .65rem; text-align: left; border-radius: .4rem; font-size: .85rem; }
+    .bh365-header-inner :focus-visible, .bh365-atlas-layout :focus-visible, .bh365-field select:focus-visible, .bh365-start-card:focus-visible { outline: 2px solid #9deaf4; outline-offset: 3px; }
+    .bh365-workspace { width: 100%; max-width: 1280px; margin: 0 auto; padding: 1.65rem clamp(.8rem, 3vw, 2rem); }
+    .bh365-page-intro { display: flex; gap: 1rem; align-items: end; justify-content: space-between; flex-wrap: wrap; margin-bottom: 1.05rem; }
+    .bh365-page-intro h2, .bh365-welcome h2 { font-size: clamp(1.8rem, 4.4vw, 3rem); font-weight: 800; line-height: 1.12; color: #fff3e1; }
+    .bh365-page-intro p, .bh365-welcome > p { color: #d4ddd9; margin-top: .55rem; font-size: .95rem; max-width: 660px; }
+    .bh365-field { display: grid; gap: .35rem; color: #d7e6e9; font-size: .83rem; font-weight: 650; min-width: 12rem; max-width: 100%; }
+    .bh365-field select { width: 100%; font-weight: 500; }
+    .bh365-atlas-layout { display: grid; grid-template-columns: minmax(0, 2.35fr) minmax(245px, 1fr); align-items: start; gap: 1rem; }
+    .bh365-atlas, .bh365-map-detail { min-width: 0; background: #0a1927; border: 1px solid #356171; border-radius: .9rem; }
+    .bh365-map-scroll { overflow: auto; border-radius: .86rem .86rem 0 0; background: #081828; }
+    #global-diaspora-svg { display: block; width: 100%; min-width: 710px; height: auto; }
+    .map-item { cursor: pointer; outline: none; }
+    .map-pin-lead { stroke: #65aebb; stroke-width: 3; }
+    .map-pin-dot { fill: #a9faff; }
+    .map-pin-chip { fill: #0c3143; stroke: #a1eef1; stroke-width: 3; }
+    .map-pin-text { fill: #f2fbff; font: 700 24px monospace; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+    .map-pin-hit { fill: transparent; }
+    .map-item:hover .map-pin-chip, .map-item:focus-visible .map-pin-chip, .map-item.is-selected .map-pin-chip { fill: #b7f8ff; stroke: #fff; }
+    .map-item:hover .map-pin-text, .map-item:focus-visible .map-pin-text, .map-item.is-selected .map-pin-text { fill: #0a2634; }
+    .map-route-line { stroke: #ffbe83; stroke-width: 5; fill: none; filter: drop-shadow(0 0 5px #f8996655); }
+    .map-route-hit { fill: none; stroke: transparent; stroke-width: 32; pointer-events: stroke; }
+    .map-item:hover .map-route-line, .map-item:focus-visible .map-route-line, .map-item.is-selected .map-route-line { stroke: #fff2c5; stroke-width: 9; }
+    .bh365-atlas-legend, .bh365-atlas-note { padding: .7rem .9rem; }
+    .bh365-atlas-legend { border-top: 1px solid #356171; display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1.05rem; color: #e0eff3; font-size: .8rem; }
+    .bh365-atlas-legend span { display: inline-flex; align-items: center; gap: .42rem; }
+    .legend-pin { color: #b3f5fb; border: 1px solid #83ccd6; border-radius: .3rem; padding: 0 .22rem; font-family: monospace; }
+    .legend-route { color: #ffbe83; font-size: 1.3rem; font-weight: 750; line-height: 1; }
+    .bh365-atlas-note { padding-top: 0; font-size: .78rem; color: #acc3cc; }
+    .bh365-map-swipe { display: none; }
+    #map-selection-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .bh365-map-detail { padding: 1rem; color: #e5f2f3; display: grid; gap: .62rem; font-size: .9rem; scroll-margin-top: 6rem; }
+    .bh365-map-detail h3 { font-size: 1.38rem; line-height: 1.15; font-weight: 800; }
+    .bh365-detail-kind { color: #a9e7eb; font-weight: 700; font-size: .78rem; }
+    .bh365-detail-subtitle, .bh365-profile-art figcaption, .bh365-sources { color: #bcd0d9; font-size: .8rem; }
+    .bh365-profile-art img { width: 100%; height: clamp(135px, 17vw, 225px); border-radius: .5rem; object-fit: contain; background: #122835; }
+    .bh365-profile-art figcaption { margin-top: .3rem; }
+    .bh365-action { justify-self: start; padding: .58rem .75rem; border-radius: .5rem; background: #a74e22; color: #fff; font-weight: 750; }
+    .bh365-action:hover { background: #c36533; }
+    .bh365-sources summary { cursor: pointer; font-weight: 700; }
+    .bh365-narration { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-block: .35rem; }
+    .bh365-narration button { min-height: 2.35rem; padding: .35rem .62rem; border: 1px solid #9b7152; border-radius: .45rem; color: #fff5e5; background: #432819; font-weight: 700; }
+    .bh365-narration button:disabled { opacity: .42; cursor: default; }
+    .bh365-narration [role="status"] { font-size: .78rem; color: #dfd2c5; }
+    .bh365-narration button:focus-visible { outline: 2px solid #9deaf4; outline-offset: 2px; }
+    #map-selection-links > * { margin-top: .36rem; }
+    #map-selection-links a { color: #aff1f7; text-decoration: underline; display: block; overflow-wrap: anywhere; }
+    .bh365-welcome { padding: clamp(1.05rem, 3vw, 2rem); border: 1px solid #674832; border-radius: .95rem; background: radial-gradient(ellipse at top right, #522b1a 0%, #181613 58%); }
+    .bh365-start-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin-top: 1.15rem; }
+    .bh365-start-card { display: grid; gap: .35rem; padding: .9rem; color: #fff5e4; text-align: left; background: #201a16; border: 1px solid #765642; border-radius: .65rem; }
+    .bh365-start-card:hover { border-color: #ffc17e; }
+    .bh365-start-card strong { font-size: 1.05rem; }
+    .bh365-start-card span { color: #e1d4c5; font-size: .84rem; }
+    .bh365-start-map { background: #4e291a; border-color: #b16a43; }
+    .bh365-dashboard-tools { display: flex; justify-content: flex-start; margin: 1rem 0; }
+    #dashboard-panels-grid:not(.hidden) { display: block; }
+    #tab-dashboard [class~="dashboard-panel-card"]:not(.hidden) { width: 100%; }
+    @media (max-width: 960px) {
+      .bh365-atlas-layout { grid-template-columns: minmax(0, 1fr); }
+      .bh365-map-detail { scroll-margin-top: 8rem; }
+      .bh365-map-swipe { display: block; margin-top: .35rem; color: #a9c8d1; font-size: .79rem; }
+    }
+    @media (max-width: 660px) {
+      .bh365-header-inner { gap: .55rem; }
+      .bh365-nav { order: 3; width: 100%; gap: .15rem; }
+      .bh365-nav [data-tab] { flex: 1; padding-inline: .35rem; }
+      .bh365-brand small { display: none; }
+      .bh365-grade { font-size: .75rem; }
+      .bh365-grade select { min-height: 2.22rem; padding: .27rem .3rem; }
+      .bh365-more summary { padding-inline: .38rem; }
+      .bh365-start-grid { grid-template-columns: minmax(0, 1fr); }
+      .bh365-page-intro .bh365-field { width: 100%; }
+      .bh365-profile-art img { height: 190px; }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col font-sans selection:bg-rust-600 selection:text-white">
@@ -146,231 +231,35 @@
   <!-- ===================================================================== -->
   <!-- TOP NAVIGATION & GLOBAL GRADE-LEVEL SWITCHER                          -->
   <!-- ===================================================================== -->
-  <header id="site-header" class="sticky top-0 z-40 museum-glass border-b border-flame-500/25">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-col gap-2.5">
-      <!-- Brand + Legal Notice + Grade Switcher -->
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-rust-600 via-ink-900 to-flame-600 border border-amber-400/60 flex items-center justify-center shadow-lg shrink-0">
-            <span class="font-serif font-extrabold text-sm text-amber-300 tracking-tight">365</span>
-          </div>
-          <div>
-            <div class="flex items-center gap-2 flex-wrap">
-              <h1 class="font-serif font-extrabold text-base sm:text-lg text-parchment-50 tracking-tight">
-                BH365 × PenGame Publishing
-              </h1>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase bg-rust-600/25 text-rust-300 border border-rust-500/50">
-                Phase 2 • v0.2
-              </span>
-              <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-mono bg-amber-500/15 text-amber-300 border border-amber-400/40">
-                Independent Concept Demo
-              </span>
-            </div>
-            <p id="hdr-subtitle" class="text-[11px] text-slate-300">
-              From Page to Presence • WebXR, Three.js &amp; Grade-Specific QR Bookmark Companion
-            </p>
-          </div>
-        </div>
-
-        <!-- Global 4-Band Grade Level Selector & Presentation Toggle -->
-        <div class="flex items-center gap-2 flex-wrap">
-          <div class="flex items-center bg-ink-950/90 p-1 rounded-xl border border-slate-700/80" role="group" aria-label="Grade Level Band">
-            <button data-grade="prek" onclick="setGradeBand('prek')" class="grade-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition text-slate-300 hover:text-white">
-              Pre-K (Proposed)
-            </button>
-            <button data-grade="elementary" onclick="setGradeBand('elementary')" class="grade-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition bg-flame-600 text-white shadow">
-              Elem (1st–6th)
-            </button>
-            <button data-grade="middle" onclick="setGradeBand('middle')" class="grade-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition text-slate-300 hover:text-white">
-              Middle (7–8)
-            </button>
-            <button data-grade="high" onclick="setGradeBand('high')" class="grade-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition text-slate-300 hover:text-white">
-              9th &amp; Above
-            </button>
-          </div>
-
-          <button onclick="togglePresentationMode()" title="Toggle Classroom Smartboard Mode"
-                  class="px-2.5 py-1.5 rounded-xl bg-ink-800 hover:bg-ink-700 border border-amber-400/40 text-amber-300 text-xs font-bold flex items-center gap-1.5 transition">
-            <i class="fa-solid fa-chalkboard"></i>
-            <span class="hidden sm:inline">Present</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Primary Navigation Tabs -->
-      <nav class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar" aria-label="Platform Modules">
-        <button data-tab="museum" onclick="switchTab('museum')"
-                class="nav-tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all bg-gradient-to-r from-rust-600 to-flame-600 text-white shadow-lg border border-amber-400/40">
-          <i class="fa-solid fa-landmark text-amber-300"></i>
-          <span>Virtual Spaces (4 Worlds)</span>
-        </button>
-
-        <button data-tab="globalmap" onclick="switchTab('globalmap')"
-                class="nav-tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all bg-ink-800/90 text-parchment-100 hover:bg-ink-700 border border-slate-700">
-          <i class="fa-solid fa-earth-africa text-flame-400"></i>
-          <span>Global Diaspora Map</span>
-        </button>
-
-        <button data-tab="arlab" onclick="switchTab('arlab')"
-                class="nav-tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all bg-ink-800/90 text-parchment-100 hover:bg-ink-700 border border-slate-700">
-          <i class="fa-solid fa-cube text-amber-400"></i>
-          <span>AR &amp; 3D Asset Lab</span>
-        </button>
-
-        <button data-tab="stemlab" onclick="switchTab('stemlab')"
-                class="nav-tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all bg-ink-800/90 text-parchment-100 hover:bg-ink-700 border border-slate-700">
-          <i class="fa-solid fa-gamepad text-rust-400"></i>
-          <span>VR Trivia, Modules &amp; Games</span>
-        </button>
-
-        <button data-tab="videos" onclick="switchTab('videos')"
-                class="nav-tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all bg-ink-800/90 text-parchment-100 hover:bg-ink-700 border border-slate-700">
-          <i class="fa-solid fa-film text-amber-400"></i>
-          <span>BH365 Books, Videos &amp; Media</span>
-        </button>
-
-        <!-- Interactive Dashboard Dropdown Trigger -->
-        <div id="nav-dashboard-dropdown-wrapper" class="relative shrink-0">
-          <button id="nav-dashboard-dropdown-btn"
-                  data-tab="dashboard"
-                  type="button"
-                  aria-haspopup="true"
-                  aria-expanded="false"
-                  aria-controls="nav-dashboard-dropdown-menu"
-                  onclick="toggleDashboardDropdown(event)"
-                  class="nav-tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all bg-ink-800/90 text-parchment-100 hover:bg-ink-700 border border-slate-700">
-            <i class="fa-solid fa-gauge-high text-flame-400"></i>
-            <span>Dashboard</span>
-            <i id="nav-dashboard-chevron" class="fa-solid fa-chevron-down text-[10px] text-amber-300 transition-transform duration-200"></i>
-          </button>
-        </div>
-
-        <button data-tab="teachers" onclick="switchTab('teachers')"
-                class="nav-tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all bg-ink-800/90 text-parchment-100 hover:bg-ink-700 border border-slate-700">
-          <i class="fa-solid fa-users-rectangle text-rust-400"></i>
-          <span>Teachers, Social &amp; Pilot</span>
-        </button>
+  <header id="site-header" class="museum-glass">
+    <div class="bh365-header-inner">
+      <a class="bh365-brand" href="?tab=dashboard" onclick="event.preventDefault(); switchTab('dashboard')" aria-label="BH365 dashboard">
+        <span aria-hidden="true">365</span><strong>BH365 <small>× PenGame Publishing</small></strong>
+      </a>
+      <nav class="bh365-nav" aria-label="Main">
+        <button type="button" data-tab="dashboard" aria-current="page" onclick="switchTab('dashboard')">Dashboard</button>
+        <button type="button" data-tab="globalmap" onclick="switchTab('globalmap')">Map</button>
+        <button type="button" data-tab="museum" onclick="switchTab('museum')">Museum</button>
+        <button type="button" data-tab="stemlab" onclick="switchTab('stemlab')">Activities</button>
       </nav>
-    </div>
-
-    <!-- Top Navigation Dashboard Dropdown Menu (Positioned cleanly outside horizontal scroll strip) -->
-    <div id="nav-dashboard-dropdown-menu"
-         role="menu"
-         aria-labelledby="nav-dashboard-dropdown-btn"
-         class="hidden max-w-7xl mx-auto px-3 sm:px-6 pb-3">
-      <div class="ml-auto w-full sm:w-[440px] rounded-2xl bg-ink-950/95 border border-flame-500/45 shadow-2xl overflow-hidden">
-        <div class="h-1 w-full brand-ribbon"></div>
-        <!-- Live Telemetry Summary Header -->
-        <div class="p-3.5 bg-gradient-to-r from-rust-950/60 via-ink-900 to-flame-950/60 border-b border-slate-800 flex items-center justify-between gap-2">
-          <div>
-            <div class="text-[10px] font-mono uppercase tracking-wider text-amber-300 font-bold">
-              Student &amp; Educator Telemetry
-            </div>
-            <div class="text-xs font-bold text-parchment-50 mt-0.5">
-              Grade: <span id="dd-grade-label" class="text-flame-300">ELEM (1ST–6TH)</span>
-            </div>
+      <div class="bh365-header-tools">
+        <label class="bh365-grade" for="site-grade-select">Grade
+          <select id="site-grade-select" onchange="setGradeBand(this.value)">
+            <option value="prek">Pre-K</option>
+            <option value="elementary">Grades 1–6</option>
+            <option value="middle">Grades 7–8</option>
+            <option value="high">Grades 9+</option>
+          </select>
+        </label>
+        <details id="bh365-more" class="bh365-more">
+          <summary>More</summary>
+          <div class="bh365-more-menu">
+            <button type="button" data-tab="arlab" onclick="switchTab('arlab')">AR &amp; 3D Lab</button>
+            <button type="button" data-tab="videos" onclick="switchTab('videos')">Books &amp; Videos</button>
+            <button type="button" data-tab="teachers" onclick="switchTab('teachers')">Teacher Resources</button>
+            <button type="button" onclick="togglePresentationMode()">Presentation Mode</button>
           </div>
-          <div class="flex items-center gap-2 text-[11px] font-mono">
-            <span class="px-2 py-1 rounded-lg bg-ink-950 border border-amber-400/40 text-amber-300 font-bold">
-              <span id="dd-xp-val">0</span> XP
-            </span>
-            <span class="px-2 py-1 rounded-lg bg-ink-950 border border-rust-500/40 text-rust-300 font-bold">
-              <span id="dd-badges-val">0</span> Badges
-            </span>
-            <span class="px-2 py-1 rounded-lg bg-ink-950 border border-flame-500/40 text-flame-300 font-bold">
-              <span id="dd-videos-val">0</span> Videos
-            </span>
-          </div>
-        </div>
-
-        <!-- Direct Dashboard & Workspace Panel Jump Items -->
-        <div class="p-2 grid grid-cols-1 gap-1 text-xs">
-          <button type="button" role="menuitem" onclick="navigateToDashboardPanel('all', 'dashboard-panel-overview')"
-                  class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-ink-800/90 flex items-center justify-between gap-3 transition group">
-            <div class="flex items-center gap-2.5">
-              <span class="w-8 h-8 rounded-lg bg-flame-600/20 border border-flame-500/40 text-flame-300 flex items-center justify-center shrink-0">
-                <i class="fa-solid fa-chart-line"></i>
-              </span>
-              <div>
-                <div class="font-bold text-parchment-50 group-hover:text-flame-300">Overview &amp; Scholar XP Progress</div>
-                <div class="text-[11px] text-slate-400">XP progress bar, chapters explored &amp; video screening stats</div>
-              </div>
-            </div>
-            <i class="fa-solid fa-arrow-right text-[10px] text-slate-500 group-hover:text-amber-300"></i>
-          </button>
-
-          <button type="button" role="menuitem" onclick="navigateToDashboardPanel('quiz', 'dashboard-panel-quiz')"
-                  class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-ink-800/90 flex items-center justify-between gap-3 transition group">
-            <div class="flex items-center gap-2.5">
-              <span class="w-8 h-8 rounded-lg bg-rust-600/20 border border-rust-500/40 text-rust-300 flex items-center justify-center shrink-0">
-                <i class="fa-solid fa-circle-question"></i>
-              </span>
-              <div>
-                <div class="font-bold text-parchment-50 group-hover:text-rust-300">Knowledge Check &amp; Adaptive Quiz</div>
-                <div class="text-[11px] text-slate-400">Grade-specific chapter mastery questions (+80 XP)</div>
-              </div>
-            </div>
-            <i class="fa-solid fa-arrow-right text-[10px] text-slate-500 group-hover:text-amber-300"></i>
-          </button>
-
-          <button type="button" role="menuitem" onclick="navigateToDashboardPanel('badges', 'dashboard-panel-badges')"
-                  class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-ink-800/90 flex items-center justify-between gap-3 transition group">
-            <div class="flex items-center gap-2.5">
-              <span class="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-300 flex items-center justify-center shrink-0">
-                <i class="fa-solid fa-medal"></i>
-              </span>
-              <div>
-                <div class="font-bold text-parchment-50 group-hover:text-amber-300">Achievement Badges &amp; Milestones</div>
-                <div class="text-[11px] text-slate-400">Unlocked &amp; upcoming STEM, Map &amp; Trivia credentials</div>
-              </div>
-            </div>
-            <i class="fa-solid fa-arrow-right text-[10px] text-slate-500 group-hover:text-amber-300"></i>
-          </button>
-
-          <button type="button" role="menuitem" onclick="navigateToDashboardPanel('notebook', 'dashboard-panel-notebook')"
-                  class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-ink-800/90 flex items-center justify-between gap-3 transition group">
-            <div class="flex items-center gap-2.5">
-              <span class="w-8 h-8 rounded-lg bg-flame-600/20 border border-flame-500/40 text-flame-300 flex items-center justify-center shrink-0">
-                <i class="fa-solid fa-book-journal-whills"></i>
-              </span>
-              <div>
-                <div class="font-bold text-parchment-50 group-hover:text-flame-300">Digital Field Notebook &amp; Export</div>
-                <div class="text-[11px] text-slate-400">Auto-saved student reflections + .TXT download</div>
-              </div>
-            </div>
-            <i class="fa-solid fa-arrow-right text-[10px] text-slate-500 group-hover:text-amber-300"></i>
-          </button>
-
-          <div class="my-1 border-t border-slate-800"></div>
-
-          <button type="button" role="menuitem" onclick="navigateToDashboardPanel('qr', 'dashboard-panel-qr')"
-                  class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-ink-800/90 flex items-center justify-between gap-3 transition group">
-            <div class="flex items-center gap-2.5">
-              <span class="w-8 h-8 rounded-lg bg-rust-600/20 border border-rust-500/40 text-rust-300 flex items-center justify-center shrink-0">
-                <i class="fa-solid fa-qrcode"></i>
-              </span>
-              <div>
-                <div class="font-bold text-parchment-50 group-hover:text-rust-300">Custom QR Bookmark Studio</div>
-                <div class="text-[11px] text-slate-400">Generate &amp; print grade-specific textbook QR codes</div>
-              </div>
-            </div>
-            <i class="fa-solid fa-arrow-right text-[10px] text-slate-500 group-hover:text-amber-300"></i>
-          </button>
-
-          <button type="button" role="menuitem" onclick="closeDashboardDropdown(); switchTab('teachers');"
-                  class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-ink-800/90 flex items-center justify-between gap-3 transition group">
-            <div class="flex items-center gap-2.5">
-              <span class="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-300 flex items-center justify-center shrink-0">
-                <i class="fa-solid fa-chalkboard-user"></i>
-              </span>
-              <div>
-                <div class="font-bold text-parchment-50 group-hover:text-amber-300">Teacher Resource Center &amp; Pilot Roadmap</div>
-                <div class="text-[11px] text-slate-400">Lesson prompts, presentation mode &amp; $35k / 90-day pilot</div>
-              </div>
-            </div>
-            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-500 group-hover:text-amber-300"></i>
-          </button>
-        </div>
+        </details>
       </div>
     </div>
   </header>
@@ -381,63 +270,12 @@
     <i class="fa-solid fa-compress"></i> Exit Classroom Presentation
   </button>
 
-  <!-- ===================================================================== -->
-  <!-- PANORAMIC BLACK HISTORICAL FIGURES BACKGROUND BANNER                  -->
-  <!-- ===================================================================== -->
-  <section id="bh365-hero-banner" class="relative w-full overflow-hidden border-b border-flame-500/30 bg-ink-950">
-    <!-- Animated HTML5 Canvas Constellation & Kente Heritage Mural -->
-    <canvas id="bh365-figures-banner-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-85"></canvas>
-    <div class="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-5 space-y-3">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div class="space-y-1">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase bg-flame-600/25 text-flame-300 border border-flame-500/40">
-              <i class="fa-solid fa-sparkles mr-1"></i>Global Diaspora Heritage Banner
-            </span>
-            <span class="text-[11px] font-mono text-amber-300">
-              Tap any pioneer medallion to inspect their homeland on the Global Map
-            </span>
-          </div>
-          <h2 class="font-serif font-extrabold text-lg sm:text-xl text-parchment-50">
-            Celebrating Black Pioneers Across Continents &amp; Centuries
-          </h2>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <button onclick="switchTab('globalmap')"
-                  class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-rust-600 to-flame-600 text-white font-bold text-xs shadow-lg hover:brightness-110 transition flex items-center gap-1.5">
-            <i class="fa-solid fa-earth-africa"></i>
-            <span>Launch Global Diaspora Map</span>
-          </button>
-          <a href="#bh365-shop" onclick="event.preventDefault(); openBH365Shop();"
-             class="px-3 py-2 rounded-xl bg-parchment-50 hover:bg-amber-400 text-ink-950 font-bold text-xs transition flex items-center gap-1.5">
-            <i class="fa-solid fa-book-open"></i>
-            <span>Shop BH365 Books</span>
-          </a>
-          <button onclick="spotlightRandomPioneer()"
-                  class="px-3 py-2 rounded-xl bg-ink-900/90 hover:bg-ink-800 border border-amber-400/40 text-amber-300 font-bold text-xs transition flex items-center gap-1.5">
-            <i class="fa-solid fa-shuffle"></i>
-            <span>Spotlight Pioneer</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- 10 Interactive Gold-and-Emerald Historical Figure Medallions -->
-      <div id="banner-medallions-row" class="max-sm:hidden grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-2">
-        <!-- Populated by initBlackHistoricalFiguresBanner() -->
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- MAIN CONTENT WORKSPACE                                                -->
-  <!-- ===================================================================== -->
   <main class="flex-1 flex flex-col">
 
     <!-- =================================================================== -->
     <!-- MODULE 1: FOUR SWITCHABLE 3D WEBXR VIRTUAL ENVIRONMENTS             -->
     <!-- =================================================================== -->
-    <section id="tab-museum" class="module-section flex-1 flex flex-col">
+    <section id="tab-museum" class="module-section hidden flex-1 flex flex-col">
       <!-- Top Control Strip: 4 Virtual Worlds + Float Mode + WebXR VR Trigger -->
       <div class="bg-ink-900/95 border-b border-slate-800 px-3 sm:px-6 py-2.5">
         <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
@@ -520,14 +358,17 @@
               <button onclick="turnStageBookPage(-1)" class="px-3 py-2 rounded-xl bg-ink-800 hover:bg-ink-700 border border-slate-700 text-xs font-bold">
                 <i class="fa-solid fa-chevron-left"></i> Prev
               </button>
-              <button onclick="readStageBookAloud()" class="px-3 py-2 rounded-xl bg-flame-600 hover:bg-flame-500 text-white text-xs font-bold flex items-center gap-1.5">
-                <i class="fa-solid fa-volume-high"></i> Read Aloud
-              </button>
               <button onclick="turnStageBookPage(1)" class="px-3 py-2 rounded-xl bg-ink-800 hover:bg-ink-700 border border-slate-700 text-xs font-bold">
                 Next <i class="fa-solid fa-chevron-right"></i>
               </button>
             </div>
           </div>
+          <div class="bh365-narration" data-narration="stage" role="group" aria-label="Book narration">
+    <button type="button" data-narration-action="play" aria-label="Play book narration">Play</button>
+    <button type="button" data-narration-action="pause" aria-label="Pause book narration" disabled>Pause</button>
+    <button type="button" data-narration-action="stop" aria-label="Stop book narration" disabled>Stop</button>
+    <span role="status" aria-live="polite"></span>
+  </div>
         </div>
 
         <!-- World 3 Presentation Hall Interactive Controls -->
@@ -589,18 +430,15 @@
           </div>
 
           <div class="flex-1 overflow-y-auto p-4 space-y-4 text-xs">
-            <!-- Audio Docent & AR Lab Launch Buttons -->
-            <div class="grid grid-cols-2 gap-2">
-              <button id="btn-docent-speak" onclick="speakCurrentExhibit()"
-                      class="px-3 py-2 rounded-xl bg-flame-600 hover:bg-flame-500 text-white font-bold flex items-center justify-center gap-1.5 transition">
-                <i class="fa-solid fa-volume-high"></i>
-                <span>Audio Docent</span>
-              </button>
-              <button onclick="openExhibitInARLab()"
-                      class="px-3 py-2 rounded-xl bg-rust-600 hover:bg-rust-500 text-white font-bold flex items-center justify-center gap-1.5 transition">
-                <i class="fa-solid fa-cube"></i>
-                <span>360° AR Lab</span>
-              </button>
+            <div class="space-y-2">
+              <p class="text-xs font-bold">Exhibit narration</p>
+              <div class="bh365-narration" data-narration="docent" role="group" aria-label="Exhibit narration">
+    <button type="button" data-narration-action="play" aria-label="Play exhibit narration">Play</button>
+    <button type="button" data-narration-action="pause" aria-label="Pause exhibit narration" disabled>Pause</button>
+    <button type="button" data-narration-action="stop" aria-label="Stop exhibit narration" disabled>Stop</button>
+    <span role="status" aria-live="polite"></span>
+  </div>
+              <button onclick="openExhibitInARLab()" class="px-3 py-2 rounded-xl bg-rust-600 hover:bg-rust-500 text-white font-bold">Explore in AR Lab</button>
             </div>
 
             <!-- BH365 book for the active grade band -->
@@ -669,163 +507,61 @@
     <!-- =================================================================== -->
     <!-- MODULE 2: INTERACTIVE GLOBAL DIASPORA & HISTORICAL FIGURES MAP      -->
     <!-- =================================================================== -->
-    <section id="tab-globalmap" class="module-section hidden flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 space-y-5">
-      <div class="museum-glass rounded-2xl p-5 border-l-4 border-flame-500 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+    <section id="tab-globalmap" class="module-section hidden bh365-workspace">
+      <header class="bh365-page-intro">
         <div>
-          <span class="text-xs font-mono uppercase tracking-wider text-amber-300 font-bold">
-            Pan-African &amp; Global Diaspora Cartography • +50 XP per Pioneer Discovery
-          </span>
-          <h2 class="font-serif font-extrabold text-xl sm:text-2xl text-parchment-50 mt-0.5">
-            Global Map of Black Historical Figures, Kingdoms &amp; Freedom Corridors
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-300 mt-1">
-            Explore 18 pioneers across Africa, North America, the Caribbean, South America, and Europe, with toggleable migration, trade, and liberation corridors.
-          </p>
+          <h2>Atlantic World Map</h2>
+          <p>Select a numbered pin to meet a historical figure or an amber line to explore a transatlantic slave-trade route.</p>
+          <span class="bh365-map-swipe">Swipe sideways to explore, or choose a name or route from the list.</span>
         </div>
-
-        <!-- Region, Era & Route Filters -->
-        <div class="flex flex-wrap items-center gap-2">
-          <select id="map-region-filter" onchange="renderGlobalMapPins()"
-                  class="rounded-xl bg-ink-950 border border-slate-700 px-3 py-2 text-xs text-parchment-50">
-            <option value="all">All Regions (18 Figures)</option>
-            <option value="Africa">Africa</option>
-            <option value="North America">North America</option>
-            <option value="Caribbean & South America">Caribbean &amp; South America</option>
-            <option value="Europe">Europe</option>
-          </select>
-          <select id="map-era-filter" onchange="renderGlobalMapPins()"
-                  class="rounded-xl bg-ink-950 border border-slate-700 px-3 py-2 text-xs text-parchment-50">
-            <option value="all">All Eras &amp; Themes</option>
-            <option value="Ancient & Royal Kingdoms">Ancient &amp; Royal Kingdoms</option>
-            <option value="Abolition & Liberation">Abolition &amp; Liberation</option>
-            <option value="STEM & Innovation">STEM &amp; Innovation</option>
-            <option value="Arts, Literature & Civil Rights">Arts, Literature &amp; Civil Rights</option>
-          </select>
-          <button id="btn-toggle-routes" onclick="toggleMapHistoricalRoutes()"
-                  class="px-3 py-2 rounded-xl bg-rust-600/25 text-rust-300 border border-rust-500/50 text-xs font-bold flex items-center gap-1.5">
-            <i class="fa-solid fa-route"></i>
-            <span id="map-routes-label">Corridors: ON</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <!-- Interactive SVG World Map Canvas -->
-        <div class="lg:col-span-8 museum-glass rounded-2xl p-3 sm:p-4 border border-flame-500/30 space-y-3">
-          <div class="flex items-center justify-between text-xs">
-            <div class="flex flex-wrap items-center gap-3 text-[11px] font-mono">
-              <span class="flex items-center gap-1.5 text-amber-300"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span> Royal / Ancient</span>
-              <span class="flex items-center gap-1.5 text-rust-300"><span class="w-2.5 h-2.5 rounded-full bg-rust-500 inline-block"></span> Liberation / Rights</span>
-              <span class="flex items-center gap-1.5 text-flame-300"><span class="w-2.5 h-2.5 rounded-full bg-flame-400 inline-block"></span> STEM / Arts</span>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <button onclick="zoomGlobalMap(0.2)" class="px-2.5 py-1 rounded-lg bg-ink-800 hover:bg-ink-700 text-xs font-bold border border-slate-700">+</button>
-              <button onclick="zoomGlobalMap(-0.2)" class="px-2.5 py-1 rounded-lg bg-ink-800 hover:bg-ink-700 text-xs font-bold border border-slate-700">−</button>
-              <button onclick="resetGlobalMapZoom()" class="px-2.5 py-1 rounded-lg bg-ink-800 hover:bg-ink-700 text-[11px] font-mono border border-slate-700">Reset</button>
-            </div>
-          </div>
-
-          <div class="relative w-full aspect-[16/9] rounded-xl bg-ink-950 border border-slate-800 overflow-hidden">
-            <svg id="global-diaspora-svg" viewBox="0 0 1000 520" class="w-full h-full select-none">
+        <label class="bh365-field" for="map-find">Find on map
+          <select id="map-find"></select>
+        </label>
+      </header>
+      <div class="bh365-atlas-layout">
+        <div class="bh365-atlas">
+          <div class="bh365-map-scroll" tabindex="0" aria-label="Scrollable Atlantic World map">
+            <svg id="global-diaspora-svg" viewBox="0 0 1625 911" aria-label="Atlantic World with numbered historical figures and amber routes of forced transport">
               <defs>
-                <radialGradient id="oceanGrad" cx="50%" cy="45%" r="65%">
-                  <stop offset="0%" stop-color="#141414" />
-                  <stop offset="100%" stop-color="#050505" />
-                </radialGradient>
+                <marker id="map-direction-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="4" markerHeight="4" orient="auto">
+                  <path d="M0 0L12 6L0 12Z" fill="#ffbe83"/>
+                </marker>
               </defs>
-              <rect width="1000" height="520" fill="url(#oceanGrad)" />
-              <!-- Latitude / Longitude Graticule -->
-              <g stroke="rgba(194, 65, 12,0.16)" stroke-width="0.7" stroke-dasharray="4 4">
-                <line x1="0" y1="130" x2="1000" y2="130" />
-                <line x1="0" y1="260" x2="1000" y2="260" />
-                <line x1="0" y1="390" x2="1000" y2="390" />
-                <line x1="250" y1="0" x2="250" y2="520" />
-                <line x1="500" y1="0" x2="500" y2="520" />
-                <line x1="750" y1="0" x2="750" y2="520" />
-              </g>
-
-              <g id="global-map-viewport" transform="translate(0,0) scale(1)">
-                <!-- Stylized Continents in Liberation Emerald -->
-                <g fill="#1C1C1C" stroke="#F7861E" stroke-width="1.2" stroke-opacity="0.55">
-                  <!-- North America -->
-                  <path d="M95,78 L235,62 L292,115 L268,185 L218,225 L192,255 L165,245 L142,192 L105,148 Z" />
-                  <!-- Caribbean Islands -->
-                  <ellipse cx="255" cy="246" rx="18" ry="6" />
-                  <ellipse cx="282" cy="252" rx="14" ry="5" />
-                  <!-- South America -->
-                  <path d="M268,275 L335,292 L368,352 L334,448 L294,485 L276,422 L258,335 Z" />
-                  <!-- Europe -->
-                  <path d="M448,74 L558,64 L592,112 L552,155 L488,162 L446,136 Z" />
-                  <!-- Africa -->
-                  <path d="M445,178 L538,175 L595,222 L614,282 L574,382 L532,435 L498,378 L482,302 L432,272 L422,222 Z" />
-                  <!-- Asia -->
-                  <path d="M585,72 L815,68 L878,138 L835,225 L735,248 L645,212 L595,155 Z" />
-                  <!-- Australia -->
-                  <path d="M775,345 L868,342 L885,405 L815,425 L768,392 Z" />
-                </g>
-
-                <!-- Historical Migration, Trade & Liberation Corridors -->
-                <g id="global-map-routes" fill="none" stroke-width="2" stroke-linecap="round">
-                  <!-- Mansa Musa 1324 Pilgrimage (Timbuktu -> Cairo -> Mecca) -->
-                  <path d="M468,224 Q515,190 562,196 Q585,204 602,216" stroke="#FF9A3D" stroke-dasharray="5 4" />
-                  <!-- Great Zimbabwe -> Indian Ocean Trade -->
-                  <path d="M556,368 Q625,342 695,265" stroke="#F7861E" stroke-dasharray="5 4" />
-                  <!-- Transatlantic Diaspora Arcs -->
-                  <path d="M448,244 Q355,215 268,248" stroke="#E85D25" stroke-dasharray="4 4" />
-                  <path d="M495,315 Q395,310 336,348" stroke="#E85D25" stroke-dasharray="4 4" />
-                  <!-- Underground Railroad North Star Corridor -->
-                  <path d="M235,205 Q232,165 236,126" stroke="#FFA552" stroke-width="2.4" />
-                  <!-- Harlem <-> Paris Cultural Bridge -->
-                  <path d="M242,152 Q355,95 478,124" stroke="#FFFFFF" stroke-dasharray="6 4" />
-                </g>
-
-                <!-- Dynamic Pioneer Pins Layer -->
-                <g id="global-map-pins-layer"></g>
-              </g>
+              <image href="assets/map/atlantic-hologram.webp" width="1625" height="911" />
+              <g id="global-map-routes"></g>
+              <g id="global-map-pins-layer"></g>
             </svg>
           </div>
+          <div class="bh365-atlas-legend">
+            <span><span class="legend-pin" aria-hidden="true">01</span> Historical figures</span>
+            <span><span class="legend-route" aria-hidden="true">⟶</span> Selected routes of forced transport</span>
+          </div>
+          <p class="bh365-atlas-note">Routes are schematic and show direction. The trade data covers 1501–1866. Figure pins span earlier and later periods.</p>
         </div>
-
-        <!-- Selected Pioneer Biographical Dossier Card -->
-        <aside class="lg:col-span-4 museum-glass rounded-2xl p-5 border-t-4 border-amber-400 space-y-4">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <span id="map-figure-era" class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase bg-amber-400/20 text-amber-300 border border-amber-400/40">
-                Ancient &amp; Royal Kingdoms
-              </span>
-              <h3 id="map-figure-name" class="font-serif font-extrabold text-xl text-parchment-50 mt-1.5">
-                Mansa Musa I of Mali
-              </h3>
-              <p id="map-figure-location" class="text-xs font-mono text-flame-300">
-                <i class="fa-solid fa-location-dot mr-1"></i> Timbuktu &amp; Niani, Mali Empire • c. 1280–1337
-              </p>
-            </div>
-            <button onclick="speakSelectedMapFigure()" title="Read Biography Aloud"
-                    class="w-9 h-9 rounded-xl bg-flame-600 hover:bg-flame-500 text-white flex items-center justify-center shrink-0">
-              <i class="fa-solid fa-volume-high"></i>
-            </button>
-          </div>
-
-          <p id="map-figure-bio" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-            Ruler of the West African Mali Empire who transformed Timbuktu into a world-renowned center of Islamic scholarship, architecture, and trans-Saharan trade.
-          </p>
-
-          <div class="parchment-plaque rounded-xl p-3.5 space-y-1">
-            <div class="text-[10px] font-mono uppercase font-bold text-rust-700">
-              3D Exhibit Connection
-            </div>
-            <p id="map-figure-bh365" class="text-xs font-semibold text-ink-950">
-              Paired with Exhibit 06: Great Zimbabwe &amp; Timbuktu.
-            </p>
-          </div>
-
-          <div class="flex flex-wrap gap-2 pt-1">
-            <button onclick="jumpFromMapTo3DExhibit()"
-                    class="flex-1 px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-rust-600 to-flame-600 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow">
-              <i class="fa-solid fa-vr-cardboard"></i>
-              <span>Explore Related 3D Exhibit</span>
-            </button>
-          </div>
+        <aside class="bh365-map-detail" aria-labelledby="map-selection-title">
+          <p id="map-selection-kind" class="bh365-detail-kind">Historical figure</p>
+          <h3 id="map-selection-title">Mansa Musa I of Mali</h3>
+          <p id="map-selection-subtitle" class="bh365-detail-subtitle"></p>
+          <figure id="map-selection-figure" class="bh365-profile-art">
+            <img id="map-selection-image" width="590" height="420" alt="">
+            <figcaption id="map-selection-caption"></figcaption>
+          </figure>
+          <p id="map-selection-description"></p>
+          <button type="button" id="map-visit-exhibit" class="bh365-action" onclick="jumpFromMapTo3DExhibit()">Visit related exhibit</button>
+          <details class="bh365-sources">
+            <summary>Listen</summary>
+            <div class="bh365-narration" data-narration="map" role="group" aria-label="Map narration">
+    <button type="button" data-narration-action="play" aria-label="Play map narration">Play</button>
+    <button type="button" data-narration-action="pause" aria-label="Pause map narration" disabled>Pause</button>
+    <button type="button" data-narration-action="stop" aria-label="Stop map narration" disabled>Stop</button>
+    <span role="status" aria-live="polite"></span>
+  </div>
+          </details>
+          <details id="map-selection-sources" class="bh365-sources">
+            <summary>Sources &amp; credits</summary>
+            <div id="map-selection-links"></div>
+          </details>
+          <span class="sr-only" id="map-selection-status" aria-live="polite"></span>
         </aside>
       </div>
     </section>
@@ -1381,39 +1117,37 @@
     <!-- =================================================================== -->
     <!-- MODULE 6: CUSTOM QR BOOKMARK STUDIO & STUDENT LEARNING DASHBOARD    -->
     <!-- =================================================================== -->
-    <section id="tab-dashboard" class="module-section hidden flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 space-y-6">
-      <!-- Top In-Dashboard Workspace Header & Synchronized Panel Selector Dropdown -->
-      <div id="dashboard-panel-overview" class="museum-glass rounded-2xl p-4 sm:p-5 border-l-4 border-flame-500 space-y-4">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div>
-            <span class="text-[10px] font-mono uppercase tracking-wider text-amber-300 font-bold">
-              Student Progress • Adaptive Assessment • Zero-Reprint QR Studio
-            </span>
-            <h2 class="font-serif font-extrabold text-xl sm:text-2xl text-parchment-50">
-              BH365 Student Learning Dashboard &amp; QR Bookmark Hub
-            </h2>
-          </div>
-
-          <!-- Synchronized In-Dashboard Section Selector Dropdown -->
-          <div class="flex items-center gap-2 bg-ink-950 p-1.5 rounded-xl border border-amber-400/40">
-            <label for="dashboard-panel-filter" class="text-[11px] font-mono font-bold text-amber-300 pl-2 whitespace-nowrap">
-              <i class="fa-solid fa-filter mr-1"></i>Jump to Dashboard Panel:
-            </label>
-            <select id="dashboard-panel-filter"
-                    onchange="filterDashboardPanels(this.value)"
-                    class="rounded-lg bg-ink-900 border border-slate-700 px-3 py-1.5 text-xs font-bold text-parchment-50 focus:outline-none focus:border-flame-400">
-              <option value="all">All Panels (Full Workspace)</option>
-              <option value="progress">Scholar Progress &amp; Stats</option>
-              <option value="quiz">Adaptive Chapter Quiz</option>
-              <option value="badges">Achievements &amp; Badges</option>
-              <option value="notebook">Digital Field Notebook</option>
-              <option value="qr">Custom QR Bookmark Studio</option>
-            </select>
+    <section id="tab-dashboard" class="module-section flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 space-y-6">
+      <div id="dashboard-panel-overview">
+        <div class="bh365-welcome">
+          <h2>Learning Dashboard</h2>
+          <p>Choose your grade at the top, then pick an activity below. You can explore on a phone or computer, with or without a VR headset.</p>
+          <div class="bh365-start-grid">
+            <button type="button" class="bh365-start-card bh365-start-map" onclick="switchTab('globalmap')">
+              <strong>Explore the map</strong><span>Tap a pin to meet a pioneer or follow a route across the Atlantic.</span>
+            </button>
+            <button type="button" class="bh365-start-card" onclick="switchTab('museum')">
+              <strong>Visit the museum</strong><span>Choose an exhibit and drag to look around in 3D.</span>
+            </button>
+            <button type="button" class="bh365-start-card" onclick="switchTab('stemlab')">
+              <strong>Play an activity</strong><span>Try trivia solo or with teams, or pick a history or STEM game.</span>
+            </button>
           </div>
         </div>
-
+        <div class="bh365-dashboard-tools">
+          <label class="bh365-field" for="dashboard-panel-filter">Learning tools
+            <select id="dashboard-panel-filter" onchange="filterDashboardPanels(this.value)">
+              <option value="start">Choose a tool</option>
+              <option value="progress">My progress</option>
+              <option value="quiz">Chapter quiz</option>
+              <option value="badges">Badges</option>
+              <option value="notebook">Field notebook</option>
+              <option value="qr">QR bookmarks</option>
+            </select>
+          </label>
+        </div>
         <!-- Progress Metrics Row & XP Milestone Bar -->
-        <div id="dashboard-panel-progress" class="dashboard-panel-card space-y-3">
+        <div id="dashboard-panel-progress" class="hidden dashboard-panel-card space-y-3">
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             <div class="rounded-2xl bg-ink-950/90 p-3.5 text-center border-b-4 border-rust-500">
               <div id="dash-chapters-count" class="font-mono font-extrabold text-xl text-parchment-50">0 / 6</div>
@@ -1445,7 +1179,7 @@
         </div>
       </div>
 
-      <div id="dashboard-panels-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div id="dashboard-panels-grid" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
         <!-- Left Column: Custom QR Bookmark Studio + Adaptive Chapter Quiz -->
         <div class="lg:col-span-6 space-y-6">
           <!-- Custom Grade-Specific QR Bookmark Generator -->
@@ -1756,23 +1490,14 @@
   <!-- ===================================================================== -->
   <!-- FOOTER WITH REQUIRED LEGAL & PARTNERSHIP DESIGNATION                  -->
   <!-- ===================================================================== -->
-  <footer class="bg-ink-950 border-t border-flame-500/25 px-3 sm:px-6 py-4 text-[11px] text-slate-400">
-    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
-      <div class="space-y-1">
-        <p class="text-slate-200 font-semibold">
-          Independent Concept Demonstration by <span class="text-amber-300">PenGame Publishing, LLC</span> (260 Peachtree Rd NW Suite 2200 #2229, Atlanta, GA 30303) — Created for <a href="https://blackhistory365education.com" target="_blank" rel="noopener noreferrer" class="text-flame-400 underline">Black History 365</a> Partnership Review ($35,000 / 90-Day Pilot Roadmap). Not yet an official BH365 publication.
-        </p>
-        <p class="font-mono text-[10px] text-slate-400">
-          Repository: <a href="https://github.com/Mrimagemakers/BH365" target="_blank" rel="noopener noreferrer" class="text-rust-300 hover:underline">github.com/Mrimagemakers/BH365</a> • Live GitHub Pages: <a href="https://mrimagemakers.github.io/BH365/" target="_blank" rel="noopener noreferrer" class="text-flame-300 hover:underline">mrimagemakers.github.io/BH365/</a>
-        </p>
-      </div>
-      <details class="text-[10px] text-slate-400 max-w-md">
-        <summary class="cursor-pointer text-flame-300 font-bold">3D model &amp; texture credits</summary>
-        <p class="mt-1 leading-relaxed">From the Khronos glTF Sample Assets: Lantern (Microsoft, CC0); Traffic Cone (hinndia, CC BY 4.0); Glam Velvet Sofa (Eric Chadwick / Wayfair, CC BY 4.0); Sheen Wood Leather Sofa (Eric Chadwick / Darmstadt Graphics Group, CC BY 4.0). HDR skies from Poly Haven (CC0). Wood, brick and tile textures from the three.js examples (MIT). Models were resized and compressed for the web. Full list in assets/CREDITS.md.</p>
+  <footer class="bg-ink-950 border-t border-flame-500/25 px-3 sm:px-6 py-4 text-xs text-slate-300">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <p>Independent BH365 concept demo by PenGame Publishing, LLC.</p>
+      <details class="bh365-sources">
+        <summary>About &amp; credits</summary>
+        <p class="mt-2">Created for Black History 365 partnership review. PenGame Publishing, LLC, 260 Peachtree Rd NW Suite 2200 #2229, Atlanta, GA 30303.</p>
+        <p class="mt-2"><a href="assets/CREDITS.md">3D model and texture credits</a> · <a href="assets/map/CREDITS.md">Map and profile image credits</a></p>
       </details>
-      <div class="font-mono text-[10px] text-amber-300 shrink-0">
-        Scholar XP: <span id="hub-xp-display">0</span> XP
-      </div>
     </div>
   </footer>
 
@@ -1798,7 +1523,7 @@
     }
 
     const state = {
-      activeTab: 'museum',
+      activeTab: 'dashboard',
       gradeBand: ['prek', 'elementary', 'middle', 'high'].includes(safeGet('bh365_grade')) ? safeGet('bh365_grade') : 'elementary',
       virtualEnv: 'rotunda',
       selectedExhibitId: 'underground-railroad',
@@ -1808,8 +1533,6 @@
       docentDrawerOpen: true,
       presentationMode: false,
       floatingMode: 'harmonic',
-      showMapRoutes: true,
-      mapZoom: 1,
       labExploded: false,
       labXray: false,
       labAutoSpin: true,
@@ -1974,7 +1697,7 @@
           middle: 'Great Zimbabwe (c. 1100–1450) grew rich from cattle and from gold and ivory trade that reached the Indian Ocean coast; its Great Enclosure wall stands about 11 meters high. In the Mali Empire, Mansa Musa’s 1324 pilgrimage to Mecca displayed West African wealth, and Timbuktu’s Sankoré Mosque became a center of learning.',
           high: 'For decades, colonial writers falsely credited Great Zimbabwe to outsiders; archaeology confirmed African builders. Timbuktu’s manuscripts, many saved by local families and librarians during the 2012–2013 occupation, are primary sources on astronomy, law, and trade. Analyze how they challenge narratives that framed Africa as lacking written history.'
         },
-        caseItems: 'Artist’s models of a Zimbabwe Bird and dry-stone wall, a Timbuktu minaret and manuscript, a brass astrolabe, and a seated terracotta figure inspired by sculpture from the Inland Niger Delta.',
+        caseItems: 'Artist’s models of a Zimbabwe Bird, a Timbuktu minaret and manuscript, a brass astrolabe, and a seated terracotta figure inspired by sculpture from the Inland Niger Delta.',
         quote: 'There is complete security in their country.',
         cite: '— Ibn Battuta on the Mali Empire, c. 1352 (trans. H. A. R. Gibb)',
         wikiSlug: 'Great_Zimbabwe',
@@ -1993,144 +1716,39 @@
     ];
 
     // -----------------------------------------------------------------------
-    // 3. GLOBAL DIASPORA FIGURES (18) — map coords on the 1000×520 SVG
-    // -----------------------------------------------------------------------
-    const GLOBAL_FIGURES = [
-      { id: 'mansa-musa', name: 'Mansa Musa I of Mali', region: 'Africa', era: 'Ancient & Royal Kingdoms', loc: 'Niani & Timbuktu, Mali Empire', years: 'r. c. 1312–1337', x: 468, y: 224, exhibitId: 'african-civilizations', banner: true,
-        bio: 'Ruler of the Mali Empire whose 1324 pilgrimage to Mecca through Cairo became legendary for its display of gold. He commissioned mosques and helped make Timbuktu a center of Islamic scholarship.' },
-      { id: 'sundiata', name: 'Sundiata Keita', region: 'Africa', era: 'Ancient & Royal Kingdoms', loc: 'Niani, Mali Empire', years: 'c. 1217–1255', x: 446, y: 246, exhibitId: 'african-civilizations', banner: false,
-        bio: 'Founder of the Mali Empire, remembered in the Epic of Sundiata preserved by griots. His victory at the Battle of Kirina (c. 1235) united the Mande peoples.' },
-      { id: 'ahmed-baba', name: 'Ahmed Baba', region: 'Africa', era: 'Ancient & Royal Kingdoms', loc: 'Timbuktu (present-day Mali)', years: '1556–1627', x: 490, y: 206, exhibitId: 'african-civilizations', banner: false,
-        bio: 'Timbuktu jurist and scholar who wrote dozens of works. Exiled to Morocco after the 1591 invasion, he later returned home. The Ahmed Baba Institute in Timbuktu preserves manuscripts today.' },
-      { id: 'nzinga', name: 'Queen Nzinga of Ndongo & Matamba', region: 'Africa', era: 'Ancient & Royal Kingdoms', loc: 'Ndongo & Matamba (present-day Angola)', years: 'c. 1583–1663', x: 510, y: 330, exhibitId: 'african-civilizations', banner: true,
-        bio: 'Diplomat and ruler who resisted Portuguese colonial expansion and the slave trade for decades through negotiation, alliances, and military campaigns.' },
-      { id: 'wangari-maathai', name: 'Wangari Maathai', region: 'Africa', era: 'STEM & Innovation', loc: 'Nyeri & Nairobi, Kenya', years: '1940–2011', x: 586, y: 300, exhibitId: 'african-civilizations', banner: false,
-        bio: 'Biologist and founder of the Green Belt Movement, which planted tens of millions of trees. In 2004 she became the first African woman awarded the Nobel Peace Prize.' },
-      { id: 'nelson-mandela', name: 'Nelson Mandela', region: 'Africa', era: 'Arts, Literature & Civil Rights', loc: 'Johannesburg & Robben Island, South Africa', years: '1918–2013', x: 540, y: 412, exhibitId: 'montgomery-boycott', banner: true,
-        bio: 'Anti-apartheid leader imprisoned for 27 years who became South Africa’s first democratically elected president in 1994.' },
-      { id: 'harriet-tubman', name: 'Harriet Tubman', region: 'North America', era: 'Abolition & Liberation', loc: 'Dorchester County, Maryland → Auburn, New York', years: 'c. 1822–1913', x: 238, y: 186, exhibitId: 'underground-railroad', banner: true,
-        bio: 'Escaped slavery in 1849 and returned about 13 times to guide roughly 70 people to freedom. During the Civil War she served the Union as a scout and spy.' },
-      { id: 'frederick-douglass', name: 'Frederick Douglass', region: 'North America', era: 'Abolition & Liberation', loc: 'Talbot County, Maryland → Rochester, New York', years: 'c. 1818–1895', x: 256, y: 170, exhibitId: 'underground-railroad', banner: true,
-        bio: 'Escaped slavery to become one of the most influential speakers and writers of the 19th century, publishing his Narrative (1845) and the North Star newspaper.' },
-      { id: 'garrett-morgan', name: 'Garrett Morgan', region: 'North America', era: 'STEM & Innovation', loc: 'Cleveland, Ohio', years: '1877–1963', x: 214, y: 158, exhibitId: 'garrett-morgan', banner: true,
-        bio: 'Inventor of a three-position traffic signal (patented 1923) and a safety hood used in rescues. He also founded the Cleveland Call newspaper.' },
-      { id: 'katherine-johnson', name: 'Katherine Johnson', region: 'North America', era: 'STEM & Innovation', loc: 'Hampton, Virginia (NASA Langley)', years: '1918–2020', x: 268, y: 196, exhibitId: 'black-inventors', banner: true,
-        bio: 'NASA mathematician whose orbital calculations supported the flights of Alan Shepard and John Glenn and the Apollo program. She received the Presidential Medal of Freedom in 2015.' },
-      { id: 'rosa-parks', name: 'Rosa Parks', region: 'North America', era: 'Arts, Literature & Civil Rights', loc: 'Montgomery, Alabama', years: '1913–2005', x: 214, y: 210, exhibitId: 'montgomery-boycott', banner: true,
-        bio: 'Civil rights activist and NAACP secretary whose December 1, 1955 arrest for refusing to give up her bus seat sparked the 381-day Montgomery Bus Boycott.' },
-      { id: 'langston-hughes', name: 'Langston Hughes', region: 'North America', era: 'Arts, Literature & Civil Rights', loc: 'Harlem, New York', years: '1901–1967', x: 246, y: 144, exhibitId: 'harlem-renaissance', banner: true,
-        bio: 'Poet, novelist, and playwright of the Harlem Renaissance whose work drew on jazz and blues rhythms to portray everyday Black life.' },
-      { id: 'toussaint-louverture', name: 'Toussaint Louverture', region: 'Caribbean & South America', era: 'Abolition & Liberation', loc: 'Saint-Domingue (Haiti)', years: 'c. 1743–1803', x: 284, y: 252, exhibitId: 'underground-railroad', banner: true,
-        bio: 'Formerly enslaved leader of the Haitian Revolution. The revolution led to Haiti’s independence in 1804, the first nation founded by people who freed themselves from slavery.' },
-      { id: 'marcus-garvey', name: 'Marcus Garvey', region: 'Caribbean & South America', era: 'Arts, Literature & Civil Rights', loc: 'St. Ann’s Bay, Jamaica → Harlem, New York', years: '1887–1940', x: 254, y: 238, exhibitId: 'harlem-renaissance', banner: false,
-        bio: 'Founder of the Universal Negro Improvement Association (1914), which grew into a mass Pan-African movement promoting self-reliance and Black pride.' },
-      { id: 'zumbi', name: 'Zumbi dos Palmares', region: 'Caribbean & South America', era: 'Abolition & Liberation', loc: 'Quilombo dos Palmares, Brazil', years: '1655–1695', x: 340, y: 330, exhibitId: 'underground-railroad', banner: false,
-        bio: 'Last leader of Palmares, a large community of self-liberated Africans in northeastern Brazil. November 20, the day of his death, is Brazil’s Black Consciousness Day.' },
-      { id: 'mary-seacole', name: 'Mary Seacole', region: 'Europe', era: 'STEM & Innovation', loc: 'Kingston, Jamaica → London & Crimea', years: '1805–1881', x: 462, y: 100, exhibitId: 'black-inventors', banner: false,
-        bio: 'Jamaican-born nurse and businesswoman who cared for soldiers during the Crimean War (1853–1856) at her British Hotel near Balaclava.' },
-      { id: 'josephine-baker', name: 'Josephine Baker', region: 'Europe', era: 'Arts, Literature & Civil Rights', loc: 'St. Louis → Paris, France', years: '1906–1975', x: 488, y: 126, exhibitId: 'harlem-renaissance', banner: false,
-        bio: 'Performer who became a star in 1920s Paris, served the French Resistance during World War II, and spoke at the 1963 March on Washington.' },
-      { id: 'saint-georges', name: 'Chevalier de Saint-Georges', region: 'Europe', era: 'Arts, Literature & Civil Rights', loc: 'Guadeloupe → Paris, France', years: '1745–1799', x: 470, y: 144, exhibitId: 'harlem-renaissance', banner: false,
-        bio: 'Composer, violinist, and champion fencer who led a leading Paris orchestra and commanded a regiment of soldiers of color during the French Revolution.' }
-    ];
-
-    // -----------------------------------------------------------------------
-    // 4. NAVIGATION, DASHBOARD DROPDOWN, GRADE BAND SWITCHER & DEEP-LINKING
-    // -----------------------------------------------------------------------
-    let dashboardDropdownOpen = false;
-
-    function toggleDashboardDropdown(event, forceState = null) {
-      if (event) event.stopPropagation();
-      dashboardDropdownOpen = forceState !== null ? forceState : !dashboardDropdownOpen;
-      const menu = document.getElementById('nav-dashboard-dropdown-menu');
-      const btn = document.getElementById('nav-dashboard-dropdown-btn');
-      const chev = document.getElementById('nav-dashboard-chevron');
-      if (menu) menu.classList.toggle('hidden', !dashboardDropdownOpen);
-      if (btn) btn.setAttribute('aria-expanded', String(dashboardDropdownOpen));
-      if (chev) chev.classList.toggle('rotate-180', dashboardDropdownOpen);
-    }
-
-    function closeDashboardDropdown() {
-      if (dashboardDropdownOpen) toggleDashboardDropdown(null, false);
-    }
-
-    function navigateToDashboardPanel(panelKey, targetElementId) {
-      closeDashboardDropdown();
-      switchTab('dashboard');
-      const filterSelect = document.getElementById('dashboard-panel-filter');
-      if (filterSelect) {
-        filterSelect.value = panelKey;
-      }
-      filterDashboardPanels(panelKey);
-      const targetEl = document.getElementById(targetElementId);
-      if (targetEl) {
-        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        targetEl.classList.add('ring-2', 'ring-amber-400');
-        setTimeout(() => targetEl.classList.remove('ring-2', 'ring-amber-400'), 1400);
-      }
-    }
-
     function filterDashboardPanels(panelKey) {
-      const overviewEl = document.getElementById('dashboard-panel-overview');
-      const gridEl = document.getElementById('dashboard-panels-grid');
-      const panels = {
-        progress: document.getElementById('dashboard-panel-progress'),
-        quiz: document.getElementById('dashboard-panel-quiz'),
-        badges: document.getElementById('dashboard-panel-badges'),
-        notebook: document.getElementById('dashboard-panel-notebook'),
-        qr: document.getElementById('dashboard-panel-qr')
-      };
-
-      if (panelKey === 'all') {
-        if (overviewEl) overviewEl.classList.remove('hidden');
-        if (gridEl) gridEl.classList.remove('hidden');
-        Object.values(panels).forEach(el => { if (el) el.classList.remove('hidden'); });
-        return;
+      const toolKeys = ['quiz', 'badges', 'notebook', 'qr'];
+      document.getElementById('dashboard-panel-progress').classList.toggle('hidden', panelKey !== 'progress');
+      document.getElementById('dashboard-panels-grid').classList.toggle('hidden', !toolKeys.includes(panelKey));
+      for (const key of toolKeys) {
+        document.getElementById(`dashboard-panel-${key}`).classList.toggle('hidden', key !== panelKey);
       }
-
-      if (panelKey === 'progress') {
-        if (overviewEl) overviewEl.classList.remove('hidden');
-        if (panels.progress) panels.progress.classList.remove('hidden');
-        if (gridEl) gridEl.classList.add('hidden');
-        return;
-      }
-
-      if (overviewEl) overviewEl.classList.remove('hidden');
-      if (panels.progress) panels.progress.classList.add('hidden');
-      if (gridEl) gridEl.classList.remove('hidden');
-      ['quiz', 'badges', 'notebook', 'qr'].forEach(key => {
-        if (panels[key]) panels[key].classList.toggle('hidden', key !== panelKey);
-      });
     }
 
     function switchTab(tabId) {
-      closeDashboardDropdown();
-      state.activeTab = tabId;
-      document.querySelectorAll('.module-section').forEach(sec => sec.classList.add('hidden'));
       const target = document.getElementById(`tab-${tabId}`);
-      if (target) target.classList.remove('hidden');
-
-      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
-        const isCurrent = btn.dataset.tab === tabId;
-        btn.className = isCurrent
-          ? 'nav-tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all bg-gradient-to-r from-rust-600 to-flame-600 text-white shadow-lg border border-amber-400/40'
-          : 'nav-tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all bg-ink-800/90 text-parchment-100 hover:bg-ink-700 border border-slate-700';
+      if (!target) return;
+      const changed = state.activeTab !== tabId;
+      state.activeTab = tabId;
+      document.getElementById('bh365-more').open = false;
+      document.querySelectorAll('.module-section').forEach(section => section.classList.toggle('hidden', section !== target));
+      document.querySelectorAll('#site-header [data-tab]').forEach(button => {
+        if (button.dataset.tab === tabId) button.setAttribute('aria-current', 'page');
+        else button.removeAttribute('aria-current');
       });
-
+      if (changed) {
+        stopNarration();
+        window.scrollTo(0, 0);
+      }
       if (tabId === 'museum') resizeMuseumRenderer();
-      if (tabId === 'globalmap') renderGlobalMapPins();
       if (tabId === 'arlab') resizeLabRenderer();
+      if (tabId === 'globalmap') centerSelectedMapItem();
     }
 
     function setGradeBand(grade) {
+      if (state.gradeBand !== grade) stopNarration('docent');
       state.gradeBand = grade;
-      document.querySelectorAll('.grade-btn').forEach(btn => {
-        const active = btn.dataset.grade === grade;
-        btn.className = active
-          ? 'grade-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition bg-flame-600 text-white shadow'
-          : 'grade-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition text-slate-300 hover:text-white';
-      });
-
+      document.getElementById('site-grade-select').value = grade;
       const gradeLabels = {
         prek: 'PRE-K (PROPOSED)',
         elementary: 'ELEM (1ST–6TH)',
@@ -2139,8 +1757,6 @@
       };
       const tag = document.getElementById('drawer-grade-tag');
       if (tag) tag.textContent = gradeLabels[grade] || 'ELEM (1ST–6TH)';
-      const ddGrade = document.getElementById('dd-grade-label');
-      if (ddGrade) ddGrade.textContent = gradeLabels[grade] || 'ELEM (1ST–6TH)';
 
       updateExhibitDocentDrawer(state.selectedExhibitId);
       renderStructuredLearningModules();
@@ -2158,189 +1774,773 @@
       document.body.classList.toggle('presentation-active', state.presentationMode);
       const exitBtn = document.getElementById('exit-presentation-btn');
       if (exitBtn) exitBtn.classList.toggle('hidden', !state.presentationMode);
+      document.getElementById('bh365-more').open = false;
       resizeMuseumRenderer();
       resizeLabRenderer();
     }
 
     // -----------------------------------------------------------------------
-    // 5. BLACK HISTORICAL FIGURES BANNER & INTERACTIVE GLOBAL DIASPORA MAP
+    // 5. ATLANTIC WORLD MAP
     // -----------------------------------------------------------------------
-    function initBlackHistoricalFiguresBanner() {
-      const row = document.getElementById('banner-medallions-row');
-      if (row) {
-        const bannerFigures = GLOBAL_FIGURES.filter(f => f.banner);
-        row.innerHTML = bannerFigures.map(f => {
-          const initials = f.name.replace(/^Dr\.\s+|^Queen\s+/, '').split(/[\s-]+/).filter(w => /^[A-Z]/.test(w)).map(w => w[0]).slice(0, 2).join('');
-          return `
-            <button onclick="openFigureOnGlobalMap('${f.id}')"
-                    class="group rounded-xl bg-ink-900/90 hover:bg-ink-800 border border-amber-400/35 hover:border-flame-400 p-2 text-left flex items-center gap-2 transition shadow">
-              <div class="w-8 h-8 rounded-full bg-gradient-to-br from-amber-400 via-rust-600 to-flame-600 p-0.5 shrink-0">
-                <div class="w-full h-full rounded-full bg-ink-950 flex items-center justify-center font-serif font-extrabold text-[11px] text-amber-300 group-hover:text-flame-300">
-                  ${initials}
-                </div>
-              </div>
-              <div class="min-w-0">
-                <div class="text-[11px] font-bold text-parchment-50 truncate group-hover:text-amber-300">${f.name}</div>
-                <div class="text-[9px] font-mono text-flame-300 truncate">${f.region}</div>
-              </div>
-            </button>
-          `;
-        }).join('');
-      }
-
-      // Animated Kente & Constellation Canvas Background
-      const canvas = document.getElementById('bh365-figures-banner-canvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      const nodes = Array.from({ length: 28 }, (_, i) => ({
-        x: (i * 97) % 1000,
-        y: (i * 53) % 240,
-        vx: ((i % 3) - 1) * 0.25 + 0.12,
-        vy: ((i % 2) - 0.5) * 0.18,
-        color: i % 3 === 0 ? '#C2410C' : (i % 3 === 1 ? '#F7861E' : '#FF9A3D')
-      }));
-
-      function drawBanner() {
-        const w = canvas.offsetWidth || 1200;
-        const h = canvas.offsetHeight || 160;
-        if (canvas.width !== w) canvas.width = w;
-        if (canvas.height !== h) canvas.height = h;
-        ctx.clearRect(0, 0, w, h);
-
-        // Soft Pan-African Glow Halos
-        const g1 = ctx.createRadialGradient(w * 0.18, h * 0.5, 10, w * 0.18, h * 0.5, w * 0.35);
-        g1.addColorStop(0, 'rgba(194, 65, 12, 0.24)');
-        g1.addColorStop(1, 'rgba(5, 5, 5, 0)');
-        ctx.fillStyle = g1;
-        ctx.fillRect(0, 0, w, h);
-
-        const g2 = ctx.createRadialGradient(w * 0.82, h * 0.5, 10, w * 0.82, h * 0.5, w * 0.35);
-        g2.addColorStop(0, 'rgba(224, 106, 0, 0.26)');
-        g2.addColorStop(1, 'rgba(5, 5, 5, 0)');
-        ctx.fillStyle = g2;
-        ctx.fillRect(0, 0, w, h);
-
-        // Constellation Nodes & Connecting Lines
-        nodes.forEach((n, idx) => {
-          n.x = (n.x + n.vx + w) % w;
-          n.y = (n.y + n.vy + h) % h;
-          for (let j = idx + 1; j < nodes.length; j++) {
-            const m = nodes[j];
-            const dist = Math.hypot(n.x - m.x, n.y - m.y);
-            if (dist < 135) {
-              ctx.strokeStyle = `rgba(255, 255, 255, ${0.18 * (1 - dist / 135)})`;
-              ctx.lineWidth = 1;
-              ctx.beginPath();
-              ctx.moveTo(n.x, n.y);
-              ctx.lineTo(m.x, m.y);
-              ctx.stroke();
+    const ATLANTIC_MAP = {
+      "pins": {
+        "langston-hughes": {
+          "id": "langston-hughes",
+          "name": "Langston Hughes",
+          "region": "North America",
+          "exhibitId": "harlem-renaissance",
+          "n": 1,
+          "p": [
+            339,
+            201
+          ],
+          "offset": [
+            8,
+            -65
+          ],
+          "bio": "Langston Hughes wrote poetry, plays, fiction, and essays that put everyday Black life at the center of American literature. His rhythms drew on jazz and blues, and his 1926 essay The Negro Artist and the Racial Mountain championed Black artistic expression.",
+          "place": "Harlem, New York, United States",
+          "dates": "c. 1901–1967",
+          "sources": [
+            {
+              "label": "Poetry Foundation",
+              "url": "https://www.poetryfoundation.org/articles/69395/the-negro-artist-and-the-racial-mountain"
+            },
+            {
+              "label": "National Park Service",
+              "url": "https://www.nps.gov/people/langston-hughes.htm"
             }
-          }
-          ctx.fillStyle = n.color;
-          ctx.beginPath();
-          ctx.arc(n.x, n.y, 2.2, 0, Math.PI * 2);
-          ctx.fill();
-        });
-        requestAnimationFrame(drawBanner);
+          ],
+          "caption": "Carl Van Vechten’s 1936 portrait of Langston Hughes.",
+          "credit": "Carl Van Vechten. Library of Congress, cph.3a42821.",
+          "source": "https://commons.wikimedia.org/wiki/File:Langston_Hughes_by_Carl_Van_Vechten_1936.jpg",
+          "rights": "No known copyright restrictions",
+          "rightsUrl": "https://wwws.loc.gov/rr/print/res/079_vanv.html",
+          "useNote": "The photographer’s estate asks users to preserve the framing and color and to credit Carl Van Vechten."
+        },
+        "garrett-morgan": {
+          "id": "garrett-morgan",
+          "name": "Garrett Morgan",
+          "region": "North America",
+          "exhibitId": "garrett-morgan",
+          "n": 2,
+          "p": [
+            262,
+            196
+          ],
+          "offset": [
+            -72,
+            -31
+          ],
+          "bio": "Garrett Morgan patented a breathing hood that helped rescuers work in smoke. He used the device during the 1916 Lake Erie tunnel disaster and later patented a traffic signal with an all-stop position between changes in traffic direction.",
+          "place": "Cleveland, Ohio, United States",
+          "dates": "1877–1963",
+          "sources": [
+            {
+              "label": "MIT Lemelson Program",
+              "url": "https://lemelson.mit.edu/resources/garrett-morgan"
+            }
+          ],
+          "caption": "Bronze portrait bust of Garrett Morgan photographed against a blue background.",
+          "credit": "Photograph by CrutchDerm2014, via Wikimedia Commons.",
+          "source": "https://commons.wikimedia.org/wiki/File:Garrett_Morgan.jpg",
+          "rights": "CC BY-SA 4.0",
+          "rightsUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "useNote": "Commons records the underlying bust as public domain in the U.S. and the photograph as CC BY-SA."
+        },
+        "frederick-douglass": {
+          "id": "frederick-douglass",
+          "name": "Frederick Douglass",
+          "region": "North America",
+          "exhibitId": "underground-railroad",
+          "n": 3,
+          "p": [
+            318,
+            216
+          ],
+          "offset": [
+            48,
+            -30
+          ],
+          "bio": "Frederick Douglass escaped slavery and became a leading voice for abolition and equal citizenship. His 1845 autobiography brought his account of enslavement to a wide audience, and he later founded the antislavery newspaper The North Star.",
+          "place": "Maryland, New York, and Washington, D.C.",
+          "dates": "c. 1818–1895",
+          "sources": [
+            {
+              "label": "National Park Service",
+              "url": "https://www.nps.gov/frdo/learn/historyculture/frederickdouglass.htm"
+            },
+            {
+              "label": "National Archives portrait record",
+              "url": "https://www.archives.gov/research/still-pictures/highlights/frederick-douglass"
+            }
+          ],
+          "caption": "Cabinet-card portrait of Frederick Douglass, circa 1879.",
+          "credit": "National Archives, Frank W. Legg Collection, NAID 558770.",
+          "source": "https://commons.wikimedia.org/wiki/File:Frederick_Douglass_%28circa_1879%29.jpg",
+          "rights": "Public domain (U.S.)",
+          "rightsUrl": "https://commons.wikimedia.org/wiki/File:Frederick_Douglass_%28circa_1879%29.jpg",
+          "useNote": ""
+        },
+        "harriet-tubman": {
+          "id": "harriet-tubman",
+          "name": "Harriet Tubman",
+          "region": "North America",
+          "exhibitId": "underground-railroad",
+          "n": 4,
+          "p": [
+            318,
+            219
+          ],
+          "offset": [
+            -69,
+            20
+          ],
+          "bio": "After freeing herself from slavery in 1849, Harriet Tubman returned to Maryland repeatedly to guide others to freedom. During the Civil War she served the Union as a nurse, scout, and spy and helped lead the Combahee River Raid.",
+          "place": "Maryland and New York, United States",
+          "dates": "c. 1822–1913",
+          "sources": [
+            {
+              "label": "National Park Service",
+              "url": "https://www.nps.gov/people/harriet-tubman.htm"
+            }
+          ],
+          "caption": "Seated portrait of Harriet Tubman, taken in 1868 or 1869.",
+          "credit": "Benjamin F. Powelson. National Museum of African American History and Culture and Library of Congress.",
+          "source": "https://commons.wikimedia.org/wiki/File:Carte-de-visite_portrait_of_Harriet_Tubman.jpg",
+          "rights": "Public domain (U.S.)",
+          "rightsUrl": "https://commons.wikimedia.org/wiki/File:Carte-de-visite_portrait_of_Harriet_Tubman.jpg",
+          "useNote": ""
+        },
+        "katherine-johnson": {
+          "id": "katherine-johnson",
+          "name": "Katherine Johnson",
+          "region": "North America",
+          "exhibitId": "black-inventors",
+          "n": 5,
+          "p": [
+            315,
+            229
+          ],
+          "offset": [
+            59,
+            14
+          ],
+          "bio": "Katherine Johnson calculated flight trajectories at NASA Langley. Before John Glenn’s 1962 orbital flight, she checked the computer’s calculations by hand. She later worked on calculations for the Apollo program.",
+          "place": "NASA Langley Research Center, Virginia",
+          "dates": "1918–2020",
+          "sources": [
+            {
+              "label": "NASA",
+              "url": "https://www.nasa.gov/image-article/katherine-johnson-work-1962/"
+            }
+          ],
+          "caption": "NASA portrait of Katherine Johnson in 1966.",
+          "credit": "NASA, via Wikimedia Commons.",
+          "source": "https://commons.wikimedia.org/wiki/File:Katherine_Johnson_at_NASA%2C_in_1966.jpg",
+          "rights": "Public domain (U.S.)",
+          "rightsUrl": "https://commons.wikimedia.org/wiki/File:Katherine_Johnson_at_NASA%2C_in_1966.jpg",
+          "useNote": "Use as an editorial historical image without implying NASA endorsement."
+        },
+        "rosa-parks": {
+          "id": "rosa-parks",
+          "name": "Rosa Parks",
+          "region": "North America",
+          "exhibitId": "montgomery-boycott",
+          "n": 6,
+          "p": [
+            216,
+            264
+          ],
+          "offset": [
+            -56,
+            53
+          ],
+          "bio": "Rosa Parks was an experienced civil rights activist and Montgomery NAACP secretary. Her arrest on December 1, 1955 for refusing to give up her seat helped spark a 381-day bus boycott sustained by Black residents, organizers, and carpools.",
+          "place": "Montgomery, Alabama, United States",
+          "dates": "1913–2005",
+          "sources": [
+            {
+              "label": "Library of Congress",
+              "url": "https://www.loc.gov/exhibitions/rosa-parks-in-her-own-words/about-this-exhibition/the-bus-boycott/"
+            }
+          ],
+          "caption": "Rosa Parks seated at the front of a Montgomery bus in December 1956, after bus segregation ended.",
+          "credit": "United Press International (UPI), via Wikimedia Commons.",
+          "source": "https://commons.wikimedia.org/wiki/File:Rosa_Parks_1956.jpg",
+          "rights": "Public domain (U.S.)",
+          "rightsUrl": "https://commons.wikimedia.org/wiki/File:Rosa_Parks_1956.jpg",
+          "useNote": ""
+        },
+        "marcus-garvey": {
+          "id": "marcus-garvey",
+          "name": "Marcus Garvey",
+          "region": "Caribbean & South America",
+          "exhibitId": "harlem-renaissance",
+          "n": 7,
+          "p": [
+            307,
+            367
+          ],
+          "offset": [
+            -56,
+            32
+          ],
+          "bio": "Marcus Garvey founded the UNIA in Jamaica in 1914. After moving to the United States, he grew it into an international movement advocating Black self-reliance, economic independence, and solidarity among people of African descent.",
+          "place": "Jamaica and Harlem, New York",
+          "dates": "1887–1940",
+          "sources": [
+            {
+              "label": "Jamaica Information Service",
+              "url": "https://jis.gov.jm/information/heroes/marcus-mosiah-garvey/"
+            }
+          ],
+          "caption": "Marcus Garvey photographed on August 5, 1924.",
+          "credit": "George Grantham Bain Collection, Library of Congress, via Wikimedia Commons.",
+          "source": "https://commons.wikimedia.org/wiki/File:Marcus_Garvey_1924-08-05.jpg",
+          "rights": "No known copyright restrictions",
+          "rightsUrl": "https://www.loc.gov/collections/bain/about-this-collection/rights-and-access/",
+          "useNote": ""
+        },
+        "toussaint-louverture": {
+          "id": "toussaint-louverture",
+          "name": "Toussaint Louverture",
+          "region": "Caribbean & South America",
+          "exhibitId": "underground-railroad",
+          "n": 8,
+          "p": [
+            357,
+            359
+          ],
+          "offset": [
+            5,
+            -45
+          ],
+          "bio": "Born into slavery in Saint-Domingue, Toussaint Louverture became a military leader and governor during the Haitian Revolution. French forces captured him in 1802, and he died in prison in France before Haiti declared independence in 1804.",
+          "place": "Saint-Domingue, present-day Haiti",
+          "dates": "c. 1743–1803",
+          "sources": [
+            {
+              "label": "Oxford Research Encyclopedia",
+              "url": "https://academic.oup.com/reference/62333/reference-article-abstract/554086785"
+            }
+          ],
+          "caption": "French print depicting Toussaint Louverture, circa 1800.",
+          "credit": "Artist unknown. Published by Chez Jean, Paris, via Wikimedia Commons.",
+          "source": "https://commons.wikimedia.org/wiki/File:Toussaint_L%27Ouverture.jpg",
+          "rights": "Public domain (U.S.)",
+          "rightsUrl": "https://commons.wikimedia.org/wiki/File:Toussaint_L%27Ouverture.jpg",
+          "useNote": ""
+        },
+        "zumbi": {
+          "id": "zumbi",
+          "name": "Zumbi dos Palmares",
+          "region": "Caribbean & South America",
+          "exhibitId": "underground-railroad",
+          "n": 9,
+          "p": [
+            717,
+            572
+          ],
+          "offset": [
+            43,
+            -12
+          ],
+          "bio": "Zumbi led resistance at Quilombo dos Palmares, a community founded by people who escaped enslavement and their descendants. Brazil observes Black Consciousness Day on November 20, the date of his death in 1695.",
+          "place": "Palmares, northeastern Brazil",
+          "dates": "Died 1695",
+          "sources": [
+            {
+              "label": "Fundação Cultural Palmares, Brazil",
+              "url": "https://www.gov.br/palmares/pt-br/assuntos/noticias/dia-da-consciencia-negra"
+            }
+          ],
+          "caption": "Commemorative bust of Zumbi dos Palmares in Brasília, photographed in 2006.",
+          "credit": "Elza Fiúza/Agência Brasil, via Wikimedia Commons.",
+          "source": "https://commons.wikimedia.org/wiki/File:Zumbidospalmares.jpg",
+          "rights": "CC BY 3.0 BR",
+          "rightsUrl": "https://creativecommons.org/licenses/by/3.0/br/",
+          "useNote": ""
+        },
+        "mary-seacole": {
+          "id": "mary-seacole",
+          "name": "Mary Seacole",
+          "region": "Europe",
+          "exhibitId": "black-inventors",
+          "n": 10,
+          "p": [
+            1075,
+            122
+          ],
+          "offset": [
+            -27,
+            -44
+          ],
+          "bio": "Mary Seacole traveled independently to Crimea during the Crimean War. Her British Hotel near Balaclava sold food and supplies, and she used her nursing experience to help sick and wounded soldiers.",
+          "place": "Jamaica, Britain, and Crimea",
+          "dates": "1805–1881",
+          "sources": [
+            {
+              "label": "National Portrait Gallery, London",
+              "url": "https://www.npg.org.uk/learning/schools-and-colleges/faces-and-places/faces-and-places-people/mary-seacole"
+            }
+          ],
+          "caption": "Albert Charles Challen’s 1869 painted portrait of Mary Seacole.",
+          "credit": "Albert Charles Challen. National Portrait Gallery, London, NPG 6856, via Wikimedia Commons.",
+          "source": "https://commons.wikimedia.org/wiki/File:Seacole_-_Challen.jpg",
+          "rights": "Public domain (U.S.)",
+          "rightsUrl": "https://commons.wikimedia.org/wiki/File:Seacole_-_Challen.jpg",
+          "useNote": ""
+        },
+        "josephine-baker": {
+          "id": "josephine-baker",
+          "name": "Josephine Baker",
+          "region": "Europe",
+          "exhibitId": "harlem-renaissance",
+          "n": 11,
+          "p": [
+            1100,
+            142
+          ],
+          "offset": [
+            35,
+            -10
+          ],
+          "bio": "Josephine Baker grew up in St. Louis and became a star in Paris. During World War II she gathered information for the French Resistance. She also spoke at the 1963 March on Washington.",
+          "place": "St. Louis, United States, and France",
+          "dates": "1906–1975",
+          "sources": [
+            {
+              "label": "Smithsonian Magazine",
+              "url": "https://www.smithsonianmag.com/arts-culture/josephine-baker-memoir-now-published-first-time-english-180985963/"
+            }
+          ],
+          "caption": "Josephine Baker photographed by Carl Van Vechten on October 10, 1949.",
+          "credit": "Carl Van Vechten. Library of Congress, item 2004662544.",
+          "source": "https://commons.wikimedia.org/wiki/File:Josephine_Baker_1949.jpg",
+          "rights": "No known copyright restrictions",
+          "rightsUrl": "https://wwws.loc.gov/rr/print/res/079_vanv.html",
+          "useNote": "The photographer’s estate asks users to preserve the framing and color and to credit Carl Van Vechten."
+        },
+        "saint-georges": {
+          "id": "saint-georges",
+          "name": "Chevalier de Saint-Georges",
+          "region": "Europe",
+          "exhibitId": "harlem-renaissance",
+          "n": 12,
+          "p": [
+            1100,
+            142
+          ],
+          "offset": [
+            34,
+            25
+          ],
+          "bio": "Born in Guadeloupe, Joseph Bologne became a prominent composer, violinist, and orchestra leader in Paris. During the French Revolution he also commanded a regiment of men of color.",
+          "place": "Guadeloupe and France",
+          "dates": "c. 1745–1799",
+          "sources": [
+            {
+              "label": "Atlanta Symphony Orchestra",
+              "url": "https://www.aso.org/artists/detail/joseph-boulogne"
+            },
+            {
+              "label": "1793 French military register, p. 222",
+              "url": "https://assosehri.fr/bibliothequemili/l-gions-franches-et-volontaires-en-1793.pdf#page=27"
+            }
+          ],
+          "caption": "William Ward’s 1788 mezzotint of the Chevalier de Saint-Georges, after Mather Brown.",
+          "credit": "William Ward, after Mather Brown. National Portrait Gallery, London, NPG D4132, via Wikimedia Commons.",
+          "source": "https://commons.wikimedia.org/wiki/File:Mather_Brown%2C_William_Ward_-_Monsieur_de_St_George%2C_1788%2C_NPG_D4132%2C_London.png",
+          "rights": "Public domain (U.S.)",
+          "rightsUrl": "https://commons.wikimedia.org/wiki/File:Mather_Brown%2C_William_Ward_-_Monsieur_de_St_George%2C_1788%2C_NPG_D4132%2C_London.png",
+          "useNote": ""
+        },
+        "ahmed-baba": {
+          "id": "ahmed-baba",
+          "name": "Ahmed Baba",
+          "region": "Africa",
+          "exhibitId": "african-civilizations",
+          "n": 13,
+          "p": [
+            1047,
+            379
+          ],
+          "offset": [
+            52,
+            -20
+          ],
+          "bio": "Ahmed Baba was among the most prolific scholars of late 16th- and early 17th-century Timbuktu. His work as a jurist, teacher, and author reflects the city’s scholarly networks. A manuscript research center in Timbuktu bears his name.",
+          "place": "Timbuktu, present-day Mali",
+          "dates": "1556–1627",
+          "sources": [
+            {
+              "label": "Oxford University Press",
+              "url": "https://academic.oup.com/edited-volume/61663/chapter-abstract/553390046"
+            },
+            {
+              "label": "UNESCO World Heritage Centre",
+              "url": "https://whc.unesco.org/en/documents/139085"
+            }
+          ],
+          "caption": "Photograph of the Ahmed Baba manuscript research center in Timbuktu, taken in 2001.",
+          "credit": "upyernoz, via Wikimedia Commons.",
+          "source": "https://commons.wikimedia.org/wiki/File:CEDRHAB_Timbuktu.jpg",
+          "rights": "CC BY 2.0",
+          "rightsUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "useNote": ""
+        },
+        "mansa-musa": {
+          "id": "mansa-musa",
+          "name": "Mansa Musa I of Mali",
+          "region": "Africa",
+          "exhibitId": "african-civilizations",
+          "n": 14,
+          "p": [
+            1047,
+            379
+          ],
+          "offset": [
+            42,
+            17
+          ],
+          "bio": "Mansa Musa ruled the Mali Empire in the 14th century. His 1324 pilgrimage to Mecca drew attention to Mali’s wealth, and his patronage supported mosque building and Islamic scholarship in Timbuktu.",
+          "place": "Mali Empire, West Africa",
+          "dates": "r. c. 1312–1337",
+          "sources": [
+            {
+              "label": "Encyclopaedia Britannica",
+              "url": "https://www.britannica.com/biography/Musa-I-of-Mali"
+            }
+          ],
+          "caption": "Mansa Musa holding a gold coin in a detail from the 1375 Catalan Atlas.",
+          "credit": "Catalan Atlas, attributed to Abraham Cresques. Bibliothèque nationale de France, via Gallica.",
+          "source": "https://commons.wikimedia.org/wiki/File:Catalan_Atlas_BNF_Sheet_6_Mansa_Musa.jpg",
+          "rights": "Public domain (U.S.)",
+          "rightsUrl": "https://commons.wikimedia.org/wiki/File:Catalan_Atlas_BNF_Sheet_6_Mansa_Musa.jpg",
+          "useNote": ""
+        },
+        "sundiata": {
+          "id": "sundiata",
+          "name": "Sundiata Keita",
+          "region": "Africa",
+          "exhibitId": "african-civilizations",
+          "n": 15,
+          "p": [
+            993,
+            419
+          ],
+          "offset": [
+            -40,
+            -30
+          ],
+          "bio": "Sundiata Keita united Mande communities and laid the foundation for the Mali Empire in the 13th century. His life is also known through the Epic of Sundiata, preserved and retold by generations of griots.",
+          "place": "Mande region, West Africa",
+          "dates": "13th century",
+          "sources": [
+            {
+              "label": "National Geographic Education",
+              "url": "https://education.nationalgeographic.org/resource/sundiata-keita/"
+            },
+            {
+              "label": "Yale National Initiative",
+              "url": "https://teachers.yale.edu/curriculum/units/2009/1/7"
+            }
+          ],
+          "caption": "Modern map showing the Mali Empire at its height, after Sundiata’s founding era.",
+          "credit": "HetmanTheResearcher, via Wikimedia Commons.",
+          "source": "https://commons.wikimedia.org/wiki/File:Map_of_the_Mali_Empire.png",
+          "rights": "CC BY 4.0",
+          "rightsUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "useNote": ""
+        },
+        "nzinga": {
+          "id": "nzinga",
+          "name": "Queen Nzinga of Ndongo & Matamba",
+          "region": "Africa",
+          "exhibitId": "african-civilizations",
+          "n": 16,
+          "p": [
+            1242,
+            573
+          ],
+          "offset": [
+            43,
+            -12
+          ],
+          "bio": "Queen Nzinga, also known as Njinga Mbande, ruled Ndongo and Matamba in the 17th century. She used negotiation, alliances, and military strategy to defend her kingdoms against Portuguese colonial expansion.",
+          "place": "Ndongo and Matamba, present-day Angola",
+          "dates": "c. 1583–1663",
+          "sources": [
+            {
+              "label": "UNESCO",
+              "url": "https://shop.unesco.org/en/products/njinga-mbandi-queen-of-ndongo-and-matamba"
+            }
+          ],
+          "caption": "Historical illustration of Queen Nzinga, reproduced in a 1995 reference book.",
+          "credit": "Artist unidentified in the file record. Scan from Afrika: Natur, samfunn og bistand, via Wikimedia Commons.",
+          "source": "https://commons.wikimedia.org/wiki/File:Queen_Nzinga_1657.png",
+          "rights": "Public domain (U.S.)",
+          "rightsUrl": "https://commons.wikimedia.org/wiki/File:Queen_Nzinga_1657.png",
+          "useNote": ""
+        },
+        "wangari-maathai": {
+          "id": "wangari-maathai",
+          "name": "Wangari Maathai",
+          "region": "Africa",
+          "exhibitId": "african-civilizations",
+          "n": 17,
+          "p": [
+            1436,
+            507
+          ],
+          "offset": [
+            42,
+            12
+          ],
+          "bio": "Wangari Maathai founded Kenya’s Green Belt Movement in 1977, helping women organize tree planting and linking environmental restoration to rights and livelihoods. In 2004, she became the first African woman awarded the Nobel Peace Prize.",
+          "place": "Kenya",
+          "dates": "1940–2011",
+          "sources": [
+            {
+              "label": "United Nations",
+              "url": "https://www.un.org/en/node/55032"
+            },
+            {
+              "label": "Green Belt Movement",
+              "url": "https://www.greenbeltmovement.org/taking-root-documentary/"
+            }
+          ],
+          "caption": "Wangari Maathai at a Kenya National Commission on Human Rights award ceremony in 2006.",
+          "credit": "DEMOSH, via Flickr and Wikimedia Commons.",
+          "source": "https://commons.wikimedia.org/wiki/File:Wangari_Maathai.jpg",
+          "rights": "CC BY 2.0",
+          "rightsUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "useNote": ""
+        },
+        "nelson-mandela": {
+          "id": "nelson-mandela",
+          "name": "Nelson Mandela",
+          "region": "Africa",
+          "exhibitId": "montgomery-boycott",
+          "n": 18,
+          "p": [
+            1358,
+            694
+          ],
+          "offset": [
+            16,
+            39
+          ],
+          "bio": "Nelson Mandela spent 27 years in prison for his role in the struggle against apartheid. After his release, he helped negotiate the transition to multiracial democracy and became South Africa’s first democratically elected president in 1994.",
+          "place": "South Africa",
+          "dates": "1918–2013",
+          "sources": [
+            {
+              "label": "Nelson Mandela Foundation",
+              "url": "https://www.nelsonmandela.org/biography"
+            }
+          ],
+          "caption": "Nelson Mandela photographed in 1994, the year he became president.",
+          "credit": "Kingkongphoto & www.celebrity-photos.com, via Wikimedia Commons.",
+          "source": "https://commons.wikimedia.org/wiki/File:Nelson_Mandela_1994.jpg",
+          "rights": "CC BY-SA 2.0",
+          "rightsUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "useNote": ""
+        }
+      },
+      "routes": [
+        {
+          "id": "senegambia-north-america",
+          "title": "Senegambia → Mainland North America",
+          "description": "This route illustrates forced transport from the Senegambia region of West Africa to mainland North America. The arrow ends near the coast of South Carolina.",
+          "path": "M 908.2 399.2 C 737.7 311.1 478.5 325.9 280.1 265.9",
+          "start": [
+            908.2,
+            399.2
+          ]
+        },
+        {
+          "id": "gold-coast-caribbean",
+          "title": "Gold Coast → Caribbean",
+          "description": "This route illustrates forced transport from the Gold Coast region of West Africa to the Caribbean. Voyages reached many islands and ports.",
+          "path": "M 1066.7 466.6 C 837.4 381.4 548.3 440.7 380.8 369.6",
+          "start": [
+            1066.7,
+            466.6
+          ]
+        },
+        {
+          "id": "biafra-brazil",
+          "title": "Bight of Biafra → Brazil",
+          "description": "This route illustrates forced transport from the Bight of Biafra to Brazil. The line ends near Bahia.",
+          "path": "M 1149.5 471.8 C 897.2 540.7 807.5 555.5 692.9 599.9",
+          "start": [
+            1149.5,
+            471.8
+          ]
+        },
+        {
+          "id": "west-central-africa-brazil",
+          "title": "West Central Africa → Brazil",
+          "description": "This route illustrates forced transport from West Central Africa to southeastern Brazil. The line ends near Rio de Janeiro.",
+          "path": "M 1208.3 568.8 C 987.0 611.0 847.4 670.3 645.5 673.4",
+          "start": [
+            1208.3,
+            568.8
+          ]
+        }
+      ]
+    };
+
+    // Clickable routes and pioneer markers share one map selector and detail panel.
+    function initializeInteractiveMap() {
+      const picker = document.getElementById('map-find');
+      const makeOption = (value, label) => new Option(label, value);
+      const entries = Object.entries(ATLANTIC_MAP.pins);
+
+      for (const region of new Set(entries.map(([, pin]) => pin.region))) {
+        const group = document.createElement('optgroup');
+        group.label = region;
+        for (const [id, pin] of entries) {
+          if (pin.region === region) group.append(makeOption(id, `${pin.n}. ${pin.name}`));
+        }
+        picker.append(group);
       }
-      drawBanner();
-    }
+      const routeOptions = document.createElement('optgroup');
+      routeOptions.label = 'Transatlantic slave-trade routes';
+      for (const route of ATLANTIC_MAP.routes) routeOptions.append(makeOption(route.id, route.title));
+      picker.append(routeOptions);
 
-    function openFigureOnGlobalMap(figureId) {
-      switchTab('globalmap');
-      selectGlobalHistoricalFigure(figureId);
-    }
+      const routes = document.getElementById('global-map-routes');
+      routes.innerHTML = ATLANTIC_MAP.routes.map(route => `
+        <g class="map-item" data-map-item="${route.id}" role="button" tabindex="0" aria-pressed="false">
+          <path d="${route.path}" class="map-route-hit"/>
+          <path d="${route.path}" class="map-route-line" marker-end="url(#map-direction-arrow)"/>
+          <circle cx="${route.start[0]}" cy="${route.start[1]}" r="6" fill="#ffbe83"/>
+        </g>`).join('');
+      for (const route of ATLANTIC_MAP.routes) {
+        routes.querySelector(`[data-map-item="${route.id}"]`).setAttribute('aria-label', route.title);
+      }
 
-    function spotlightRandomPioneer() {
-      const pick = GLOBAL_FIGURES[Math.floor(Math.random() * GLOBAL_FIGURES.length)];
-      openFigureOnGlobalMap(pick.id);
-    }
-
-    function renderGlobalMapPins() {
-      const layer = document.getElementById('global-map-pins-layer');
-      if (!layer) return;
-      const regFilter = document.getElementById('map-region-filter')?.value || 'all';
-      const eraFilter = document.getElementById('map-era-filter')?.value || 'all';
-
-      const visible = GLOBAL_FIGURES.filter(f => {
-        const matchReg = regFilter === 'all' || f.region === regFilter;
-        const matchEra = eraFilter === 'all' || f.era === eraFilter;
-        return matchReg && matchEra;
-      });
-
-      const smallMap = (document.getElementById('global-diaspora-svg')?.clientWidth || 1000) < 640;
-      layer.innerHTML = visible.map(f => {
-        const isSelected = f.id === state.selectedMapFigureId;
-        const pinColor = f.era.includes('Royal') ? '#FF9A3D' : (f.era.includes('Abolition') ? '#E85D25' : '#F7861E');
+      const markers = document.getElementById('global-map-pins-layer');
+      markers.innerHTML = entries.map(([id, pin]) => {
+        const [x, y] = pin.p;
+        const cx = x + pin.offset[0];
+        const cy = y + pin.offset[1];
         return `
-          <g class="cursor-pointer" onclick="selectGlobalHistoricalFigure('${f.id}')">
-            <circle cx="${f.x}" cy="${f.y}" r="${isSelected ? 15 : (smallMap ? 12 : 7)}" fill="${pinColor}" fill-opacity="0.28" />
-            <circle cx="${f.x}" cy="${f.y}" r="${isSelected ? 7.5 : (smallMap ? 6.5 : 4.5)}" fill="${pinColor}" stroke="#FAF8F5" stroke-width="1.5" />
-            <text x="${f.x}" y="${f.y - (smallMap ? 14 : 9)}" text-anchor="middle" fill="#FAF8F5" stroke="#0A0A0A" stroke-width="${smallMap ? 4 : 2.5}" paint-order="stroke" display="${smallMap && !isSelected ? 'none' : 'inline'}" font-size="${smallMap ? 26 : (isSelected ? 10 : 8.5)}" font-family="Space Grotesk, sans-serif" font-weight="700">
-              ${f.name}
-            </text>
-          </g>
-        `;
+          <g class="map-item" data-map-item="${id}" role="button" tabindex="0" aria-pressed="false">
+            <line class="map-pin-lead" x1="${x}" y1="${y}" x2="${cx}" y2="${cy}"/>
+            <circle class="map-pin-dot" cx="${x}" cy="${y}" r="6"/>
+            <rect class="map-pin-chip" x="${cx - 22}" y="${cy - 16}" width="44" height="32" rx="8"/>
+            <text class="map-pin-text" x="${cx}" y="${cy}">${String(pin.n).padStart(2, '0')}</text>
+            <rect class="map-pin-hit" x="${cx - 26}" y="${cy - 20}" width="52" height="40" rx="8"/>
+          </g>`;
       }).join('');
+      for (const [id, pin] of entries) {
+        markers.querySelector(`[data-map-item="${id}"]`).setAttribute('aria-label', pin.name);
+      }
+
+      const selectMapItem = id => {
+        const route = ATLANTIC_MAP.routes.find(item => item.id === id);
+        if (route) {
+          updateMapDetail(null, route);
+        } else {
+          selectGlobalHistoricalFigure(id);
+        }
+        if (window.matchMedia('(max-width: 960px)').matches) {
+          document.querySelector('.bh365-map-detail').scrollIntoView({ block: 'nearest' });
+        }
+      };
+      picker.addEventListener('change', () => {
+        selectMapItem(picker.value);
+        centerSelectedMapItem();
+      });
+      const atlas = document.getElementById('global-diaspora-svg');
+      atlas.addEventListener('click', event => {
+        const item = event.target.closest('[data-map-item]');
+        if (item) selectMapItem(item.dataset.mapItem);
+      });
+      atlas.addEventListener('keydown', event => {
+        const item = event.target.closest('[data-map-item]');
+        if (item && (event.key === 'Enter' || event.key === ' ')) {
+          event.preventDefault();
+          selectMapItem(item.dataset.mapItem);
+        }
+      });
+      selectGlobalHistoricalFigure(state.selectedMapFigureId, true);
+    }
+
+    function centerSelectedMapItem() {
+      const viewport = document.querySelector('.bh365-map-scroll');
+      if (!viewport || viewport.scrollWidth <= viewport.clientWidth) return;
+      const item = viewport.querySelector('.map-item.is-selected');
+      if (!item) return;
+      const bounds = item.getBBox();
+      viewport.scrollLeft = (bounds.x + bounds.width / 2) * viewport.scrollWidth / 1625 - viewport.clientWidth / 2;
+    }
+
+    function updateMapDetail(pin, route = null) {
+      stopNarration('map');
+      const title = pin?.name || route.title;
+      const selection = pin?.id || route.id;
+      document.getElementById('map-find').value = selection;
+      document.querySelectorAll('#global-diaspora-svg [data-map-item]').forEach(item => {
+        const active = item.dataset.mapItem === selection;
+        item.classList.toggle('is-selected', active);
+        item.setAttribute('aria-pressed', String(active));
+      });
+      document.getElementById('map-selection-kind').textContent = pin ? 'Historical figure' : 'Slave-trade route';
+      document.getElementById('map-selection-title').textContent = title;
+      document.getElementById('map-selection-subtitle').textContent = pin ? `${pin.place} · ${pin.dates}` : 'Atlantic crossing · 1501–1866 data period';
+      document.getElementById('map-selection-description').textContent = pin?.bio || route.description;
+      document.getElementById('map-selection-figure').hidden = !pin;
+      document.getElementById('map-visit-exhibit').hidden = !pin;
+      document.getElementById('map-selection-status').textContent = title;
+
+      const credits = document.getElementById('map-selection-links');
+      credits.replaceChildren();
+      const link = (label, href) => {
+        const anchor = document.createElement('a');
+        anchor.textContent = label;
+        anchor.href = href;
+        credits.append(anchor);
+      };
+      const note = value => {
+        const p = document.createElement('p');
+        p.textContent = value;
+        credits.append(p);
+      };
+      if (pin) {
+        const photo = document.getElementById('map-selection-image');
+        photo.src = `assets/map/${pin.id}.webp`;
+        photo.alt = pin.caption;
+        document.getElementById('map-selection-caption').textContent = pin.caption;
+        for (const source of pin.sources) link(source.label, source.url);
+        note(pin.credit + ' Scaled and converted to WebP.');
+        link('Image record', pin.source);
+        link(pin.rights, pin.rightsUrl);
+        if (pin.useNote) note(pin.useNote);
+      } else {
+        note('The curve shows a selected regional connection. Actual voyages followed different paths, and the line does not show voyage counts.');
+        link('SlaveVoyages estimates', 'https://www.slavevoyages.org/assessment/estimates');
+        link('SlaveVoyages historical maps', 'https://legacy.slavevoyages.org/common/getflatpage/maps/introductory-maps/0/en/');
+      }
     }
 
     function selectGlobalHistoricalFigure(figureId, silent = false) {
-      const fig = GLOBAL_FIGURES.find(f => f.id === figureId) || GLOBAL_FIGURES[0];
+      const fig = ATLANTIC_MAP.pins[figureId] || ATLANTIC_MAP.pins['mansa-musa'];
       state.selectedMapFigureId = fig.id;
-
-      document.getElementById('map-figure-era').textContent = fig.era;
-      document.getElementById('map-figure-name').textContent = fig.name;
-      document.getElementById('map-figure-location').innerHTML = `<i class="fa-solid fa-location-dot mr-1"></i> ${fig.loc} • ${fig.years}`;
-      document.getElementById('map-figure-bio').textContent = fig.bio;
-
-      const ex = EXHIBITS.find(e => e.id === fig.exhibitId);
-      document.getElementById('map-figure-bh365').textContent = ex
-        ? `Paired with ${ex.chapter}: ${ex.title}`
-        : 'Paired with BH365 Global Diaspora Curriculum.';
-
-      renderGlobalMapPins();
-
+      updateMapDetail(fig);
       if (!silent && !state.discoveredFigures.has(fig.id)) {
         state.discoveredFigures.add(fig.id);
         safeSet('bh365_discovered_figures', JSON.stringify([...state.discoveredFigures]));
-        awardScholarXP(50, `Discovered ${fig.name} (${fig.loc}) on the Global Diaspora Map!`);
+        awardScholarXP(50, `Discovered ${fig.name} on the Atlantic World map.`);
       }
-    }
-
-    function toggleMapHistoricalRoutes() {
-      state.showMapRoutes = !state.showMapRoutes;
-      const routes = document.getElementById('global-map-routes');
-      const label = document.getElementById('map-routes-label');
-      if (routes) routes.style.display = state.showMapRoutes ? 'inline' : 'none';
-      if (label) label.textContent = `Corridors: ${state.showMapRoutes ? 'ON' : 'OFF'}`;
-    }
-
-    function zoomGlobalMap(delta) {
-      state.mapZoom = Math.min(2.2, Math.max(0.8, +(state.mapZoom + delta).toFixed(2)));
-      const vp = document.getElementById('global-map-viewport');
-      if (vp) {
-        const cx = 500 * (1 - state.mapZoom);
-        const cy = 260 * (1 - state.mapZoom);
-        vp.setAttribute('transform', `translate(${cx},${cy}) scale(${state.mapZoom})`);
-      }
-    }
-
-    function resetGlobalMapZoom() {
-      state.mapZoom = 1;
-      const vp = document.getElementById('global-map-viewport');
-      if (vp) vp.setAttribute('transform', 'translate(0,0) scale(1)');
-    }
-
-    function speakSelectedMapFigure() {
-      const fig = GLOBAL_FIGURES.find(f => f.id === state.selectedMapFigureId);
-      if (!fig || !('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(`${fig.name}, ${fig.years}, ${fig.loc}. ${fig.bio}`);
-      window.speechSynthesis.speak(utter);
     }
 
     function jumpFromMapTo3DExhibit() {
-      const fig = GLOBAL_FIGURES.find(f => f.id === state.selectedMapFigureId) || GLOBAL_FIGURES[0];
+      const fig = ATLANTIC_MAP.pins[state.selectedMapFigureId];
       switchTab('museum');
       switchVirtualEnvironment('rotunda');
       focusMuseumExhibit(fig.exhibitId || 'african-civilizations');
@@ -2396,7 +2596,7 @@
       return new THREE.CanvasTexture(c);
     }
 
-    function createExhibit3DModel(exhibitId, { showConicalTower = true } = {}) {
+    function createExhibit3DModel(exhibitId, { showStoneModels = true } = {}) {
       const root = new THREE.Group();
       const brassMat = new THREE.MeshStandardMaterial({ color: 0xD4AF37, metalness: 0.85, roughness: 0.22 });
       const darkIronMat = new THREE.MeshStandardMaterial({ color: 0x222222, metalness: 0.72, roughness: 0.35 });
@@ -2630,7 +2830,7 @@
         const graniteMat = new THREE.MeshStandardMaterial({ color: 0x6B7280, roughness: 0.85, metalness: 0.1 });
         const adobeMat = new THREE.MeshStandardMaterial({ color: 0xC28B56, roughness: 0.8 });
 
-        if (showConicalTower) {
+        if (showStoneModels) {
           const tower = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.22, 0.72, 24), graniteMat);
           tower.name = 'Great Zimbabwe Conical Tower';
           tower.position.set(-0.28, 0.216, -0.3);
@@ -2638,11 +2838,13 @@
           registerPart(tower, new THREE.Vector3(-0.35, 0.2, 0));
         }
 
-        const wall = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.06, 10, 24, Math.PI * 1.1), graniteMat);
-        wall.rotation.x = Math.PI / 2;
-        wall.position.set(-0.26, 0.084, -0.26);
-        wall.scale.setScalar(0.6);
-        registerPart(wall, new THREE.Vector3(-0.25, -0.05, 0.25));
+        if (showStoneModels) {
+          const wall = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.06, 10, 24, Math.PI * 1.1), graniteMat);
+          wall.rotation.x = Math.PI / 2;
+          wall.position.set(-0.26, 0.084, -0.26);
+          wall.scale.setScalar(0.6);
+          registerPart(wall, new THREE.Vector3(-0.25, -0.05, 0.25));
+        }
 
         const minaret = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.82, 4), adobeMat);
         minaret.position.set(0.27, 0.246, -0.32);
@@ -3357,7 +3559,7 @@
         glassLid.rotation.x = -Math.PI / 2;
         glassLid.position.y = 3.05;
 
-        const artifactMesh = createExhibit3DModel(ex.id, { showConicalTower: false });
+        const artifactMesh = createExhibit3DModel(ex.id, { showStoneModels: false });
         artifactMesh.position.y = 1.42;
         enableShadows(artifactMesh);
 
@@ -3934,6 +4136,7 @@
     }
 
     function switchVirtualEnvironment(worldId) {
+      if (state.virtualEnv !== worldId) stopNarration();
       state.virtualEnv = worldId;
       applyWorldAtmosphere(worldId);
       Object.entries(worldRoots).forEach(([key, grp]) => { grp.visible = key === worldId; });
@@ -4073,6 +4276,7 @@
     function focusMuseumExhibit(exhibitId) {
       const ex = EXHIBITS.find(e => e.id === exhibitId);
       if (!ex) return;
+      if (state.selectedExhibitId !== ex.id) stopNarration('docent');
       state.selectedExhibitId = ex.id;
       renderMuseumPills();
       updateExhibitDocentDrawer(ex.id);
@@ -4181,13 +4385,82 @@
       document.getElementById('encyclopedia-modal').classList.add('hidden');
     }
 
-    function speakCurrentExhibit() {
-      const ex = EXHIBITS.find(e => e.id === state.selectedExhibitId);
-      if (!ex || !('speechSynthesis' in window)) return;
+    let currentNarration = null;
+
+    function updateNarrationControls() {
+      const supported = 'speechSynthesis' in window;
+      document.querySelectorAll('[data-narration]').forEach(group => {
+        const status = currentNarration?.id === group.dataset.narration ? currentNarration.status : 'stopped';
+        group.querySelector('[data-narration-action="play"]').disabled = !supported || status === 'playing';
+        group.querySelector('[data-narration-action="pause"]').disabled = status !== 'playing';
+        group.querySelector('[data-narration-action="stop"]').disabled = status === 'stopped';
+        group.querySelector('[role="status"]').textContent = supported
+          ? { playing: 'Playing', paused: 'Paused', stopped: '' }[status]
+          : 'Narration unavailable in this browser.';
+      });
+    }
+
+    function stopNarration(id = null) {
+      if (!currentNarration || (id && currentNarration.id !== id)) return;
+      currentNarration = null;
       window.speechSynthesis.cancel();
-      const text = `${ex.title}. ${ex.narratives[state.gradeBand]}. Primary source quote: ${ex.quote} ${ex.cite}`;
-      window.speechSynthesis.speak(new SpeechSynthesisUtterance(text));
-      showToast('Audio Docent Active', `Reading "${ex.shortTitle}" aloud.`);
+      updateNarrationControls();
+    }
+
+    function narrationText(id) {
+      if (id === 'stage') {
+        const page = STAGE_BOOK_PAGES[state.stageBookPage];
+        return page.excerpt.replace(/\s*\(Placeholder narration[^)]*\)\s*$/, '');
+      }
+      if (id === 'map') {
+        return ['map-selection-title', 'map-selection-description']
+          .map(key => document.getElementById(key).textContent).join('. ');
+      }
+      const exhibit = EXHIBITS.find(item => item.id === state.selectedExhibitId);
+      return `${exhibit.title}. ${exhibit.narratives[state.gradeBand]} Primary source quote: ${exhibit.quote} ${exhibit.cite}`;
+    }
+
+    function handleNarrationControl(id, action) {
+      if (!('speechSynthesis' in window)) return;
+      const player = window.speechSynthesis;
+      if (action === 'stop') {
+        stopNarration(id);
+        return;
+      }
+      if (action === 'pause' && currentNarration?.id === id && currentNarration.status === 'playing') {
+        player.pause();
+        currentNarration.status = 'paused';
+        updateNarrationControls();
+        return;
+      }
+      if (action !== 'play') return;
+      if (currentNarration?.id === id && currentNarration.status === 'paused') {
+        player.resume();
+        currentNarration.status = 'playing';
+        updateNarrationControls();
+        return;
+      }
+      if (currentNarration?.id === id) return;
+      stopNarration();
+
+      const utterance = new SpeechSynthesisUtterance(narrationText(id));
+      utterance.lang = 'en-US';
+      const restoreControls = () => {
+        if (currentNarration?.utterance !== utterance) return;
+        currentNarration = null;
+        updateNarrationControls();
+      };
+      utterance.onend = restoreControls;
+      utterance.onerror = event => {
+        if (currentNarration?.utterance !== utterance) return;
+        restoreControls();
+        if (!['interrupted', 'canceled'].includes(event.error)) {
+          document.querySelector(`[data-narration="${id}"] [role="status"]`).textContent = 'Could not play narration.';
+        }
+      };
+      currentNarration = { id, utterance, status: 'playing' };
+      player.speak(utterance);
+      updateNarrationControls();
     }
 
     function openExhibitInARLab() {
@@ -4220,19 +4493,12 @@
     ];
 
     function turnStageBookPage(dir) {
+      stopNarration('stage');
       state.stageBookPage = (state.stageBookPage + dir + STAGE_BOOK_PAGES.length) % STAGE_BOOK_PAGES.length;
       const p = STAGE_BOOK_PAGES[state.stageBookPage];
       document.getElementById('stage-book-title').textContent = p.title;
       document.getElementById('stage-book-excerpt').textContent = p.excerpt;
       drawStageBookTexture();
-    }
-
-    function readStageBookAloud() {
-      const p = STAGE_BOOK_PAGES[state.stageBookPage];
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        window.speechSynthesis.speak(new SpeechSynthesisUtterance(`${p.title}. ${p.excerpt}`));
-      }
     }
 
     const HALL_SLIDES = [
@@ -5355,15 +5621,6 @@
       document.getElementById('dash-videos-count').textContent = `${state.watchedVideos.size} / ${FREE_BLACK_HISTORY_VIDEOS.length}`;
       document.getElementById('dash-xp-total').textContent = String(state.scholarXP);
       document.getElementById('dash-badges-total').textContent = `${state.badges.size} / ${BADGE_CATALOG.length}`;
-      document.getElementById('hub-xp-display').textContent = String(state.scholarXP);
-
-      // Sync Top Navigation Dropdown Live Telemetry
-      const ddXp = document.getElementById('dd-xp-val');
-      const ddBadges = document.getElementById('dd-badges-val');
-      const ddVideos = document.getElementById('dd-videos-val');
-      if (ddXp) ddXp.textContent = String(state.scholarXP);
-      if (ddBadges) ddBadges.textContent = String(state.badges.size);
-      if (ddVideos) ddVideos.textContent = String(state.watchedVideos.size);
 
       // Update Rank & XP Bar
       const pct = Math.min(100, Math.max(8, Math.round((state.scholarXP / 1000) * 100)));
@@ -5701,9 +5958,6 @@
     Object.assign(window, {
       state,
       switchTab,
-      toggleDashboardDropdown,
-      closeDashboardDropdown,
-      navigateToDashboardPanel,
       filterDashboardPanels,
       setGradeBand,
       togglePresentationMode,
@@ -5713,20 +5967,11 @@
       cycleMuseumExhibit,
       focusMuseumExhibit,
       toggleDocentDrawer,
-      speakCurrentExhibit,
       openExhibitInARLab,
       triggerEnterVR,
       turnStageBookPage,
-      readStageBookAloud,
       cycleHallPresentationSlide,
-      openFigureOnGlobalMap,
-      spotlightRandomPioneer,
-      renderGlobalMapPins,
       selectGlobalHistoricalFigure,
-      toggleMapHistoricalRoutes,
-      zoomGlobalMap,
-      resetGlobalMapZoom,
-      speakSelectedMapFigure,
       jumpFromMapTo3DExhibit,
       selectLabArtifact,
       toggleLabExploded,
@@ -5771,17 +6016,15 @@
       closeMediaLightbox
     });
 
-    // Close Dashboard Dropdown on Outside Click or Escape Key
-    document.addEventListener('click', e => {
-      const menu = document.getElementById('nav-dashboard-dropdown-menu');
-      const btn = document.getElementById('nav-dashboard-dropdown-btn');
-      if (dashboardDropdownOpen && menu && btn && !menu.contains(e.target) && !btn.contains(e.target)) {
-        closeDashboardDropdown();
-      }
+    document.addEventListener('click', event => {
+      const more = document.getElementById('bh365-more');
+      if (more.open && !more.contains(event.target)) more.open = false;
     });
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && dashboardDropdownOpen) {
-        closeDashboardDropdown();
+      const more = document.getElementById('bh365-more');
+      if (e.key === 'Escape' && more.open) {
+        more.open = false;
+        more.querySelector('summary').focus();
       }
       const lb = document.getElementById('media-lightbox');
       if (lb && !lb.classList.contains('hidden')) {
@@ -5795,8 +6038,14 @@
     window.bh365Debug = () => ({ museumScene, labScene, museumRenderer });
 
     window.addEventListener('load', () => {
-      initBlackHistoricalFiguresBanner();
-      selectGlobalHistoricalFigure('mansa-musa', true);
+      initializeInteractiveMap();
+      document.querySelectorAll('[data-narration]').forEach(group => {
+        group.addEventListener('click', event => {
+          const button = event.target.closest('[data-narration-action]');
+          if (button) handleNarrationControl(group.dataset.narration, button.dataset.narrationAction);
+        });
+      });
+      updateNarrationControls();
       initMuseum3D();
       initLab3D();
       renderMuseumPills();
