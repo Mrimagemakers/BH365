@@ -33,6 +33,7 @@ Owned by PenGame Publishing; geometry simplified to ~25–75k triangles and text
 |---|---|---|
 | models/WoodsInductionTelegraph.glb | Granville T. Woods twin-coil induction telegraph apparatus | Teaching model inspired by [Woods’s induction-telegraph patent](https://patents.google.com/patent/US373915A/en). |
 | models/McCoySteamLubricator.glb | Elijah McCoy steam-engine lubricator cutaway | Teaching model inspired by [McCoy’s lubricator patent](https://patents.google.com/patent/US129843A/en). |
+| models/MiddleNigerTerracottaFigure.glb | Middle Niger terracotta seated figure | Interpretive teaching model inspired by [13th-century sculpture from the Inland Niger Delta](https://www.metmuseum.org/art/collection/search/314362). |
 
 ## HDR environments — Poly Haven (polyhaven.com), CC0
 hdr/venice_sunset_1k.hdr, hdr/moonless_golf_1k.hdr (via the three.js examples repository)
