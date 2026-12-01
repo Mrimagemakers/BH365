@@ -1906,7 +1906,7 @@
           middle: 'The boycott was planned and kept going by organizers. Jo Ann Robinson and the Women’s Political Council printed thousands of flyers overnight, and the Montgomery Improvement Association, led by a young Dr. Martin Luther King Jr., ran a carpool system. Browder v. Gayle, decided in 1956 and affirmed by the U.S. Supreme Court, ended segregated seating.',
           high: 'Examine the boycott as a coordinated economic and legal strategy: mass refusal cut transit revenue while attorney Fred Gray pursued Browder v. Gayle for Aurelia Browder, Claudette Colvin, Mary Louise Smith, and Susie McDonald. Compare the roles of local institutions (churches, the WPC, the MIA) with national narratives that center individual figures.'
         },
-        caseItems: 'Cutaway model of a 1950s GM transit coach numbered 2857, the bus on which Rosa Parks was arrested. The original is preserved at The Henry Ford museum; this model is symbolic.',
+        caseItems: 'Interpretive cutaway of Montgomery city bus #2857, the bus on which Rosa Parks was arrested. The cutaway shows the seating and center aisle. The original bus is preserved at The Henry Ford.',
         quote: 'There comes a time when people get tired of being trampled over by the iron feet of oppression.',
         cite: '— Dr. Martin Luther King Jr., Holt Street Baptist Church, December 5, 1955',
         wikiSlug: 'Montgomery_bus_boycott',
@@ -2661,6 +2661,13 @@
         placeGLB(root, 'MeshyAstrolabe', { height: 0.3, pos: [0.36, 0.01, 0.24], rotY: -0.5, explode: [0.3, 0.25, 0.25], hide: root.userData.astrolabe });
       } else if (exhibitId === 'harlem-renaissance') {
         placeGLB(root, 'MeshyHarlemCollection', { height: 0.62, pos: [0, 0.01, 0], explode: [0, 0.3, 0], hide: root.userData.victrolaParts });
+      } else if (exhibitId === 'montgomery-boycott') {
+        placeGLB(root, 'TripoMontgomeryBus2857', {
+          height: 0.6,
+          rotY: -Math.PI / 2 + 0.2,
+          hide: root.children.slice(),
+          showFallbackWhenExploded: true
+        });
       } else if (exhibitId === 'garrett-morgan') {
         placeGLB(root, 'MeshyTrafficSignal', { height: 1.3, pos: [0, 0, 0], explode: [0, 0.25, 0], hide: root.userData.signalParts });
         placeGLB(root, 'TrafficCone', { height: 0.24, pos: [0.36, 0, 0.26], explode: [0.4, 0, 0.35] });
@@ -3110,7 +3117,7 @@
     }
 
     // Adds a scaled copy of a glTF model to `parent`, standing on y = pos[1].
-    function placeGLB(parent, name, { height = 1, pos = [0, 0, 0], rotY = 0, explode = null, hide = null } = {}) {
+    function placeGLB(parent, name, { height = 1, pos = [0, 0, 0], rotY = 0, explode = null, hide = null, showFallbackWhenExploded = false } = {}) {
       loadGLB(name).then(src => {
         const obj = src.clone(true);
         obj.traverse(n => {
@@ -3131,6 +3138,7 @@
         wrap.rotation.y = rotY;
         wrap.userData.isGLB = true;
         if (explode) wrap.userData.explodedOffset = new THREE.Vector3(explode[0], explode[1], explode[2]);
+        if (showFallbackWhenExploded) parent.userData.explodedFallback = { model: wrap, parts: hide };
         if (hide) [].concat(hide).forEach(h => { if (h) h.visible = false; });
         parent.add(wrap);
         if (typeof labCurrentMesh !== 'undefined' && parent === labCurrentMesh) applyLabVisualStates();
@@ -4287,6 +4295,11 @@
 
     function applyLabVisualStates() {
       if (!labCurrentMesh) return;
+      const fallback = labCurrentMesh.userData.explodedFallback;
+      if (fallback) {
+        fallback.model.visible = !state.labExploded;
+        fallback.parts.forEach(part => { part.visible = state.labExploded; });
+      }
       labCurrentMesh.children.forEach(child => {
         if (!child.userData.basePos) child.userData.basePos = child.position.clone();
         const off = child.userData.explodedOffset || new THREE.Vector3();
