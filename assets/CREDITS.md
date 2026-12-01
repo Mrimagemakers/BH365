@@ -26,6 +26,13 @@ Owned by PenGame Publishing; geometry simplified to ~25–75k triangles and text
 | File | Model | Notes |
 |---|---|---|
 | models/TripoMontgomeryBus2857.glb | Montgomery city bus #2857 cutaway | Interpretive teaching model. The web copy has approximately 50,000 triangles and embedded 1024 px WebP textures. |
+| models/LatimerCarbonFilamentLamp.glb | Lewis Howard Latimer carbon-filament lamp cutaway | Teaching model illustrating [Latimer’s work on manufacturing carbons for electric lamps](https://patents.google.com/patent/US252386A/en). |
+
+## Original models — PenGame Publishing, LLC (made with Meshy AI, Dec 2026)
+| File | Model | Notes |
+|---|---|---|
+| models/WoodsInductionTelegraph.glb | Granville T. Woods twin-coil induction telegraph apparatus | Teaching model inspired by [Woods’s induction-telegraph patent](https://patents.google.com/patent/US373915A/en). |
+| models/McCoySteamLubricator.glb | Elijah McCoy steam-engine lubricator cutaway | Teaching model inspired by [McCoy’s lubricator patent](https://patents.google.com/patent/US129843A/en). |
 
 ## HDR environments — Poly Haven (polyhaven.com), CC0
 hdr/venice_sunset_1k.hdr, hdr/moonless_golf_1k.hdr (via the three.js examples repository)

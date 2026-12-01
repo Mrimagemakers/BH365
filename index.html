@@ -1931,16 +1931,16 @@
           middle: 'Each invention solved an industrial problem. McCoy’s lubricator meant engines no longer had to stop for oiling. Latimer’s carbon-filament process (patented 1882) made bulbs cheaper and longer lasting, and he later worked as a draftsman and patent expert for Edison’s company. Woods’s multiplex railway telegraph (1887) connected stations with moving trains.',
           high: 'Use patent records as primary sources: compare claims, drawings, and assignees to see who profited from each invention. Many Black inventors assigned patents to employers or partners. The popular “Real McCoy” origin story is debated by etymologists, which makes it a good case for separating documented history from legend.'
         },
-        caseItems: 'A carbon-filament lamp, an induction telegraph key, and a sight-glass lubricator on a wooden riser (symbolic models).',
+        caseItems: 'Three teaching models on a wooden riser: a cutaway carbon-filament lamp for Lewis Howard Latimer, twin induction coils for Granville T. Woods, and a cutaway steam-engine lubricator for Elijah McCoy.',
         quote: '“Improvement in Lubricators for Steam-Engines.”',
         cite: '— Elijah McCoy, U.S. Patent No. 129,843, July 23, 1872',
         wikiSlug: 'Elijah_McCoy',
         simpleWikiSlug: 'Elijah_McCoy',
         wikisourceUrl: 'https://en.wikisource.org/w/index.php?search=Lewis+Latimer',
         hotspots: [
-          { title: 'Automatic Lubricator', desc: 'McCoy’s cup dripped oil into moving engine parts, so locomotives and factory engines no longer had to stop for hand oiling.', pos: [0, 0.42, 0.14] },
-          { title: 'Carbon Filament', desc: 'Latimer’s 1882 process for making carbon filaments helped incandescent bulbs last longer and cost less.', pos: [-0.3, 0.42, 0] },
-          { title: 'Induction Telegraph', desc: 'Granville T. Woods’s railway telegraph let dispatchers and moving trains exchange messages, improving safety.', pos: [0.3, 0.34, 0] }
+          { title: 'Automatic Lubricator', desc: 'McCoy’s cup dripped oil into moving engine parts, so locomotives and factory engines no longer had to stop for hand oiling.', pos: [0, 0.41, 0.33] },
+          { title: 'Carbon Filament', desc: 'Latimer’s 1882 process for making carbon filaments helped incandescent bulbs last longer and cost less.', pos: [-0.35, 0.44, 0.08] },
+          { title: 'Induction Telegraph', desc: 'Granville T. Woods’s railway telegraph let dispatchers and moving trains exchange messages, improving safety.', pos: [0.33, 0.34, 0.04] }
         ]
       },
       {
@@ -2548,8 +2548,7 @@
           registerPart(wheel, new THREE.Vector3(wx * 0.3, -0.08, wz * 0.5));
         });
       } else if (exhibitId === 'black-inventors') {
-        // Two-Tiered Velvet Riser + Latimer Lamp + Woods Telegraph + McCoy Lubricator
-        const riser = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.14, 0.48), woodMat);
+        const riser = new THREE.Mesh(new THREE.BoxGeometry(1.19, 0.14, 0.67), woodMat);
         riser.position.y = 0.07;
         registerPart(riser, new THREE.Vector3(0, -0.05, 0));
 
@@ -2586,6 +2585,19 @@
         const mccoy = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.06, 0.24, 18), brassMat);
         mccoy.position.set(0, 0.26, 0.14);
         registerPart(mccoy, new THREE.Vector3(0, 0.35, 0.3));
+
+        placeGLB(root, 'LatimerCarbonFilamentLamp', {
+          height: 0.47, pos: [-0.35, 0.14, -0.04], rotY: 0,
+          explode: [-0.35, 0.3, 0.15], hide: lampGroup
+        });
+        placeGLB(root, 'WoodsInductionTelegraph', {
+          height: 0.29, pos: [0.33, 0.14, -0.08], rotY: 0,
+          explode: [0.35, 0.28, 0.15], hide: teleGroup
+        });
+        placeGLB(root, 'McCoySteamLubricator', {
+          height: 0.36, pos: [0, 0.14, 0.18], rotY: 0,
+          explode: [0, 0.35, 0.3], hide: mccoy
+        });
       } else if (exhibitId === 'harlem-renaissance') {
         // Carved Mahogany Victrola with Spinning Record & Morning-Glory Horn + Saxophone
         const cabinet = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.34, 0.42), woodMat);
