@@ -3894,17 +3894,105 @@
       floor.receiveShadow = true;
       root.add(floor);
 
-      // Stadium bowl
-      const bowlPts = [];
-      for (let i = 0; i < 6; i++) bowlPts.push(new THREE.Vector2(16 + i * 1.1, i * 0.7), new THREE.Vector2(16 + i * 1.1, (i + 1) * 0.7));
-      bowlPts.push(new THREE.Vector2(23, 4.2), new THREE.Vector2(23, 0));
-      const bowl = new THREE.Mesh(new THREE.LatheGeometry(bowlPts, 96), new THREE.MeshStandardMaterial({ color: 0x161616, roughness: 0.7, side: THREE.DoubleSide }));
-      bowl.receiveShadow = true;
-      root.add(bowl);
+      // Floor-edge LED ring
       const ledRing = new THREE.Mesh(new THREE.TorusGeometry(16.05, 0.06, 8, 128), new THREE.MeshBasicMaterial({ color: 0xF7861E }));
       ledRing.rotation.x = Math.PI / 2;
-      ledRing.position.y = 0.72;
+      ledRing.position.y = 0.03;
       root.add(ledRing);
+
+      // Stage: round platform under the team podiums, with a glowing lip
+      const STAGE_Y = 0.3, STAGE_Z = -3.0;
+      const stage = new THREE.Mesh(new THREE.CylinderGeometry(5.4, 5.6, STAGE_Y, 72),
+        new THREE.MeshPhysicalMaterial({ color: 0x141414, roughness: 0.35, metalness: 0.2, clearcoat: 0.8 }));
+      stage.position.set(0, STAGE_Y / 2, STAGE_Z);
+      stage.receiveShadow = stage.castShadow = true;
+      const stageLip = new THREE.Mesh(new THREE.TorusGeometry(5.45, 0.035, 8, 128), new THREE.MeshBasicMaterial({ color: 0xF7861E }));
+      stageLip.rotation.x = Math.PI / 2; stageLip.position.set(0, STAGE_Y + 0.01, STAGE_Z);
+      root.add(stage, stageLip);
+
+      // Game-show backdrop behind the contestants (instead of seating)
+      const backSpan = Math.PI * 0.72;
+      const backdrop = new THREE.Mesh(new THREE.CylinderGeometry(7.2, 7.2, 5.2, 72, 1, true, Math.PI - backSpan / 2, backSpan),
+        new THREE.MeshStandardMaterial({ color: 0x101010, roughness: 0.55, metalness: 0.3, side: THREE.DoubleSide }));
+      backdrop.position.set(0, 2.6, STAGE_Z);
+      root.add(backdrop);
+      for (let k = 0; k <= 10; k++) {
+        const a = Math.PI - backSpan / 2 + (backSpan * k) / 10;
+        const strip = new THREE.Mesh(new THREE.BoxGeometry(0.06, 4.6, 0.06),
+          new THREE.MeshBasicMaterial({ color: k % 2 ? 0xF7861E : 0xFFE4CC }));
+        strip.position.set(Math.sin(a) * 7.12, 2.6, STAGE_Z + Math.cos(a) * 7.12);
+        root.add(strip);
+      }
+      const archGlow = new THREE.Mesh(new THREE.TorusGeometry(7.1, 0.05, 8, 96, backSpan),
+        new THREE.MeshBasicMaterial({ color: 0xF7861E }));
+      archGlow.rotation.x = Math.PI / 2;
+      archGlow.rotation.z = Math.PI / 2 - backSpan / 2 + Math.PI;
+      archGlow.position.set(0, 5.15, STAGE_Z);
+      root.add(archGlow);
+
+      // Audience: tiered rows of theatre seats in front of the stage, every seat facing the podiums
+      const ROWS = [6.6, 7.9, 9.2, 10.5, 11.8], RISE = 0.4, ARC = THREE.MathUtils.degToRad(64), AISLE = THREE.MathUtils.degToRad(4.5);
+      const riserMat = new THREE.MeshStandardMaterial({ color: 0x1A1A1A, roughness: 0.8 });
+      const sector = (r0, r1, h) => {
+        const sh = new THREE.Shape();
+        const n = 48;
+        for (let k = 0; k <= n; k++) { const a = -ARC + (2 * ARC * k) / n; const v = [r1 * Math.sin(a), -r1 * Math.cos(a)]; k ? sh.lineTo(...v) : sh.moveTo(...v); }
+        for (let k = n; k >= 0; k--) { const a = -ARC + (2 * ARC * k) / n; sh.lineTo(r0 * Math.sin(a), -r0 * Math.cos(a)); }
+        const g = new THREE.ExtrudeGeometry(sh, { depth: h, bevelEnabled: false, curveSegments: 1 });
+        g.rotateX(-Math.PI / 2);
+        return g;
+      };
+      const seatSlots = [];
+      ROWS.forEach((r, i) => {
+        const y = i * RISE;
+        if (i > 0) {
+          const riser = new THREE.Mesh(sector(r - 0.65, r + 0.65, y), riserMat);
+          riser.position.z = STAGE_Z; riser.receiveShadow = true; root.add(riser);
+        }
+        const strip = new THREE.Mesh(sector(r - 0.67, r - 0.62, 0.025), new THREE.MeshBasicMaterial({ color: 0xF7861E }));
+        strip.position.set(0, y + 0.002, STAGE_Z); root.add(strip);
+        const count = Math.floor((2 * ARC * r) / 0.72);
+        for (let k = 0; k < count; k++) {
+          const a = -ARC + ((k + 0.5) * 2 * ARC) / count;
+          if (Math.abs(a) < AISLE) continue; // centre aisle
+          seatSlots.push({ x: r * Math.sin(a), y, z: STAGE_Z + r * Math.cos(a), a });
+        }
+      });
+      // Seat parts as instanced meshes (seat faces -z locally; rotation.y = a turns it toward the stage)
+      const seatMat = new THREE.MeshStandardMaterial({ color: 0xA8361A, roughness: 0.85 });
+      const frameMat = new THREE.MeshStandardMaterial({ color: 0x1C1C1C, roughness: 0.5, metalness: 0.5 });
+      const parts = [
+        { geo: new THREE.BoxGeometry(0.56, 0.1, 0.5), mat: seatMat, off: [0, 0.46, 0] },
+        { geo: new THREE.BoxGeometry(0.56, 0.62, 0.1), mat: seatMat, off: [0, 0.8, 0.24] },
+        { geo: new THREE.BoxGeometry(0.06, 0.62, 0.5), mat: frameMat, off: [-0.31, 0.31, 0.02] },
+        { geo: new THREE.BoxGeometry(0.06, 0.62, 0.5), mat: frameMat, off: [0.31, 0.31, 0.02] }
+      ];
+      const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), one = new THREE.Vector3(1, 1, 1), up = new THREE.Vector3(0, 1, 0);
+      parts.forEach(pt => {
+        const im = new THREE.InstancedMesh(pt.geo, pt.mat, seatSlots.length);
+        seatSlots.forEach((sl, k) => {
+          q.setFromAxisAngle(up, sl.a);
+          const off = new THREE.Vector3(...pt.off).applyQuaternion(q);
+          m4.compose(new THREE.Vector3(sl.x + off.x, sl.y + off.y, sl.z + off.z), q, one);
+          im.setMatrixAt(k, m4);
+        });
+        im.castShadow = im.receiveShadow = true;
+        root.add(im);
+      });
+      // Seated fans in about half the seats, in team colours
+      const fans = seatSlots.filter((_, k) => (k * 7) % 10 < 5);
+      const fanColors = [0xC2410C, 0xF7861E, 0xE8E0D4, 0x3A3A3A];
+      const bodyIM = new THREE.InstancedMesh(new THREE.CapsuleGeometry(0.17, 0.42, 4, 10), new THREE.MeshStandardMaterial({ roughness: 0.7 }), fans.length);
+      const headIM = new THREE.InstancedMesh(new THREE.SphereGeometry(0.12, 14, 12), new THREE.MeshStandardMaterial({ color: 0x5A3A26, roughness: 0.6 }), fans.length);
+      const col = new THREE.Color();
+      fans.forEach((sl, k) => {
+        q.setFromAxisAngle(up, sl.a);
+        m4.compose(new THREE.Vector3(sl.x, sl.y + 0.78, sl.z), q, one); bodyIM.setMatrixAt(k, m4);
+        m4.compose(new THREE.Vector3(sl.x, sl.y + 1.2, sl.z), q, one); headIM.setMatrixAt(k, m4);
+        bodyIM.setColorAt(k, col.setHex(fanColors[k % 4]));
+      });
+      bodyIM.castShadow = headIM.castShadow = true;
+      root.add(bodyIM, headIM);
 
       const jumbotron = new THREE.Mesh(
         new THREE.CylinderGeometry(2.6, 2.6, 2.2, 4),
@@ -3926,7 +4014,7 @@
         const teamNames = ['SANKOFA', 'HARAMBEE', 'UBUNTU', 'GRIOT'];
         // Game-show style podium: tapered body, dark trim, glowing rim, team nameplate
         const pod = new THREE.Group();
-        pod.position.set(px, 0, -2.5);
+        pod.position.set(px, STAGE_Y, -2.5);
         const body = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.78, h, 48), new THREE.MeshPhysicalMaterial({ color: teamColors[idx], roughness: 0.3, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.15 }));
         body.position.y = h / 2;
         const base = new THREE.Mesh(new THREE.CylinderGeometry(0.86, 0.9, 0.12, 48), new THREE.MeshStandardMaterial({ color: 0x111111, metalness: 0.7, roughness: 0.3 }));
@@ -3949,7 +4037,7 @@
         pod.add(body, base, top, rim, plate);
         // Floating team emblem: glowing core inside a spinning ring
         const totem = new THREE.Group();
-        totem.position.set(px, h + 0.75, -2.5);
+        totem.position.set(px, STAGE_Y + h + 0.75, -2.5);
         const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.18, 2), new THREE.MeshStandardMaterial({ color: 0xFFFFFF, emissive: teamColors[idx] === 0xFFFFFF ? 0xFFE4CC : teamColors[idx], emissiveIntensity: 1.6, metalness: 0.3, roughness: 0.2 }));
         const ring = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.03, 12, 48), new THREE.MeshStandardMaterial({ color: 0xFFE4CC, metalness: 0.95, roughness: 0.15 }));
         totem.add(core, ring);
@@ -3975,7 +4063,7 @@
       root.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xFFF4E8, size: 0.12, fog: false })));
       placeGLB(root, 'TrafficCone', { height: 0.55, pos: [-6, 0, -1] });
       placeGLB(root, 'TrafficCone', { height: 0.55, pos: [6, 0, -1] });
-      placeGLB(root, 'BoomBox', { height: 0.9, pos: [0, 0, 1.6], rotY: 0 });
+      placeGLB(root, 'BoomBox', { height: 0.9, pos: [0, STAGE_Y, 1.4], rotY: 0 });
 
       for (let i = 0; i < 48; i++) {
         const p = new THREE.Mesh(new THREE.PlaneGeometry(0.14, 0.09), new THREE.MeshStandardMaterial({ color: teamColors[i % 3], metalness: 0.6, roughness: 0.3, side: THREE.DoubleSide }));
