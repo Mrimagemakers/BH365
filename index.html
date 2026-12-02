@@ -151,240 +151,227 @@
     #ar-dom-overlay .ar-hint { pointer-events: auto; flex: 0 0 auto; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 12px; max-width: 560px; padding: 10px 14px; border-radius: 16px; background: rgba(10, 10, 10, 0.7); border: 1px solid rgba(247, 134, 30, 0.55); color: #FFFFFF; font: 500 13px/1.35 "Space Grotesk", system-ui, sans-serif; }
     #ar-dom-overlay .ar-exit { flex: 0 0 auto; padding: 8px 12px; border-radius: 10px; background: #C2410C; color: #FFFFFF; font-weight: 700; border: 0; }
   </style>
+  <style id="bhx-style">
+    /* ===== BH365 Companion redesign: header, home hero, dashboard ===== */
+    :root { --bx-bg:#0B0908; --bx-panel:#15110E; --bx-panel2:#1D1814; --bx-line:rgba(247,134,30,.18); --bx-line2:rgba(255,255,255,.08);
+            --bx-text:#F6F1EA; --bx-muted:#B9AC9C; --bx-orange:#F7861E; --bx-deep:#C2410C; --bx-cream:#FFF4E8; --bx-radius:18px; }
+    body { background: var(--bx-bg); }
+    .no-scrollbar::-webkit-scrollbar { display: none; } .no-scrollbar { scrollbar-width: none; }
+    :where(.bhx-header, .bhx-hero, .bhx-dash) button:focus-visible, .bhx-upnext:focus-visible { outline: 2px solid var(--bx-orange); outline-offset: 2px; }
+
+    /* Header */
+    .bhx-header { position: sticky; top: 0; z-index: 40; background: rgba(11,9,8,.82); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); border-bottom: 1px solid var(--bx-line2); }
+    .bhx-header-inner { max-width: 1400px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 14px; }
+    .bhx-brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; text-align: left; }
+    .bhx-logo { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; font-family: 'Archivo Black', Impact, sans-serif; font-size: 13px; color: #140B04;
+                background: linear-gradient(135deg, #FFB25E, var(--bx-orange) 55%, var(--bx-deep)); box-shadow: 0 6px 18px rgba(247,134,30,.35); }
+    .bhx-brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+    .bhx-brand-text b { color: var(--bx-text); font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
+    .bhx-brand-text small { color: var(--bx-muted); font-size: 11px; }
+    .bhx-nav { display: flex; gap: 2px; overflow-x: auto; flex: 1; min-width: 0; }
+    .bhx-nav > :first-child { margin-left: auto; } .bhx-nav > :last-child { margin-right: auto; }
+    .bhx-nav .nav-tab-btn { display: flex; align-items: center; gap: 7px; padding: 8px 11px; border-radius: 10px; color: var(--bx-muted); font-size: 13px; font-weight: 600; white-space: nowrap; transition: color .2s, background .2s; }
+    .bhx-nav .nav-tab-btn i { font-size: 13px; opacity: .85; }
+    .bhx-nav .nav-tab-btn:hover { color: var(--bx-text); background: rgba(255,255,255,.05); }
+    .bhx-nav .nav-tab-btn.is-active { color: #140B04; background: var(--bx-orange); box-shadow: 0 4px 14px rgba(247,134,30,.35); }
+    .bhx-tools { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .bhx-grade { display: flex; padding: 3px; border-radius: 11px; background: var(--bx-panel); border: 1px solid var(--bx-line2); }
+    .bhx-grade .grade-btn { padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; color: var(--bx-muted); transition: all .2s; }
+    .bhx-grade .grade-btn:hover { color: var(--bx-text); }
+    .bhx-grade .grade-btn.is-active { background: var(--bx-cream); color: #140B04; }
+    .bhx-icon-btn { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; color: var(--bx-orange); background: var(--bx-panel); border: 1px solid var(--bx-line); }
+    .bhx-icon-btn:hover { background: var(--bx-panel2); }
+    @media (max-width: 1500px) { .bhx-brand-text small { display: none; } }
+    @media (max-width: 1380px) { .bhx-nav .nav-tab-btn span { display: none; } .bhx-nav .nav-tab-btn { padding: 9px 11px; } .bhx-nav .nav-tab-btn.is-active span { display: inline; } }
+    @media (max-width: 767px) {
+      .bhx-header { position: relative; }
+      .bhx-header-inner { flex-wrap: wrap; padding: 10px 12px; gap: 10px; }
+      .bhx-nav { order: 3; width: 100%; justify-content: flex-start; flex: none; }
+      .bhx-nav .nav-tab-btn span { display: inline; }
+      .bhx-tools { margin-left: auto; }
+      .bhx-brand-text small { display: none; }
+      .bhx-grade .grade-btn { padding: 5px 8px; font-size: 11px; }
+    }
+
+    /* Home hero */
+    .bhx-hero { position: relative; overflow: hidden; min-height: calc(100vh - 59px); display: flex; flex-direction: column;
+                background: radial-gradient(1100px 620px at 72% 38%, rgba(247,134,30,.20), transparent 60%), radial-gradient(800px 500px at 12% 90%, rgba(194,65,12,.18), transparent 65%), var(--bx-bg); }
+    .bhx-hero.hidden { display: none; }
+    #bhx-hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .bhx-hero-inner { position: relative; z-index: 2; flex: 1; width: 100%; max-width: 1320px; margin: 0 auto; padding: 56px 20px 28px; display: flex; align-items: center; pointer-events: none; }
+    .bhx-hero-copy { max-width: 560px; pointer-events: auto; animation: bhxRise .8s cubic-bezier(.2,.7,.2,1) both; }
+    .bhx-eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--bx-cream); background: rgba(247,134,30,.12); border: 1px solid var(--bx-line); }
+    .bhx-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--bx-orange); box-shadow: 0 0 0 4px rgba(247,134,30,.2); }
+    .bhx-title { margin: 18px 0 14px; font-family: 'Archivo Black', Impact, sans-serif; font-size: clamp(44px, 6.4vw, 86px); line-height: .98; letter-spacing: -.02em; color: var(--bx-text); }
+    .bhx-title span { background: linear-gradient(90deg, #FFB25E, var(--bx-orange) 45%, #E2541A); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .bhx-sub { font-size: 17px; line-height: 1.6; color: #D8CDBF; max-width: 500px; }
+    .bhx-step { margin: 26px 0 10px; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--bx-muted); }
+    .bhx-step span { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; color: #140B04; background: var(--bx-orange); }
+    .bhx-grade-pick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .bhx-grade-pick button { padding: 11px 10px; border-radius: 14px; text-align: left; background: rgba(29,24,20,.78); border: 1px solid var(--bx-line2); transition: transform .2s, border-color .2s, background .2s; backdrop-filter: blur(6px); }
+    .bhx-grade-pick button:hover { transform: translateY(-2px); border-color: var(--bx-line); }
+    .bhx-grade-pick b { display: block; font-size: 14px; color: var(--bx-text); }
+    .bhx-grade-pick small { display: block; font-size: 11.5px; color: var(--bx-muted); margin-top: 2px; }
+    .bhx-grade-pick button.is-active { background: var(--bx-cream); border-color: var(--bx-cream); }
+    .bhx-grade-pick button.is-active b, .bhx-grade-pick button.is-active small { color: #140B04; }
+    .bhx-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+    .bhx-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 20px; border-radius: 13px; font-size: 15px; font-weight: 700; transition: transform .2s, box-shadow .2s, background .2s; white-space: nowrap; }
+    .bhx-btn:hover { transform: translateY(-1px); }
+    .bhx-btn-primary { color: #140B04; background: linear-gradient(135deg, #FFB25E, var(--bx-orange) 60%); box-shadow: 0 10px 26px rgba(247,134,30,.35); }
+    .bhx-btn-primary:hover { box-shadow: 0 14px 32px rgba(247,134,30,.45); }
+    .bhx-btn-ghost { color: var(--bx-text); background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); }
+    .bhx-btn-ghost:hover { background: rgba(255,255,255,.09); }
+    .bhx-btn-sm { padding: 9px 14px; font-size: 13px; border-radius: 11px; }
+    .bhx-fine { margin-top: 18px; font-size: 12.5px; color: #8F8376; }
+    .bhx-fine a { color: var(--bx-orange); text-decoration: underline; text-underline-offset: 3px; }
+    .bhx-tip { position: absolute; z-index: 3; pointer-events: none; padding: 7px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; color: #140B04; background: var(--bx-cream); box-shadow: 0 8px 24px rgba(0,0,0,.4); opacity: 0; transform: translate(-50%, -140%); transition: opacity .2s; white-space: nowrap; }
+    .bhx-tip.show { opacity: 1; }
+    .bhx-rail-wrap { position: relative; z-index: 2; width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 20px 28px; }
+    .bhx-rail-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .bhx-rail-head h2 { font-size: 15px; font-weight: 700; color: var(--bx-text); }
+    .bhx-link { font-size: 13px; font-weight: 600; color: var(--bx-orange); display: inline-flex; gap: 6px; align-items: center; }
+    .bhx-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .bhx-rail { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+    .bhx-ex { position: relative; display: block; text-align: left; border-radius: 16px; overflow: hidden; background: var(--bx-panel); border: 1px solid var(--bx-line2); transition: transform .25s, border-color .25s, box-shadow .25s; animation: bhxRise .7s cubic-bezier(.2,.7,.2,1) both; }
+    .bhx-ex:hover { transform: translateY(-4px); border-color: var(--bx-line); box-shadow: 0 16px 36px rgba(0,0,0,.45); }
+    .bhx-ex img { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; transition: transform .5s; }
+    .bhx-ex:hover img { transform: scale(1.05); }
+    .bhx-ex-body { padding: 10px 12px 12px; }
+    .bhx-ex-body small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--bx-orange); }
+    .bhx-ex-body b { display: block; font-size: 14px; color: var(--bx-text); margin-top: 3px; line-height: 1.25; }
+    .bhx-ex-done { position: absolute; top: 8px; right: 8px; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; color: #140B04; background: var(--bx-cream); }
+    @keyframes bhxRise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+    @media (max-width: 1100px) { .bhx-rail { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 767px) {
+      .bhx-hero { min-height: auto; }
+      #bhx-hero-canvas { height: 330px; bottom: auto; }
+      .bhx-hero-inner { padding: 280px 16px 20px; }
+      .bhx-hero-copy { max-width: none; }
+      .bhx-grade-pick { grid-template-columns: repeat(2, 1fr); }
+      .bhx-cta .bhx-btn { flex: 1 1 100%; }
+      .bhx-rail { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+      .bhx-rail .bhx-ex { flex: 0 0 62%; scroll-snap-align: start; }
+      .bhx-rail-wrap { padding: 0 16px 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .bhx-hero-copy, .bhx-ex { animation: none; } }
+
+    /* Dashboard */
+    .bhx-dash { width: 100%; max-width: 1320px; margin: 0 auto; padding: 28px 20px 40px; display: flex; flex-direction: column; gap: 18px; }
+    .bhx-dash.hidden { display: none; }
+    .bhx-dash-top { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 18px; }
+    .bhx-card, .bhx-profile { background: linear-gradient(180deg, var(--bx-panel2), var(--bx-panel)); border: 1px solid var(--bx-line2); border-radius: var(--bx-radius); padding: 20px; }
+    .bhx-profile { display: flex; align-items: center; gap: 22px; position: relative; overflow: hidden; }
+    .bhx-profile::after { content: ''; position: absolute; right: -80px; top: -80px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(247,134,30,.22), transparent 70%); pointer-events: none; }
+    .bhx-ring-wrap { position: relative; width: 132px; height: 132px; flex-shrink: 0; }
+    .bhx-ring { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .bhx-ring-bg { fill: none; stroke: rgba(255,255,255,.08); stroke-width: 10; }
+    .bhx-ring-fg { fill: none; stroke: var(--bx-orange); stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset 1s cubic-bezier(.2,.7,.2,1); filter: drop-shadow(0 0 6px rgba(247,134,30,.5)); }
+    .bhx-ring-label { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .bhx-ring-label b { font-family: 'Archivo Black', Impact, sans-serif; font-size: 30px; color: var(--bx-text); line-height: 1; }
+    .bhx-ring-label small { font-size: 12px; font-weight: 700; color: var(--bx-orange); margin-top: 4px; letter-spacing: .1em; }
+    .bhx-profile-text { position: relative; z-index: 1; min-width: 0; flex: 1; }
+    .bhx-eyebrow-sm { font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--bx-orange); }
+    .bhx-profile-text h2 { font-family: 'Archivo Black', Impact, sans-serif; font-size: clamp(22px, 2.4vw, 30px); color: var(--bx-text); margin: 6px 0 12px; line-height: 1.1; }
+    .bhx-bar { height: 8px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; }
+    .bhx-bar > div { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--bx-deep), var(--bx-orange), #FFB25E); transition: width 1s cubic-bezier(.2,.7,.2,1); }
+    .bhx-muted { font-size: 13px; color: var(--bx-muted); margin-top: 8px; }
+    .bhx-profile-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .bhx-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .bhx-stat { background: linear-gradient(180deg, var(--bx-panel2), var(--bx-panel)); border: 1px solid var(--bx-line2); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 4px; }
+    .bhx-stat i { color: var(--bx-orange); font-size: 16px; margin-bottom: 4px; }
+    .bhx-stat b { font-family: 'Archivo Black', Impact, sans-serif; font-size: 26px; color: var(--bx-text); line-height: 1.1; }
+    .bhx-stat span { font-size: 13px; color: var(--bx-muted); }
+    .bhx-upnext { position: relative; overflow: hidden; cursor: pointer; padding: 0; border-color: var(--bx-line); background: radial-gradient(circle at 50% 40%, rgba(247,134,30,.25), transparent 70%), var(--bx-panel); min-height: 120px; }
+    .bhx-upnext:hover { border-color: var(--bx-orange); }
+    #dash-upnext-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .bhx-upnext-text { position: absolute; left: 12px; bottom: 10px; right: 12px; }
+    .bhx-upnext-text span { display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--bx-orange); }
+    .bhx-upnext-text b { font-family: inherit; font-size: 14px; font-weight: 700; color: var(--bx-text); }
+    .bhx-seg { display: flex; gap: 6px; padding: 5px; border-radius: 14px; background: var(--bx-panel); border: 1px solid var(--bx-line2); overflow-x: auto; scrollbar-width: none; align-self: flex-start; max-width: 100%; }
+    .bhx-seg button { padding: 9px 14px; border-radius: 10px; font-size: 13.5px; font-weight: 600; color: var(--bx-muted); white-space: nowrap; display: inline-flex; gap: 7px; align-items: center; transition: all .2s; }
+    .bhx-seg button:hover { color: var(--bx-text); }
+    .bhx-seg button.is-active { background: var(--bx-cream); color: #140B04; }
+    .bhx-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .bhx-card h3 { font-size: 19px; font-weight: 700; color: var(--bx-text); margin-top: 3px; }
+    .bhx-pill { padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--bx-cream); background: rgba(247,134,30,.12); border: 1px solid var(--bx-line); white-space: nowrap; }
+    .bhx-pill-solid { color: #140B04; background: var(--bx-orange); border-color: var(--bx-orange); display: inline-block; }
+    .bhx-journey { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+    .bhx-journey .bhx-ex { animation: none; }
+    .bhx-journey .bhx-ex.is-done img { filter: none; }
+    .bhx-journey .bhx-ex:not(.is-done) img { filter: grayscale(.55) brightness(.7); }
+    .bhx-dash-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .bhx-dash-grid > .hidden { display: none; }
+    .bhx-quiz-q { font-size: 16px; font-weight: 600; color: var(--bx-text); line-height: 1.5; padding: 14px 16px; border-radius: 14px; background: rgba(0,0,0,.25); border: 1px solid var(--bx-line2); }
+    .bhx-quiz-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+    .bhx-quiz-opts button { text-align: left; padding: 12px 14px !important; border-radius: 12px !important; font-size: 14px !important; }
+    .bhx-quiz-fb { margin-top: 12px; padding: 10px 14px; border-radius: 12px; font-size: 13.5px; font-weight: 700; }
+    .bhx-badges { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .bhx-badge { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 14px; background: rgba(0,0,0,.22); border: 1px solid var(--bx-line2); }
+    .bhx-badge .bhx-badge-ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; flex-shrink: 0; background: rgba(255,255,255,.06); color: #6F655B; font-size: 16px; }
+    .bhx-badge b { display: block; font-size: 13.5px; color: var(--bx-muted); }
+    .bhx-badge small { display: block; font-size: 12px; color: #8F8376; line-height: 1.35; margin-top: 2px; }
+    .bhx-badge.is-earned { border-color: var(--bx-line); background: rgba(247,134,30,.08); }
+    .bhx-badge.is-earned .bhx-badge-ic { background: linear-gradient(135deg, #FFB25E, var(--bx-orange)); color: #140B04; box-shadow: 0 6px 16px rgba(247,134,30,.35); }
+    .bhx-badge.is-earned b { color: var(--bx-text); }
+    .bhx-badge.is-earned small { color: var(--bx-muted); }
+    .bhx-textarea { width: 100%; min-height: 190px; border-radius: 14px; padding: 14px; font-size: 14px; line-height: 1.6; color: var(--bx-text); background: rgba(0,0,0,.28); border: 1px solid var(--bx-line2); outline: none; resize: vertical; }
+    .bhx-textarea:focus { border-color: var(--bx-orange); }
+    .bhx-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .bhx-form label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; font-weight: 600; color: var(--bx-muted); }
+    .bhx-form .bhx-span2 { grid-column: 1 / -1; }
+    .bhx-form select, .bhx-form input { width: 100%; padding: 10px 12px; border-radius: 11px; font-size: 13.5px; color: var(--bx-text); background: rgba(0,0,0,.3); border: 1px solid var(--bx-line2); outline: none; }
+    .bhx-form select:focus, .bhx-form input:focus { border-color: var(--bx-orange); }
+    .bhx-qr-preview { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 14px 0; padding: 14px; border-radius: 14px; background: rgba(0,0,0,.28); border: 1px solid var(--bx-line); }
+    .bhx-qr-text { min-width: 0; }
+    .bhx-qr-text h4 { font-size: 16px; font-weight: 700; color: var(--bx-text); margin: 8px 0 4px; }
+    .bhx-qr-text p { font-size: 12.5px; color: var(--bx-muted); }
+    .bhx-url { font-family: 'JetBrains Mono', monospace; font-size: 11px !important; word-break: break-all; margin-top: 4px; color: #8F8376 !important; }
+    .bhx-qr-code { padding: 8px; background: #fff; border-radius: 12px; flex-shrink: 0; }
+    .bhx-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    @media (max-width: 1100px) { .bhx-dash-top { grid-template-columns: 1fr; } .bhx-journey { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 767px) {
+      .bhx-dash { padding: 16px 12px 28px; }
+      .bhx-profile { flex-direction: column; align-items: flex-start; }
+      .bhx-dash-grid, .bhx-quiz-opts, .bhx-badges, .bhx-form { grid-template-columns: 1fr; }
+      .bhx-journey { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
+      .bhx-journey .bhx-ex { flex: 0 0 58%; scroll-snap-align: start; }
+      .bhx-qr-preview { flex-direction: column; align-items: flex-start; }
+    }
+    body.presentation-active .bhx-header { display: none !important; }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col font-sans selection:bg-rust-600 selection:text-white">
 
-  <!-- Pan-African Heritage Top Ribbon -->
-  <div class="w-full h-1.5 brand-ribbon shrink-0"></div>
 
   <!-- ===================================================================== -->
   <!-- TOP NAVIGATION & GLOBAL GRADE-LEVEL SWITCHER                          -->
   <!-- ===================================================================== -->
-  <header id="site-header" class="sticky top-0 z-40 museum-glass border-b border-flame-500/25">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-col gap-2.5">
-      <!-- Brand + Legal Notice + Grade Switcher -->
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-rust-600 via-ink-900 to-flame-600 border border-amber-400/60 flex items-center justify-center shadow-lg shrink-0">
-            <span class="font-serif font-extrabold text-sm text-amber-300 tracking-tight">365</span>
-          </div>
-          <div>
-            <div class="flex items-center gap-2 flex-wrap">
-              <h1 class="font-serif font-extrabold text-base sm:text-lg text-parchment-50 tracking-tight">
-                BH365 × PenGame Publishing
-              </h1>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase bg-rust-600/25 text-rust-300 border border-rust-500/50">
-                Phase 2 • v0.2
-              </span>
-              <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-mono bg-amber-500/15 text-amber-300 border border-amber-400/40">
-                Independent Concept Demo
-              </span>
-            </div>
-            <p id="hdr-subtitle" class="text-[11px] text-slate-300">
-              From Page to Presence • WebXR, Three.js &amp; Grade-Specific QR Bookmark Companion
-            </p>
-          </div>
-        </div>
+  <header id="site-header" class="bhx-header">
+    <div class="bhx-header-inner">
+      <button type="button" class="bhx-brand" onclick="switchTab('home')" aria-label="BH365 Companion home">
+        <span class="bhx-logo" aria-hidden="true">365</span>
+        <span class="bhx-brand-text"><b>BH365 Companion</b><small>From Page to Presence · Concept demo</small></span>
+      </button>
 
-        <!-- Global 4-Band Grade Level Selector & Presentation Toggle -->
-        <div class="flex items-center gap-2 flex-wrap">
-          <div class="flex items-center bg-ink-950/90 p-1 rounded-xl border border-slate-700/80" role="group" aria-label="Grade Level Band">
-            <button data-grade="prek" onclick="setGradeBand('prek')" class="grade-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition text-slate-300 hover:text-white">
-              Pre-K (Proposed)
-            </button>
-            <button data-grade="elementary" onclick="setGradeBand('elementary')" class="grade-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition bg-flame-600 text-white shadow">
-              Elem (1st–6th)
-            </button>
-            <button data-grade="middle" onclick="setGradeBand('middle')" class="grade-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition text-slate-300 hover:text-white">
-              Middle (7–8)
-            </button>
-            <button data-grade="high" onclick="setGradeBand('high')" class="grade-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition text-slate-300 hover:text-white">
-              9th &amp; Above
-            </button>
-          </div>
-
-          <button onclick="togglePresentationMode()" title="Toggle Classroom Smartboard Mode"
-                  class="px-2.5 py-1.5 rounded-xl bg-ink-800 hover:bg-ink-700 border border-amber-400/40 text-amber-300 text-xs font-bold flex items-center gap-1.5 transition">
-            <i class="fa-solid fa-chalkboard"></i>
-            <span class="hidden sm:inline">Present</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Primary Navigation Tabs -->
-      <nav class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar" aria-label="Platform Modules">
-        <button data-tab="museum" onclick="switchTab('museum')"
-                class="nav-tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all bg-gradient-to-r from-rust-600 to-flame-600 text-white shadow-lg border border-amber-400/40">
-          <i class="fa-solid fa-landmark text-amber-300"></i>
-          <span>Virtual Spaces (4 Worlds)</span>
-        </button>
-
-        <button data-tab="globalmap" onclick="switchTab('globalmap')"
-                class="nav-tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all bg-ink-800/90 text-parchment-100 hover:bg-ink-700 border border-slate-700">
-          <i class="fa-solid fa-earth-africa text-flame-400"></i>
-          <span>Global Diaspora Map</span>
-        </button>
-
-        <button data-tab="arlab" onclick="switchTab('arlab')"
-                class="nav-tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all bg-ink-800/90 text-parchment-100 hover:bg-ink-700 border border-slate-700">
-          <i class="fa-solid fa-cube text-amber-400"></i>
-          <span>AR &amp; 3D Asset Lab</span>
-        </button>
-
-        <button data-tab="stemlab" onclick="switchTab('stemlab')"
-                class="nav-tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all bg-ink-800/90 text-parchment-100 hover:bg-ink-700 border border-slate-700">
-          <i class="fa-solid fa-gamepad text-rust-400"></i>
-          <span>VR Trivia, Modules &amp; Games</span>
-        </button>
-
-        <button data-tab="videos" onclick="switchTab('videos')"
-                class="nav-tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all bg-ink-800/90 text-parchment-100 hover:bg-ink-700 border border-slate-700">
-          <i class="fa-solid fa-film text-amber-400"></i>
-          <span>BH365 Books, Videos &amp; Media</span>
-        </button>
-
-        <!-- Interactive Dashboard Dropdown Trigger -->
-        <div id="nav-dashboard-dropdown-wrapper" class="relative shrink-0">
-          <button id="nav-dashboard-dropdown-btn"
-                  data-tab="dashboard"
-                  type="button"
-                  aria-haspopup="true"
-                  aria-expanded="false"
-                  aria-controls="nav-dashboard-dropdown-menu"
-                  onclick="toggleDashboardDropdown(event)"
-                  class="nav-tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all bg-ink-800/90 text-parchment-100 hover:bg-ink-700 border border-slate-700">
-            <i class="fa-solid fa-gauge-high text-flame-400"></i>
-            <span>Dashboard</span>
-            <i id="nav-dashboard-chevron" class="fa-solid fa-chevron-down text-[10px] text-amber-300 transition-transform duration-200"></i>
-          </button>
-        </div>
-
-        <button data-tab="teachers" onclick="switchTab('teachers')"
-                class="nav-tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all bg-ink-800/90 text-parchment-100 hover:bg-ink-700 border border-slate-700">
-          <i class="fa-solid fa-users-rectangle text-rust-400"></i>
-          <span>Teachers, Social &amp; Pilot</span>
-        </button>
+      <nav class="bhx-nav no-scrollbar" aria-label="Main">
+        <button type="button" data-tab="home" class="nav-tab-btn is-active" onclick="switchTab('home')"><i class="fa-solid fa-house"></i><span>Home</span></button>
+        <button type="button" data-tab="museum" class="nav-tab-btn" onclick="switchTab('museum')"><i class="fa-solid fa-landmark"></i><span>Museum</span></button>
+        <button type="button" data-tab="globalmap" class="nav-tab-btn" onclick="switchTab('globalmap')"><i class="fa-solid fa-earth-africa"></i><span>World Map</span></button>
+        <button type="button" data-tab="arlab" class="nav-tab-btn" onclick="switchTab('arlab')"><i class="fa-solid fa-cube"></i><span>AR Lab</span></button>
+        <button type="button" data-tab="stemlab" class="nav-tab-btn" onclick="switchTab('stemlab')"><i class="fa-solid fa-gamepad"></i><span>Games</span></button>
+        <button type="button" data-tab="videos" class="nav-tab-btn" onclick="switchTab('videos')"><i class="fa-solid fa-film"></i><span>Books &amp; Media</span></button>
+        <button type="button" data-tab="dashboard" class="nav-tab-btn" onclick="switchTab('dashboard')"><i class="fa-solid fa-gauge-high"></i><span>My Dashboard</span></button>
+        <button type="button" data-tab="teachers" class="nav-tab-btn" onclick="switchTab('teachers')"><i class="fa-solid fa-chalkboard-user"></i><span>Teachers</span></button>
       </nav>
-    </div>
 
-    <!-- Top Navigation Dashboard Dropdown Menu (Positioned cleanly outside horizontal scroll strip) -->
-    <div id="nav-dashboard-dropdown-menu"
-         role="menu"
-         aria-labelledby="nav-dashboard-dropdown-btn"
-         class="hidden max-w-7xl mx-auto px-3 sm:px-6 pb-3">
-      <div class="ml-auto w-full sm:w-[440px] rounded-2xl bg-ink-950/95 border border-flame-500/45 shadow-2xl overflow-hidden">
-        <div class="h-1 w-full brand-ribbon"></div>
-        <!-- Live Telemetry Summary Header -->
-        <div class="p-3.5 bg-gradient-to-r from-rust-950/60 via-ink-900 to-flame-950/60 border-b border-slate-800 flex items-center justify-between gap-2">
-          <div>
-            <div class="text-[10px] font-mono uppercase tracking-wider text-amber-300 font-bold">
-              Student &amp; Educator Telemetry
-            </div>
-            <div class="text-xs font-bold text-parchment-50 mt-0.5">
-              Grade: <span id="dd-grade-label" class="text-flame-300">ELEM (1ST–6TH)</span>
-            </div>
-          </div>
-          <div class="flex items-center gap-2 text-[11px] font-mono">
-            <span class="px-2 py-1 rounded-lg bg-ink-950 border border-amber-400/40 text-amber-300 font-bold">
-              <span id="dd-xp-val">0</span> XP
-            </span>
-            <span class="px-2 py-1 rounded-lg bg-ink-950 border border-rust-500/40 text-rust-300 font-bold">
-              <span id="dd-badges-val">0</span> Badges
-            </span>
-            <span class="px-2 py-1 rounded-lg bg-ink-950 border border-flame-500/40 text-flame-300 font-bold">
-              <span id="dd-videos-val">0</span> Videos
-            </span>
-          </div>
+      <div class="bhx-tools">
+        <div class="bhx-grade" role="group" aria-label="Grade level">
+          <button type="button" data-grade="prek" class="grade-btn" onclick="setGradeBand('prek')" title="Pre-K (proposed add-on)">Pre-K</button>
+          <button type="button" data-grade="elementary" class="grade-btn is-active" onclick="setGradeBand('elementary')" title="Elementary, grades 1–6">Elem</button>
+          <button type="button" data-grade="middle" class="grade-btn" onclick="setGradeBand('middle')" title="Middle school, grades 7–8">Middle</button>
+          <button type="button" data-grade="high" class="grade-btn" onclick="setGradeBand('high')" title="9th grade and above">9th+</button>
         </div>
-
-        <!-- Direct Dashboard & Workspace Panel Jump Items -->
-        <div class="p-2 grid grid-cols-1 gap-1 text-xs">
-          <button type="button" role="menuitem" onclick="navigateToDashboardPanel('all', 'dashboard-panel-overview')"
-                  class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-ink-800/90 flex items-center justify-between gap-3 transition group">
-            <div class="flex items-center gap-2.5">
-              <span class="w-8 h-8 rounded-lg bg-flame-600/20 border border-flame-500/40 text-flame-300 flex items-center justify-center shrink-0">
-                <i class="fa-solid fa-chart-line"></i>
-              </span>
-              <div>
-                <div class="font-bold text-parchment-50 group-hover:text-flame-300">Overview &amp; Scholar XP Progress</div>
-                <div class="text-[11px] text-slate-400">XP progress bar, chapters explored &amp; video screening stats</div>
-              </div>
-            </div>
-            <i class="fa-solid fa-arrow-right text-[10px] text-slate-500 group-hover:text-amber-300"></i>
-          </button>
-
-          <button type="button" role="menuitem" onclick="navigateToDashboardPanel('quiz', 'dashboard-panel-quiz')"
-                  class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-ink-800/90 flex items-center justify-between gap-3 transition group">
-            <div class="flex items-center gap-2.5">
-              <span class="w-8 h-8 rounded-lg bg-rust-600/20 border border-rust-500/40 text-rust-300 flex items-center justify-center shrink-0">
-                <i class="fa-solid fa-circle-question"></i>
-              </span>
-              <div>
-                <div class="font-bold text-parchment-50 group-hover:text-rust-300">Knowledge Check &amp; Adaptive Quiz</div>
-                <div class="text-[11px] text-slate-400">Grade-specific chapter mastery questions (+80 XP)</div>
-              </div>
-            </div>
-            <i class="fa-solid fa-arrow-right text-[10px] text-slate-500 group-hover:text-amber-300"></i>
-          </button>
-
-          <button type="button" role="menuitem" onclick="navigateToDashboardPanel('badges', 'dashboard-panel-badges')"
-                  class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-ink-800/90 flex items-center justify-between gap-3 transition group">
-            <div class="flex items-center gap-2.5">
-              <span class="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-300 flex items-center justify-center shrink-0">
-                <i class="fa-solid fa-medal"></i>
-              </span>
-              <div>
-                <div class="font-bold text-parchment-50 group-hover:text-amber-300">Achievement Badges &amp; Milestones</div>
-                <div class="text-[11px] text-slate-400">Unlocked &amp; upcoming STEM, Map &amp; Trivia credentials</div>
-              </div>
-            </div>
-            <i class="fa-solid fa-arrow-right text-[10px] text-slate-500 group-hover:text-amber-300"></i>
-          </button>
-
-          <button type="button" role="menuitem" onclick="navigateToDashboardPanel('notebook', 'dashboard-panel-notebook')"
-                  class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-ink-800/90 flex items-center justify-between gap-3 transition group">
-            <div class="flex items-center gap-2.5">
-              <span class="w-8 h-8 rounded-lg bg-flame-600/20 border border-flame-500/40 text-flame-300 flex items-center justify-center shrink-0">
-                <i class="fa-solid fa-book-journal-whills"></i>
-              </span>
-              <div>
-                <div class="font-bold text-parchment-50 group-hover:text-flame-300">Digital Field Notebook &amp; Export</div>
-                <div class="text-[11px] text-slate-400">Auto-saved student reflections + .TXT download</div>
-              </div>
-            </div>
-            <i class="fa-solid fa-arrow-right text-[10px] text-slate-500 group-hover:text-amber-300"></i>
-          </button>
-
-          <div class="my-1 border-t border-slate-800"></div>
-
-          <button type="button" role="menuitem" onclick="navigateToDashboardPanel('qr', 'dashboard-panel-qr')"
-                  class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-ink-800/90 flex items-center justify-between gap-3 transition group">
-            <div class="flex items-center gap-2.5">
-              <span class="w-8 h-8 rounded-lg bg-rust-600/20 border border-rust-500/40 text-rust-300 flex items-center justify-center shrink-0">
-                <i class="fa-solid fa-qrcode"></i>
-              </span>
-              <div>
-                <div class="font-bold text-parchment-50 group-hover:text-rust-300">Custom QR Bookmark Studio</div>
-                <div class="text-[11px] text-slate-400">Generate &amp; print grade-specific textbook QR codes</div>
-              </div>
-            </div>
-            <i class="fa-solid fa-arrow-right text-[10px] text-slate-500 group-hover:text-amber-300"></i>
-          </button>
-
-          <button type="button" role="menuitem" onclick="closeDashboardDropdown(); switchTab('teachers');"
-                  class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-ink-800/90 flex items-center justify-between gap-3 transition group">
-            <div class="flex items-center gap-2.5">
-              <span class="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-300 flex items-center justify-center shrink-0">
-                <i class="fa-solid fa-chalkboard-user"></i>
-              </span>
-              <div>
-                <div class="font-bold text-parchment-50 group-hover:text-amber-300">Teacher Resource Center &amp; Pilot Roadmap</div>
-                <div class="text-[11px] text-slate-400">Lesson prompts, presentation mode &amp; $35k / 90-day pilot</div>
-              </div>
-            </div>
-            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-500 group-hover:text-amber-300"></i>
-          </button>
-        </div>
+        <button type="button" class="bhx-icon-btn" onclick="togglePresentationMode()" title="Classroom presentation mode" aria-label="Classroom presentation mode"><i class="fa-solid fa-chalkboard"></i></button>
       </div>
     </div>
   </header>
@@ -395,53 +382,6 @@
     <i class="fa-solid fa-compress"></i> Exit Classroom Presentation
   </button>
 
-  <!-- ===================================================================== -->
-  <!-- PANORAMIC BLACK HISTORICAL FIGURES BACKGROUND BANNER                  -->
-  <!-- ===================================================================== -->
-  <section id="bh365-hero-banner" class="relative w-full overflow-hidden border-b border-flame-500/30 bg-ink-950">
-    <!-- Animated HTML5 Canvas Constellation & Kente Heritage Mural -->
-    <canvas id="bh365-figures-banner-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-85"></canvas>
-    <div class="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-5 space-y-3">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div class="space-y-1">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase bg-flame-600/25 text-flame-300 border border-flame-500/40">
-              <i class="fa-solid fa-sparkles mr-1"></i>Global Diaspora Heritage Banner
-            </span>
-            <span class="text-[11px] font-mono text-amber-300">
-              Tap any pioneer medallion to inspect their homeland on the Global Map
-            </span>
-          </div>
-          <h2 class="font-serif font-extrabold text-lg sm:text-xl text-parchment-50">
-            Celebrating Black Pioneers Across Continents &amp; Centuries
-          </h2>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <button onclick="switchTab('globalmap')"
-                  class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-rust-600 to-flame-600 text-white font-bold text-xs shadow-lg hover:brightness-110 transition flex items-center gap-1.5">
-            <i class="fa-solid fa-earth-africa"></i>
-            <span>Launch Global Diaspora Map</span>
-          </button>
-          <a href="#bh365-shop" onclick="event.preventDefault(); openBH365Shop();"
-             class="px-3 py-2 rounded-xl bg-parchment-50 hover:bg-amber-400 text-ink-950 font-bold text-xs transition flex items-center gap-1.5">
-            <i class="fa-solid fa-book-open"></i>
-            <span>Shop BH365 Books</span>
-          </a>
-          <button onclick="spotlightRandomPioneer()"
-                  class="px-3 py-2 rounded-xl bg-ink-900/90 hover:bg-ink-800 border border-amber-400/40 text-amber-300 font-bold text-xs transition flex items-center gap-1.5">
-            <i class="fa-solid fa-shuffle"></i>
-            <span>Spotlight Pioneer</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- 10 Interactive Gold-and-Emerald Historical Figure Medallions -->
-      <div id="banner-medallions-row" class="max-sm:hidden grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-2">
-        <!-- Populated by initBlackHistoricalFiguresBanner() -->
-      </div>
-    </div>
-  </section>
 
   <!-- ===================================================================== -->
   <!-- MAIN CONTENT WORKSPACE                                                -->
@@ -449,9 +389,49 @@
   <main class="flex-1 flex flex-col">
 
     <!-- =================================================================== -->
+    <!-- HOME: HERO WITH FLOATING THREE.JS ARTIFACTS                         -->
+    <!-- =================================================================== -->
+    <section id="tab-home" class="module-section bhx-hero">
+      <canvas id="bhx-hero-canvas" aria-hidden="true"></canvas>
+      <div class="bhx-hero-inner">
+        <div class="bhx-hero-copy">
+          <p class="bhx-eyebrow"><span class="bhx-dot"></span>Black History 365 × PenGame Publishing</p>
+          <h1 class="bhx-title">From Page<br>to <span>Presence</span></h1>
+          <p class="bhx-sub">Step inside the stories from your BH365 book. Walk a 3D museum, hold history in AR, and hear every exhibit narrated, right in your browser.</p>
+
+          <div class="bhx-step"><span>1</span>Who’s exploring?</div>
+          <div class="bhx-grade-pick" role="group" aria-label="Choose your grade">
+            <button type="button" data-grade="prek" onclick="setGradeBand('prek')"><b>Pre-K</b><small>Proposed</small></button>
+            <button type="button" data-grade="elementary" onclick="setGradeBand('elementary')"><b>Elementary</b><small>Grades 1–6</small></button>
+            <button type="button" data-grade="middle" onclick="setGradeBand('middle')"><b>Middle</b><small>Grades 7–8</small></button>
+            <button type="button" data-grade="high" onclick="setGradeBand('high')"><b>9th &amp; Above</b><small>High school</small></button>
+          </div>
+
+          <div class="bhx-step"><span>2</span>Choose where to start</div>
+          <div class="bhx-cta">
+            <button type="button" class="bhx-btn bhx-btn-primary" onclick="enterExperience('museum')"><i class="fa-solid fa-play"></i> Enter the 3D Museum</button>
+            <button type="button" class="bhx-btn bhx-btn-ghost" onclick="enterExperience('globalmap')"><i class="fa-solid fa-earth-africa"></i> World Map</button>
+            <button type="button" class="bhx-btn bhx-btn-ghost" onclick="enterExperience('dashboard')"><i class="fa-solid fa-gauge-high"></i> My Dashboard</button>
+          </div>
+          <p class="bhx-fine">Independent concept demo, not yet an official BH365 publication · <a href="#bh365-shop" onclick="event.preventDefault(); openBH365Shop();">Shop BH365 books</a></p>
+        </div>
+        <div id="bhx-hero-tip" class="bhx-tip" role="status"></div>
+      </div>
+
+      <div class="bhx-rail-wrap">
+        <div class="bhx-rail-head">
+          <h2>Jump straight to an exhibit</h2>
+          <button type="button" class="bhx-link" onclick="spotlightRandomPioneer()"><i class="fa-solid fa-shuffle"></i> Surprise me with a pioneer</button>
+        </div>
+        <div id="bhx-exhibit-cards" class="bhx-rail"></div>
+      </div>
+    </section>
+
+
+    <!-- =================================================================== -->
     <!-- MODULE 1: FOUR SWITCHABLE 3D WEBXR VIRTUAL ENVIRONMENTS             -->
     <!-- =================================================================== -->
-    <section id="tab-museum" class="module-section flex-1 flex flex-col">
+    <section id="tab-museum" class="module-section hidden flex-1 flex flex-col">
       <!-- Top Control Strip: 4 Virtual Worlds + Float Mode + WebXR VR Trigger -->
       <div class="bg-ink-900/95 border-b border-slate-800 px-3 sm:px-6 py-2.5">
         <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
@@ -1416,199 +1396,125 @@
     <!-- =================================================================== -->
     <!-- MODULE 6: CUSTOM QR BOOKMARK STUDIO & STUDENT LEARNING DASHBOARD    -->
     <!-- =================================================================== -->
-    <section id="tab-dashboard" class="module-section hidden flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 space-y-6">
-      <!-- Top In-Dashboard Workspace Header & Synchronized Panel Selector Dropdown -->
-      <div id="dashboard-panel-overview" class="museum-glass rounded-2xl p-4 sm:p-5 border-l-4 border-flame-500 space-y-4">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div>
-            <span class="text-[10px] font-mono uppercase tracking-wider text-amber-300 font-bold">
-              Student Progress • Adaptive Assessment • Zero-Reprint QR Studio
-            </span>
-            <h2 class="font-serif font-extrabold text-xl sm:text-2xl text-parchment-50">
-              BH365 Student Learning Dashboard &amp; QR Bookmark Hub
-            </h2>
+    <section id="tab-dashboard" class="module-section hidden bhx-dash">
+      <!-- Profile & progress -->
+      <div id="dashboard-panel-overview" class="bhx-dash-top">
+        <div class="bhx-profile">
+          <div class="bhx-ring-wrap">
+            <svg viewBox="0 0 120 120" class="bhx-ring" aria-hidden="true">
+              <circle cx="60" cy="60" r="52" class="bhx-ring-bg"></circle>
+              <circle id="dash-xp-ring" cx="60" cy="60" r="52" class="bhx-ring-fg" stroke-dasharray="326.7" stroke-dashoffset="326.7"></circle>
+            </svg>
+            <div class="bhx-ring-label"><b id="dash-xp-total">0</b><small>XP</small></div>
           </div>
-
-          <!-- Synchronized In-Dashboard Section Selector Dropdown -->
-          <div class="flex items-center gap-2 bg-ink-950 p-1.5 rounded-xl border border-amber-400/40">
-            <label for="dashboard-panel-filter" class="text-[11px] font-mono font-bold text-amber-300 pl-2 whitespace-nowrap">
-              <i class="fa-solid fa-filter mr-1"></i>Jump to Dashboard Panel:
-            </label>
-            <select id="dashboard-panel-filter"
-                    onchange="filterDashboardPanels(this.value)"
-                    class="rounded-lg bg-ink-900 border border-slate-700 px-3 py-1.5 text-xs font-bold text-parchment-50 focus:outline-none focus:border-flame-400">
-              <option value="all">All Panels (Full Workspace)</option>
-              <option value="progress">Scholar Progress &amp; Stats</option>
-              <option value="quiz">Adaptive Chapter Quiz</option>
-              <option value="badges">Achievements &amp; Badges</option>
-              <option value="notebook">Digital Field Notebook</option>
-              <option value="qr">Custom QR Bookmark Studio</option>
-            </select>
+          <div class="bhx-profile-text">
+            <p class="bhx-eyebrow-sm">My learning dashboard · <span id="dash-grade-label">Elementary</span></p>
+            <h2 id="dash-scholar-rank">Heritage Apprentice</h2>
+            <div class="bhx-bar"><div id="dash-xp-progress-bar" style="width:8%"></div></div>
+            <p id="dash-xp-next-label" class="bhx-muted">0 / 1,000 XP to Master Historian</p>
+            <div class="bhx-profile-actions">
+              <button type="button" class="bhx-btn bhx-btn-primary bhx-btn-sm" onclick="enterNextExhibit()"><i class="fa-solid fa-play"></i> <span id="dash-continue-label">Start exploring</span></button>
+              <button type="button" class="bhx-btn bhx-btn-ghost bhx-btn-sm" onclick="downloadSocialAchievementCardPNG()"><i class="fa-solid fa-id-badge"></i> Download Scholar Card</button>
+            </div>
           </div>
         </div>
-
-        <!-- Progress Metrics Row & XP Milestone Bar -->
-        <div id="dashboard-panel-progress" class="dashboard-panel-card space-y-3">
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <div class="rounded-2xl bg-ink-950/90 p-3.5 text-center border-b-4 border-rust-500">
-              <div id="dash-chapters-count" class="font-mono font-extrabold text-xl text-parchment-50">0 / 6</div>
-              <div class="text-[10px] text-slate-300 mt-1">Chapters Explored</div>
-            </div>
-            <div class="rounded-2xl bg-ink-950/90 p-3.5 text-center border-b-4 border-amber-400">
-              <div id="dash-videos-count" class="font-mono font-extrabold text-xl text-amber-300">0 / 8</div>
-              <div class="text-[10px] text-slate-300 mt-1">Videos Screened</div>
-            </div>
-            <div class="rounded-2xl bg-ink-950/90 p-3.5 text-center border-b-4 border-flame-500">
-              <div id="dash-xp-total" class="font-mono font-extrabold text-xl text-flame-300">0</div>
-              <div class="text-[10px] text-slate-300 mt-1">Total Scholar XP</div>
-            </div>
-            <div class="rounded-2xl bg-ink-950/90 p-3.5 text-center border-b-4 border-rust-400">
-              <div id="dash-badges-total" class="font-mono font-extrabold text-xl text-rust-300">0 / 5</div>
-              <div class="text-[10px] text-slate-300 mt-1">STEM &amp; Trivia Badges</div>
-            </div>
-          </div>
-
-          <div class="rounded-xl bg-ink-950/85 border border-slate-800 px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div class="text-xs font-bold text-parchment-100">
-              Rank: <span id="dash-scholar-rank" class="text-amber-300">Heritage Apprentice</span>
-            </div>
-            <div class="flex-1 max-w-md bg-ink-800 h-2.5 rounded-full overflow-hidden border border-slate-700">
-              <div id="dash-xp-progress-bar" class="h-full bg-gradient-to-r from-rust-500 via-amber-400 to-flame-500 transition-all duration-500" style="width: 10%;"></div>
-            </div>
-            <div id="dash-xp-next-label" class="text-[11px] font-mono text-flame-300">0 / 1,000 XP to Master Historian</div>
+        <div id="dashboard-panel-progress" class="bhx-stats">
+          <div class="bhx-stat"><i class="fa-solid fa-landmark"></i><b id="dash-chapters-count">0 / 6</b><span>Exhibits explored</span></div>
+          <div class="bhx-stat"><i class="fa-solid fa-film"></i><b id="dash-videos-count">0 / 8</b><span>Videos watched</span></div>
+          <div class="bhx-stat"><i class="fa-solid fa-medal"></i><b id="dash-badges-total">0 / 5</b><span>Badges earned</span></div>
+          <div class="bhx-stat bhx-upnext" onclick="enterNextExhibit()" role="button" tabindex="0" aria-label="Open the next exhibit">
+            <canvas id="dash-upnext-canvas" aria-hidden="true"></canvas>
+            <div class="bhx-upnext-text"><span>Up next</span><b id="dash-upnext-title">Underground Railroad</b></div>
           </div>
         </div>
       </div>
 
-      <div id="dashboard-panels-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Left Column: Custom QR Bookmark Studio + Adaptive Chapter Quiz -->
-        <div class="lg:col-span-6 space-y-6">
-          <!-- Custom Grade-Specific QR Bookmark Generator -->
-          <div id="dashboard-panel-qr" class="dashboard-panel-card museum-glass rounded-2xl p-5 border-t-4 border-rust-500 space-y-4">
-            <div>
-              <span class="text-[10px] font-mono uppercase text-amber-300 font-bold">Zero-Reprint Textbook Bridge</span>
-              <h3 class="font-serif font-extrabold text-xl text-parchment-50">
-                Custom Grade-Specific QR Bookmark Studio
-              </h3>
-              <p class="text-xs text-slate-300 mt-1">
-                Generate printable Orange-White-Black bookmarks that route physical BH365 textbook chapters directly to the matching 3D exhibit and grade band.
-              </p>
-            </div>
+      <!-- Section switcher -->
+      <div class="bhx-seg" role="tablist" aria-label="Dashboard sections">
+        <button type="button" data-panel="all" class="is-active" onclick="filterDashboardPanels('all')"><i class="fa-solid fa-table-cells-large"></i> Overview</button>
+        <button type="button" data-panel="quiz" onclick="filterDashboardPanels('quiz')"><i class="fa-solid fa-circle-question"></i> Quiz</button>
+        <button type="button" data-panel="badges" onclick="filterDashboardPanels('badges')"><i class="fa-solid fa-medal"></i> Badges</button>
+        <button type="button" data-panel="notebook" onclick="filterDashboardPanels('notebook')"><i class="fa-solid fa-pen-to-square"></i> Notebook</button>
+        <button type="button" data-panel="qr" onclick="filterDashboardPanels('qr')"><i class="fa-solid fa-qrcode"></i> Bookmarks</button>
+      </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <div>
-                <label class="block text-[10px] font-mono uppercase text-slate-400 mb-1">BH365 Book Series / Grade Band</label>
-                <select id="qr-book-select" onchange="updateQRBookmarkPreview()"
-                        class="w-full rounded-xl bg-ink-950 border border-slate-700 px-3 py-2 text-parchment-50">
-                  <option value="elementary">BH365 Elementary (Grades 1–6)</option>
-                  <option value="middle">BH365 Middle School (Grades 7–8)</option>
-                  <option value="high">BH365 9th Grade &amp; Above</option>
-                  <option value="prek">Early Learners Pre-K (proposed add-on)</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-[10px] font-mono uppercase text-slate-400 mb-1">Target 3D Exhibit / World</label>
-                <select id="qr-exhibit-select" onchange="updateQRBookmarkPreview()"
-                        class="w-full rounded-xl bg-ink-950 border border-slate-700 px-3 py-2 text-parchment-50">
-                  <option value="underground-railroad">Underground Railroad Lantern &amp; Compass</option>
-                  <option value="garrett-morgan">Garrett Morgan 1923 Traffic Signal</option>
-                  <option value="montgomery-boycott">Montgomery Bus Boycott: 1950s City Bus</option>
-                  <option value="black-inventors">Black Inventors Showcase</option>
-                  <option value="harlem-renaissance">Harlem Renaissance Phonograph</option>
-                  <option value="african-civilizations">Great Zimbabwe &amp; Timbuktu</option>
-                </select>
-              </div>
-              <div class="sm:col-span-2">
-                <label class="block text-[10px] font-mono uppercase text-slate-400 mb-1">Base GitHub Pages Deployment URL</label>
-                <input id="qr-base-url" type="url" value="https://mrimagemakers.github.io/BH365/" oninput="updateQRBookmarkPreview()"
-                       class="w-full rounded-xl bg-ink-950 border border-slate-700 px-3 py-2 font-mono text-xs text-flame-300" />
-              </div>
-            </div>
+      <!-- Journey -->
+      <div id="dashboard-panel-journey" class="bhx-card">
+        <div class="bhx-card-head"><div><p class="bhx-eyebrow-sm">My journey</p><h3>Six exhibits to explore</h3></div><span id="dash-journey-pill" class="bhx-pill">0 of 6</span></div>
+        <div id="dash-journey" class="bhx-journey"></div>
+      </div>
 
-            <!-- Printable Bookmark Preview Card -->
-            <div class="rounded-2xl p-4 bg-ink-950 border-2 border-amber-400/50 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div class="space-y-1.5 text-xs">
-                <div class="inline-block px-2 py-0.5 rounded bg-rust-600 text-white font-mono text-[10px] font-bold">
-                  BH365 × PENGAME BOOKMARK
-                </div>
-                <h4 id="qr-preview-title" class="font-serif font-bold text-base text-parchment-50">
-                  Underground Railroad Lantern &amp; Compass
-                </h4>
-                <p id="qr-preview-subtitle" class="text-[11px] text-flame-300 font-mono">
-                  Grade Band: Elementary (1st–6th) • Scan to Launch 3D/AR
-                </p>
-                <p id="qr-preview-url" class="text-[10px] font-mono text-slate-400 break-all">
-                  https://mrimagemakers.github.io/BH365/?grade=elementary&amp;exhibit=underground-railroad
-                </p>
-              </div>
-              <div id="qrcode-container" class="p-2.5 bg-white rounded-xl shrink-0"></div>
-            </div>
-
-            <div class="flex flex-wrap gap-2">
-              <button onclick="downloadQRBookmarkPNG()"
-                      class="flex-1 px-4 py-2.5 rounded-xl bg-gradient-to-r from-rust-600 to-flame-600 text-white font-bold text-xs shadow flex items-center justify-center gap-1.5">
-                <i class="fa-solid fa-download"></i> Download Printable Bookmark (.PNG)
-              </button>
-              <button onclick="simulateQRBookmarkScan()"
-                      class="px-4 py-2.5 rounded-xl bg-ink-800 hover:bg-ink-700 border border-amber-400/40 text-amber-300 font-bold text-xs flex items-center gap-1.5">
-                <i class="fa-solid fa-qrcode"></i> Simulate Scan
-              </button>
-            </div>
+      <div id="dashboard-panels-grid" class="bhx-dash-grid">
+        <!-- Quiz -->
+        <div id="dashboard-panel-quiz" class="dashboard-panel-card bhx-card">
+          <div class="bhx-card-head">
+            <div><p class="bhx-eyebrow-sm">Knowledge check · +80 XP</p><h3>Quick quiz</h3></div>
+            <button type="button" class="bhx-btn bhx-btn-ghost bhx-btn-sm" onclick="nextDashboardQuizQuestion()"><i class="fa-solid fa-rotate"></i> New question</button>
           </div>
-
-          <!-- Knowledge Check & Adaptive Chapter Quiz Panel -->
-          <div id="dashboard-panel-quiz" class="dashboard-panel-card museum-glass rounded-2xl p-5 border-t-4 border-amber-400 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <div>
-                <span class="text-[10px] font-mono uppercase text-rust-300 font-bold">Grade-Adapted Assessment</span>
-                <h3 class="font-serif font-bold text-lg text-parchment-50">Knowledge Check &amp; Adaptive Chapter Quiz</h3>
-              </div>
-              <button onclick="nextDashboardQuizQuestion()"
-                      class="px-3 py-1.5 rounded-xl bg-ink-800 hover:bg-ink-700 border border-slate-700 text-xs font-bold text-amber-300">
-                Next Question ↻
-              </button>
-            </div>
-            <p id="dash-quiz-question" class="text-xs sm:text-sm font-semibold text-parchment-50 bg-ink-950 p-3.5 rounded-xl border border-slate-800">
-              Loading grade-adaptive chapter question...
-            </p>
-            <div id="dash-quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
-            <div id="dash-quiz-feedback" class="hidden rounded-xl p-2.5 text-xs font-bold"></div>
-          </div>
+          <p id="dash-quiz-question" class="bhx-quiz-q">Loading a question for your grade…</p>
+          <div id="dash-quiz-options" class="bhx-quiz-opts"></div>
+          <div id="dash-quiz-feedback" class="hidden bhx-quiz-fb"></div>
         </div>
 
-        <!-- Right Column: Achievement Badges + Digital Field Notebook -->
-        <div class="lg:col-span-6 space-y-6">
-          <!-- Achievement Badges & Milestones Panel -->
-          <div id="dashboard-panel-badges" class="dashboard-panel-card museum-glass rounded-2xl p-5 border-t-4 border-rust-500 space-y-3">
-            <div class="flex items-center justify-between">
-              <div>
-                <span class="text-[10px] font-mono uppercase text-flame-300 font-bold">Credentials &amp; Milestones</span>
-                <h3 class="font-serif font-bold text-lg text-parchment-50">Achievement Badges &amp; STEM Honors</h3>
-              </div>
-              <span id="dash-badges-pill" class="px-2.5 py-1 rounded-full bg-amber-400/15 border border-amber-400/40 font-mono text-[11px] font-bold text-amber-300">
-                0 / 5 Earned
-              </span>
-            </div>
-            <div id="dash-badges-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <!-- Populated by renderDashboardBadges() -->
-            </div>
+        <!-- Badges -->
+        <div id="dashboard-panel-badges" class="dashboard-panel-card bhx-card">
+          <div class="bhx-card-head">
+            <div><p class="bhx-eyebrow-sm">Achievements</p><h3>Badges</h3></div>
+            <span id="dash-badges-pill" class="bhx-pill">0 / 5 Earned</span>
           </div>
+          <div id="dash-badges-grid" class="bhx-badges"></div>
+        </div>
 
-          <!-- Digital Field Notebook -->
-          <div id="dashboard-panel-notebook" class="dashboard-panel-card museum-glass rounded-2xl p-5 border-t-4 border-flame-500 space-y-3">
-            <div class="flex items-center justify-between">
-              <div>
-                <h3 class="font-serif font-bold text-lg text-parchment-50">Student Digital Field Notebook</h3>
-                <p class="text-xs text-slate-300">Record historical observations from 3D artifacts, maps, and videos (auto-saved locally).</p>
-              </div>
-              <button onclick="exportFieldNotebookTXT()"
-                      class="px-3 py-1.5 rounded-xl bg-flame-600 hover:bg-flame-500 text-white font-bold text-xs flex items-center gap-1.5">
-                <i class="fa-solid fa-file-export"></i> Export .TXT
-              </button>
+        <!-- Notebook -->
+        <div id="dashboard-panel-notebook" class="dashboard-panel-card bhx-card">
+          <div class="bhx-card-head">
+            <div><p class="bhx-eyebrow-sm">Saved on this device</p><h3>Field notebook</h3></div>
+            <button type="button" class="bhx-btn bhx-btn-ghost bhx-btn-sm" onclick="exportFieldNotebookTXT()"><i class="fa-solid fa-download"></i> Export</button>
+          </div>
+          <textarea id="student-notebook-textarea" rows="8" oninput="saveFieldNotebook()" class="bhx-textarea"
+                    placeholder="What did you notice in the museum, on the map or in a video? Write it here…"></textarea>
+        </div>
+
+        <!-- QR Bookmark Studio -->
+        <div id="dashboard-panel-qr" class="dashboard-panel-card bhx-card">
+          <div class="bhx-card-head">
+            <div><p class="bhx-eyebrow-sm">For teachers &amp; families</p><h3>QR bookmark studio</h3></div>
+          </div>
+          <div class="bhx-form">
+            <label>Book / grade band
+              <select id="qr-book-select" onchange="updateQRBookmarkPreview()">
+                <option value="elementary">BH365 Elementary (Grades 1–6)</option>
+                <option value="middle">BH365 Middle School (Grades 7–8)</option>
+                <option value="high">BH365 9th Grade &amp; Above</option>
+                <option value="prek">Early Learners Pre-K (proposed add-on)</option>
+              </select>
+            </label>
+            <label>Exhibit
+              <select id="qr-exhibit-select" onchange="updateQRBookmarkPreview()">
+                <option value="underground-railroad">Underground Railroad Lantern &amp; Compass</option>
+                <option value="garrett-morgan">Garrett Morgan 1923 Traffic Signal</option>
+                <option value="montgomery-boycott">Montgomery Bus Boycott: 1950s City Bus</option>
+                <option value="black-inventors">Black Inventors Showcase</option>
+                <option value="harlem-renaissance">Harlem Renaissance Phonograph</option>
+                <option value="african-civilizations">Great Zimbabwe &amp; Timbuktu</option>
+              </select>
+            </label>
+            <label class="bhx-span2">Site address
+              <input id="qr-base-url" type="url" value="https://mrimagemakers.github.io/BH365/" oninput="updateQRBookmarkPreview()" />
+            </label>
+          </div>
+          <div class="bhx-qr-preview">
+            <div class="bhx-qr-text">
+              <span class="bhx-pill bhx-pill-solid">BH365 × PenGame bookmark</span>
+              <h4 id="qr-preview-title">Underground Railroad Lantern &amp; Compass</h4>
+              <p id="qr-preview-subtitle">Grade Band: Elementary (1st–6th) • Scan to Launch 3D/AR</p>
+              <p id="qr-preview-url" class="bhx-url">https://mrimagemakers.github.io/BH365/?grade=elementary&amp;exhibit=underground-railroad</p>
             </div>
-            <textarea id="student-notebook-textarea" rows="8" oninput="saveFieldNotebook()"
-                      placeholder="Write your BH365 field notes, primary source reflections, or STEM lab hypotheses here..."
-                      class="w-full rounded-xl bg-ink-950 border border-slate-700 p-3 text-xs text-parchment-50 leading-relaxed focus:outline-none focus:border-flame-400"></textarea>
+            <div id="qrcode-container" class="bhx-qr-code"></div>
+          </div>
+          <div class="bhx-row">
+            <button type="button" class="bhx-btn bhx-btn-primary bhx-btn-sm" onclick="downloadQRBookmarkPNG()"><i class="fa-solid fa-download"></i> Download printable bookmark</button>
+            <button type="button" class="bhx-btn bhx-btn-ghost bhx-btn-sm" onclick="simulateQRBookmarkScan()"><i class="fa-solid fa-qrcode"></i> Try the scan</button>
           </div>
         </div>
       </div>
@@ -1845,7 +1751,7 @@
     }
 
     const state = {
-      activeTab: 'museum',
+      activeTab: '',
       gradeBand: ['prek', 'elementary', 'middle', 'high'].includes(safeGet('bh365_grade')) ? safeGet('bh365_grade') : 'elementary',
       virtualEnv: 'rotunda',
       selectedExhibitId: 'underground-railroad',
@@ -2117,65 +2023,50 @@
     }
 
     function filterDashboardPanels(panelKey) {
-      const overviewEl = document.getElementById('dashboard-panel-overview');
-      const gridEl = document.getElementById('dashboard-panels-grid');
-      const panels = {
-        progress: document.getElementById('dashboard-panel-progress'),
-        quiz: document.getElementById('dashboard-panel-quiz'),
-        badges: document.getElementById('dashboard-panel-badges'),
-        notebook: document.getElementById('dashboard-panel-notebook'),
-        qr: document.getElementById('dashboard-panel-qr')
-      };
-
-      if (panelKey === 'all') {
-        if (overviewEl) overviewEl.classList.remove('hidden');
-        if (gridEl) gridEl.classList.remove('hidden');
-        Object.values(panels).forEach(el => { if (el) el.classList.remove('hidden'); });
-        return;
-      }
-
-      if (panelKey === 'progress') {
-        if (overviewEl) overviewEl.classList.remove('hidden');
-        if (panels.progress) panels.progress.classList.remove('hidden');
-        if (gridEl) gridEl.classList.add('hidden');
-        return;
-      }
-
-      if (overviewEl) overviewEl.classList.remove('hidden');
-      if (panels.progress) panels.progress.classList.add('hidden');
-      if (gridEl) gridEl.classList.remove('hidden');
-      ['quiz', 'badges', 'notebook', 'qr'].forEach(key => {
-        if (panels[key]) panels[key].classList.toggle('hidden', key !== panelKey);
+      const keys = ['quiz', 'badges', 'notebook', 'qr'];
+      if (panelKey === 'progress') panelKey = 'all';
+      document.querySelectorAll('.bhx-seg [data-panel]').forEach(b => b.classList.toggle('is-active', b.dataset.panel === panelKey));
+      const journey = document.getElementById('dashboard-panel-journey');
+      if (journey) journey.classList.toggle('hidden', panelKey !== 'all');
+      keys.forEach(key => {
+        const el = document.getElementById(`dashboard-panel-${key}`);
+        if (el) el.classList.toggle('hidden', panelKey !== 'all' && key !== panelKey);
       });
+      const grid = document.getElementById('dashboard-panels-grid');
+      if (grid) grid.style.gridTemplateColumns = panelKey === 'all' ? '' : '1fr';
     }
 
     function switchTab(tabId) {
       closeDashboardDropdown();
+      if (!document.getElementById(`tab-${tabId}`)) tabId = 'home';
+      const changed = state.activeTab !== tabId;
       state.activeTab = tabId;
-      document.querySelectorAll('.module-section').forEach(sec => sec.classList.add('hidden'));
-      const target = document.getElementById(`tab-${tabId}`);
-      if (target) target.classList.remove('hidden');
-
+      document.querySelectorAll('.module-section').forEach(sec => sec.classList.toggle('hidden', sec.id !== `tab-${tabId}`));
       document.querySelectorAll('.nav-tab-btn').forEach(btn => {
-        const isCurrent = btn.dataset.tab === tabId;
-        btn.className = isCurrent
-          ? 'nav-tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all bg-gradient-to-r from-rust-600 to-flame-600 text-white shadow-lg border border-amber-400/40'
-          : 'nav-tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all bg-ink-800/90 text-parchment-100 hover:bg-ink-700 border border-slate-700';
+        const on = btn.dataset.tab === tabId;
+        btn.classList.toggle('is-active', on);
+        if (on) btn.setAttribute('aria-current', 'page'); else btn.removeAttribute('aria-current');
       });
+      document.body.dataset.tab = tabId;
+      if (changed) window.scrollTo({ top: 0 });
 
       if (tabId === 'museum') resizeMuseumRenderer();
       if (tabId === 'globalmap') renderGlobalMapPins();
       if (tabId === 'arlab') resizeLabRenderer();
+      if (tabId === 'dashboard') updateDashboardStats();
+      if (typeof homeHeroSetActive === 'function') homeHeroSetActive(tabId === 'home');
+      if (typeof dashViewerSetActive === 'function') dashViewerSetActive(tabId === 'dashboard');
     }
 
     function setGradeBand(grade) {
       state.gradeBand = grade;
-      document.querySelectorAll('.grade-btn').forEach(btn => {
+      document.querySelectorAll('.bhx-grade [data-grade], .bhx-grade-pick [data-grade]').forEach(btn => {
         const active = btn.dataset.grade === grade;
-        btn.className = active
-          ? 'grade-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition bg-flame-600 text-white shadow'
-          : 'grade-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition text-slate-300 hover:text-white';
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
       });
+      const dashGrade = document.getElementById('dash-grade-label');
+      if (dashGrade) dashGrade.textContent = { prek: 'Pre-K', elementary: 'Elementary', middle: 'Middle school', high: '9th & Above' }[grade] || 'Elementary';
 
       const gradeLabels = {
         prek: 'PRE-K (PROPOSED)',
@@ -5591,23 +5482,10 @@
       if (!grid) return;
       grid.innerHTML = BADGE_CATALOG.map(b => {
         const earned = state.badges.has(b.id);
-        return `
-          <div class="rounded-xl p-3 border flex items-start gap-2.5 ${
-            earned
-              ? 'bg-flame-950/50 border-flame-400/60 text-parchment-50'
-              : 'bg-ink-950/70 border-slate-800 text-slate-400 opacity-75'
-          }">
-            <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
-              earned ? 'bg-amber-400 text-ink-950' : 'bg-ink-800 text-slate-500'
-            }">
-              <i class="fa-solid ${b.icon}"></i>
-            </div>
-            <div class="min-w-0">
-              <div class="text-xs font-bold truncate ${earned ? 'text-amber-300' : 'text-slate-300'}">${b.id}</div>
-              <div class="text-[10px] leading-snug mt-0.5">${b.desc}</div>
-            </div>
-          </div>
-        `;
+        return `<div class="bhx-badge ${earned ? 'is-earned' : ''}">
+            <div class="bhx-badge-ic"><i class="fa-solid ${earned ? b.icon : 'fa-lock'}"></i></div>
+            <div class="min-w-0"><b>${b.id}</b><small>${b.desc}</small></div>
+          </div>`;
       }).join('');
     }
 
@@ -5616,7 +5494,7 @@
       document.getElementById('dash-videos-count').textContent = `${state.watchedVideos.size} / ${FREE_BLACK_HISTORY_VIDEOS.length}`;
       document.getElementById('dash-xp-total').textContent = String(state.scholarXP);
       document.getElementById('dash-badges-total').textContent = `${state.badges.size} / ${BADGE_CATALOG.length}`;
-      document.getElementById('hub-xp-display').textContent = String(state.scholarXP);
+      const hubXp = document.getElementById('hub-xp-display'); if (hubXp) hubXp.textContent = String(state.scholarXP);
 
       // Sync Top Navigation Dropdown Live Telemetry
       const ddXp = document.getElementById('dd-xp-val');
@@ -5644,6 +5522,9 @@
       }
 
       renderDashboardBadges();
+      const ring = document.getElementById('dash-xp-ring');
+      if (ring) ring.setAttribute('stroke-dashoffset', String(326.7 * (1 - Math.min(1, state.scholarXP / 1000))));
+      renderDashboardJourney();
 
       const savedNotes = safeGet('bh365_notebook');
       const nb = document.getElementById('student-notebook-textarea');
@@ -6019,6 +5900,9 @@
       simulateQRBookmarkScan,
       downloadQRBookmarkPNG,
       downloadSocialAchievementCardPNG,
+      enterExperience,
+      enterExhibit,
+      enterNextExhibit,
       saveFieldNotebook,
       exportFieldNotebookTXT,
       openEncyclopediaExplorerModal,
@@ -6057,6 +5941,256 @@
       }
     });
 
+    // -----------------------------------------------------------------------
+    // HOME HERO: floating Three.js artifacts + exhibit rail; dashboard journey
+    // -----------------------------------------------------------------------
+    const EXHIBIT_THUMB = id => ASSET_BASE + 'img/exhibits/' + id + '.jpg';
+    const EXHIBIT_MODEL = {
+      'underground-railroad': 'MeshyCompass', 'garrett-morgan': 'MeshyTrafficSignal', 'montgomery-boycott': 'MeshyTransitBus',
+      'black-inventors': 'MeshyLatimerBulb', 'harlem-renaissance': 'MeshyHarlemCollection', 'african-civilizations': 'MeshyZimbabweBird'
+    };
+    const REDUCED_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function exhibitCardHTML(ex, i) {
+      const done = state.completedExhibits.has(ex.id);
+      return `<button type="button" class="bhx-ex ${done ? 'is-done' : ''}" style="animation-delay:${120 + i * 70}ms" onclick="enterExhibit('${ex.id}')" aria-label="Open ${ex.shortTitle || ex.title} in the 3D museum">
+          <img src="${EXHIBIT_THUMB(ex.id)}" alt="" loading="lazy">
+          ${done ? '<span class="bhx-ex-done"><i class="fa-solid fa-check"></i> Explored</span>' : ''}
+          <span class="bhx-ex-body"><small>Exhibit ${String(i + 1).padStart(2, '0')}</small><b>${ex.shortTitle || ex.title}</b></span>
+        </button>`;
+    }
+    function renderHomeExhibitRail() {
+      const el = document.getElementById('bhx-exhibit-cards');
+      if (el) el.innerHTML = EXHIBITS.map(exhibitCardHTML).join('');
+    }
+    function nextExhibit() { return EXHIBITS.find(e => !state.completedExhibits.has(e.id)) || null; }
+    function renderDashboardJourney() {
+      const el = document.getElementById('dash-journey');
+      if (el) el.innerHTML = EXHIBITS.map(exhibitCardHTML).join('');
+      const pill = document.getElementById('dash-journey-pill');
+      if (pill) pill.textContent = `${state.completedExhibits.size} of ${EXHIBITS.length} explored`;
+      const nxt = nextExhibit();
+      const t = document.getElementById('dash-upnext-title');
+      if (t) t.textContent = nxt ? (nxt.shortTitle || nxt.title) : 'All six explored!';
+      const c = document.getElementById('dash-continue-label');
+      if (c) c.textContent = state.completedExhibits.size === 0 ? 'Start exploring' : (nxt ? 'Continue: ' + (nxt.shortTitle || nxt.title) : 'Revisit the museum');
+      if (typeof dashViewer !== 'undefined' && dashViewer) dashViewer.show(EXHIBIT_MODEL[(nxt || EXHIBITS[5]).id]);
+      renderHomeExhibitRail();
+    }
+    function enterExperience(tab) { switchTab(tab); }
+    function enterExhibit(id) { switchTab('museum'); requestAnimationFrame(() => focusMuseumExhibit(id)); }
+    function enterNextExhibit() { const n = nextExhibit(); enterExhibit(n ? n.id : EXHIBITS[0].id); }
+
+    function normalizeModel(src, height) {
+      const obj = src.clone(true);
+      const size = new THREE.Box3().setFromObject(obj).getSize(new THREE.Vector3());
+      obj.scale.setScalar(height / Math.max(size.x, size.y, size.z, 0.001));
+      const box = new THREE.Box3().setFromObject(obj);
+      obj.position.sub(box.getCenter(new THREE.Vector3()));
+      const wrap = new THREE.Group(); wrap.add(obj);
+      return wrap;
+    }
+
+    // Shared lightweight renderer setup for the hero and the dashboard viewer
+    function makeFloatRenderer(canvas) {
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+      const scene = new THREE.Scene();
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+      scene.add(new THREE.HemisphereLight(0xFFE8D1, 0x1A0E06, 0.6));
+      const key = new THREE.DirectionalLight(0xFFD2A0, 2.2); key.position.set(3, 4, 5); scene.add(key);
+      const rim = new THREE.PointLight(0xF7861E, 30, 14, 2); rim.position.set(-2.5, 1.5, -2); scene.add(rim);
+      return { renderer, scene };
+    }
+
+    let homeHero = null;
+    function initHomeHero() {
+      const canvas = document.getElementById('bhx-hero-canvas');
+      if (!canvas || homeHero) return;
+      let r;
+      try { r = makeFloatRenderer(canvas); } catch { return; }
+      const { renderer, scene } = r;
+      const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 60);
+      camera.position.set(0, 0, 8.5);
+      const cluster = new THREE.Group(); scene.add(cluster);
+
+      // halo rings
+      const ringMat = new THREE.MeshBasicMaterial({ color: 0xF7861E, transparent: true, opacity: 0.22 });
+      const rings = [2.15, 2.75, 3.4].map((rad, i) => {
+        const m = new THREE.Mesh(new THREE.TorusGeometry(rad, 0.008 + i * 0.002, 8, 160), ringMat);
+        m.rotation.set(1.2 + i * 0.18, 0.2 * i, 0); cluster.add(m); return m;
+      });
+      // glowing core
+      const core = new THREE.Mesh(new THREE.SphereGeometry(0.5, 32, 32), new THREE.MeshBasicMaterial({ color: 0xF7861E, transparent: true, opacity: 0.10 }));
+      cluster.add(core);
+
+      // dust particles
+      const N = 520, pos = new Float32Array(N * 3), seeds = new Float32Array(N);
+      for (let i = 0; i < N; i++) { pos[i * 3] = (Math.random() - 0.5) * 14; pos[i * 3 + 1] = (Math.random() - 0.5) * 9; pos[i * 3 + 2] = (Math.random() - 0.5) * 6 - 1; seeds[i] = Math.random(); }
+      const pGeo = new THREE.BufferGeometry(); pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      const dust = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0xFFB25E, size: 0.035, transparent: true, opacity: 0.75, depthWrite: false, blending: THREE.AdditiveBlending }));
+      scene.add(dust);
+
+      const ITEMS = [
+        { model: 'MeshyZimbabweBird', exhibit: 'african-civilizations', h: 1.55, p: [0.15, 0.25, 0.4] },
+        { model: 'MeshyTrafficSignal', exhibit: 'garrett-morgan', h: 1.25, p: [-1.55, 0.85, -0.3] },
+        { model: 'MeshyLatimerBulb', exhibit: 'black-inventors', h: 0.8, p: [1.55, 1.35, -0.2] },
+        { model: 'Lantern', exhibit: 'underground-railroad', h: 0.95, p: [-1.3, -1.25, 0.5] },
+        { model: 'MeshyTelegraphKey', exhibit: 'black-inventors', h: 0.7, p: [1.75, -1.05, 0.6] },
+        { model: 'MeshyCompass', exhibit: 'underground-railroad', h: 0.62, p: [-2.1, -0.2, 0.9] },
+        { model: 'MeshyTimbuktuTower', exhibit: 'african-civilizations', h: 1.05, p: [2.6, 0.2, -0.9] },
+        { model: 'MeshyMcCoyLubricator', exhibit: 'black-inventors', h: 0.62, p: [0.35, -1.75, -0.4] }
+      ];
+      const floaters = [];
+      ITEMS.forEach((it, i) => {
+        const holder = new THREE.Group();
+        holder.position.set(...it.p);
+        holder.userData = { ...it, phase: i * 1.37, speed: 0.6 + (i % 3) * 0.18, spin: (i % 2 ? 1 : -1) * (0.18 + (i % 4) * 0.05), appear: 0, hover: 0, base: it.p[1] };
+        cluster.add(holder);
+        floaters.push(holder);
+        loadGLB(it.model).then(src => {
+          const m = normalizeModel(src, it.h);
+          m.traverse(n => { if (n.isMesh) { n.userData.floater = holder; } });
+          holder.add(m);
+          holder.userData.loaded = true;
+          if (REDUCED_MOTION) { holder.userData.appear = 1; renderOnce(); }
+        }).catch(() => {
+          const g = new THREE.Mesh(new THREE.IcosahedronGeometry(it.h * 0.35, 1), new THREE.MeshStandardMaterial({ color: 0xF7861E, metalness: 0.6, roughness: 0.3 }));
+          g.userData.floater = holder; holder.add(g); holder.userData.loaded = true;
+        });
+      });
+
+      const pointer = new THREE.Vector2(0, 0), ptrPx = { x: 0, y: 0 }, ray = new THREE.Raycaster();
+      let hovered = null, active = false, raf = 0, last = performance.now(), visible = true;
+      const tip = document.getElementById('bhx-hero-tip');
+      const hero = document.getElementById('tab-home');
+
+      function layout() {
+        const w = canvas.clientWidth, h = canvas.clientHeight;
+        if (!w || !h) return;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h; camera.updateProjectionMatrix();
+        const halfW = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z * camera.aspect;
+        const mobile = w < 768;
+        if (mobile) { cluster.position.set(0, 0.15, 0); cluster.scale.setScalar(Math.min(1, halfW / 3.4)); }
+        else { cluster.position.set(halfW * 0.5, 0.2, 0); cluster.scale.setScalar(Math.min(1.1, Math.max(0.72, halfW / 6.2))); }
+      }
+      function renderOnce() { layout(); renderer.render(scene, camera); }
+
+      function pick() {
+        ray.setFromCamera(pointer, camera);
+        const hit = ray.intersectObjects(floaters, true).find(h => h.object.userData.floater);
+        return hit ? hit.object.userData.floater : null;
+      }
+      canvas.addEventListener('pointermove', e => {
+        const rc = canvas.getBoundingClientRect();
+        ptrPx.x = e.clientX - rc.left; ptrPx.y = e.clientY - rc.top;
+        pointer.set((ptrPx.x / rc.width) * 2 - 1, -(ptrPx.y / rc.height) * 2 + 1);
+      });
+      canvas.addEventListener('pointerleave', () => { pointer.set(0, 0); hovered = null; });
+      canvas.addEventListener('click', () => {
+        const f = pick();
+        if (f) enterExhibit(f.userData.exhibit);
+      });
+
+      function tick(now) {
+        raf = requestAnimationFrame(tick);
+        const dt = Math.min(0.05, (now - last) / 1000); last = now;
+        const t = now / 1000;
+        // hover
+        const h = pick();
+        if (h !== hovered) {
+          hovered = h;
+          canvas.style.cursor = h ? 'pointer' : 'default';
+        }
+        if (tip) {
+          if (hovered) {
+            const ex = EXHIBITS.find(e => e.id === hovered.userData.exhibit);
+            tip.textContent = `Visit: ${ex ? (ex.shortTitle || ex.title) : 'exhibit'}`;
+            tip.style.left = ptrPx.x + 'px'; tip.style.top = ptrPx.y + 'px';
+            tip.classList.add('show');
+          } else tip.classList.remove('show');
+        }
+        floaters.forEach(f => {
+          const u = f.userData;
+          if (u.loaded) u.appear = Math.min(1, u.appear + dt * 1.4);
+          u.hover += ((f === hovered ? 1 : 0) - u.hover) * Math.min(1, dt * 8);
+          const ease = 1 - Math.pow(1 - u.appear, 3);
+          f.scale.setScalar(Math.max(0.001, ease * (1 + u.hover * 0.14)));
+          f.position.y = u.base + Math.sin(t * u.speed + u.phase) * 0.14;
+          f.rotation.y += dt * u.spin * (1 + u.hover * 2);
+          f.rotation.x = Math.sin(t * 0.5 + u.phase) * 0.12;
+          f.rotation.z = Math.cos(t * 0.4 + u.phase) * 0.06;
+        });
+        rings.forEach((rg, i) => { rg.rotation.z += dt * (0.05 + i * 0.03) * (i % 2 ? -1 : 1); });
+        core.scale.setScalar(1 + Math.sin(t * 1.2) * 0.08);
+        const arr = pGeo.attributes.position.array;
+        for (let i = 0; i < N; i++) { arr[i * 3 + 1] += dt * (0.08 + seeds[i] * 0.12); if (arr[i * 3 + 1] > 4.5) arr[i * 3 + 1] = -4.5; }
+        pGeo.attributes.position.needsUpdate = true;
+        // parallax
+        camera.position.x += (pointer.x * 0.45 - camera.position.x) * Math.min(1, dt * 2.5);
+        camera.position.y += (pointer.y * 0.3 - camera.position.y) * Math.min(1, dt * 2.5);
+        camera.lookAt(camera.position.x * 0.6, camera.position.y * 0.6, 0);
+        renderer.render(scene, camera);
+      }
+      function setRunning(on) {
+        if (on && !raf && !REDUCED_MOTION) { last = performance.now(); raf = requestAnimationFrame(tick); }
+        if (!on && raf) { cancelAnimationFrame(raf); raf = 0; }
+        if (on && REDUCED_MOTION) { floaters.forEach(f => { f.userData.appear = 1; f.scale.setScalar(1); }); renderOnce(); }
+      }
+      new ResizeObserver(() => { layout(); if (!raf) renderer.render(scene, camera); }).observe(canvas);
+      if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; setRunning(active && visible && !document.hidden); }).observe(hero);
+      document.addEventListener('visibilitychange', () => setRunning(active && visible && !document.hidden));
+      layout();
+      homeHero = { setActive(on) { active = on; if (on) layout(); setRunning(on && visible && !document.hidden); } };
+      homeHero.setActive(state.activeTab === 'home');
+    }
+    function homeHeroSetActive(on) { if (homeHero) homeHero.setActive(on); }
+
+    // Small floating viewer for the dashboard "Up next" tile
+    let dashViewer = null;
+    function initDashViewer() {
+      const canvas = document.getElementById('dash-upnext-canvas');
+      if (!canvas || dashViewer) return;
+      let r;
+      try { r = makeFloatRenderer(canvas); } catch { return; }
+      const { renderer, scene } = r;
+      const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 30); camera.position.set(0, 0.25, 4.2);
+      const holder = new THREE.Group(); scene.add(holder);
+      let current = null, raf = 0, active = false, appear = 0, last = performance.now();
+      function size() { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+      function tick(now) {
+        raf = requestAnimationFrame(tick);
+        const dt = Math.min(0.05, (now - last) / 1000); last = now; const t = now / 1000;
+        appear = Math.min(1, appear + dt * 1.5);
+        holder.scale.setScalar(Math.max(0.001, 1 - Math.pow(1 - appear, 3)));
+        holder.rotation.y += dt * 0.6; holder.position.y = 0.32 + Math.sin(t * 1.3) * 0.08;
+        renderer.render(scene, camera);
+      }
+      function run(on) { if (on && !raf) { size(); last = performance.now(); raf = requestAnimationFrame(tick); } if (!on && raf) { cancelAnimationFrame(raf); raf = 0; } }
+      new ResizeObserver(size).observe(canvas);
+      dashViewer = {
+        show(name) {
+          if (!name || name === current) return; current = name;
+          loadGLB(name).then(src => {
+            if (current !== name) return;
+            holder.clear(); holder.add(normalizeModel(src, 1.35)); appear = 0;
+            if (REDUCED_MOTION) { holder.scale.setScalar(1); size(); renderer.render(scene, camera); }
+          }).catch(() => {});
+        },
+        setActive(on) { active = on; if (REDUCED_MOTION) { size(); renderer.render(scene, camera); } else run(on && !document.hidden); }
+      };
+      document.addEventListener('visibilitychange', () => dashViewer.setActive(active));
+    }
+    function dashViewerSetActive(on) {
+      if (on && !dashViewer) { initDashViewer(); renderDashboardJourney(); }
+      if (dashViewer) dashViewer.setActive(on);
+    }
+
     // Read-only handle for QA scripts and the browser console
     window.bh365Debug = () => ({ museumScene, labScene, museumRenderer });
 
@@ -6083,6 +6217,10 @@
       setGradeBand(state.gradeBand);
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { drawHallScreen(); drawStageBookTexture(); });
 
+      renderHomeExhibitRail();
+      initHomeHero();
+      switchTab('home');
+
       // Handle QR Bookmark URL Query Parameters (?grade=...&exhibit=...&tab=...)
       const params = new URLSearchParams(window.location.search);
       const qGrade = params.get('grade');
@@ -6091,7 +6229,7 @@
       if (qGrade && ['prek', 'elementary', 'middle', 'high'].includes(qGrade)) {
         setGradeBand(qGrade);
       }
-      if (qTab && ['museum', 'globalmap', 'arlab', 'stemlab', 'videos', 'dashboard', 'teachers'].includes(qTab)) {
+      if (qTab && ['home', 'museum', 'globalmap', 'arlab', 'stemlab', 'videos', 'dashboard', 'teachers'].includes(qTab)) {
         switchTab(qTab);
       }
       if (qExhibit && EXHIBITS.some(e => e.id === qExhibit)) {
