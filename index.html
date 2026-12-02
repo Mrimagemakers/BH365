@@ -192,13 +192,18 @@
     .bhx-hero { position: relative; overflow: hidden; min-height: calc(100vh - 59px); display: flex; flex-direction: column;
                 background: radial-gradient(1100px 620px at 72% 38%, rgba(247,134,30,.20), transparent 60%), radial-gradient(800px 500px at 12% 90%, rgba(194,65,12,.18), transparent 65%), var(--bx-bg); }
     .bhx-hero.hidden { display: none; }
-    #bhx-hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    #bhx-hero-canvas { position: absolute; top: 0; left: 0; width: 100%; height: calc(100vh - 59px); min-height: 640px; display: block; }
     .bhx-hero-inner { position: relative; z-index: 2; flex: 1; width: 100%; max-width: 1320px; margin: 0 auto; padding: 56px 20px 28px; display: flex; align-items: center; pointer-events: none; }
     .bhx-hero-copy { max-width: 560px; pointer-events: auto; animation: bhxRise .8s cubic-bezier(.2,.7,.2,1) both; }
     .bhx-eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--bx-cream); background: rgba(247,134,30,.12); border: 1px solid var(--bx-line); }
-    .bhx-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--bx-orange); box-shadow: 0 0 0 4px rgba(247,134,30,.2); }
+    .bhx-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--bx-orange); box-shadow: 0 0 0 4px rgba(247,134,30,.2); animation: bhxPulse 2.2s ease-out infinite; }
+    @keyframes bhxPulse { 0% { box-shadow: 0 0 0 0 rgba(247,134,30,.55); } 70% { box-shadow: 0 0 0 9px rgba(247,134,30,0); } 100% { box-shadow: 0 0 0 0 rgba(247,134,30,0); } }
     .bhx-title { margin: 18px 0 14px; font-family: 'Archivo Black', Impact, sans-serif; font-size: clamp(44px, 6.4vw, 86px); line-height: .98; letter-spacing: -.02em; color: var(--bx-text); }
-    .bhx-title span { background: linear-gradient(90deg, #FFB25E, var(--bx-orange) 45%, #E2541A); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .bhx-title .w { display: inline-block; animation: bhxWord .95s cubic-bezier(.2,.85,.25,1) both; animation-delay: calc(var(--d, 0) * 120ms + 180ms); transform-origin: 50% 100%; }
+    .bhx-title .hl { padding-right: .04em; background: linear-gradient(100deg, #FFB25E 0%, var(--bx-orange) 30%, #E2541A 45%, #FFE8D1 52%, #E2541A 59%, var(--bx-orange) 75%, #FFB25E 100%); background-size: 260% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; color: transparent;
+                     animation: bhxWord .95s cubic-bezier(.2,.85,.25,1) both, bhxShimmer 7s ease-in-out 1.6s infinite; animation-delay: calc(var(--d, 0) * 120ms + 180ms), 1.6s; filter: drop-shadow(0 6px 26px rgba(247,134,30,.28)); }
+    @keyframes bhxWord { from { opacity: 0; transform: translateY(55%) rotateX(-55deg) scale(.96); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+    @keyframes bhxShimmer { 0%, 55% { background-position: 100% 0; } 85%, 100% { background-position: 0% 0; } }
     .bhx-sub { font-size: 17px; line-height: 1.6; color: #D8CDBF; max-width: 500px; }
     .bhx-step { margin: 26px 0 10px; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--bx-muted); }
     .bhx-step span { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; color: #140B04; background: var(--bx-orange); }
@@ -212,7 +217,9 @@
     .bhx-cta { display: flex; flex-wrap: wrap; gap: 10px; }
     .bhx-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 20px; border-radius: 13px; font-size: 15px; font-weight: 700; transition: transform .2s, box-shadow .2s, background .2s; white-space: nowrap; }
     .bhx-btn:hover { transform: translateY(-1px); }
-    .bhx-btn-primary { color: #140B04; background: linear-gradient(135deg, #FFB25E, var(--bx-orange) 60%); box-shadow: 0 10px 26px rgba(247,134,30,.35); }
+    .bhx-btn-primary { position: relative; overflow: hidden; color: #140B04; background: linear-gradient(135deg, #FFB25E, var(--bx-orange) 60%); box-shadow: 0 10px 26px rgba(247,134,30,.35); }
+    .bhx-hero .bhx-btn-primary::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 45%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent); transform: skewX(-20deg); animation: bhxSheen 4.5s ease-in-out 2.2s infinite; pointer-events: none; }
+    @keyframes bhxSheen { 0%, 70% { left: -60%; } 100% { left: 130%; } }
     .bhx-btn-primary:hover { box-shadow: 0 14px 32px rgba(247,134,30,.45); }
     .bhx-btn-ghost { color: var(--bx-text); background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); }
     .bhx-btn-ghost:hover { background: rgba(255,255,255,.09); }
@@ -227,8 +234,13 @@
     .bhx-link { font-size: 13px; font-weight: 600; color: var(--bx-orange); display: inline-flex; gap: 6px; align-items: center; }
     .bhx-link:hover { text-decoration: underline; text-underline-offset: 3px; }
     .bhx-rail { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
-    .bhx-ex { position: relative; display: block; text-align: left; border-radius: 16px; overflow: hidden; background: var(--bx-panel); border: 1px solid var(--bx-line2); transition: transform .25s, border-color .25s, box-shadow .25s; animation: bhxRise .7s cubic-bezier(.2,.7,.2,1) both; }
-    .bhx-ex:hover { transform: translateY(-4px); border-color: var(--bx-line); box-shadow: 0 16px 36px rgba(0,0,0,.45); }
+    .bhx-ex { position: relative; display: block; text-align: left; border-radius: 16px; overflow: hidden; background: var(--bx-panel); border: 1px solid var(--bx-line2); transition: transform .25s, border-color .25s, box-shadow .25s; animation: bhxRiseT .7s cubic-bezier(.2,.7,.2,1) both; }
+    @keyframes bhxRiseT { from { opacity: 0; translate: 0 16px; } to { opacity: 1; translate: none; } }
+    .bhx-ex { transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px)); transform-style: preserve-3d; }
+    .bhx-ex:hover { --lift: -5px; border-color: var(--bx-line); box-shadow: 0 18px 40px rgba(0,0,0,.5), 0 0 0 1px rgba(247,134,30,.25); }
+    .bhx-ex::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(255,214,170,.22), transparent 45%); }
+    .bhx-ex:hover::after { opacity: 1; }
+    .bhx-ex.is-tilting { transition: border-color .25s, box-shadow .25s; }
     .bhx-ex img { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; transition: transform .5s; }
     .bhx-ex:hover img { transform: scale(1.05); }
     .bhx-ex-body { padding: 10px 12px 12px; }
@@ -239,7 +251,7 @@
     @media (max-width: 1100px) { .bhx-rail { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     @media (max-width: 767px) {
       .bhx-hero { min-height: auto; }
-      #bhx-hero-canvas { height: 330px; bottom: auto; }
+      #bhx-hero-canvas { height: 330px; min-height: 0; bottom: auto; }
       .bhx-hero-inner { padding: 280px 16px 20px; }
       .bhx-hero-copy { max-width: none; }
       .bhx-grade-pick { grid-template-columns: repeat(2, 1fr); }
@@ -249,6 +261,47 @@
       .bhx-rail-wrap { padding: 0 16px 24px; }
     }
     @media (prefers-reduced-motion: reduce) { .bhx-hero-copy, .bhx-ex { animation: none; } }
+    /* Hero: living backdrop */
+    .bhx-aurora, .bhx-holo { position: absolute; inset: 0; pointer-events: none; }
+    .bhx-aurora i { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .55; mix-blend-mode: screen; animation: bhxDrift 22s ease-in-out infinite alternate; }
+    .bhx-aurora i:nth-child(1) { width: 46vw; height: 46vw; right: -8vw; top: -14vw; background: radial-gradient(circle, rgba(247,134,30,.55), transparent 65%); }
+    .bhx-aurora i:nth-child(2) { width: 38vw; height: 38vw; left: -10vw; bottom: -16vw; background: radial-gradient(circle, rgba(194,65,12,.5), transparent 65%); animation-duration: 28s; animation-delay: -6s; }
+    .bhx-aurora i:nth-child(3) { width: 26vw; height: 26vw; left: 38%; top: 30%; background: radial-gradient(circle, rgba(255,178,94,.28), transparent 65%); animation-duration: 18s; animation-delay: -10s; }
+    @keyframes bhxDrift { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-4vw, 3vw) scale(1.12); } 100% { transform: translate(3vw, -2vw) scale(.95); } }
+    .bhx-holo { left: auto; width: 68%; background: url('assets/map/atlantic-hologram.webp') center / cover no-repeat; opacity: .16; mix-blend-mode: screen;
+                -webkit-mask-image: radial-gradient(ellipse 70% 65% at 55% 45%, #000 30%, transparent 75%); mask-image: radial-gradient(ellipse 70% 65% at 55% 45%, #000 30%, transparent 75%);
+                animation: bhxHolo 36s ease-in-out infinite alternate; }
+    @keyframes bhxHolo { from { transform: scale(1.04) translateX(0); } to { transform: scale(1.14) translateX(-3%); } }
+
+    /* Hero: meet the pioneers strip */
+    .bhx-pioneers { position: relative; z-index: 2; width: 100%; max-width: 1320px; margin: 0 auto; padding: 4px 20px 22px; animation: bhxRise .8s cubic-bezier(.2,.7,.2,1) .5s both; }
+    .bhx-pioneers-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+    .bhx-pioneers-head h2 { font-size: 15px; font-weight: 700; color: var(--bx-text); }
+    .bhx-hstats { margin-top: 3px; font-size: 12.5px; color: var(--bx-muted); }
+    .bhx-hstats b { font-family: 'Archivo Black', Impact, sans-serif; font-weight: 400; font-size: 14px; color: var(--bx-orange); font-variant-numeric: tabular-nums; }
+    .bhx-credit { font-size: 11.5px; color: #8F8376; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+    .bhx-credit:hover { color: var(--bx-cream); }
+    .bhx-marquee { position: relative; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+    .bhx-marquee-track { display: flex; gap: 10px; width: max-content; animation: bhxMarquee 70s linear infinite; padding: 6px 0; }
+    .bhx-marquee:hover .bhx-marquee-track, .bhx-marquee:focus-within .bhx-marquee-track { animation-play-state: paused; }
+    @keyframes bhxMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .bhx-pchip { display: flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; border-radius: 999px; background: rgba(29,24,20,.72); border: 1px solid var(--bx-line2); backdrop-filter: blur(6px); transition: transform .25s, border-color .25s, background .25s; text-align: left; }
+    .bhx-pchip:hover, .bhx-pchip:focus-visible { transform: translateY(-3px) scale(1.03); border-color: var(--bx-orange); background: rgba(247,134,30,.14); }
+    .bhx-pchip img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(247,134,30,.7); flex: none; background: #1d1814; }
+    .bhx-pchip b { display: block; font-size: 13.5px; color: var(--bx-text); white-space: nowrap; }
+    .bhx-pchip small { display: block; font-size: 11px; color: var(--bx-muted); white-space: nowrap; }
+    @media (max-width: 767px) {
+      .bhx-pioneers { padding: 0 16px 18px; }
+      .bhx-pioneers-head { align-items: flex-start; flex-direction: column; gap: 4px; }
+      .bhx-pchip img { width: 40px; height: 40px; }
+      .bhx-holo { width: 100%; height: 330px; opacity: .2; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bhx-title .w, .bhx-title .hl, .bhx-dot, .bhx-aurora i, .bhx-holo, .bhx-pioneers, .bhx-hero .bhx-btn-primary::after { animation: none !important; }
+      .bhx-marquee { overflow-x: auto; } .bhx-marquee-track { animation: none; }
+      .bhx-ex { transform: none; }
+    }
+
 
     /* Dashboard */
     .bhx-dash { width: 100%; max-width: 1320px; margin: 0 auto; padding: 28px 20px 40px; display: flex; flex-direction: column; gap: 18px; }
@@ -473,11 +526,13 @@
     <!-- HOME: HERO WITH FLOATING THREE.JS ARTIFACTS                         -->
     <!-- =================================================================== -->
     <section id="tab-home" class="module-section bhx-hero">
+      <div class="bhx-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="bhx-holo" aria-hidden="true"></div>
       <canvas id="bhx-hero-canvas" aria-hidden="true"></canvas>
       <div class="bhx-hero-inner">
         <div class="bhx-hero-copy">
           <p class="bhx-eyebrow"><span class="bhx-dot"></span>Black History 365 × PenGame Publishing</p>
-          <h1 class="bhx-title">From Page<br>to <span>Presence</span></h1>
+          <h1 class="bhx-title" aria-label="From Page to Presence"><span class="w" style="--d:0">From</span> <span class="w" style="--d:1">Page</span><br><span class="w" style="--d:2">to</span> <span class="w hl" style="--d:3">Presence</span></h1>
           <p class="bhx-sub">Step inside the stories from your BH365 book. Walk a 3D museum, hold history in AR, and hear every exhibit narrated, right in your browser.</p>
 
           <div class="bhx-step"><span>1</span>Who’s exploring?</div>
@@ -497,6 +552,17 @@
           <p class="bhx-fine">Independent concept demo, not yet an official BH365 publication · <a href="#bh365-shop" onclick="event.preventDefault(); openBH365Shop();">Shop BH365 books</a></p>
         </div>
         <div id="bhx-hero-tip" class="bhx-tip" role="status"></div>
+      </div>
+
+      <div class="bhx-pioneers">
+        <div class="bhx-pioneers-head">
+          <div>
+            <h2>Meet the pioneers</h2>
+            <p class="bhx-hstats" id="bhx-stats"><b data-count="18">18</b> pioneers · <b data-count="6">6</b> exhibits · <b data-count="4">4</b> worlds · <b data-count="33">33</b> narrated stories</p>
+          </div>
+          <a class="bhx-credit" href="https://github.com/Mrimagemakers/BH365/blob/main/assets/map/CREDITS.md" target="_blank" rel="noopener">Portrait credits &amp; licenses</a>
+        </div>
+        <div class="bhx-marquee"><div class="bhx-marquee-track" id="bhx-pioneer-track"></div></div>
       </div>
 
       <div class="bhx-rail-wrap">
@@ -2678,12 +2744,15 @@
       selectGlobalHistoricalFigure(state.selectedMapFigureId, true);
     }
 
-    function spotlightRandomPioneer() {
-      const ids = Object.keys(ATLANTIC_MAP.pins);
-      const id = ids[Math.floor(Math.random() * ids.length)];
+    function openPioneer(id) {
+      if (!ATLANTIC_MAP.pins[id]) return;
       switchTab('globalmap');
       selectGlobalHistoricalFigure(id);
       requestAnimationFrame(centerSelectedMapItem);
+    }
+    function spotlightRandomPioneer() {
+      const ids = Object.keys(ATLANTIC_MAP.pins);
+      openPioneer(ids[Math.floor(Math.random() * ids.length)]);
     }
 
     function centerSelectedMapItem() {
@@ -6597,6 +6666,7 @@
       turnStageBookPage,
       cycleHallPresentationSlide,
       selectGlobalHistoricalFigure,
+      openPioneer,
       jumpFromMapTo3DExhibit,
       selectLabArtifact,
       toggleLabExploded,
@@ -6689,6 +6759,62 @@
     function renderHomeExhibitRail() {
       const el = document.getElementById('bhx-exhibit-cards');
       if (el) el.innerHTML = EXHIBITS.map(exhibitCardHTML).join('');
+    }
+
+    // Portraits used on the hero (strong head-and-shoulders or full-length images; focus = vertical crop point)
+    const HERO_PORTRAITS = [
+      ['harriet-tubman', 0.22], ['frederick-douglass', 0.25], ['katherine-johnson', 0.2], ['nelson-mandela', 0.3],
+      ['mansa-musa', 0.35], ['mary-seacole', 0.3], ['langston-hughes', 0.3], ['wangari-maathai', 0.25],
+      ['toussaint-louverture', 0.3], ['josephine-baker', 0.12], ['saint-georges', 0.25], ['marcus-garvey', 0.3],
+      ['garrett-morgan', 0.3], ['rosa-parks', 0.4], ['zumbi', 0.2]
+    ].filter(([id]) => ATLANTIC_MAP.pins[id]).map(([id, focus]) => ({ id, focus, name: ATLANTIC_MAP.pins[id].name, region: ATLANTIC_MAP.pins[id].region, dates: ATLANTIC_MAP.pins[id].dates || '' }));
+
+    function renderPioneerStrip() {
+      const track = document.getElementById('bhx-pioneer-track');
+      if (!track) return;
+      const pins = Object.values(ATLANTIC_MAP.pins);
+      const ordered = [...HERO_PORTRAITS.map(p => ATLANTIC_MAP.pins[p.id]), ...pins.filter(p => !HERO_PORTRAITS.some(h => h.id === p.id))];
+      const chip = (p, clone) => `<button type="button" class="bhx-pchip" data-pioneer="${p.id}" ${clone ? 'aria-hidden="true" tabindex="-1"' : ''} onclick="openPioneer('${p.id}')" title="Meet ${p.name} on the World Map">
+          <img src="assets/map/${p.id}.webp" alt="" loading="lazy" decoding="async"><span><b>${p.name}</b><small>${p.region}${p.dates ? ' · ' + p.dates : ''}</small></span></button>`;
+      track.innerHTML = ordered.map(p => chip(p, false)).join('') + ordered.map(p => chip(p, true)).join('');
+      const stats = document.getElementById('bhx-stats');
+      if (stats) {
+        const nums = stats.querySelectorAll('b[data-count]');
+        nums[0].dataset.count = pins.length; nums[1].dataset.count = EXHIBITS.length;
+        nums.forEach(b => { b.textContent = b.dataset.count; });
+        if (!REDUCED_MOTION && 'IntersectionObserver' in window) {
+          nums.forEach(b => { b.textContent = '0'; });
+          const io = new IntersectionObserver(es => {
+            if (!es[0].isIntersecting) return;
+            io.disconnect();
+            const t0 = performance.now();
+            const step = now => {
+              const k = Math.min(1, (now - t0) / 1400), e = 1 - Math.pow(1 - k, 3);
+              nums.forEach(b => { b.textContent = Math.round(e * +b.dataset.count); });
+              if (k < 1) requestAnimationFrame(step);
+            };
+            setTimeout(() => requestAnimationFrame(step), 500);
+          });
+          io.observe(stats);
+        }
+      }
+    }
+
+    // Tilt + glare on exhibit cards (pointer devices only)
+    function initCardTilt() {
+      if (REDUCED_MOTION || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+      document.addEventListener('pointermove', e => {
+        const card = e.target.closest && e.target.closest('.bhx-ex');
+        document.querySelectorAll('.bhx-ex.is-tilting').forEach(c => { if (c !== card) { c.classList.remove('is-tilting'); c.style.removeProperty('--rx'); c.style.removeProperty('--ry'); } });
+        if (!card) return;
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        card.classList.add('is-tilting');
+        card.style.setProperty('--ry', ((x - 0.5) * 12).toFixed(2) + 'deg');
+        card.style.setProperty('--rx', ((0.5 - y) * 10).toFixed(2) + 'deg');
+        card.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+        card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+      }, { passive: true });
     }
     function nextExhibit() { return EXHIBITS.find(e => !state.completedExhibits.has(e.id)) || null; }
     function renderDashboardJourney() {
@@ -6791,6 +6917,78 @@
         });
       });
 
+      // Pioneer portrait cards orbiting behind the artifacts; one card flips to a new face every few seconds
+      const texCache = new Map();
+      function portraitTexture(p) {
+        if (texCache.has(p.id)) return texCache.get(p.id);
+        const pr = new Promise(resolve => {
+          const img = new Image();
+          img.decoding = 'async';
+          img.onload = () => {
+            const W = 300, H = 380, R = 26, B = 7;
+            const c = document.createElement('canvas'); c.width = W; c.height = H;
+            const g = c.getContext('2d');
+            const rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+            const grad = g.createLinearGradient(0, 0, W, H); grad.addColorStop(0, '#FFB25E'); grad.addColorStop(0.5, '#F7861E'); grad.addColorStop(1, '#C2410C');
+            rr(0, 0, W, H, R); g.fillStyle = grad; g.fill();
+            g.save(); rr(B, B, W - 2 * B, H - 2 * B, R - B); g.clip();
+            const iw = W - 2 * B, ih = H - 2 * B, s = Math.max(iw / img.width, ih / img.height);
+            const dw = img.width * s, dh = img.height * s;
+            g.drawImage(img, B + (iw - dw) / 2, B - (dh - ih) * p.focus, dw, dh);
+            const sh = g.createLinearGradient(0, H * 0.58, 0, H); sh.addColorStop(0, 'rgba(10,6,3,0)'); sh.addColorStop(1, 'rgba(10,6,3,.92)');
+            g.fillStyle = sh; g.fillRect(0, H * 0.58, W, H * 0.42);
+            g.restore();
+            g.fillStyle = '#FFF4E8'; g.font = '700 25px "Space Grotesk", system-ui, sans-serif'; g.textBaseline = 'alphabetic';
+            const words = p.name.split(' '); let line = '', lines = [];
+            words.forEach(w => { const t = line ? line + ' ' + w : w; if (g.measureText(t).width > W - 44 && line) { lines.push(line); line = w; } else line = t; });
+            lines.push(line); lines = lines.slice(-2);
+            lines.forEach((l, i) => g.fillText(l, 22, H - 28 - (lines.length - 1 - i) * 28));
+            g.fillStyle = '#FFB25E'; g.font = '700 14px "Space Grotesk", system-ui, sans-serif';
+            g.fillText(p.region.toUpperCase(), 22, H - 32 - lines.length * 28);
+            const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+            resolve(tex);
+          };
+          img.onerror = () => resolve(null);
+          img.src = `assets/map/${p.id}.webp`;
+        });
+        texCache.set(p.id, pr);
+        return pr;
+      }
+      const CARD_COUNT = Math.min(6, HERO_PORTRAITS.length);
+      const cardGeo = new THREE.PlaneGeometry(0.74, 0.74 * 380 / 300);
+      const glowGeo = new THREE.PlaneGeometry(1.08, 1.28);
+      const glowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); const rg = g.createRadialGradient(64, 64, 8, 64, 64, 64); rg.addColorStop(0, 'rgba(247,134,30,.9)'); rg.addColorStop(1, 'rgba(247,134,30,0)'); g.fillStyle = rg; g.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+      const cards = [];
+      let nextPortrait = CARD_COUNT, orbit = { rx: 2.75, ry: 1.9 };
+      for (let i = 0; i < CARD_COUNT; i++) {
+        const grp = new THREE.Group();
+        const glow = new THREE.Mesh(glowGeo, new THREE.MeshBasicMaterial({ map: glowTex, transparent: true, opacity: 0.35, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
+        glow.position.z = -0.02;
+        const face = new THREE.Mesh(cardGeo, new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, toneMapped: false }));
+        face.userData.floater = grp; face.userData.isCard = true;
+        grp.add(glow, face);
+        grp.userData = { pioneer: HERO_PORTRAITS[i].id, angle: (i / CARD_COUNT) * Math.PI * 2 + 0.4, hover: 0, flip: 0, pending: null, face, glow, bob: i * 0.9 };
+        portraitTexture(HERO_PORTRAITS[i]).then(tex => { if (tex) { face.material.map = tex; face.material.needsUpdate = true; } face.userData.ready = true; if (REDUCED_MOTION) { face.material.opacity = 1; renderOnce(); } });
+        cluster.add(grp); cards.push(grp);
+      }
+      function placeCards(t) {
+        cards.forEach(c => {
+          const u = c.userData;
+          c.position.set(Math.cos(u.angle) * orbit.rx, Math.sin(u.angle) * orbit.ry + Math.sin(t * 0.7 + u.bob) * 0.06, -1.5 + Math.sin(u.angle) * 0.25);
+          c.lookAt(camera.position.x, camera.position.y, camera.position.z + 2);
+        });
+      }
+      function swapNextCard() {
+        if (!cards.length || HERO_PORTRAITS.length <= CARD_COUNT) return;
+        const shown = new Set(cards.map(c => c.userData.pioneer));
+        let p; do { p = HERO_PORTRAITS[nextPortrait++ % HERO_PORTRAITS.length]; } while (shown.has(p.id));
+        // flip the card currently furthest from the visitor's eye line (top of the orbit)
+        const card = cards.filter(c => !c.userData.pending && c !== hovered).sort((a, b) => b.position.y - a.position.y)[0];
+        if (!card) return;
+        portraitTexture(p).then(tex => { if (tex) { card.userData.pending = { id: p.id, tex }; card.userData.flip = 0.0001; } });
+      }
+      let swapTimer = 0, layoutMobile = false;
+
       const pointer = new THREE.Vector2(0, 0), ptrPx = { x: 0, y: 0 }, ray = new THREE.Raycaster();
       let hovered = null, active = false, raf = 0, last = performance.now(), visible = true;
       const tip = document.getElementById('bhx-hero-tip');
@@ -6802,15 +7000,19 @@
         renderer.setSize(w, h, false);
         camera.aspect = w / h; camera.updateProjectionMatrix();
         const halfW = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z * camera.aspect;
-        const mobile = w < 768;
-        if (mobile) { cluster.position.set(0, 0.15, 0); cluster.scale.setScalar(Math.min(1, halfW / 3.4)); }
-        else { cluster.position.set(halfW * 0.5, 0.2, 0); cluster.scale.setScalar(Math.min(1.1, Math.max(0.72, halfW / 6.2))); }
+        const mobile = w < 768; layoutMobile = mobile;
+        if (mobile) { cluster.position.set(0, 0.15, 0); cluster.scale.setScalar(Math.min(1, halfW / 3.4)); orbit = { rx: 2.4, ry: 1.7 }; }
+        else {
+          cluster.position.set(halfW * 0.52, 0.05, 0);
+          cluster.scale.setScalar(Math.min(1.1, Math.max(0.72, halfW / 6.2))); orbit = { rx: 2.75, ry: 1.9 };
+        }
+        cards.forEach(c => c.scale.setScalar(mobile ? 0.82 : 1));
       }
-      function renderOnce() { layout(); renderer.render(scene, camera); }
+      function renderOnce() { layout(); placeCards(0); renderer.render(scene, camera); }
 
       function pick() {
         ray.setFromCamera(pointer, camera);
-        const hit = ray.intersectObjects(floaters, true).find(h => h.object.userData.floater);
+        const hit = ray.intersectObjects([...floaters, ...cards], true).find(h => h.object.userData.floater && (!h.object.userData.isCard || h.object.material.opacity > 0.5));
         return hit ? hit.object.userData.floater : null;
       }
       canvas.addEventListener('pointermove', e => {
@@ -6821,7 +7023,8 @@
       canvas.addEventListener('pointerleave', () => { pointer.set(0, 0); hovered = null; });
       canvas.addEventListener('click', () => {
         const f = pick();
-        if (f) enterExhibit(f.userData.exhibit);
+        if (f && f.userData.pioneer) openPioneer(f.userData.pioneer);
+        else if (f) enterExhibit(f.userData.exhibit);
       });
 
       function tick(now) {
@@ -6836,8 +7039,8 @@
         }
         if (tip) {
           if (hovered) {
-            const ex = EXHIBITS.find(e => e.id === hovered.userData.exhibit);
-            tip.textContent = `Visit: ${ex ? (ex.shortTitle || ex.title) : 'exhibit'}`;
+            if (hovered.userData.pioneer) tip.textContent = `Meet ${ATLANTIC_MAP.pins[hovered.userData.pioneer].name} on the World Map`;
+            else { const ex = EXHIBITS.find(e => e.id === hovered.userData.exhibit); tip.textContent = `Visit: ${ex ? (ex.shortTitle || ex.title) : 'exhibit'}`; }
             tip.style.left = ptrPx.x + 'px'; tip.style.top = ptrPx.y + 'px';
             tip.classList.add('show');
           } else tip.classList.remove('show');
@@ -6853,6 +7056,25 @@
           f.rotation.x = Math.sin(t * 0.5 + u.phase) * 0.12;
           f.rotation.z = Math.cos(t * 0.4 + u.phase) * 0.06;
         });
+        cards.forEach(c => {
+          const u = c.userData;
+          if (u.face.userData.ready) u.face.material.opacity = Math.min(1, u.face.material.opacity + dt * 0.9);
+          u.glow.material.opacity = 0.35 * u.face.material.opacity * (1 + u.hover * 1.2);
+          u.hover += ((c === hovered ? 1 : 0) - u.hover) * Math.min(1, dt * 8);
+          if (c !== hovered) u.angle += dt * 0.085;
+          let sx = 1;
+          if (u.flip > 0) {
+            u.flip = Math.min(1, u.flip + dt * 1.6);
+            if (u.flip >= 0.5 && u.pending) { u.face.material.map = u.pending.tex; u.face.material.needsUpdate = true; u.pioneer = u.pending.id; u.pending = null; }
+            sx = Math.abs(Math.cos(u.flip * Math.PI));
+            if (u.flip >= 1) u.flip = 0;
+          }
+          const base = (layoutMobile ? 0.82 : 1) * (1 + u.hover * 0.18);
+          c.scale.set(base * Math.max(0.02, sx), base, base);
+        });
+        placeCards(t);
+        if (!swapTimer) swapTimer = t;
+        if (t - swapTimer > 4.2) { swapTimer = t; swapNextCard(); }
         rings.forEach((rg, i) => { rg.rotation.z += dt * (0.05 + i * 0.03) * (i % 2 ? -1 : 1); });
         core.scale.setScalar(1 + Math.sin(t * 1.2) * 0.08);
         const arr = pGeo.attributes.position.array;
@@ -6951,6 +7173,8 @@
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { drawHallScreen(); drawStageBookTexture(); });
 
       renderHomeExhibitRail();
+      renderPioneerStrip();
+      initCardTilt();
       initHomeHero();
       switchTab('home');
 
