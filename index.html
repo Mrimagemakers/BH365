@@ -4010,7 +4010,7 @@
 
       const teamColors = [0xC2410C, 0xF7861E, 0xFFFFFF, 0x3A3A3A];
       [-4.2, -1.4, 1.4, 4.2].forEach((px, idx) => {
-        const h = 0.8 + idx * 0.25;
+        const h = 1.05; // all team podiums share one height
         const teamNames = ['SANKOFA', 'HARAMBEE', 'UBUNTU', 'GRIOT'];
         // Game-show style podium: tapered body, dark trim, glowing rim, team nameplate
         const pod = new THREE.Group();
@@ -4063,7 +4063,6 @@
       root.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xFFF4E8, size: 0.12, fog: false })));
       placeGLB(root, 'TrafficCone', { height: 0.55, pos: [-6, 0, -1] });
       placeGLB(root, 'TrafficCone', { height: 0.55, pos: [6, 0, -1] });
-      placeGLB(root, 'BoomBox', { height: 0.9, pos: [0, STAGE_Y, 1.4], rotY: 0 });
 
       for (let i = 0; i < 48; i++) {
         const p = new THREE.Mesh(new THREE.PlaneGeometry(0.14, 0.09), new THREE.MeshStandardMaterial({ color: teamColors[i % 3], metalness: 0.6, roughness: 0.3, side: THREE.DoubleSide }));
