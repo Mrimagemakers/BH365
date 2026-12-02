@@ -1,0 +1,90 @@
+{
+ "figures": [
+  {
+   "id": "mansa-musa",
+   "text": "Mansa Musa I of Mali, r. c. 1312–1337, Niani & Timbuktu, Mali Empire. Ruler of the Mali Empire whose 1324 pilgrimage to Mecca through Cairo became legendary for its display of gold. He commissioned mosques and helped make Timbuktu a center of Islamic scholarship."
+  },
+  {
+   "id": "sundiata",
+   "text": "Sundiata Keita, c. 1217–1255, Niani, Mali Empire. Founder of the Mali Empire, remembered in the Epic of Sundiata preserved by griots. His victory at the Battle of Kirina (c. 1235) united the Mande peoples."
+  },
+  {
+   "id": "ahmed-baba",
+   "text": "Ahmed Baba, 1556–1627, Timbuktu (present-day Mali). Timbuktu jurist and scholar who wrote dozens of works. Exiled to Morocco after the 1591 invasion, he later returned home. The Ahmed Baba Institute in Timbuktu preserves manuscripts today."
+  },
+  {
+   "id": "nzinga",
+   "text": "Queen Nzinga of Ndongo & Matamba, c. 1583–1663, Ndongo & Matamba (present-day Angola). Diplomat and ruler who resisted Portuguese colonial expansion and the slave trade for decades through negotiation, alliances, and military campaigns."
+  },
+  {
+   "id": "wangari-maathai",
+   "text": "Wangari Maathai, 1940–2011, Nyeri & Nairobi, Kenya. Biologist and founder of the Green Belt Movement, which planted tens of millions of trees. In 2004 she became the first African woman awarded the Nobel Peace Prize."
+  },
+  {
+   "id": "nelson-mandela",
+   "text": "Nelson Mandela, 1918–2013, Johannesburg & Robben Island, South Africa. Anti-apartheid leader imprisoned for 27 years who became South Africa’s first democratically elected president in 1994."
+  },
+  {
+   "id": "harriet-tubman",
+   "text": "Harriet Tubman, c. 1822–1913, Dorchester County, Maryland → Auburn, New York. Escaped slavery in 1849 and returned about 13 times to guide roughly 70 people to freedom. During the Civil War she served the Union as a scout and spy."
+  },
+  {
+   "id": "frederick-douglass",
+   "text": "Frederick Douglass, c. 1818–1895, Talbot County, Maryland → Rochester, New York. Escaped slavery to become one of the most influential speakers and writers of the 19th century, publishing his Narrative (1845) and the North Star newspaper."
+  },
+  {
+   "id": "garrett-morgan",
+   "text": "Garrett Morgan, 1877–1963, Cleveland, Ohio. Inventor of a three-position traffic signal (patented 1923) and a safety hood used in rescues. He also founded the Cleveland Call newspaper."
+  },
+  {
+   "id": "katherine-johnson",
+   "text": "Katherine Johnson, 1918–2020, Hampton, Virginia (NASA Langley). NASA mathematician whose orbital calculations supported the flights of Alan Shepard and John Glenn and the Apollo program. She received the Presidential Medal of Freedom in 2015."
+  },
+  {
+   "id": "rosa-parks",
+   "text": "Rosa Parks, 1913–2005, Montgomery, Alabama. Civil rights activist and NAACP secretary whose December 1, 1955 arrest for refusing to give up her bus seat sparked the 381-day Montgomery Bus Boycott."
+  },
+  {
+   "id": "langston-hughes",
+   "text": "Langston Hughes, 1901–1967, Harlem, New York. Poet, novelist, and playwright of the Harlem Renaissance whose work drew on jazz and blues rhythms to portray everyday Black life."
+  },
+  {
+   "id": "toussaint-louverture",
+   "text": "Toussaint Louverture, c. 1743–1803, Saint-Domingue (Haiti). Formerly enslaved leader of the Haitian Revolution. The revolution led to Haiti’s independence in 1804, the first nation founded by people who freed themselves from slavery."
+  },
+  {
+   "id": "marcus-garvey",
+   "text": "Marcus Garvey, 1887–1940, St. Ann’s Bay, Jamaica → Harlem, New York. Founder of the Universal Negro Improvement Association (1914), which grew into a mass Pan-African movement promoting self-reliance and Black pride."
+  },
+  {
+   "id": "zumbi",
+   "text": "Zumbi dos Palmares, 1655–1695, Quilombo dos Palmares, Brazil. Last leader of Palmares, a large community of self-liberated Africans in northeastern Brazil. November 20, the day of his death, is Brazil’s Black Consciousness Day."
+  },
+  {
+   "id": "mary-seacole",
+   "text": "Mary Seacole, 1805–1881, Kingston, Jamaica → London & Crimea. Jamaican-born nurse and businesswoman who cared for soldiers during the Crimean War (1853–1856) at her British Hotel near Balaclava."
+  },
+  {
+   "id": "josephine-baker",
+   "text": "Josephine Baker, 1906–1975, St. Louis → Paris, France. Performer who became a star in 1920s Paris, served the French Resistance during World War II, and spoke at the 1963 March on Washington."
+  },
+  {
+   "id": "saint-georges",
+   "text": "Chevalier de Saint-Georges, 1745–1799, Guadeloupe → Paris, France. Composer, violinist, and champion fencer who led a leading Paris orchestra and commanded a regiment of soldiers of color during the French Revolution."
+  }
+ ],
+ "book": [
+  {
+   "id": 1,
+   "text": "Read-Aloud Sample 1 • Ancient Africa. Long before the Atlantic crossings, scholars in Timbuktu copied and studied manuscripts on astronomy, law, mathematics, and poetry. (Placeholder narration — BH365 chapter text will appear here once permissions are secured.)"
+  },
+  {
+   "id": 2,
+   "text": "Read-Aloud Sample 2 • The Underground Railroad. Conductors like Harriet Tubman and record-keepers like William Still helped freedom seekers travel north, guided by the North Star and a network of safe houses. (Placeholder narration.)"
+  },
+  {
+   "id": 3,
+   "text": "Read-Aloud Sample 3 • Black Inventors. Garrett Morgan, Lewis Latimer, Granville T. Woods, and Elijah McCoy changed transportation, lighting, and industrial safety. (Placeholder narration.)"
+  }
+ ]
+}

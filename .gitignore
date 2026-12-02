@@ -1,2 +1,4 @@
 node_modules/
 tools/.tailwind.out.css
+# Local secrets written by `elevenlabs onboard`
+/.env

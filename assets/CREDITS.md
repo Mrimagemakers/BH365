@@ -18,7 +18,7 @@ All assets were downloaded from their original sources and resized/compressed fo
 CC BY 4.0: https://creativecommons.org/licenses/by/4.0/ — CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
 
 ## Original models — PenGame Publishing, LLC (made with Meshy AI, Nov 2026)
-models/MeshyTrafficSignal.glb, models/MeshyCompass.glb, models/MeshyStarChart.glb, models/MeshyStormLantern.glb, models/MeshyHarlemCollection.glb, models/MeshyZimbabweBird.glb, models/MeshyTimbuktuManuscript.glb, models/MeshyAstrolabe.glb, models/MeshyTimbuktuTower.glb.
+models/MeshyTrafficSignal.glb, models/MeshyCompass.glb, models/MeshyStarChart.glb, models/MeshyStormLantern.glb, models/MeshyHarlemCollection.glb, models/MeshyZimbabweBird.glb, models/MeshyTimbuktuManuscript.glb, models/MeshyAstrolabe.glb, models/MeshyTimbuktuTower.glb, models/MeshyLatimerBulb.glb, models/MeshyMcCoyLubricator.glb, models/MeshyTelegraphKey.glb, models/MeshyTransitBus.glb.
 A third-party logo the AI reproduced on the phonograph cabinet is covered in code by a plain nameplate.
 Owned by PenGame Publishing; geometry simplified to ~25–75k triangles and textures reduced to 1024 px WebP for the web.
 
@@ -43,3 +43,12 @@ textures/hardwood2_*, brick_*, FloorsCheckerboard_S_*, disturb (converted to Web
 
 ## Procedural
 Marble floor, sand, mud-brick plaster, braziers, minarets, exhibit artifacts and all other geometry are generated in code.
+
+## Exhibit films and narration
+films/*.mp4 and audio/*.mp3 were produced by PenGame Publishing for this demo: narration scripts based on the exhibit text,
+visuals rendered from the exhibit's 3D models.
+- Exhibit narration (all six exhibits, all grade bands) and the map bios for Mansa Musa, Sundiata Keita, Ahmed Baba,
+  Queen Nzinga, Nelson Mandela, Harriet Tubman, Frederick Douglass, Garrett Morgan and Katherine Johnson:
+  voice of Lamont Hightower, generated with ElevenLabs (eleven_v4) for PenGame Publishing.
+- Film soundtracks (for now): Piper text-to-speech, "en-us-libritts-high" model, trained on the LibriTTS dataset
+  (CC BY 4.0, http://www.openslr.org/60/). Remaining map bios and stage-book pages use the browser's built-in voice.

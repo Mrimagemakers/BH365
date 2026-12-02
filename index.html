@@ -127,13 +127,214 @@
       #world-switcher, #world-camera-controls { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
       #world-switcher > button, #world-camera-controls > button { white-space: nowrap; flex: 0 0 auto; }
     }
-    #ar-dom-overlay { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding: 0 12px 28px; background: transparent !important; pointer-events: none; }
+    #ar-dom-overlay { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding: 0 12px 28px; background: transparent !important; pointer-events: auto; touch-action: none; }
+    #ar-dom-overlay .ar-media { display: flex; gap: 6px; flex: 0 0 auto; flex-wrap: wrap; }
+    #ar-dom-overlay .ar-media button.is-active { background: #F7861E; color: #111; }
+    .bh-audio { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px; border-radius: 12px; background: #141210; border: 1px solid rgba(247, 134, 30, 0.45); }
+    .bh-audio-label { font-weight: 800; color: #FFB870; margin-right: auto; white-space: nowrap; }
+    .bh-audio button { padding: 6px 10px; border-radius: 9px; background: #2A231E; color: #fff; font-weight: 700; border: 1px solid rgba(247, 134, 30, 0.5); }
+    .bh-audio button:hover { background: #3A2E25; }
+    .bh-audio button.is-active { background: #F7861E; color: #111; border-color: #F7861E; }
+    .bh-audio-status { width: 100%; font: 600 11px/1.2 ui-monospace, monospace; color: #D6CFC4; }
+    #ar-dom-overlay .ar-media button { padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(247, 134, 30, 0.7); background: #161616; color: #FFFFFF; font: 700 13px/1 system-ui, sans-serif; }
+    #ar-dom-overlay #ar-film { display: none; width: 100%; max-height: 34vh; border-radius: 12px; background: #000; }
+    #ar-dom-overlay #ar-film.show { display: block; }
+    #ar-dom-overlay .ar-zoom { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+    #ar-dom-overlay .ar-zoom button { width: 36px; height: 36px; border-radius: 10px; border: 1px solid rgba(247, 134, 30, 0.7); background: #161616; color: #FFFFFF; font: 700 20px/1 system-ui, sans-serif; }
+    #ar-dom-overlay .ar-zoom span { min-width: 42px; text-align: center; font: 600 12px/1 system-ui, sans-serif; color: #FFC58F; }
     #ar-dom-overlay.hidden { display: none; }
-    #ar-dom-overlay .ar-hint { pointer-events: auto; flex: 0 0 auto; display: flex; align-items: center; gap: 12px; max-width: 560px; padding: 10px 14px; border-radius: 16px; background: rgba(10, 10, 10, 0.7); border: 1px solid rgba(247, 134, 30, 0.55); color: #FFFFFF; font: 500 13px/1.35 "Space Grotesk", system-ui, sans-serif; }
+    #ar-dom-overlay .ar-hint { pointer-events: auto; flex: 0 0 auto; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 12px; max-width: 560px; padding: 10px 14px; border-radius: 16px; background: rgba(10, 10, 10, 0.7); border: 1px solid rgba(247, 134, 30, 0.55); color: #FFFFFF; font: 500 13px/1.35 "Space Grotesk", system-ui, sans-serif; }
     #ar-dom-overlay .ar-exit { flex: 0 0 auto; padding: 8px 12px; border-radius: 10px; background: #C2410C; color: #FFFFFF; font-weight: 700; border: 0; }
   </style>
+  <style id="bhx-style">
+    /* ===== BH365 Companion redesign: header, home hero, dashboard ===== */
+    :root { --bx-bg:#0B0908; --bx-panel:#15110E; --bx-panel2:#1D1814; --bx-line:rgba(247,134,30,.18); --bx-line2:rgba(255,255,255,.08);
+            --bx-text:#F6F1EA; --bx-muted:#B9AC9C; --bx-orange:#F7861E; --bx-deep:#C2410C; --bx-cream:#FFF4E8; --bx-radius:18px; }
+    body { background: var(--bx-bg); }
+    .no-scrollbar::-webkit-scrollbar { display: none; } .no-scrollbar { scrollbar-width: none; }
+    :where(.bhx-header, .bhx-hero, .bhx-dash) button:focus-visible, .bhx-upnext:focus-visible { outline: 2px solid var(--bx-orange); outline-offset: 2px; }
+
+    /* Header */
+    .bhx-header { position: sticky; top: 0; z-index: 40; background: rgba(11,9,8,.82); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); border-bottom: 1px solid var(--bx-line2); }
+    .bhx-header-inner { max-width: 1400px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 14px; }
+    .bhx-brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; text-align: left; }
+    .bhx-logo { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; font-family: 'Archivo Black', Impact, sans-serif; font-size: 13px; color: #140B04;
+                background: linear-gradient(135deg, #FFB25E, var(--bx-orange) 55%, var(--bx-deep)); box-shadow: 0 6px 18px rgba(247,134,30,.35); }
+    .bhx-brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+    .bhx-brand-text b { color: var(--bx-text); font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
+    .bhx-brand-text small { color: var(--bx-muted); font-size: 11px; }
+    .bhx-nav { display: flex; gap: 2px; overflow-x: auto; flex: 1; min-width: 0; }
+    .bhx-nav > :first-child { margin-left: auto; } .bhx-nav > :last-child { margin-right: auto; }
+    .bhx-nav .nav-tab-btn { display: flex; align-items: center; gap: 7px; padding: 8px 11px; border-radius: 10px; color: var(--bx-muted); font-size: 13px; font-weight: 600; white-space: nowrap; transition: color .2s, background .2s; }
+    .bhx-nav .nav-tab-btn i { font-size: 13px; opacity: .85; }
+    .bhx-nav .nav-tab-btn:hover { color: var(--bx-text); background: rgba(255,255,255,.05); }
+    .bhx-nav .nav-tab-btn.is-active { color: #140B04; background: var(--bx-orange); box-shadow: 0 4px 14px rgba(247,134,30,.35); }
+    .bhx-tools { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .bhx-grade { display: flex; padding: 3px; border-radius: 11px; background: var(--bx-panel); border: 1px solid var(--bx-line2); }
+    .bhx-grade .grade-btn { padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; color: var(--bx-muted); transition: all .2s; }
+    .bhx-grade .grade-btn:hover { color: var(--bx-text); }
+    .bhx-grade .grade-btn.is-active { background: var(--bx-cream); color: #140B04; }
+    .bhx-icon-btn { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; color: var(--bx-orange); background: var(--bx-panel); border: 1px solid var(--bx-line); }
+    .bhx-icon-btn:hover { background: var(--bx-panel2); }
+    @media (max-width: 1500px) { .bhx-brand-text small { display: none; } }
+    @media (max-width: 1380px) { .bhx-nav .nav-tab-btn span { display: none; } .bhx-nav .nav-tab-btn { padding: 9px 11px; } .bhx-nav .nav-tab-btn.is-active span { display: inline; } }
+    @media (max-width: 767px) {
+      .bhx-header { position: relative; }
+      .bhx-header-inner { flex-wrap: wrap; padding: 10px 12px; gap: 10px; }
+      .bhx-nav { order: 3; width: 100%; justify-content: flex-start; flex: none; }
+      .bhx-nav .nav-tab-btn span { display: inline; }
+      .bhx-tools { margin-left: auto; }
+      .bhx-brand-text small { display: none; }
+      .bhx-grade .grade-btn { padding: 5px 8px; font-size: 11px; }
+    }
+
+    /* Home hero */
+    .bhx-hero { position: relative; overflow: hidden; min-height: calc(100vh - 59px); display: flex; flex-direction: column;
+                background: radial-gradient(1100px 620px at 72% 38%, rgba(247,134,30,.20), transparent 60%), radial-gradient(800px 500px at 12% 90%, rgba(194,65,12,.18), transparent 65%), var(--bx-bg); }
+    .bhx-hero.hidden { display: none; }
+    #bhx-hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .bhx-hero-inner { position: relative; z-index: 2; flex: 1; width: 100%; max-width: 1320px; margin: 0 auto; padding: 56px 20px 28px; display: flex; align-items: center; pointer-events: none; }
+    .bhx-hero-copy { max-width: 560px; pointer-events: auto; animation: bhxRise .8s cubic-bezier(.2,.7,.2,1) both; }
+    .bhx-eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--bx-cream); background: rgba(247,134,30,.12); border: 1px solid var(--bx-line); }
+    .bhx-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--bx-orange); box-shadow: 0 0 0 4px rgba(247,134,30,.2); }
+    .bhx-title { margin: 18px 0 14px; font-family: 'Archivo Black', Impact, sans-serif; font-size: clamp(44px, 6.4vw, 86px); line-height: .98; letter-spacing: -.02em; color: var(--bx-text); }
+    .bhx-title span { background: linear-gradient(90deg, #FFB25E, var(--bx-orange) 45%, #E2541A); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .bhx-sub { font-size: 17px; line-height: 1.6; color: #D8CDBF; max-width: 500px; }
+    .bhx-step { margin: 26px 0 10px; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--bx-muted); }
+    .bhx-step span { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; color: #140B04; background: var(--bx-orange); }
+    .bhx-grade-pick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .bhx-grade-pick button { padding: 11px 10px; border-radius: 14px; text-align: left; background: rgba(29,24,20,.78); border: 1px solid var(--bx-line2); transition: transform .2s, border-color .2s, background .2s; backdrop-filter: blur(6px); }
+    .bhx-grade-pick button:hover { transform: translateY(-2px); border-color: var(--bx-line); }
+    .bhx-grade-pick b { display: block; font-size: 14px; color: var(--bx-text); }
+    .bhx-grade-pick small { display: block; font-size: 11.5px; color: var(--bx-muted); margin-top: 2px; }
+    .bhx-grade-pick button.is-active { background: var(--bx-cream); border-color: var(--bx-cream); }
+    .bhx-grade-pick button.is-active b, .bhx-grade-pick button.is-active small { color: #140B04; }
+    .bhx-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+    .bhx-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 20px; border-radius: 13px; font-size: 15px; font-weight: 700; transition: transform .2s, box-shadow .2s, background .2s; white-space: nowrap; }
+    .bhx-btn:hover { transform: translateY(-1px); }
+    .bhx-btn-primary { color: #140B04; background: linear-gradient(135deg, #FFB25E, var(--bx-orange) 60%); box-shadow: 0 10px 26px rgba(247,134,30,.35); }
+    .bhx-btn-primary:hover { box-shadow: 0 14px 32px rgba(247,134,30,.45); }
+    .bhx-btn-ghost { color: var(--bx-text); background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); }
+    .bhx-btn-ghost:hover { background: rgba(255,255,255,.09); }
+    .bhx-btn-sm { padding: 9px 14px; font-size: 13px; border-radius: 11px; }
+    .bhx-fine { margin-top: 18px; font-size: 12.5px; color: #8F8376; }
+    .bhx-fine a { color: var(--bx-orange); text-decoration: underline; text-underline-offset: 3px; }
+    .bhx-tip { position: absolute; z-index: 3; pointer-events: none; padding: 7px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; color: #140B04; background: var(--bx-cream); box-shadow: 0 8px 24px rgba(0,0,0,.4); opacity: 0; transform: translate(-50%, -140%); transition: opacity .2s; white-space: nowrap; }
+    .bhx-tip.show { opacity: 1; }
+    .bhx-rail-wrap { position: relative; z-index: 2; width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 20px 28px; }
+    .bhx-rail-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .bhx-rail-head h2 { font-size: 15px; font-weight: 700; color: var(--bx-text); }
+    .bhx-link { font-size: 13px; font-weight: 600; color: var(--bx-orange); display: inline-flex; gap: 6px; align-items: center; }
+    .bhx-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .bhx-rail { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+    .bhx-ex { position: relative; display: block; text-align: left; border-radius: 16px; overflow: hidden; background: var(--bx-panel); border: 1px solid var(--bx-line2); transition: transform .25s, border-color .25s, box-shadow .25s; animation: bhxRise .7s cubic-bezier(.2,.7,.2,1) both; }
+    .bhx-ex:hover { transform: translateY(-4px); border-color: var(--bx-line); box-shadow: 0 16px 36px rgba(0,0,0,.45); }
+    .bhx-ex img { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; transition: transform .5s; }
+    .bhx-ex:hover img { transform: scale(1.05); }
+    .bhx-ex-body { padding: 10px 12px 12px; }
+    .bhx-ex-body small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--bx-orange); }
+    .bhx-ex-body b { display: block; font-size: 14px; color: var(--bx-text); margin-top: 3px; line-height: 1.25; }
+    .bhx-ex-done { position: absolute; top: 8px; right: 8px; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; color: #140B04; background: var(--bx-cream); }
+    @keyframes bhxRise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+    @media (max-width: 1100px) { .bhx-rail { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 767px) {
+      .bhx-hero { min-height: auto; }
+      #bhx-hero-canvas { height: 330px; bottom: auto; }
+      .bhx-hero-inner { padding: 280px 16px 20px; }
+      .bhx-hero-copy { max-width: none; }
+      .bhx-grade-pick { grid-template-columns: repeat(2, 1fr); }
+      .bhx-cta .bhx-btn { flex: 1 1 100%; }
+      .bhx-rail { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+      .bhx-rail .bhx-ex { flex: 0 0 62%; scroll-snap-align: start; }
+      .bhx-rail-wrap { padding: 0 16px 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .bhx-hero-copy, .bhx-ex { animation: none; } }
+
+    /* Dashboard */
+    .bhx-dash { width: 100%; max-width: 1320px; margin: 0 auto; padding: 28px 20px 40px; display: flex; flex-direction: column; gap: 18px; }
+    .bhx-dash.hidden { display: none; }
+    .bhx-dash-top { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 18px; }
+    .bhx-card, .bhx-profile { background: linear-gradient(180deg, var(--bx-panel2), var(--bx-panel)); border: 1px solid var(--bx-line2); border-radius: var(--bx-radius); padding: 20px; }
+    .bhx-profile { display: flex; align-items: center; gap: 22px; position: relative; overflow: hidden; }
+    .bhx-profile::after { content: ''; position: absolute; right: -80px; top: -80px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(247,134,30,.22), transparent 70%); pointer-events: none; }
+    .bhx-ring-wrap { position: relative; width: 132px; height: 132px; flex-shrink: 0; }
+    .bhx-ring { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .bhx-ring-bg { fill: none; stroke: rgba(255,255,255,.08); stroke-width: 10; }
+    .bhx-ring-fg { fill: none; stroke: var(--bx-orange); stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset 1s cubic-bezier(.2,.7,.2,1); filter: drop-shadow(0 0 6px rgba(247,134,30,.5)); }
+    .bhx-ring-label { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .bhx-ring-label b { font-family: 'Archivo Black', Impact, sans-serif; font-size: 30px; color: var(--bx-text); line-height: 1; }
+    .bhx-ring-label small { font-size: 12px; font-weight: 700; color: var(--bx-orange); margin-top: 4px; letter-spacing: .1em; }
+    .bhx-profile-text { position: relative; z-index: 1; min-width: 0; flex: 1; }
+    .bhx-eyebrow-sm { font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--bx-orange); }
+    .bhx-profile-text h2 { font-family: 'Archivo Black', Impact, sans-serif; font-size: clamp(22px, 2.4vw, 30px); color: var(--bx-text); margin: 6px 0 12px; line-height: 1.1; }
+    .bhx-bar { height: 8px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; }
+    .bhx-bar > div { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--bx-deep), var(--bx-orange), #FFB25E); transition: width 1s cubic-bezier(.2,.7,.2,1); }
+    .bhx-muted { font-size: 13px; color: var(--bx-muted); margin-top: 8px; }
+    .bhx-profile-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .bhx-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .bhx-stat { background: linear-gradient(180deg, var(--bx-panel2), var(--bx-panel)); border: 1px solid var(--bx-line2); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 4px; }
+    .bhx-stat i { color: var(--bx-orange); font-size: 16px; margin-bottom: 4px; }
+    .bhx-stat b { font-family: 'Archivo Black', Impact, sans-serif; font-size: 26px; color: var(--bx-text); line-height: 1.1; }
+    .bhx-stat span { font-size: 13px; color: var(--bx-muted); }
+    .bhx-upnext { position: relative; overflow: hidden; cursor: pointer; padding: 0; border-color: var(--bx-line); background: radial-gradient(circle at 50% 40%, rgba(247,134,30,.25), transparent 70%), var(--bx-panel); min-height: 120px; }
+    .bhx-upnext:hover { border-color: var(--bx-orange); }
+    #dash-upnext-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .bhx-upnext-text { position: absolute; left: 12px; bottom: 10px; right: 12px; }
+    .bhx-upnext-text span { display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--bx-orange); }
+    .bhx-upnext-text b { font-family: inherit; font-size: 14px; font-weight: 700; color: var(--bx-text); }
+    .bhx-seg { display: flex; gap: 6px; padding: 5px; border-radius: 14px; background: var(--bx-panel); border: 1px solid var(--bx-line2); overflow-x: auto; scrollbar-width: none; align-self: flex-start; max-width: 100%; }
+    .bhx-seg button { padding: 9px 14px; border-radius: 10px; font-size: 13.5px; font-weight: 600; color: var(--bx-muted); white-space: nowrap; display: inline-flex; gap: 7px; align-items: center; transition: all .2s; }
+    .bhx-seg button:hover { color: var(--bx-text); }
+    .bhx-seg button.is-active { background: var(--bx-cream); color: #140B04; }
+    .bhx-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .bhx-card h3 { font-size: 19px; font-weight: 700; color: var(--bx-text); margin-top: 3px; }
+    .bhx-pill { padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--bx-cream); background: rgba(247,134,30,.12); border: 1px solid var(--bx-line); white-space: nowrap; }
+    .bhx-pill-solid { color: #140B04; background: var(--bx-orange); border-color: var(--bx-orange); display: inline-block; }
+    .bhx-journey { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+    .bhx-journey .bhx-ex { animation: none; }
+    .bhx-journey .bhx-ex.is-done img { filter: none; }
+    .bhx-journey .bhx-ex:not(.is-done) img { filter: grayscale(.55) brightness(.7); }
+    .bhx-dash-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .bhx-dash-grid > .hidden { display: none; }
+    .bhx-quiz-q { font-size: 16px; font-weight: 600; color: var(--bx-text); line-height: 1.5; padding: 14px 16px; border-radius: 14px; background: rgba(0,0,0,.25); border: 1px solid var(--bx-line2); }
+    .bhx-quiz-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+    .bhx-quiz-opts button { text-align: left; padding: 12px 14px !important; border-radius: 12px !important; font-size: 14px !important; }
+    .bhx-quiz-fb { margin-top: 12px; padding: 10px 14px; border-radius: 12px; font-size: 13.5px; font-weight: 700; }
+    .bhx-badges { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .bhx-badge { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 14px; background: rgba(0,0,0,.22); border: 1px solid var(--bx-line2); }
+    .bhx-badge .bhx-badge-ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; flex-shrink: 0; background: rgba(255,255,255,.06); color: #6F655B; font-size: 16px; }
+    .bhx-badge b { display: block; font-size: 13.5px; color: var(--bx-muted); }
+    .bhx-badge small { display: block; font-size: 12px; color: #8F8376; line-height: 1.35; margin-top: 2px; }
+    .bhx-badge.is-earned { border-color: var(--bx-line); background: rgba(247,134,30,.08); }
+    .bhx-badge.is-earned .bhx-badge-ic { background: linear-gradient(135deg, #FFB25E, var(--bx-orange)); color: #140B04; box-shadow: 0 6px 16px rgba(247,134,30,.35); }
+    .bhx-badge.is-earned b { color: var(--bx-text); }
+    .bhx-badge.is-earned small { color: var(--bx-muted); }
+    .bhx-textarea { width: 100%; min-height: 190px; border-radius: 14px; padding: 14px; font-size: 14px; line-height: 1.6; color: var(--bx-text); background: rgba(0,0,0,.28); border: 1px solid var(--bx-line2); outline: none; resize: vertical; }
+    .bhx-textarea:focus { border-color: var(--bx-orange); }
+    .bhx-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .bhx-form label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; font-weight: 600; color: var(--bx-muted); }
+    .bhx-form .bhx-span2 { grid-column: 1 / -1; }
+    .bhx-form select, .bhx-form input { width: 100%; padding: 10px 12px; border-radius: 11px; font-size: 13.5px; color: var(--bx-text); background: rgba(0,0,0,.3); border: 1px solid var(--bx-line2); outline: none; }
+    .bhx-form select:focus, .bhx-form input:focus { border-color: var(--bx-orange); }
+    .bhx-qr-preview { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 14px 0; padding: 14px; border-radius: 14px; background: rgba(0,0,0,.28); border: 1px solid var(--bx-line); }
+    .bhx-qr-text { min-width: 0; }
+    .bhx-qr-text h4 { font-size: 16px; font-weight: 700; color: var(--bx-text); margin: 8px 0 4px; }
+    .bhx-qr-text p { font-size: 12.5px; color: var(--bx-muted); }
+    .bhx-url { font-family: 'JetBrains Mono', monospace; font-size: 11px !important; word-break: break-all; margin-top: 4px; color: #8F8376 !important; }
+    .bhx-qr-code { padding: 8px; background: #fff; border-radius: 12px; flex-shrink: 0; }
+    .bhx-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    @media (max-width: 1100px) { .bhx-dash-top { grid-template-columns: 1fr; } .bhx-journey { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 767px) {
+      .bhx-dash { padding: 16px 12px 28px; }
+      .bhx-profile { flex-direction: column; align-items: flex-start; }
+      .bhx-dash-grid, .bhx-quiz-opts, .bhx-badges, .bhx-form { grid-template-columns: 1fr; }
+      .bhx-journey { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
+      .bhx-journey .bhx-ex { flex: 0 0 58%; scroll-snap-align: start; }
+      .bhx-qr-preview { flex-direction: column; align-items: flex-start; }
+    }
+    body.presentation-active .bhx-header { display: none !important; }
+
   <style>
-    #site-header { position: sticky; top: 0; z-index: 40; border-bottom: 1px solid #473323; }
     .bh365-header-inner { max-width: 1280px; margin: auto; padding: .78rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: .7rem 1.2rem; flex-wrap: wrap; }
     .bh365-brand, .bh365-nav, .bh365-header-tools, .bh365-grade { display: flex; align-items: center; gap: .45rem; }
     .bh365-brand { gap: .6rem; text-decoration: none; color: #fff5e4; white-space: nowrap; }
@@ -201,9 +402,6 @@
     .bh365-start-card strong { font-size: 1.05rem; }
     .bh365-start-card span { color: #e1d4c5; font-size: .84rem; }
     .bh365-start-map { background: #4e291a; border-color: #b16a43; }
-    .bh365-dashboard-tools { display: flex; justify-content: flex-start; margin: 1rem 0; }
-    #dashboard-panels-grid:not(.hidden) { display: block; }
-    #tab-dashboard [class~="dashboard-panel-card"]:not(.hidden) { width: 100%; }
     @media (max-width: 960px) {
       .bh365-atlas-layout { grid-template-columns: minmax(0, 1fr); }
       .bh365-map-detail { scroll-margin-top: 8rem; }
@@ -225,41 +423,36 @@
 </head>
 <body class="min-h-screen flex flex-col font-sans selection:bg-rust-600 selection:text-white">
 
-  <!-- Pan-African Heritage Top Ribbon -->
-  <div class="w-full h-1.5 brand-ribbon shrink-0"></div>
 
   <!-- ===================================================================== -->
   <!-- TOP NAVIGATION & GLOBAL GRADE-LEVEL SWITCHER                          -->
   <!-- ===================================================================== -->
-  <header id="site-header" class="museum-glass">
-    <div class="bh365-header-inner">
-      <a class="bh365-brand" href="?tab=dashboard" onclick="event.preventDefault(); switchTab('dashboard')" aria-label="BH365 dashboard">
-        <span aria-hidden="true">365</span><strong>BH365 <small>× PenGame Publishing</small></strong>
-      </a>
-      <nav class="bh365-nav" aria-label="Main">
-        <button type="button" data-tab="dashboard" aria-current="page" onclick="switchTab('dashboard')">Dashboard</button>
-        <button type="button" data-tab="globalmap" onclick="switchTab('globalmap')">Map</button>
-        <button type="button" data-tab="museum" onclick="switchTab('museum')">Museum</button>
-        <button type="button" data-tab="stemlab" onclick="switchTab('stemlab')">Activities</button>
+  <header id="site-header" class="bhx-header">
+    <div class="bhx-header-inner">
+      <button type="button" class="bhx-brand" onclick="switchTab('home')" aria-label="BH365 Companion home">
+        <span class="bhx-logo" aria-hidden="true">365</span>
+        <span class="bhx-brand-text"><b>BH365 Companion</b><small>From Page to Presence · Concept demo</small></span>
+      </button>
+
+      <nav class="bhx-nav no-scrollbar" aria-label="Main">
+        <button type="button" data-tab="home" class="nav-tab-btn is-active" onclick="switchTab('home')"><i class="fa-solid fa-house"></i><span>Home</span></button>
+        <button type="button" data-tab="museum" class="nav-tab-btn" onclick="switchTab('museum')"><i class="fa-solid fa-landmark"></i><span>Museum</span></button>
+        <button type="button" data-tab="globalmap" class="nav-tab-btn" onclick="switchTab('globalmap')"><i class="fa-solid fa-earth-africa"></i><span>World Map</span></button>
+        <button type="button" data-tab="arlab" class="nav-tab-btn" onclick="switchTab('arlab')"><i class="fa-solid fa-cube"></i><span>AR Lab</span></button>
+        <button type="button" data-tab="stemlab" class="nav-tab-btn" onclick="switchTab('stemlab')"><i class="fa-solid fa-gamepad"></i><span>Games</span></button>
+        <button type="button" data-tab="videos" class="nav-tab-btn" onclick="switchTab('videos')"><i class="fa-solid fa-film"></i><span>Books &amp; Media</span></button>
+        <button type="button" data-tab="dashboard" class="nav-tab-btn" onclick="switchTab('dashboard')"><i class="fa-solid fa-gauge-high"></i><span>My Dashboard</span></button>
+        <button type="button" data-tab="teachers" class="nav-tab-btn" onclick="switchTab('teachers')"><i class="fa-solid fa-chalkboard-user"></i><span>Teachers</span></button>
       </nav>
-      <div class="bh365-header-tools">
-        <label class="bh365-grade" for="site-grade-select">Grade
-          <select id="site-grade-select" onchange="setGradeBand(this.value)">
-            <option value="prek">Pre-K</option>
-            <option value="elementary">Grades 1–6</option>
-            <option value="middle">Grades 7–8</option>
-            <option value="high">Grades 9+</option>
-          </select>
-        </label>
-        <details id="bh365-more" class="bh365-more">
-          <summary>More</summary>
-          <div class="bh365-more-menu">
-            <button type="button" data-tab="arlab" onclick="switchTab('arlab')">AR &amp; 3D Lab</button>
-            <button type="button" data-tab="videos" onclick="switchTab('videos')">Books &amp; Videos</button>
-            <button type="button" data-tab="teachers" onclick="switchTab('teachers')">Teacher Resources</button>
-            <button type="button" onclick="togglePresentationMode()">Presentation Mode</button>
-          </div>
-        </details>
+
+      <div class="bhx-tools">
+        <div class="bhx-grade" role="group" aria-label="Grade level">
+          <button type="button" data-grade="prek" class="grade-btn" onclick="setGradeBand('prek')" title="Pre-K (proposed add-on)">Pre-K</button>
+          <button type="button" data-grade="elementary" class="grade-btn is-active" onclick="setGradeBand('elementary')" title="Elementary, grades 1–6">Elem</button>
+          <button type="button" data-grade="middle" class="grade-btn" onclick="setGradeBand('middle')" title="Middle school, grades 7–8">Middle</button>
+          <button type="button" data-grade="high" class="grade-btn" onclick="setGradeBand('high')" title="9th grade and above">9th+</button>
+        </div>
+        <button type="button" class="bhx-icon-btn" onclick="togglePresentationMode()" title="Classroom presentation mode" aria-label="Classroom presentation mode"><i class="fa-solid fa-chalkboard"></i></button>
       </div>
     </div>
   </header>
@@ -270,7 +463,51 @@
     <i class="fa-solid fa-compress"></i> Exit Classroom Presentation
   </button>
 
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT WORKSPACE                                                -->
+  <!-- ===================================================================== -->
   <main class="flex-1 flex flex-col">
+
+    <!-- =================================================================== -->
+    <!-- HOME: HERO WITH FLOATING THREE.JS ARTIFACTS                         -->
+    <!-- =================================================================== -->
+    <section id="tab-home" class="module-section bhx-hero">
+      <canvas id="bhx-hero-canvas" aria-hidden="true"></canvas>
+      <div class="bhx-hero-inner">
+        <div class="bhx-hero-copy">
+          <p class="bhx-eyebrow"><span class="bhx-dot"></span>Black History 365 × PenGame Publishing</p>
+          <h1 class="bhx-title">From Page<br>to <span>Presence</span></h1>
+          <p class="bhx-sub">Step inside the stories from your BH365 book. Walk a 3D museum, hold history in AR, and hear every exhibit narrated, right in your browser.</p>
+
+          <div class="bhx-step"><span>1</span>Who’s exploring?</div>
+          <div class="bhx-grade-pick" role="group" aria-label="Choose your grade">
+            <button type="button" data-grade="prek" onclick="setGradeBand('prek')"><b>Pre-K</b><small>Proposed</small></button>
+            <button type="button" data-grade="elementary" onclick="setGradeBand('elementary')"><b>Elementary</b><small>Grades 1–6</small></button>
+            <button type="button" data-grade="middle" onclick="setGradeBand('middle')"><b>Middle</b><small>Grades 7–8</small></button>
+            <button type="button" data-grade="high" onclick="setGradeBand('high')"><b>9th &amp; Above</b><small>High school</small></button>
+          </div>
+
+          <div class="bhx-step"><span>2</span>Choose where to start</div>
+          <div class="bhx-cta">
+            <button type="button" class="bhx-btn bhx-btn-primary" onclick="enterExperience('museum')"><i class="fa-solid fa-play"></i> Enter the 3D Museum</button>
+            <button type="button" class="bhx-btn bhx-btn-ghost" onclick="enterExperience('globalmap')"><i class="fa-solid fa-earth-africa"></i> World Map</button>
+            <button type="button" class="bhx-btn bhx-btn-ghost" onclick="enterExperience('dashboard')"><i class="fa-solid fa-gauge-high"></i> My Dashboard</button>
+          </div>
+          <p class="bhx-fine">Independent concept demo, not yet an official BH365 publication · <a href="#bh365-shop" onclick="event.preventDefault(); openBH365Shop();">Shop BH365 books</a></p>
+        </div>
+        <div id="bhx-hero-tip" class="bhx-tip" role="status"></div>
+      </div>
+
+      <div class="bhx-rail-wrap">
+        <div class="bhx-rail-head">
+          <h2>Jump straight to an exhibit</h2>
+          <button type="button" class="bhx-link" onclick="spotlightRandomPioneer()"><i class="fa-solid fa-shuffle"></i> Surprise me with a pioneer</button>
+        </div>
+        <div id="bhx-exhibit-cards" class="bhx-rail"></div>
+      </div>
+    </section>
+
 
     <!-- =================================================================== -->
     <!-- MODULE 1: FOUR SWITCHABLE 3D WEBXR VIRTUAL ENVIRONMENTS             -->
@@ -430,15 +667,31 @@
           </div>
 
           <div class="flex-1 overflow-y-auto p-4 space-y-4 text-xs">
-            <div class="space-y-2">
-              <p class="text-xs font-bold">Exhibit narration</p>
-              <div class="bh365-narration" data-narration="docent" role="group" aria-label="Exhibit narration">
-    <button type="button" data-narration-action="play" aria-label="Play exhibit narration">Play</button>
-    <button type="button" data-narration-action="pause" aria-label="Pause exhibit narration" disabled>Pause</button>
-    <button type="button" data-narration-action="stop" aria-label="Stop exhibit narration" disabled>Stop</button>
-    <span role="status" aria-live="polite"></span>
-  </div>
-              <button onclick="openExhibitInARLab()" class="px-3 py-2 rounded-xl bg-rust-600 hover:bg-rust-500 text-white font-bold">Explore in AR Lab</button>
+            <!-- Audio Docent & AR Lab Launch Buttons -->
+            <div class="bh-audio" role="group" aria-label="Exhibit narration">
+              <span class="bh-audio-label"><i class="fa-solid fa-headphones"></i> Audio Docent</span>
+              <button data-audio-btn="play" onclick="audioCtl('play','drawer')" aria-label="Play narration"><i class="fa-solid fa-play"></i> Play</button>
+              <button data-audio-btn="pause" onclick="audioCtl('pause','drawer')" aria-label="Pause narration"><i class="fa-solid fa-pause"></i> Pause</button>
+              <button data-audio-btn="stop" onclick="audioCtl('stop','drawer')" aria-label="Stop narration"><i class="fa-solid fa-stop"></i> Stop</button>
+              <span class="bh-audio-status" data-audio-status aria-live="polite">Ready</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="btn-docent-film" onclick="playDrawerFilm()"
+                      class="px-3 py-2 rounded-xl bg-flame-600 hover:bg-flame-500 text-white font-bold flex items-center justify-center gap-1.5 transition">
+                <i class="fa-solid fa-film"></i>
+                <span>Watch Film</span>
+              </button>
+              <button onclick="openExhibitInARLab()"
+                      class="px-3 py-2 rounded-xl bg-rust-600 hover:bg-rust-500 text-white font-bold flex items-center justify-center gap-1.5 transition">
+                <i class="fa-solid fa-cube"></i>
+                <span>360° AR Lab</span>
+              </button>
+            </div>
+
+            <!-- Narrated exhibit film -->
+            <div class="space-y-1.5">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-amber-300 font-bold">Exhibit Film (about 1 minute)</div>
+              <video id="drawer-film" controls playsinline preload="none" class="w-full rounded-xl border border-flame-500/40 bg-ink-950"></video>
             </div>
 
             <!-- BH365 book for the active grade band -->
@@ -1117,197 +1370,125 @@
     <!-- =================================================================== -->
     <!-- MODULE 6: CUSTOM QR BOOKMARK STUDIO & STUDENT LEARNING DASHBOARD    -->
     <!-- =================================================================== -->
-    <section id="tab-dashboard" class="module-section flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 space-y-6">
-      <div id="dashboard-panel-overview">
-        <div class="bh365-welcome">
-          <h2>Learning Dashboard</h2>
-          <p>Choose your grade at the top, then pick an activity below. You can explore on a phone or computer, with or without a VR headset.</p>
-          <div class="bh365-start-grid">
-            <button type="button" class="bh365-start-card bh365-start-map" onclick="switchTab('globalmap')">
-              <strong>Explore the map</strong><span>Tap a pin to meet a pioneer or follow a route across the Atlantic.</span>
-            </button>
-            <button type="button" class="bh365-start-card" onclick="switchTab('museum')">
-              <strong>Visit the museum</strong><span>Choose an exhibit and drag to look around in 3D.</span>
-            </button>
-            <button type="button" class="bh365-start-card" onclick="switchTab('stemlab')">
-              <strong>Play an activity</strong><span>Try trivia solo or with teams, or pick a history or STEM game.</span>
-            </button>
+    <section id="tab-dashboard" class="module-section hidden bhx-dash">
+      <!-- Profile & progress -->
+      <div id="dashboard-panel-overview" class="bhx-dash-top">
+        <div class="bhx-profile">
+          <div class="bhx-ring-wrap">
+            <svg viewBox="0 0 120 120" class="bhx-ring" aria-hidden="true">
+              <circle cx="60" cy="60" r="52" class="bhx-ring-bg"></circle>
+              <circle id="dash-xp-ring" cx="60" cy="60" r="52" class="bhx-ring-fg" stroke-dasharray="326.7" stroke-dashoffset="326.7"></circle>
+            </svg>
+            <div class="bhx-ring-label"><b id="dash-xp-total">0</b><small>XP</small></div>
+          </div>
+          <div class="bhx-profile-text">
+            <p class="bhx-eyebrow-sm">My learning dashboard · <span id="dash-grade-label">Elementary</span></p>
+            <h2 id="dash-scholar-rank">Heritage Apprentice</h2>
+            <div class="bhx-bar"><div id="dash-xp-progress-bar" style="width:8%"></div></div>
+            <p id="dash-xp-next-label" class="bhx-muted">0 / 1,000 XP to Master Historian</p>
+            <div class="bhx-profile-actions">
+              <button type="button" class="bhx-btn bhx-btn-primary bhx-btn-sm" onclick="enterNextExhibit()"><i class="fa-solid fa-play"></i> <span id="dash-continue-label">Start exploring</span></button>
+              <button type="button" class="bhx-btn bhx-btn-ghost bhx-btn-sm" onclick="downloadSocialAchievementCardPNG()"><i class="fa-solid fa-id-badge"></i> Download Scholar Card</button>
+            </div>
           </div>
         </div>
-        <div class="bh365-dashboard-tools">
-          <label class="bh365-field" for="dashboard-panel-filter">Learning tools
-            <select id="dashboard-panel-filter" onchange="filterDashboardPanels(this.value)">
-              <option value="start">Choose a tool</option>
-              <option value="progress">My progress</option>
-              <option value="quiz">Chapter quiz</option>
-              <option value="badges">Badges</option>
-              <option value="notebook">Field notebook</option>
-              <option value="qr">QR bookmarks</option>
-            </select>
-          </label>
-        </div>
-        <!-- Progress Metrics Row & XP Milestone Bar -->
-        <div id="dashboard-panel-progress" class="hidden dashboard-panel-card space-y-3">
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <div class="rounded-2xl bg-ink-950/90 p-3.5 text-center border-b-4 border-rust-500">
-              <div id="dash-chapters-count" class="font-mono font-extrabold text-xl text-parchment-50">0 / 6</div>
-              <div class="text-[10px] text-slate-300 mt-1">Chapters Explored</div>
-            </div>
-            <div class="rounded-2xl bg-ink-950/90 p-3.5 text-center border-b-4 border-amber-400">
-              <div id="dash-videos-count" class="font-mono font-extrabold text-xl text-amber-300">0 / 8</div>
-              <div class="text-[10px] text-slate-300 mt-1">Videos Screened</div>
-            </div>
-            <div class="rounded-2xl bg-ink-950/90 p-3.5 text-center border-b-4 border-flame-500">
-              <div id="dash-xp-total" class="font-mono font-extrabold text-xl text-flame-300">0</div>
-              <div class="text-[10px] text-slate-300 mt-1">Total Scholar XP</div>
-            </div>
-            <div class="rounded-2xl bg-ink-950/90 p-3.5 text-center border-b-4 border-rust-400">
-              <div id="dash-badges-total" class="font-mono font-extrabold text-xl text-rust-300">0 / 5</div>
-              <div class="text-[10px] text-slate-300 mt-1">STEM &amp; Trivia Badges</div>
-            </div>
-          </div>
-
-          <div class="rounded-xl bg-ink-950/85 border border-slate-800 px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div class="text-xs font-bold text-parchment-100">
-              Rank: <span id="dash-scholar-rank" class="text-amber-300">Heritage Apprentice</span>
-            </div>
-            <div class="flex-1 max-w-md bg-ink-800 h-2.5 rounded-full overflow-hidden border border-slate-700">
-              <div id="dash-xp-progress-bar" class="h-full bg-gradient-to-r from-rust-500 via-amber-400 to-flame-500 transition-all duration-500" style="width: 10%;"></div>
-            </div>
-            <div id="dash-xp-next-label" class="text-[11px] font-mono text-flame-300">0 / 1,000 XP to Master Historian</div>
+        <div id="dashboard-panel-progress" class="bhx-stats">
+          <div class="bhx-stat"><i class="fa-solid fa-landmark"></i><b id="dash-chapters-count">0 / 6</b><span>Exhibits explored</span></div>
+          <div class="bhx-stat"><i class="fa-solid fa-film"></i><b id="dash-videos-count">0 / 8</b><span>Videos watched</span></div>
+          <div class="bhx-stat"><i class="fa-solid fa-medal"></i><b id="dash-badges-total">0 / 5</b><span>Badges earned</span></div>
+          <div class="bhx-stat bhx-upnext" onclick="enterNextExhibit()" role="button" tabindex="0" aria-label="Open the next exhibit">
+            <canvas id="dash-upnext-canvas" aria-hidden="true"></canvas>
+            <div class="bhx-upnext-text"><span>Up next</span><b id="dash-upnext-title">Underground Railroad</b></div>
           </div>
         </div>
       </div>
 
-      <div id="dashboard-panels-grid" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Left Column: Custom QR Bookmark Studio + Adaptive Chapter Quiz -->
-        <div class="lg:col-span-6 space-y-6">
-          <!-- Custom Grade-Specific QR Bookmark Generator -->
-          <div id="dashboard-panel-qr" class="dashboard-panel-card museum-glass rounded-2xl p-5 border-t-4 border-rust-500 space-y-4">
-            <div>
-              <span class="text-[10px] font-mono uppercase text-amber-300 font-bold">Zero-Reprint Textbook Bridge</span>
-              <h3 class="font-serif font-extrabold text-xl text-parchment-50">
-                Custom Grade-Specific QR Bookmark Studio
-              </h3>
-              <p class="text-xs text-slate-300 mt-1">
-                Generate printable Orange-White-Black bookmarks that route physical BH365 textbook chapters directly to the matching 3D exhibit and grade band.
-              </p>
-            </div>
+      <!-- Section switcher -->
+      <div class="bhx-seg" role="tablist" aria-label="Dashboard sections">
+        <button type="button" data-panel="all" class="is-active" onclick="filterDashboardPanels('all')"><i class="fa-solid fa-table-cells-large"></i> Overview</button>
+        <button type="button" data-panel="quiz" onclick="filterDashboardPanels('quiz')"><i class="fa-solid fa-circle-question"></i> Quiz</button>
+        <button type="button" data-panel="badges" onclick="filterDashboardPanels('badges')"><i class="fa-solid fa-medal"></i> Badges</button>
+        <button type="button" data-panel="notebook" onclick="filterDashboardPanels('notebook')"><i class="fa-solid fa-pen-to-square"></i> Notebook</button>
+        <button type="button" data-panel="qr" onclick="filterDashboardPanels('qr')"><i class="fa-solid fa-qrcode"></i> Bookmarks</button>
+      </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <div>
-                <label class="block text-[10px] font-mono uppercase text-slate-400 mb-1">BH365 Book Series / Grade Band</label>
-                <select id="qr-book-select" onchange="updateQRBookmarkPreview()"
-                        class="w-full rounded-xl bg-ink-950 border border-slate-700 px-3 py-2 text-parchment-50">
-                  <option value="elementary">BH365 Elementary (Grades 1–6)</option>
-                  <option value="middle">BH365 Middle School (Grades 7–8)</option>
-                  <option value="high">BH365 9th Grade &amp; Above</option>
-                  <option value="prek">Early Learners Pre-K (proposed add-on)</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-[10px] font-mono uppercase text-slate-400 mb-1">Target 3D Exhibit / World</label>
-                <select id="qr-exhibit-select" onchange="updateQRBookmarkPreview()"
-                        class="w-full rounded-xl bg-ink-950 border border-slate-700 px-3 py-2 text-parchment-50">
-                  <option value="underground-railroad">Underground Railroad Lantern &amp; Compass</option>
-                  <option value="garrett-morgan">Garrett Morgan 1923 Traffic Signal</option>
-                  <option value="montgomery-boycott">Montgomery Bus #2857 Cutaway</option>
-                  <option value="black-inventors">Black Inventors Showcase</option>
-                  <option value="harlem-renaissance">Harlem Renaissance Phonograph</option>
-                  <option value="african-civilizations">Great Zimbabwe &amp; Timbuktu</option>
-                </select>
-              </div>
-              <div class="sm:col-span-2">
-                <label class="block text-[10px] font-mono uppercase text-slate-400 mb-1">Base GitHub Pages Deployment URL</label>
-                <input id="qr-base-url" type="url" value="https://mrimagemakers.github.io/BH365/" oninput="updateQRBookmarkPreview()"
-                       class="w-full rounded-xl bg-ink-950 border border-slate-700 px-3 py-2 font-mono text-xs text-flame-300" />
-              </div>
-            </div>
+      <!-- Journey -->
+      <div id="dashboard-panel-journey" class="bhx-card">
+        <div class="bhx-card-head"><div><p class="bhx-eyebrow-sm">My journey</p><h3>Six exhibits to explore</h3></div><span id="dash-journey-pill" class="bhx-pill">0 of 6</span></div>
+        <div id="dash-journey" class="bhx-journey"></div>
+      </div>
 
-            <!-- Printable Bookmark Preview Card -->
-            <div class="rounded-2xl p-4 bg-ink-950 border-2 border-amber-400/50 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div class="space-y-1.5 text-xs">
-                <div class="inline-block px-2 py-0.5 rounded bg-rust-600 text-white font-mono text-[10px] font-bold">
-                  BH365 × PENGAME BOOKMARK
-                </div>
-                <h4 id="qr-preview-title" class="font-serif font-bold text-base text-parchment-50">
-                  Underground Railroad Lantern &amp; Compass
-                </h4>
-                <p id="qr-preview-subtitle" class="text-[11px] text-flame-300 font-mono">
-                  Grade Band: Elementary (1st–6th) • Scan to Launch 3D/AR
-                </p>
-                <p id="qr-preview-url" class="text-[10px] font-mono text-slate-400 break-all">
-                  https://mrimagemakers.github.io/BH365/?grade=elementary&amp;exhibit=underground-railroad
-                </p>
-              </div>
-              <div id="qrcode-container" class="p-2.5 bg-white rounded-xl shrink-0"></div>
-            </div>
-
-            <div class="flex flex-wrap gap-2">
-              <button onclick="downloadQRBookmarkPNG()"
-                      class="flex-1 px-4 py-2.5 rounded-xl bg-gradient-to-r from-rust-600 to-flame-600 text-white font-bold text-xs shadow flex items-center justify-center gap-1.5">
-                <i class="fa-solid fa-download"></i> Download Printable Bookmark (.PNG)
-              </button>
-              <button onclick="simulateQRBookmarkScan()"
-                      class="px-4 py-2.5 rounded-xl bg-ink-800 hover:bg-ink-700 border border-amber-400/40 text-amber-300 font-bold text-xs flex items-center gap-1.5">
-                <i class="fa-solid fa-qrcode"></i> Simulate Scan
-              </button>
-            </div>
+      <div id="dashboard-panels-grid" class="bhx-dash-grid">
+        <!-- Quiz -->
+        <div id="dashboard-panel-quiz" class="dashboard-panel-card bhx-card">
+          <div class="bhx-card-head">
+            <div><p class="bhx-eyebrow-sm">Knowledge check · +80 XP</p><h3>Quick quiz</h3></div>
+            <button type="button" class="bhx-btn bhx-btn-ghost bhx-btn-sm" onclick="nextDashboardQuizQuestion()"><i class="fa-solid fa-rotate"></i> New question</button>
           </div>
-
-          <!-- Knowledge Check & Adaptive Chapter Quiz Panel -->
-          <div id="dashboard-panel-quiz" class="dashboard-panel-card museum-glass rounded-2xl p-5 border-t-4 border-amber-400 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <div>
-                <span class="text-[10px] font-mono uppercase text-rust-300 font-bold">Grade-Adapted Assessment</span>
-                <h3 class="font-serif font-bold text-lg text-parchment-50">Knowledge Check &amp; Adaptive Chapter Quiz</h3>
-              </div>
-              <button onclick="nextDashboardQuizQuestion()"
-                      class="px-3 py-1.5 rounded-xl bg-ink-800 hover:bg-ink-700 border border-slate-700 text-xs font-bold text-amber-300">
-                Next Question ↻
-              </button>
-            </div>
-            <p id="dash-quiz-question" class="text-xs sm:text-sm font-semibold text-parchment-50 bg-ink-950 p-3.5 rounded-xl border border-slate-800">
-              Loading grade-adaptive chapter question...
-            </p>
-            <div id="dash-quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
-            <div id="dash-quiz-feedback" class="hidden rounded-xl p-2.5 text-xs font-bold"></div>
-          </div>
+          <p id="dash-quiz-question" class="bhx-quiz-q">Loading a question for your grade…</p>
+          <div id="dash-quiz-options" class="bhx-quiz-opts"></div>
+          <div id="dash-quiz-feedback" class="hidden bhx-quiz-fb"></div>
         </div>
 
-        <!-- Right Column: Achievement Badges + Digital Field Notebook -->
-        <div class="lg:col-span-6 space-y-6">
-          <!-- Achievement Badges & Milestones Panel -->
-          <div id="dashboard-panel-badges" class="dashboard-panel-card museum-glass rounded-2xl p-5 border-t-4 border-rust-500 space-y-3">
-            <div class="flex items-center justify-between">
-              <div>
-                <span class="text-[10px] font-mono uppercase text-flame-300 font-bold">Credentials &amp; Milestones</span>
-                <h3 class="font-serif font-bold text-lg text-parchment-50">Achievement Badges &amp; STEM Honors</h3>
-              </div>
-              <span id="dash-badges-pill" class="px-2.5 py-1 rounded-full bg-amber-400/15 border border-amber-400/40 font-mono text-[11px] font-bold text-amber-300">
-                0 / 5 Earned
-              </span>
-            </div>
-            <div id="dash-badges-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <!-- Populated by renderDashboardBadges() -->
-            </div>
+        <!-- Badges -->
+        <div id="dashboard-panel-badges" class="dashboard-panel-card bhx-card">
+          <div class="bhx-card-head">
+            <div><p class="bhx-eyebrow-sm">Achievements</p><h3>Badges</h3></div>
+            <span id="dash-badges-pill" class="bhx-pill">0 / 5 Earned</span>
           </div>
+          <div id="dash-badges-grid" class="bhx-badges"></div>
+        </div>
 
-          <!-- Digital Field Notebook -->
-          <div id="dashboard-panel-notebook" class="dashboard-panel-card museum-glass rounded-2xl p-5 border-t-4 border-flame-500 space-y-3">
-            <div class="flex items-center justify-between">
-              <div>
-                <h3 class="font-serif font-bold text-lg text-parchment-50">Student Digital Field Notebook</h3>
-                <p class="text-xs text-slate-300">Record historical observations from 3D artifacts, maps, and videos (auto-saved locally).</p>
-              </div>
-              <button onclick="exportFieldNotebookTXT()"
-                      class="px-3 py-1.5 rounded-xl bg-flame-600 hover:bg-flame-500 text-white font-bold text-xs flex items-center gap-1.5">
-                <i class="fa-solid fa-file-export"></i> Export .TXT
-              </button>
+        <!-- Notebook -->
+        <div id="dashboard-panel-notebook" class="dashboard-panel-card bhx-card">
+          <div class="bhx-card-head">
+            <div><p class="bhx-eyebrow-sm">Saved on this device</p><h3>Field notebook</h3></div>
+            <button type="button" class="bhx-btn bhx-btn-ghost bhx-btn-sm" onclick="exportFieldNotebookTXT()"><i class="fa-solid fa-download"></i> Export</button>
+          </div>
+          <textarea id="student-notebook-textarea" rows="8" oninput="saveFieldNotebook()" class="bhx-textarea"
+                    placeholder="What did you notice in the museum, on the map or in a video? Write it here…"></textarea>
+        </div>
+
+        <!-- QR Bookmark Studio -->
+        <div id="dashboard-panel-qr" class="dashboard-panel-card bhx-card">
+          <div class="bhx-card-head">
+            <div><p class="bhx-eyebrow-sm">For teachers &amp; families</p><h3>QR bookmark studio</h3></div>
+          </div>
+          <div class="bhx-form">
+            <label>Book / grade band
+              <select id="qr-book-select" onchange="updateQRBookmarkPreview()">
+                <option value="elementary">BH365 Elementary (Grades 1–6)</option>
+                <option value="middle">BH365 Middle School (Grades 7–8)</option>
+                <option value="high">BH365 9th Grade &amp; Above</option>
+                <option value="prek">Early Learners Pre-K (proposed add-on)</option>
+              </select>
+            </label>
+            <label>Exhibit
+              <select id="qr-exhibit-select" onchange="updateQRBookmarkPreview()">
+                <option value="underground-railroad">Underground Railroad Lantern &amp; Compass</option>
+                <option value="garrett-morgan">Garrett Morgan 1923 Traffic Signal</option>
+                <option value="montgomery-boycott">Montgomery Bus Boycott: 1950s City Bus</option>
+                <option value="black-inventors">Black Inventors Showcase</option>
+                <option value="harlem-renaissance">Harlem Renaissance Phonograph</option>
+                <option value="african-civilizations">Great Zimbabwe &amp; Timbuktu</option>
+              </select>
+            </label>
+            <label class="bhx-span2">Site address
+              <input id="qr-base-url" type="url" value="https://mrimagemakers.github.io/BH365/" oninput="updateQRBookmarkPreview()" />
+            </label>
+          </div>
+          <div class="bhx-qr-preview">
+            <div class="bhx-qr-text">
+              <span class="bhx-pill bhx-pill-solid">BH365 × PenGame bookmark</span>
+              <h4 id="qr-preview-title">Underground Railroad Lantern &amp; Compass</h4>
+              <p id="qr-preview-subtitle">Grade Band: Elementary (1st–6th) • Scan to Launch 3D/AR</p>
+              <p id="qr-preview-url" class="bhx-url">https://mrimagemakers.github.io/BH365/?grade=elementary&amp;exhibit=underground-railroad</p>
             </div>
-            <textarea id="student-notebook-textarea" rows="8" oninput="saveFieldNotebook()"
-                      placeholder="Write your BH365 field notes, primary source reflections, or STEM lab hypotheses here..."
-                      class="w-full rounded-xl bg-ink-950 border border-slate-700 p-3 text-xs text-parchment-50 leading-relaxed focus:outline-none focus:border-flame-400"></textarea>
+            <div id="qrcode-container" class="bhx-qr-code"></div>
+          </div>
+          <div class="bhx-row">
+            <button type="button" class="bhx-btn bhx-btn-primary bhx-btn-sm" onclick="downloadQRBookmarkPNG()"><i class="fa-solid fa-download"></i> Download printable bookmark</button>
+            <button type="button" class="bhx-btn bhx-btn-ghost bhx-btn-sm" onclick="simulateQRBookmarkScan()"><i class="fa-solid fa-qrcode"></i> Try the scan</button>
           </div>
         </div>
       </div>
@@ -1464,6 +1645,18 @@
   <div id="ar-dom-overlay" class="hidden">
     <div class="ar-hint" onbeforexrselect="event.preventDefault()">
       <span id="ar-status">Move your phone slowly over a desk or the floor to find a surface…</span>
+      <div class="ar-media">
+        <button data-audio-btn="play" onclick="audioCtl('play','ar')">▶ Play</button>
+        <button data-audio-btn="pause" onclick="audioCtl('pause','ar')">❚❚ Pause</button>
+        <button data-audio-btn="stop" onclick="audioCtl('stop','ar')">■ Stop</button>
+        <button onclick="arFilm()">Film</button>
+      </div>
+      <video id="ar-film" playsinline controls preload="none"></video>
+      <div class="ar-zoom">
+        <button onclick="setARZoom(1 / 1.25)" aria-label="Smaller">−</button>
+        <span id="ar-zoom-val">100%</span>
+        <button onclick="setARZoom(1.25)" aria-label="Bigger">+</button>
+      </div>
       <button onclick="toggleARDeskSimulation()" class="ar-exit">Exit AR</button>
     </div>
   </div>
@@ -1523,7 +1716,7 @@
     }
 
     const state = {
-      activeTab: 'dashboard',
+      activeTab: '',
       gradeBand: ['prek', 'elementary', 'middle', 'high'].includes(safeGet('bh365_grade')) ? safeGet('bh365_grade') : 'elementary',
       virtualEnv: 'rotunda',
       selectedExhibitId: 'underground-railroad',
@@ -1628,9 +1821,9 @@
         simpleWikiSlug: 'Montgomery_bus_boycott',
         wikisourceUrl: 'https://en.wikisource.org/w/index.php?search=Browder+v.+Gayle',
         hotspots: [
-          { title: '381 Days of Refusal', desc: 'From December 5, 1955 to December 20, 1956, most Black riders stayed off city buses, walking or using an organized carpool network.', pos: [0, 0.47, 0.23] },
-          { title: 'Cleveland Avenue Route', desc: 'Rosa Parks was riding the Cleveland Avenue line home from work when she was arrested.', pos: [0.32, 0.56, 0.24] },
-          { title: 'Chassis & Wheels', desc: 'Transit revenue depended heavily on Black riders, which made the boycott an economic as well as moral pressure campaign.', pos: [-0.36, 0.12, 0.26] }
+          { title: '381 Days of Refusal', desc: 'From December 5, 1955 to December 20, 1956, most Black riders stayed off city buses, walking or using an organized carpool network.', pos: [0, 0.3, 0.15] },
+          { title: 'Cleveland Avenue Route', desc: 'Rosa Parks was riding the Cleveland Avenue line home from work when she was arrested.', pos: [0.4, 0.32, 0.14] },
+          { title: 'Chassis & Wheels', desc: 'Transit revenue depended heavily on Black riders, which made the boycott an economic as well as moral pressure campaign.', pos: [-0.33, 0.07, 0.15] }
         ]
       },
       {
@@ -1717,38 +1910,51 @@
 
     // -----------------------------------------------------------------------
     function filterDashboardPanels(panelKey) {
-      const toolKeys = ['quiz', 'badges', 'notebook', 'qr'];
-      document.getElementById('dashboard-panel-progress').classList.toggle('hidden', panelKey !== 'progress');
-      document.getElementById('dashboard-panels-grid').classList.toggle('hidden', !toolKeys.includes(panelKey));
-      for (const key of toolKeys) {
-        document.getElementById(`dashboard-panel-${key}`).classList.toggle('hidden', key !== panelKey);
-      }
+      const keys = ['quiz', 'badges', 'notebook', 'qr'];
+      if (panelKey === 'progress') panelKey = 'all';
+      document.querySelectorAll('.bhx-seg [data-panel]').forEach(b => b.classList.toggle('is-active', b.dataset.panel === panelKey));
+      const journey = document.getElementById('dashboard-panel-journey');
+      if (journey) journey.classList.toggle('hidden', panelKey !== 'all');
+      keys.forEach(key => {
+        const el = document.getElementById(`dashboard-panel-${key}`);
+        if (el) el.classList.toggle('hidden', panelKey !== 'all' && key !== panelKey);
+      });
+      const grid = document.getElementById('dashboard-panels-grid');
+      if (grid) grid.style.gridTemplateColumns = panelKey === 'all' ? '' : '1fr';
     }
 
     function switchTab(tabId) {
-      const target = document.getElementById(`tab-${tabId}`);
-      if (!target) return;
+      if (!document.getElementById(`tab-${tabId}`)) tabId = 'home';
       const changed = state.activeTab !== tabId;
       state.activeTab = tabId;
-      document.getElementById('bh365-more').open = false;
-      document.querySelectorAll('.module-section').forEach(section => section.classList.toggle('hidden', section !== target));
-      document.querySelectorAll('#site-header [data-tab]').forEach(button => {
-        if (button.dataset.tab === tabId) button.setAttribute('aria-current', 'page');
-        else button.removeAttribute('aria-current');
+      document.querySelectorAll('.module-section').forEach(sec => sec.classList.toggle('hidden', sec.id !== `tab-${tabId}`));
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+        const on = btn.dataset.tab === tabId;
+        btn.classList.toggle('is-active', on);
+        if (on) btn.setAttribute('aria-current', 'page'); else btn.removeAttribute('aria-current');
       });
-      if (changed) {
-        stopNarration();
-        window.scrollTo(0, 0);
-      }
+      document.body.dataset.tab = tabId;
+      if (changed) { window.scrollTo({ top: 0 }); if (typeof stopNarration === 'function') stopNarration(); }
+
       if (tabId === 'museum') resizeMuseumRenderer();
       if (tabId === 'arlab') resizeLabRenderer();
+      if (tabId === 'dashboard') updateDashboardStats();
+      if (typeof homeHeroSetActive === 'function') homeHeroSetActive(tabId === 'home');
+      if (typeof dashViewerSetActive === 'function') dashViewerSetActive(tabId === 'dashboard');
       if (tabId === 'globalmap') centerSelectedMapItem();
     }
 
     function setGradeBand(grade) {
       if (state.gradeBand !== grade) stopNarration('docent');
       state.gradeBand = grade;
-      document.getElementById('site-grade-select').value = grade;
+      document.querySelectorAll('.bhx-grade [data-grade], .bhx-grade-pick [data-grade]').forEach(btn => {
+        const active = btn.dataset.grade === grade;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+      const dashGrade = document.getElementById('dash-grade-label');
+      if (dashGrade) dashGrade.textContent = { prek: 'Pre-K', elementary: 'Elementary', middle: 'Middle school', high: '9th & Above' }[grade] || 'Elementary';
+
       const gradeLabels = {
         prek: 'PRE-K (PROPOSED)',
         elementary: 'ELEM (1ST–6TH)',
@@ -1766,6 +1972,8 @@
       updateQRBookmarkPreview();
       updateTeacherDiscussionPrompt();
       renderLessonPlan();
+      narrationStop(); narration.key = null;
+      if (mediaStationExhibit) updateMediaStation(mediaStationExhibit);
       safeSet('bh365_grade', grade);
     }
 
@@ -1774,7 +1982,6 @@
       document.body.classList.toggle('presentation-active', state.presentationMode);
       const exitBtn = document.getElementById('exit-presentation-btn');
       if (exitBtn) exitBtn.classList.toggle('hidden', !state.presentationMode);
-      document.getElementById('bh365-more').open = false;
       resizeMuseumRenderer();
       resizeLabRenderer();
     }
@@ -2471,6 +2678,14 @@
       selectGlobalHistoricalFigure(state.selectedMapFigureId, true);
     }
 
+    function spotlightRandomPioneer() {
+      const ids = Object.keys(ATLANTIC_MAP.pins);
+      const id = ids[Math.floor(Math.random() * ids.length)];
+      switchTab('globalmap');
+      selectGlobalHistoricalFigure(id);
+      requestAnimationFrame(centerSelectedMapItem);
+    }
+
     function centerSelectedMapItem() {
       const viewport = document.querySelector('.bh365-map-scroll');
       if (!viewport || viewport.scrollWidth <= viewport.clientWidth) return;
@@ -2714,6 +2929,7 @@
         const chassis = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.22, 0.46), emeraldMat);
         chassis.position.y = 0.22;
         registerPart(chassis, new THREE.Vector3(0, -0.05, 0));
+        (root.userData.busParts = root.userData.busParts || []).push(chassis);
 
         const cabin = new THREE.Mesh(
           new THREE.BoxGeometry(1.08, 0.24, 0.44),
@@ -2721,10 +2937,12 @@
         );
         cabin.position.y = 0.45;
         registerPart(cabin, new THREE.Vector3(0, 0.22, 0));
+        (root.userData.busParts = root.userData.busParts || []).push(cabin);
 
         const roof = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.06, 0.46), new THREE.MeshStandardMaterial({ color: 0xF3EFE6, roughness: 0.3 }));
         roof.position.y = 0.59;
         registerPart(roof, new THREE.Vector3(0, 0.45, 0));
+        (root.userData.busParts = root.userData.busParts || []).push(roof);
 
         const sign = new THREE.Mesh(
           new THREE.BoxGeometry(0.46, 0.07, 0.04),
@@ -2732,6 +2950,7 @@
         );
         sign.position.set(0.32, 0.54, 0.23);
         registerPart(sign, new THREE.Vector3(0.15, 0.5, 0.2));
+        (root.userData.busParts = root.userData.busParts || []).push(sign);
 
         // 4 Whitewall Tires
         [[-0.36, 0.24], [0.36, 0.24], [-0.36, -0.24], [0.36, -0.24]].forEach(([wx, wz]) => {
@@ -2739,6 +2958,7 @@
           wheel.rotation.x = Math.PI / 2;
           wheel.position.set(wx, 0.11, wz);
           registerPart(wheel, new THREE.Vector3(wx * 0.3, -0.08, wz * 0.5));
+          (root.userData.busParts = root.userData.busParts || []).push(wheel);
         });
       } else if (exhibitId === 'black-inventors') {
         const riser = new THREE.Mesh(new THREE.BoxGeometry(1.19, 0.14, 0.67), woodMat);
@@ -2760,6 +2980,7 @@
         filament.position.y = 0.25;
         lampGroup.add(socket, bulb, filament);
         registerPart(lampGroup, new THREE.Vector3(-0.35, 0.3, 0.15));
+        root.userData.lamp = lampGroup;
 
         // Woods Induction Telegraph
         const teleGroup = new THREE.Group();
@@ -2773,6 +2994,7 @@
         keyBar.position.set(0, 0.16, 0);
         teleGroup.add(teleBase, coil1, coil2, keyBar);
         registerPart(teleGroup, new THREE.Vector3(0.35, 0.28, 0.15));
+        root.userData.tele = teleGroup;
 
         // McCoy Sight-Glass Lubricator
         const mccoy = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.06, 0.24, 18), brassMat);
@@ -2836,6 +3058,7 @@
           tower.position.set(-0.28, 0.216, -0.3);
           tower.scale.setScalar(0.6);
           registerPart(tower, new THREE.Vector3(-0.35, 0.2, 0));
+          (root.userData.zimbabweGranite = root.userData.zimbabweGranite || []).push(tower);
         }
 
         if (showStoneModels) {
@@ -2844,6 +3067,7 @@
           wall.position.set(-0.26, 0.084, -0.26);
           wall.scale.setScalar(0.6);
           registerPart(wall, new THREE.Vector3(-0.25, -0.05, 0.25));
+          (root.userData.zimbabweGranite = root.userData.zimbabweGranite || []).push(wall);
         }
 
         const minaret = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.82, 4), adobeMat);
@@ -2864,9 +3088,11 @@
         // PenGame-made Meshy AI models replace the procedural compass and star chart once loaded
         placeGLB(root, 'MeshyCompass', { height: 0.34, pos: [0.28, 0.02, 0.22], rotY: -0.35, explode: [0.35, 0.2, 0.25], hide: root.userData.compassGroup });
         placeGLB(root, 'MeshyStarChart', { height: 0.46, pos: [0.02, 0.02, -0.26], explode: [0, 0.15, -0.35], hide: root.userData.scroll });
+      } else if (exhibitId === 'black-inventors') {
+        // Black Inventors models are placed with the procedural display above
       } else if (exhibitId === 'african-civilizations') {
         placeGLB(root, 'MeshyTimbuktuTower', { height: 0.5, pos: [0.27, 0.01, -0.3], rotY: -0.4, explode: [0.35, 0.25, -0.1], hide: root.userData.minaret });
-        placeGLB(root, 'MeshyZimbabweBird', { height: 0.62, pos: [0, 0.01, -0.06], explode: [0, 0.3, -0.3] });
+        placeGLB(root, 'MeshyZimbabweBird', { height: 0.62, pos: [0, 0.01, -0.06], explode: [0, 0.3, -0.3], hide: root.userData.zimbabweGranite });
         placeGLB(root, 'MeshyTimbuktuManuscript', { height: 0.13, pos: [-0.12, 0.01, 0.38], rotY: 0, explode: [0, 0.2, 0.3] });
         placeGLB(root, 'MeshyAstrolabe', { height: 0.3, pos: [0.36, 0.01, 0.24], rotY: -0.5, explode: [0.3, 0.25, 0.25], hide: root.userData.astrolabe });
         placeGLB(root, 'MiddleNigerTerracottaFigure', { height: 0.42, pos: [-0.45, 0.01, 0.43], explode: [-0.18, 0.25, 0.32] });
@@ -2912,7 +3138,276 @@
       museumDolly.rotation.set(0, Math.atan2(-(ex.pedestalPos.x - sx), -(ex.pedestalPos.z - sz)), 0);
     }
 
-    function onVRSelect() {
+    // -----------------------------------------------------------------------
+    // EXHIBIT MEDIA: narrated films + recorded narration, shown on a 3D media
+    // station beside the focused exhibit (works in VR, on desktop and on phones)
+    // -----------------------------------------------------------------------
+    const FILM_URL = id => ASSET_BASE + 'films/' + id + '.mp4';
+    const POSTER_URL = id => ASSET_BASE + 'films/' + id + '.jpg';
+    const NARRATION_URL = (id, grade) => ASSET_BASE + 'audio/' + id + '-' + grade + '.mp3';
+    const filmVideo = document.createElement('video');
+    filmVideo.playsInline = true; filmVideo.preload = 'none'; filmVideo.crossOrigin = 'anonymous';
+    const narrationAudio = new Audio(); narrationAudio.preload = 'none';
+    let mediaStation = null, mediaStationExhibit = null, filmTexture = null;
+    const posterCache = {};
+
+    function stationPanelTexture(ex) {
+      const c = document.createElement('canvas'); c.width = 1024; c.height = 768;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = 'rgba(10,8,7,0.94)'; ctx.fillRect(0, 0, 1024, 768);
+      ctx.fillStyle = '#F7861E'; ctx.fillRect(0, 0, 1024, 10);
+      ctx.strokeStyle = 'rgba(247,134,30,0.6)'; ctx.lineWidth = 4; ctx.strokeRect(2, 2, 1020, 764);
+      ctx.fillStyle = '#F7861E'; ctx.font = '700 30px Inter, Arial, sans-serif';
+      ctx.fillText(`${ex.chapter} • ${GRADE_NAMES[state.gradeBand].toUpperCase()}`, 44, 64);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = '900 46px "Arial Black", Impact, sans-serif';
+      let y = 124;
+      const wrapDraw = (text, font, lh, maxLines, color) => {
+        ctx.font = font; ctx.fillStyle = color;
+        const words = text.split(' '); let line = '', n = 0;
+        for (const w of words) {
+          const t = line ? line + ' ' + w : w;
+          if (ctx.measureText(t).width > 936 && line) {
+            ctx.fillText(line, 44, y); y += lh; line = w; n++;
+            if (n >= maxLines) { return; }
+          } else line = t;
+        }
+        if (line && n < maxLines) { ctx.fillText(line, 44, y); y += lh; }
+      };
+      wrapDraw(ex.title, '900 44px "Arial Black", Impact, sans-serif', 52, 2, '#FFFFFF');
+      ctx.fillStyle = '#FFC58F'; ctx.font = '500 28px Inter, Arial, sans-serif'; ctx.fillText(ex.years, 44, y + 2); y += 54;
+      wrapDraw(ex.narratives[state.gradeBand], '400 29px Inter, Arial, sans-serif', 40, 8, '#F3EFE6');
+      y += 14;
+      wrapDraw('“' + ex.quote.replace(/^“|”$/g, '') + '”', 'italic 26px Georgia, serif', 34, 3, '#FFE4CC');
+      ctx.fillStyle = '#FFA552'; ctx.font = '500 22px Inter, Arial, sans-serif'; ctx.fillText(ex.cite, 44, Math.min(y + 6, 750));
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+      return t;
+    }
+
+    function stationButton(label, color, action, icon) {
+      const c = document.createElement('canvas'); c.width = 480; c.height = 176;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = color; ctx.beginPath(); ctx.roundRect(6, 6, 468, 164, 44); ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      // icons are drawn as shapes so they look the same in every browser and headset
+      const ix = 92, iy = 88;
+      if (icon === 'play') { ctx.beginPath(); ctx.moveTo(ix - 22, iy - 30); ctx.lineTo(ix + 30, iy); ctx.lineTo(ix - 22, iy + 30); ctx.closePath(); ctx.fill(); }
+      else if (icon === 'pause') { ctx.fillRect(ix - 24, iy - 30, 16, 60); ctx.fillRect(ix + 8, iy - 30, 16, 60); }
+      else if (icon === 'stop') { ctx.fillRect(ix - 26, iy - 26, 52, 52); }
+      else if (icon === 'film') {
+        ctx.fillRect(ix - 34, iy - 26, 50, 52);
+        ctx.beginPath(); ctx.moveTo(ix + 20, iy); ctx.lineTo(ix + 40, iy - 22); ctx.lineTo(ix + 40, iy + 22); ctx.closePath(); ctx.fill();
+      }
+      ctx.font = '800 58px Inter, Arial, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillText(label, 150, 92);
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.11), new THREE.MeshBasicMaterial({ map: t, transparent: true, toneMapped: false }));
+      m.userData.stationAction = action;
+      return m;
+    }
+
+    function buildMediaStation() {
+      const g = new THREE.Group();
+      const frameMat = new THREE.MeshStandardMaterial({ color: 0x141414, metalness: 0.6, roughness: 0.35 });
+      // stand
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.05, 1.2, 16), frameMat); pole.position.y = 0.6;
+      const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.36, 0.05, 32), frameMat); foot.position.y = 0.025;
+      // film screen (16:9) with bezel
+      const bezel = new THREE.Mesh(new THREE.BoxGeometry(1.36, 0.8, 0.04), frameMat); bezel.position.set(0, 2.25, -0.03);
+      const screen = new THREE.Mesh(new THREE.PlaneGeometry(1.28, 0.72), new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }));
+      screen.position.set(0, 2.25, 0); screen.userData.stationAction = 'film';
+      // info panel
+      const panel = new THREE.Mesh(new THREE.PlaneGeometry(1.28, 0.96), new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }));
+      panel.position.set(0, 1.3, 0);
+      const backing = new THREE.Mesh(new THREE.BoxGeometry(1.34, 1.02, 0.03), frameMat); backing.position.set(0, 1.3, -0.025);
+      // buttons
+      const bFilm = stationButton('Film', '#C2410C', 'film', 'film'); bFilm.position.set(-0.48, 0.72, 0.01);
+      const bPlay = stationButton('Play', '#E06A00', 'listen', 'play'); bPlay.position.set(-0.16, 0.72, 0.01);
+      const bPause = stationButton('Pause', '#8A3B0C', 'pause', 'pause'); bPause.position.set(0.16, 0.72, 0.01);
+      const bStop = stationButton('Stop', '#2B2622', 'stop', 'stop'); bStop.position.set(0.48, 0.72, 0.01);
+      g.add(pole, foot, bezel, screen, backing, panel, bFilm, bPlay, bPause, bStop);
+      g.userData = { screen, panel, buttons: [screen, bFilm, bPlay, bPause, bStop] };
+      g.visible = false;
+      return g;
+    }
+
+    function stopExhibitMedia() {
+      filmVideo.pause();
+      narrationStop();
+      if (mediaStation && mediaStationExhibit) setStationPoster(mediaStationExhibit);
+    }
+
+    function setStationPoster(id) {
+      const scr = mediaStation.userData.screen;
+      if (!posterCache[id]) posterCache[id] = new THREE.TextureLoader().load(POSTER_URL(id), t => { t.colorSpace = THREE.SRGBColorSpace; });
+      scr.material.map = posterCache[id]; scr.material.needsUpdate = true;
+    }
+
+    function updateMediaStation(exhibitId) {
+      if (!mediaStation) return;
+      const ex = EXHIBITS.find(e => e.id === exhibitId);
+      if (!ex) { mediaStation.visible = false; return; }
+      if (mediaStationExhibit !== exhibitId) stopExhibitMedia();
+      mediaStationExhibit = exhibitId;
+      // beside the case, on the walkway side, facing the center of the rotunda
+      const r = Math.hypot(ex.pedestalPos.x, ex.pedestalPos.z) || 1;
+      const ux = ex.pedestalPos.x / r, uz = ex.pedestalPos.z / r;
+      const tx = -uz, tz = ux; // tangent
+      const sx = ex.pedestalPos.x + tx * 2.05 - ux * 0.6, sz = ex.pedestalPos.z + tz * 2.05 - uz * 0.6;
+      mediaStation.position.set(sx, 0, sz);
+      // face the spot where visitors stand to view this case
+      const vx = ex.pedestalPos.x - ux * 3.1, vz = ex.pedestalPos.z - uz * 3.1;
+      mediaStation.rotation.y = Math.atan2(vx - sx, vz - sz);
+      const pm = mediaStation.userData.panel.material;
+      if (pm.map) pm.map.dispose();
+      pm.map = stationPanelTexture(ex); pm.needsUpdate = true;
+      setStationPoster(exhibitId);
+      mediaStation.visible = true;
+    }
+
+    function arExhibitId() {
+      const id = state.selectedLabExhibitId;
+      return EXHIBITS.some(e => e.id === id) ? id : null;
+    }
+    function arListen() {
+      const id = arExhibitId();
+      if (!id) { showToast('No narration', 'Narration is available for the six exhibit artifacts.'); return; }
+      playExhibitNarration(id);
+    }
+    function arFilm() {
+      const id = arExhibitId();
+      const v = document.getElementById('ar-film');
+      if (!id || !v) return;
+      narrationPause();
+      if (!v.src.endsWith(id + '.mp4')) { v.src = FILM_URL(id); v.poster = POSTER_URL(id); }
+      const show = !v.classList.contains('show');
+      v.classList.toggle('show', show);
+      if (show) v.play().catch(() => {}); else v.pause();
+    }
+
+    function playExhibitFilm() {
+      const id = mediaStationExhibit || state.selectedExhibitId;
+      narrationPause();
+      if (!filmVideo.src.endsWith(id + '.mp4')) filmVideo.src = FILM_URL(id);
+      if (!filmTexture) { filmTexture = new THREE.VideoTexture(filmVideo); filmTexture.colorSpace = THREE.SRGBColorSpace; }
+      if (filmVideo.paused) {
+        filmVideo.play().then(() => {
+          if (mediaStation) { const m = mediaStation.userData.screen.material; m.map = filmTexture; m.needsUpdate = true; }
+        }).catch(() => showToast('Film Unavailable', 'The film could not start. Tap Play Film again.'));
+      } else {
+        filmVideo.pause();
+      }
+    }
+
+    // ---- Narration controller: one player for the whole site with Play / Pause / Stop ----
+    // Recordings first; if a file can't play, the browser's own voice reads the same text.
+    const narration = { key: null, label: '', text: '', speech: false };
+
+    function narrationLoad(key, url, label, text) {
+      if (narration.key === key) return;
+      narrationStop();
+      narration.key = key; narration.label = label; narration.text = text; narration.speech = false;
+      narrationAudio.src = url;
+    }
+    function narrationPlay() {
+      if (!narration.key) return;
+      if (typeof stopNarration === 'function') stopNarration(); // stop the browser-voice readers (map, book)
+      filmVideo.pause();
+      if (mediaStation && mediaStationExhibit) setStationPoster(mediaStationExhibit);
+      if (narration.speech && 'speechSynthesis' in window) {
+        if (speechSynthesis.paused) speechSynthesis.resume();
+        else if (!speechSynthesis.speaking) speakFallback();
+        syncAudioControls(); return;
+      }
+      if (narrationAudio.ended) narrationAudio.currentTime = 0;
+      narrationAudio.play().catch(() => { narration.speech = true; speakFallback(); });
+    }
+    function speakFallback() {
+      if (!('speechSynthesis' in window) || !narration.text) return;
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(narration.text);
+      u.onend = u.onerror = () => syncAudioControls();
+      speechSynthesis.speak(u);
+      syncAudioControls();
+    }
+    function narrationPause() {
+      narrationAudio.pause();
+      if (narration.speech && 'speechSynthesis' in window && speechSynthesis.speaking) speechSynthesis.pause();
+      filmVideo.pause();
+      const arv = document.getElementById('ar-film'); if (arv) arv.pause();
+      syncAudioControls();
+    }
+    function narrationStop() {
+      narrationAudio.pause();
+      try { narrationAudio.currentTime = 0; } catch {}
+      if ('speechSynthesis' in window) speechSynthesis.cancel();
+      syncAudioControls();
+    }
+    function narrationStatus() {
+      if (!narration.key) return 'idle';
+      if (narration.speech && 'speechSynthesis' in window) return speechSynthesis.paused ? 'paused' : speechSynthesis.speaking ? 'playing' : 'idle';
+      if (!narrationAudio.paused) return 'playing';
+      return narrationAudio.currentTime > 0 && !narrationAudio.ended ? 'paused' : 'idle';
+    }
+    const fmtTime = t => isFinite(t) ? `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}` : '0:00';
+    function syncAudioControls() {
+      const st = narrationStatus();
+      const time = narration.speech ? '' : ` ${fmtTime(narrationAudio.currentTime)} / ${fmtTime(narrationAudio.duration)}`;
+      const msg = st === 'playing' ? `Playing${time}` : st === 'paused' ? `Paused${time}` : 'Ready';
+      document.querySelectorAll('[data-audio-status]').forEach(el => { el.textContent = msg; });
+      document.querySelectorAll('[data-audio-btn]').forEach(b => {
+        const a = b.dataset.audioBtn;
+        b.classList.toggle('is-active', (a === 'play' && st === 'playing') || (a === 'pause' && st === 'paused'));
+      });
+    }
+    ['play', 'pause', 'ended', 'timeupdate', 'loadedmetadata'].forEach(ev => narrationAudio.addEventListener(ev, syncAudioControls));
+
+    // exhibit narration for the current grade band
+    function loadExhibitNarration(id) {
+      const ex = EXHIBITS.find(e => e.id === id);
+      if (!ex) return false;
+      narrationLoad(`ex:${id}:${state.gradeBand}`, NARRATION_URL(id, state.gradeBand), ex.shortTitle || ex.title, `${ex.title}. ${ex.narratives[state.gradeBand]}`);
+      return true;
+    }
+    function playExhibitNarration(id = mediaStationExhibit || state.selectedExhibitId) {
+      if (loadExhibitNarration(id)) narrationPlay();
+    }
+    // context-aware buttons: drawer & station use the selected exhibit, AR uses the AR artifact
+    function audioCtl(action, scope) {
+      if (action === 'play') {
+        const id = scope === 'ar' ? arExhibitId() : (scope === 'station' ? (mediaStationExhibit || state.selectedExhibitId) : state.selectedExhibitId);
+        if (!id) { showToast('No narration', 'Narration is available for the six exhibit artifacts.'); return; }
+        playExhibitNarration(id);
+      } else if (action === 'pause') narrationPause();
+      else if (action === 'stop') { narrationStop(); filmVideo.pause(); if (mediaStation && mediaStationExhibit) setStationPoster(mediaStationExhibit); }
+    }
+
+    function runStationAction(action) {
+      if (action === 'film') playExhibitFilm();
+      else if (action === 'listen') audioCtl('play', 'station');
+      else if (action === 'pause') audioCtl('pause', 'station');
+      else if (action === 'stop') audioCtl('stop', 'station');
+    }
+
+    window.bh365Media = { run: a => runStationAction(a), film: filmVideo, narration: narrationAudio, status: () => narrationStatus() }; // handy for testing in the console
+    function hitStation(raycaster) {
+      if (!mediaStation || !mediaStation.visible || state.virtualEnv !== 'rotunda') return false;
+      const hit = raycaster.intersectObjects(mediaStation.userData.buttons, false)[0];
+      if (!hit) return false;
+      runStationAction(hit.object.userData.stationAction);
+      return true;
+    }
+
+    const vrRaycaster = new THREE.Raycaster();
+    const vrTmpMatrix = new THREE.Matrix4();
+    function onVRSelect(event) {
+      // Point at the media station's screen or buttons to control the film and narration
+      const ctrl = event && event.target;
+      if (ctrl && ctrl.matrixWorld) {
+        vrTmpMatrix.identity().extractRotation(ctrl.matrixWorld);
+        vrRaycaster.ray.origin.setFromMatrixPosition(ctrl.matrixWorld);
+        vrRaycaster.ray.direction.set(0, 0, -1).applyMatrix4(vrTmpMatrix);
+        if (hitStation(vrRaycaster)) return;
+      }
       if (state.virtualEnv === 'rotunda') {
         cycleMuseumExhibit(1);
       } else {
@@ -2948,7 +3443,7 @@
       museumRenderer.xr.addEventListener('sessionstart', () => {
         if (state.virtualEnv === 'rotunda') positionVRDollyAtExhibit(state.selectedExhibitId);
         else museumDolly.position.set(0, 0, 7);
-        showToast('VR Session Started', 'Pull the trigger to teleport to the next exhibit (or next world).');
+        showToast('VR Session Started', 'Trigger: next exhibit. Right stick forward/back: zoom in/out, left/right: turn. Left stick: walk.');
       });
       museumRenderer.xr.addEventListener('sessionend', () => {
         museumDolly.position.set(0, 0, 0);
@@ -2981,6 +3476,8 @@
       worldRoots.amphitheater = buildAmphitheaterWorld();
       worldRoots.hall = buildPresentationHallWorld();
       worldRoots.trivia = buildTriviaArenaWorld();
+      mediaStation = buildMediaStation();
+      worldRoots.rotunda.add(mediaStation);
 
       Object.entries(worldRoots).forEach(([key, grp]) => {
         grp.visible = key === state.virtualEnv;
@@ -3000,6 +3497,7 @@
         pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
         pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
         raycaster.setFromCamera(pointer, museumCamera);
+        if (hitStation(raycaster)) return;
         const hits = raycaster.intersectObjects(worldRoots.rotunda.children, true);
         for (const h of hits) {
           let obj = h.object;
@@ -4001,7 +4499,7 @@
       const stands = [-5.15, -2.7, 2.7, 5.15].map((x, i) => {
         const stand = new THREE.Group();
         stand.name = `${triviaState.teams[i].name} Contestant Stand`;
-        stand.position.set(x, 0.45, i === 0 || i === 3 ? -2.65 : -1.95);
+        stand.position.set(x, 0.45, -2.3); // all four stands in one line, same size
         stand.rotation.y = -x * 0.026;
         const accent = teamAccents[i];
         const edge = new THREE.MeshBasicMaterial({ color: accent, toneMapped: false });
@@ -4021,7 +4519,7 @@
         return { ...panel, accent, lamp };
       });
 
-      // Tiered spectator sections flank the stage, with an open center aisle.
+      // Tiered spectator sections in front of the stage, facing the contestants, with an open center aisle.
       const rows = 4;
       const seatsPerSide = 12;
       const seatMaterial = new THREE.MeshStandardMaterial({ color: 0x2C3757, roughness: 0.74 });
@@ -4034,26 +4532,26 @@
         for (let row = 0; row < rows; row++) {
           const radius = 9 + row * 1.23;
           const deckY = 0.22 + row * 0.39;
-          const start = side === 1 ? 0.09 : Math.PI - 1.10;
-          const tier = new THREE.Mesh(new THREE.RingGeometry(radius - 0.47, radius + 0.58, 24, 1, start, 1.01), steel);
+          const start = side === 1 ? -1.34 : Math.PI + 0.26;
+          const tier = new THREE.Mesh(new THREE.RingGeometry(radius - 0.47, radius + 0.58, 24, 1, start, 1.08), steel);
           tier.rotation.x = -Math.PI / 2;
           tier.position.set(0, deckY, -4);
           const fascia = new THREE.Mesh(
-            new THREE.CylinderGeometry(radius - 0.47, radius - 0.47, deckY, 24, 1, true, start + Math.PI / 2, 1.01),
+            new THREE.CylinderGeometry(radius - 0.47, radius - 0.47, deckY, 24, 1, true, start + Math.PI / 2, 1.08),
             tierMaterial
           );
           fascia.position.set(0, deckY / 2, -4);
           root.add(tier, fascia);
           for (let i = 0; i < seatsPerSide; i++) {
-            const angle = 0.13 + (i / (seatsPerSide - 1)) * 0.91;
+            const angle = 0.3 + (i / (seatsPerSide - 1)) * 1.0;
             const x = side * Math.cos(angle) * radius;
-            const z = -Math.sin(angle) * radius - 4;
+            const z = Math.sin(angle) * radius - 4;
             pose.rotation.set(0, Math.atan2(-x, -4 - z), 0);
             pose.position.set(x, deckY + 0.38, z);
             pose.scale.set(0.61, 0.14, 0.57);
             pose.updateMatrix();
             seats.setMatrixAt(index++, pose.matrix);
-            pose.position.set(x + side * Math.cos(angle) * 0.21, deckY + 0.65, z - Math.sin(angle) * 0.21);
+            pose.position.set(x + side * Math.cos(angle) * 0.21, deckY + 0.65, z + Math.sin(angle) * 0.21);
             pose.scale.set(0.61, 0.47, 0.12);
             pose.updateMatrix();
             seats.setMatrixAt(index++, pose.matrix);
@@ -4155,7 +4653,8 @@
       document.getElementById('museum-hint').classList.toggle('hidden', worldId === 'trivia');
       document.getElementById('next-museum-exhibit-btn').classList.toggle('hidden', worldId !== 'rotunda');
 
-      if (worldId !== 'rotunda') toggleDocentDrawer(false);
+      if (worldId !== 'rotunda') stopExhibitMedia();
+      if (worldId !== 'rotunda' && state.docentDrawerOpen) toggleDocentDrawer(false);
       if (worldId === 'rotunda' && !state.docentDrawerOpen) toggleDocentDrawer(true);
       resetMuseumCamera();
     }
@@ -4172,10 +4671,54 @@
       showToast('3D Floating Motion Updated', `Mode set to ${labels[next]} across 3D scenes & AR Lab.`);
     }
 
+    // VR thumbsticks: right stick forward/back moves you toward/away from what you're looking at (zoom),
+    // right stick left/right snap-turns 30 degrees, left stick walks/strafes.
+    let vrLastT = 0, vrSnapReady = true;
+    function updateVRLocomotion(dt) {
+      const session = museumRenderer.xr.getSession();
+      if (!session || !museumDolly) return;
+      const xrCam = museumRenderer.xr.getCamera();
+      const fwd = new THREE.Vector3();
+      xrCam.getWorldDirection(fwd);
+      fwd.y = 0;
+      if (fwd.lengthSq() < 1e-6) return;
+      fwd.normalize();
+      const right = new THREE.Vector3(-fwd.z, 0, fwd.x);
+      const speed = 2.2 * dt;
+      for (const src of session.inputSources) {
+        const gp = src.gamepad;
+        if (!gp || gp.axes.length < 4) continue;
+        const ax = Math.abs(gp.axes[2]) > 0.15 ? gp.axes[2] : 0;
+        const ay = Math.abs(gp.axes[3]) > 0.15 ? gp.axes[3] : 0;
+        if (src.handedness === 'right') {
+          if (ay) museumDolly.position.addScaledVector(fwd, -ay * speed);
+          if (Math.abs(ax) > 0.7 && vrSnapReady) {
+            vrSnapReady = false;
+            // rotate the dolly around the headset position so the view turns in place
+            const head = new THREE.Vector3().setFromMatrixPosition(xrCam.matrixWorld);
+            const ang = -Math.sign(ax) * Math.PI / 6;
+            museumDolly.position.sub(head).applyAxisAngle(new THREE.Vector3(0, 1, 0), ang).add(head);
+            museumDolly.rotation.y += ang;
+          } else if (Math.abs(ax) < 0.3) {
+            vrSnapReady = true;
+          }
+        } else {
+          if (ay) museumDolly.position.addScaledVector(fwd, -ay * speed);
+          if (ax) museumDolly.position.addScaledVector(right, ax * speed);
+        }
+      }
+      // stay inside the rotunda walls
+      const r = Math.hypot(museumDolly.position.x, museumDolly.position.z);
+      if (r > 13.5) museumDolly.position.multiplyScalar(13.5 / r);
+    }
+
     function renderMuseumLoop() {
       const xrOn = museumRenderer.xr.isPresenting;
       if (!xrOn && state.activeTab !== 'museum') return; // save battery on Chromebooks when tab hidden
       const t = performance.now() * 0.001;
+      const dt = Math.min(0.05, vrLastT ? t - vrLastT : 0);
+      vrLastT = t;
+      if (xrOn) updateVRLocomotion(dt);
       const floatScale = state.floatingMode === 'paused' ? 0 : (state.floatingMode === 'drift' ? 0.55 : 1.0);
 
       // WASD Keyboard Walk Support
@@ -4291,6 +4834,7 @@
       museumLookAtTarget.set(ex.pedestalPos.x, 1.85, ex.pedestalPos.z);
       museumIsFlying = true;
       if (museumRenderer && museumRenderer.xr.isPresenting) positionVRDollyAtExhibit(ex.id);
+      updateMediaStation(ex.id);
 
       if (!state.completedExhibits.has(ex.id)) {
         state.completedExhibits.add(ex.id);
@@ -4328,6 +4872,8 @@
     async function updateExhibitDocentDrawer(exhibitId) {
       const ex = EXHIBITS.find(e => e.id === exhibitId) || EXHIBITS[0];
       document.getElementById('drawer-exhibit-chapter').textContent = ex.chapter;
+      const df = document.getElementById('drawer-film');
+      if (df && !df.src.endsWith(ex.id + '.mp4')) { df.pause(); df.poster = POSTER_URL(ex.id); df.src = FILM_URL(ex.id); }
       const shop = BH365_SHOP_BY_GRADE[state.gradeBand] || BH365_SHOP_BY_GRADE.elementary;
       const bookLink = document.getElementById('drawer-book-link');
       if (bookLink) bookLink.href = shop.url;
@@ -4383,6 +4929,21 @@
 
     function closeEncyclopediaExplorerModal() {
       document.getElementById('encyclopedia-modal').classList.add('hidden');
+    }
+
+    function speakCurrentExhibit() {
+      const ex = EXHIBITS.find(e => e.id === state.selectedExhibitId);
+      if (!ex) return;
+      if (narrationStatus() === 'playing' && narration.key === `ex:${ex.id}:${state.gradeBand}`) { narrationPause(); return; }
+      playExhibitNarration(ex.id);
+    }
+
+    function playDrawerFilm() {
+      const v = document.getElementById('drawer-film');
+      if (!v) return;
+      narrationPause();
+      v.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      v.play().catch(() => {});
     }
 
     let currentNarration = null;
@@ -4442,6 +5003,7 @@
       }
       if (currentNarration?.id === id) return;
       stopNarration();
+      if (typeof narrationStop === 'function') narrationStop(); // stop any recorded narration first
 
       const utterance = new SpeechSynthesisUtterance(narrationText(id));
       utterance.lang = 'en-US';
@@ -4499,6 +5061,12 @@
       document.getElementById('stage-book-title').textContent = p.title;
       document.getElementById('stage-book-excerpt').textContent = p.excerpt;
       drawStageBookTexture();
+    }
+
+    function readStageBookAloud() {
+      const p = STAGE_BOOK_PAGES[state.stageBookPage];
+      narrationLoad(`book:${state.stageBookPage}`, ASSET_BASE + 'audio/stage-book-' + (state.stageBookPage + 1) + '.mp3', p.title, `${p.title}. ${p.excerpt}`);
+      narrationPlay();
     }
 
     const HALL_SLIDES = [
@@ -4571,6 +5139,10 @@
     // Free glTF models bundled in assets/models (see assets/CREDITS.md)
     const FREE_MODELS = [
       { file: 'MeshyTrafficSignal', title: 'Garrett Morgan Traffic Signal (PenGame / Meshy AI)', height: 1.2, note: 'An artist’s 3D model inspired by Morgan’s 1923 three-position signal. Sign plates on the arms show STOP and GO.', credit: 'PenGame Publishing, made with Meshy AI' },
+      { file: 'MeshyLatimerBulb', title: 'Carbon-Filament Light Bulb (PenGame / Meshy AI)', height: 0.8, note: 'Lewis Latimer patented an improved way to make carbon filaments in 1882, helping bulbs last longer and cost less.', credit: 'PenGame Publishing, made with Meshy AI' },
+      { file: 'MeshyMcCoyLubricator', title: 'Oil-Cup Lubricator (PenGame / Meshy AI)', height: 0.7, note: 'Elijah McCoy’s 1872 lubricator dripped oil into moving engine parts, so trains no longer had to stop to be oiled.', credit: 'PenGame Publishing, made with Meshy AI' },
+      { file: 'MeshyTelegraphKey', title: 'Telegraph Key (PenGame / Meshy AI)', height: 0.4, note: 'Granville T. Woods patented railway telegraph systems that let stations and moving trains exchange messages.', credit: 'PenGame Publishing, made with Meshy AI' },
+      { file: 'MeshyTransitBus', title: '1950s City Transit Bus (PenGame / Meshy AI)', height: 0.6, note: 'Buses like this carried Montgomery’s riders until the 381-day boycott that began in December 1955.', credit: 'PenGame Publishing, made with Meshy AI' },
       { file: 'MeshyTimbuktuTower', title: 'Timbuktu Mud-Brick Building Model (PenGame / Meshy AI)', height: 0.9, note: 'A model in the Sudano-Sahelian style: sun-dried mud brick, a tapering tower, and wooden beams that support the walls and serve as scaffolding when communities replaster each year.', credit: 'PenGame Publishing, made with Meshy AI' },
       { file: 'MeshyZimbabweBird', title: 'Zimbabwe Bird (PenGame / Meshy AI)', height: 0.9, note: 'Eight soapstone birds were carved at Great Zimbabwe. Look for the bird on Zimbabwe’s national flag.', credit: 'PenGame Publishing, made with Meshy AI' },
       { file: 'MeshyTimbuktuManuscript', title: 'Timbuktu Manuscript (PenGame / Meshy AI)', height: 0.35, note: 'Timbuktu’s scholars wrote and copied works on astronomy, medicine, law and poetry. The script on these pages is decorative.', credit: 'PenGame Publishing, made with Meshy AI' },
@@ -4660,6 +5232,7 @@
       if (!state.arActive && state.activeTab !== 'arlab') return;
       const t = performance.now() * 0.001;
       const floatScale = state.floatingMode === 'paused' ? 0 : (state.floatingMode === 'drift' ? 0.55 : 1.0);
+      if (state.arActive) updateARThumbstick(1 / 60);
       if (state.arActive && frame && arHitTestSource) {
         const refSpace = labRenderer.xr.getReferenceSpace();
         const hits = frame.getHitTestResults(arHitTestSource);
@@ -4670,7 +5243,7 @@
           arReticle.visible = false;
         }
         setARStatus(arReticle.visible
-          ? (labCurrentMesh && labCurrentMesh.visible ? 'Placed! Tap the orange ring again to move it.' : 'Surface found — tap to place the artifact.')
+          ? (labCurrentMesh && labCurrentMesh.visible ? 'Placed! Pinch or use − / + to resize. Tap the ring to move it.' : 'Surface found — tap to place the artifact.')
           : 'Move your phone slowly over a desk or the floor to find a surface…');
       }
       if (labCurrentMesh) {
@@ -4752,6 +5325,52 @@
     }
 
     let arHitTestSource = null, arReticle = null, arController = null;
+    let arUserScale = 1, arPinchStartDist = 0, arPinchStartScale = 1, arLastPinchEnd = 0;
+    const AR_MIN_SCALE = 0.25, AR_MAX_SCALE = 4;
+
+    function applyARScale() {
+      if (labCurrentMesh && state.arActive && labCurrentMesh.visible) {
+        labCurrentMesh.scale.setScalar(0.45 * state.labScale * arUserScale);
+      }
+      const el = document.getElementById('ar-zoom-val');
+      if (el) el.textContent = `${Math.round(arUserScale * 100)}%`;
+    }
+    function setARZoom(mult) {
+      arUserScale = Math.min(AR_MAX_SCALE, Math.max(AR_MIN_SCALE, arUserScale * mult));
+      applyARScale();
+    }
+    function touchDist(e) {
+      const [a, b] = e.touches;
+      return Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+    }
+    function initARPinch() {
+      const root = document.getElementById('ar-dom-overlay');
+      if (!root || root.dataset.pinch) return;
+      root.dataset.pinch = '1';
+      root.addEventListener('touchstart', e => {
+        if (e.touches.length === 2) { arPinchStartDist = touchDist(e); arPinchStartScale = arUserScale; }
+      }, { passive: true });
+      root.addEventListener('touchmove', e => {
+        if (e.touches.length === 2 && arPinchStartDist > 0) {
+          arUserScale = Math.min(AR_MAX_SCALE, Math.max(AR_MIN_SCALE, arPinchStartScale * touchDist(e) / arPinchStartDist));
+          applyARScale();
+        }
+      }, { passive: true });
+      root.addEventListener('touchend', e => {
+        if (arPinchStartDist > 0 && e.touches.length < 2) { arPinchStartDist = 0; arLastPinchEnd = performance.now(); }
+      }, { passive: true });
+    }
+    // Quest 3 passthrough AR: thumbstick up/down resizes the placed artifact
+    function updateARThumbstick(dt) {
+      const session = labRenderer.xr.getSession();
+      if (!session) return;
+      for (const src of session.inputSources) {
+        const gp = src.gamepad;
+        if (!gp || gp.axes.length < 4) continue;
+        const ay = gp.axes[3];
+        if (Math.abs(ay) > 0.2) setARZoom(1 - ay * dt * 1.5);
+      }
+    }
 
     async function toggleARDeskSimulation() {
       if (state.arActive) {
@@ -4804,6 +5423,9 @@
       }
       arReticle.visible = false;
       arStatusText = '';
+      arUserScale = 1;
+      applyARScale();
+      initARPinch();
       if (labCurrentMesh) labCurrentMesh.visible = false;
       if (labShadowCatcher) labShadowCatcher.visible = false;
       arController = labRenderer.xr.getController(0);
@@ -4814,11 +5436,13 @@
     }
 
     function onARSelect() {
+      // a two-finger pinch also produces taps; don't move the artifact while zooming
+      if (arPinchStartDist > 0 || performance.now() - arLastPinchEnd < 400) return;
       if (!arReticle || !arReticle.visible || !labCurrentMesh) return;
       labCurrentMesh.position.setFromMatrixPosition(arReticle.matrix);
       labCurrentMesh.userData.arBaseY = labCurrentMesh.position.y;
-      labCurrentMesh.scale.setScalar(0.45 * state.labScale);
       labCurrentMesh.visible = true;
+      applyARScale();
     }
 
     function onAREnd() {
@@ -4836,6 +5460,8 @@
         labCurrentMesh.scale.setScalar(state.labScale);
       }
       document.getElementById('ar-dom-overlay')?.classList.add('hidden');
+      const arv = document.getElementById('ar-film'); if (arv) { arv.pause(); arv.classList.remove('show'); }
+      narrationStop();
       if (labShadowCatcher) labShadowCatcher.visible = true;
       document.getElementById('lab-hotspots-overlay').classList.remove('hidden');
       resizeLabRenderer();
@@ -5596,23 +6222,10 @@
       if (!grid) return;
       grid.innerHTML = BADGE_CATALOG.map(b => {
         const earned = state.badges.has(b.id);
-        return `
-          <div class="rounded-xl p-3 border flex items-start gap-2.5 ${
-            earned
-              ? 'bg-flame-950/50 border-flame-400/60 text-parchment-50'
-              : 'bg-ink-950/70 border-slate-800 text-slate-400 opacity-75'
-          }">
-            <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
-              earned ? 'bg-amber-400 text-ink-950' : 'bg-ink-800 text-slate-500'
-            }">
-              <i class="fa-solid ${b.icon}"></i>
-            </div>
-            <div class="min-w-0">
-              <div class="text-xs font-bold truncate ${earned ? 'text-amber-300' : 'text-slate-300'}">${b.id}</div>
-              <div class="text-[10px] leading-snug mt-0.5">${b.desc}</div>
-            </div>
-          </div>
-        `;
+        return `<div class="bhx-badge ${earned ? 'is-earned' : ''}">
+            <div class="bhx-badge-ic"><i class="fa-solid ${earned ? b.icon : 'fa-lock'}"></i></div>
+            <div class="min-w-0"><b>${b.id}</b><small>${b.desc}</small></div>
+          </div>`;
       }).join('');
     }
 
@@ -5621,6 +6234,15 @@
       document.getElementById('dash-videos-count').textContent = `${state.watchedVideos.size} / ${FREE_BLACK_HISTORY_VIDEOS.length}`;
       document.getElementById('dash-xp-total').textContent = String(state.scholarXP);
       document.getElementById('dash-badges-total').textContent = `${state.badges.size} / ${BADGE_CATALOG.length}`;
+      const hubXp = document.getElementById('hub-xp-display'); if (hubXp) hubXp.textContent = String(state.scholarXP);
+
+      // Sync Top Navigation Dropdown Live Telemetry
+      const ddXp = document.getElementById('dd-xp-val');
+      const ddBadges = document.getElementById('dd-badges-val');
+      const ddVideos = document.getElementById('dd-videos-val');
+      if (ddXp) ddXp.textContent = String(state.scholarXP);
+      if (ddBadges) ddBadges.textContent = String(state.badges.size);
+      if (ddVideos) ddVideos.textContent = String(state.watchedVideos.size);
 
       // Update Rank & XP Bar
       const pct = Math.min(100, Math.max(8, Math.round((state.scholarXP / 1000) * 100)));
@@ -5640,6 +6262,9 @@
       }
 
       renderDashboardBadges();
+      const ring = document.getElementById('dash-xp-ring');
+      if (ring) ring.setAttribute('stroke-dashoffset', String(326.7 * (1 - Math.min(1, state.scholarXP / 1000))));
+      renderDashboardJourney();
 
       const savedNotes = safeGet('bh365_notebook');
       const nb = document.getElementById('student-notebook-textarea');
@@ -6003,12 +6628,21 @@
       simulateQRBookmarkScan,
       downloadQRBookmarkPNG,
       downloadSocialAchievementCardPNG,
+      enterExperience,
+      spotlightRandomPioneer,
+      enterExhibit,
+      enterNextExhibit,
       saveFieldNotebook,
       exportFieldNotebookTXT,
       openEncyclopediaExplorerModal,
       closeEncyclopediaExplorerModal,
       renderLessonPlan,
       printLessonPlan,
+      setARZoom,
+      arListen,
+      arFilm,
+      audioCtl,
+      playDrawerFilm,
       playBH365Video,
       openBH365Shop,
       openMediaLightbox,
@@ -6018,11 +6652,11 @@
 
     document.addEventListener('click', event => {
       const more = document.getElementById('bh365-more');
-      if (more.open && !more.contains(event.target)) more.open = false;
+      if (more && more.open && !more.contains(event.target)) more.open = false;
     });
     document.addEventListener('keydown', e => {
       const more = document.getElementById('bh365-more');
-      if (e.key === 'Escape' && more.open) {
+      if (e.key === 'Escape' && more && more.open) {
         more.open = false;
         more.querySelector('summary').focus();
       }
@@ -6033,6 +6667,256 @@
         if (e.key === 'ArrowLeft') stepMediaLightbox(-1);
       }
     });
+
+    // -----------------------------------------------------------------------
+    // HOME HERO: floating Three.js artifacts + exhibit rail; dashboard journey
+    // -----------------------------------------------------------------------
+    const EXHIBIT_THUMB = id => ASSET_BASE + 'img/exhibits/' + id + '.jpg';
+    const EXHIBIT_MODEL = {
+      'underground-railroad': 'MeshyCompass', 'garrett-morgan': 'MeshyTrafficSignal', 'montgomery-boycott': 'MeshyTransitBus',
+      'black-inventors': 'MeshyLatimerBulb', 'harlem-renaissance': 'MeshyHarlemCollection', 'african-civilizations': 'MeshyZimbabweBird'
+    };
+    const REDUCED_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function exhibitCardHTML(ex, i) {
+      const done = state.completedExhibits.has(ex.id);
+      return `<button type="button" class="bhx-ex ${done ? 'is-done' : ''}" style="animation-delay:${120 + i * 70}ms" onclick="enterExhibit('${ex.id}')" aria-label="Open ${ex.shortTitle || ex.title} in the 3D museum">
+          <img src="${EXHIBIT_THUMB(ex.id)}" alt="" loading="lazy">
+          ${done ? '<span class="bhx-ex-done"><i class="fa-solid fa-check"></i> Explored</span>' : ''}
+          <span class="bhx-ex-body"><small>Exhibit ${String(i + 1).padStart(2, '0')}</small><b>${ex.shortTitle || ex.title}</b></span>
+        </button>`;
+    }
+    function renderHomeExhibitRail() {
+      const el = document.getElementById('bhx-exhibit-cards');
+      if (el) el.innerHTML = EXHIBITS.map(exhibitCardHTML).join('');
+    }
+    function nextExhibit() { return EXHIBITS.find(e => !state.completedExhibits.has(e.id)) || null; }
+    function renderDashboardJourney() {
+      const el = document.getElementById('dash-journey');
+      if (el) el.innerHTML = EXHIBITS.map(exhibitCardHTML).join('');
+      const pill = document.getElementById('dash-journey-pill');
+      if (pill) pill.textContent = `${state.completedExhibits.size} of ${EXHIBITS.length} explored`;
+      const nxt = nextExhibit();
+      const t = document.getElementById('dash-upnext-title');
+      if (t) t.textContent = nxt ? (nxt.shortTitle || nxt.title) : 'All six explored!';
+      const c = document.getElementById('dash-continue-label');
+      if (c) c.textContent = state.completedExhibits.size === 0 ? 'Start exploring' : (nxt ? 'Continue: ' + (nxt.shortTitle || nxt.title) : 'Revisit the museum');
+      if (typeof dashViewer !== 'undefined' && dashViewer) dashViewer.show(EXHIBIT_MODEL[(nxt || EXHIBITS[5]).id]);
+      renderHomeExhibitRail();
+    }
+    function enterExperience(tab) { switchTab(tab); }
+    function enterExhibit(id) { switchTab('museum'); requestAnimationFrame(() => focusMuseumExhibit(id)); }
+    function enterNextExhibit() { const n = nextExhibit(); enterExhibit(n ? n.id : EXHIBITS[0].id); }
+
+    function normalizeModel(src, height) {
+      const obj = src.clone(true);
+      const size = new THREE.Box3().setFromObject(obj).getSize(new THREE.Vector3());
+      obj.scale.setScalar(height / Math.max(size.x, size.y, size.z, 0.001));
+      const box = new THREE.Box3().setFromObject(obj);
+      obj.position.sub(box.getCenter(new THREE.Vector3()));
+      const wrap = new THREE.Group(); wrap.add(obj);
+      return wrap;
+    }
+
+    // Shared lightweight renderer setup for the hero and the dashboard viewer
+    function makeFloatRenderer(canvas) {
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+      const scene = new THREE.Scene();
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+      scene.add(new THREE.HemisphereLight(0xFFE8D1, 0x1A0E06, 0.6));
+      const key = new THREE.DirectionalLight(0xFFD2A0, 2.2); key.position.set(3, 4, 5); scene.add(key);
+      const rim = new THREE.PointLight(0xF7861E, 30, 14, 2); rim.position.set(-2.5, 1.5, -2); scene.add(rim);
+      return { renderer, scene };
+    }
+
+    let homeHero = null;
+    function initHomeHero() {
+      const canvas = document.getElementById('bhx-hero-canvas');
+      if (!canvas || homeHero) return;
+      let r;
+      try { r = makeFloatRenderer(canvas); } catch { return; }
+      const { renderer, scene } = r;
+      const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 60);
+      camera.position.set(0, 0, 8.5);
+      const cluster = new THREE.Group(); scene.add(cluster);
+
+      // halo rings
+      const ringMat = new THREE.MeshBasicMaterial({ color: 0xF7861E, transparent: true, opacity: 0.22 });
+      const rings = [2.15, 2.75, 3.4].map((rad, i) => {
+        const m = new THREE.Mesh(new THREE.TorusGeometry(rad, 0.008 + i * 0.002, 8, 160), ringMat);
+        m.rotation.set(1.2 + i * 0.18, 0.2 * i, 0); cluster.add(m); return m;
+      });
+      // glowing core
+      const core = new THREE.Mesh(new THREE.SphereGeometry(0.5, 32, 32), new THREE.MeshBasicMaterial({ color: 0xF7861E, transparent: true, opacity: 0.10 }));
+      cluster.add(core);
+
+      // dust particles
+      const N = 520, pos = new Float32Array(N * 3), seeds = new Float32Array(N);
+      for (let i = 0; i < N; i++) { pos[i * 3] = (Math.random() - 0.5) * 14; pos[i * 3 + 1] = (Math.random() - 0.5) * 9; pos[i * 3 + 2] = (Math.random() - 0.5) * 6 - 1; seeds[i] = Math.random(); }
+      const pGeo = new THREE.BufferGeometry(); pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      const dust = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0xFFB25E, size: 0.035, transparent: true, opacity: 0.75, depthWrite: false, blending: THREE.AdditiveBlending }));
+      scene.add(dust);
+
+      const ITEMS = [
+        { model: 'MeshyZimbabweBird', exhibit: 'african-civilizations', h: 1.55, p: [0.15, 0.25, 0.4] },
+        { model: 'MeshyTrafficSignal', exhibit: 'garrett-morgan', h: 1.25, p: [-1.55, 0.85, -0.3] },
+        { model: 'MeshyLatimerBulb', exhibit: 'black-inventors', h: 0.8, p: [1.55, 1.35, -0.2] },
+        { model: 'Lantern', exhibit: 'underground-railroad', h: 0.95, p: [-1.3, -1.25, 0.5] },
+        { model: 'MeshyTelegraphKey', exhibit: 'black-inventors', h: 0.7, p: [1.75, -1.05, 0.6] },
+        { model: 'MeshyCompass', exhibit: 'underground-railroad', h: 0.62, p: [-2.1, -0.2, 0.9] },
+        { model: 'MeshyTimbuktuTower', exhibit: 'african-civilizations', h: 1.05, p: [2.6, 0.2, -0.9] },
+        { model: 'MeshyMcCoyLubricator', exhibit: 'black-inventors', h: 0.62, p: [0.35, -1.75, -0.4] }
+      ];
+      const floaters = [];
+      ITEMS.forEach((it, i) => {
+        const holder = new THREE.Group();
+        holder.position.set(...it.p);
+        holder.userData = { ...it, phase: i * 1.37, speed: 0.6 + (i % 3) * 0.18, spin: (i % 2 ? 1 : -1) * (0.18 + (i % 4) * 0.05), appear: 0, hover: 0, base: it.p[1] };
+        cluster.add(holder);
+        floaters.push(holder);
+        loadGLB(it.model).then(src => {
+          const m = normalizeModel(src, it.h);
+          m.traverse(n => { if (n.isMesh) { n.userData.floater = holder; } });
+          holder.add(m);
+          holder.userData.loaded = true;
+          if (REDUCED_MOTION) { holder.userData.appear = 1; renderOnce(); }
+        }).catch(() => {
+          const g = new THREE.Mesh(new THREE.IcosahedronGeometry(it.h * 0.35, 1), new THREE.MeshStandardMaterial({ color: 0xF7861E, metalness: 0.6, roughness: 0.3 }));
+          g.userData.floater = holder; holder.add(g); holder.userData.loaded = true;
+        });
+      });
+
+      const pointer = new THREE.Vector2(0, 0), ptrPx = { x: 0, y: 0 }, ray = new THREE.Raycaster();
+      let hovered = null, active = false, raf = 0, last = performance.now(), visible = true;
+      const tip = document.getElementById('bhx-hero-tip');
+      const hero = document.getElementById('tab-home');
+
+      function layout() {
+        const w = canvas.clientWidth, h = canvas.clientHeight;
+        if (!w || !h) return;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h; camera.updateProjectionMatrix();
+        const halfW = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z * camera.aspect;
+        const mobile = w < 768;
+        if (mobile) { cluster.position.set(0, 0.15, 0); cluster.scale.setScalar(Math.min(1, halfW / 3.4)); }
+        else { cluster.position.set(halfW * 0.5, 0.2, 0); cluster.scale.setScalar(Math.min(1.1, Math.max(0.72, halfW / 6.2))); }
+      }
+      function renderOnce() { layout(); renderer.render(scene, camera); }
+
+      function pick() {
+        ray.setFromCamera(pointer, camera);
+        const hit = ray.intersectObjects(floaters, true).find(h => h.object.userData.floater);
+        return hit ? hit.object.userData.floater : null;
+      }
+      canvas.addEventListener('pointermove', e => {
+        const rc = canvas.getBoundingClientRect();
+        ptrPx.x = e.clientX - rc.left; ptrPx.y = e.clientY - rc.top;
+        pointer.set((ptrPx.x / rc.width) * 2 - 1, -(ptrPx.y / rc.height) * 2 + 1);
+      });
+      canvas.addEventListener('pointerleave', () => { pointer.set(0, 0); hovered = null; });
+      canvas.addEventListener('click', () => {
+        const f = pick();
+        if (f) enterExhibit(f.userData.exhibit);
+      });
+
+      function tick(now) {
+        raf = requestAnimationFrame(tick);
+        const dt = Math.min(0.05, (now - last) / 1000); last = now;
+        const t = now / 1000;
+        // hover
+        const h = pick();
+        if (h !== hovered) {
+          hovered = h;
+          canvas.style.cursor = h ? 'pointer' : 'default';
+        }
+        if (tip) {
+          if (hovered) {
+            const ex = EXHIBITS.find(e => e.id === hovered.userData.exhibit);
+            tip.textContent = `Visit: ${ex ? (ex.shortTitle || ex.title) : 'exhibit'}`;
+            tip.style.left = ptrPx.x + 'px'; tip.style.top = ptrPx.y + 'px';
+            tip.classList.add('show');
+          } else tip.classList.remove('show');
+        }
+        floaters.forEach(f => {
+          const u = f.userData;
+          if (u.loaded) u.appear = Math.min(1, u.appear + dt * 1.4);
+          u.hover += ((f === hovered ? 1 : 0) - u.hover) * Math.min(1, dt * 8);
+          const ease = 1 - Math.pow(1 - u.appear, 3);
+          f.scale.setScalar(Math.max(0.001, ease * (1 + u.hover * 0.14)));
+          f.position.y = u.base + Math.sin(t * u.speed + u.phase) * 0.14;
+          f.rotation.y += dt * u.spin * (1 + u.hover * 2);
+          f.rotation.x = Math.sin(t * 0.5 + u.phase) * 0.12;
+          f.rotation.z = Math.cos(t * 0.4 + u.phase) * 0.06;
+        });
+        rings.forEach((rg, i) => { rg.rotation.z += dt * (0.05 + i * 0.03) * (i % 2 ? -1 : 1); });
+        core.scale.setScalar(1 + Math.sin(t * 1.2) * 0.08);
+        const arr = pGeo.attributes.position.array;
+        for (let i = 0; i < N; i++) { arr[i * 3 + 1] += dt * (0.08 + seeds[i] * 0.12); if (arr[i * 3 + 1] > 4.5) arr[i * 3 + 1] = -4.5; }
+        pGeo.attributes.position.needsUpdate = true;
+        // parallax
+        camera.position.x += (pointer.x * 0.45 - camera.position.x) * Math.min(1, dt * 2.5);
+        camera.position.y += (pointer.y * 0.3 - camera.position.y) * Math.min(1, dt * 2.5);
+        camera.lookAt(camera.position.x * 0.6, camera.position.y * 0.6, 0);
+        renderer.render(scene, camera);
+      }
+      function setRunning(on) {
+        if (on && !raf && !REDUCED_MOTION) { last = performance.now(); raf = requestAnimationFrame(tick); }
+        if (!on && raf) { cancelAnimationFrame(raf); raf = 0; }
+        if (on && REDUCED_MOTION) { floaters.forEach(f => { f.userData.appear = 1; f.scale.setScalar(1); }); renderOnce(); }
+      }
+      new ResizeObserver(() => { layout(); if (!raf) renderer.render(scene, camera); }).observe(canvas);
+      if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; setRunning(active && visible && !document.hidden); }).observe(hero);
+      document.addEventListener('visibilitychange', () => setRunning(active && visible && !document.hidden));
+      layout();
+      homeHero = { setActive(on) { active = on; if (on) layout(); setRunning(on && visible && !document.hidden); } };
+      homeHero.setActive(state.activeTab === 'home');
+    }
+    function homeHeroSetActive(on) { if (homeHero) homeHero.setActive(on); }
+
+    // Small floating viewer for the dashboard "Up next" tile
+    let dashViewer = null;
+    function initDashViewer() {
+      const canvas = document.getElementById('dash-upnext-canvas');
+      if (!canvas || dashViewer) return;
+      let r;
+      try { r = makeFloatRenderer(canvas); } catch { return; }
+      const { renderer, scene } = r;
+      const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 30); camera.position.set(0, 0.25, 4.2);
+      const holder = new THREE.Group(); scene.add(holder);
+      let current = null, raf = 0, active = false, appear = 0, last = performance.now();
+      function size() { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+      function tick(now) {
+        raf = requestAnimationFrame(tick);
+        const dt = Math.min(0.05, (now - last) / 1000); last = now; const t = now / 1000;
+        appear = Math.min(1, appear + dt * 1.5);
+        holder.scale.setScalar(Math.max(0.001, 1 - Math.pow(1 - appear, 3)));
+        holder.rotation.y += dt * 0.6; holder.position.y = 0.32 + Math.sin(t * 1.3) * 0.08;
+        renderer.render(scene, camera);
+      }
+      function run(on) { if (on && !raf) { size(); last = performance.now(); raf = requestAnimationFrame(tick); } if (!on && raf) { cancelAnimationFrame(raf); raf = 0; } }
+      new ResizeObserver(size).observe(canvas);
+      dashViewer = {
+        show(name) {
+          if (!name || name === current) return; current = name;
+          loadGLB(name).then(src => {
+            if (current !== name) return;
+            holder.clear(); holder.add(normalizeModel(src, 1.35)); appear = 0;
+            if (REDUCED_MOTION) { holder.scale.setScalar(1); size(); renderer.render(scene, camera); }
+          }).catch(() => {});
+        },
+        setActive(on) { active = on; if (REDUCED_MOTION) { size(); renderer.render(scene, camera); } else run(on && !document.hidden); }
+      };
+      document.addEventListener('visibilitychange', () => dashViewer.setActive(active));
+    }
+    function dashViewerSetActive(on) {
+      if (on && !dashViewer) { initDashViewer(); renderDashboardJourney(); }
+      if (dashViewer) dashViewer.setActive(on);
+    }
 
     // Read-only handle for QA scripts and the browser console
     window.bh365Debug = () => ({ museumScene, labScene, museumRenderer });
@@ -6066,6 +6950,10 @@
       setGradeBand(state.gradeBand);
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { drawHallScreen(); drawStageBookTexture(); });
 
+      renderHomeExhibitRail();
+      initHomeHero();
+      switchTab('home');
+
       // Handle QR Bookmark URL Query Parameters (?grade=...&exhibit=...&tab=...)
       const params = new URLSearchParams(window.location.search);
       const qGrade = params.get('grade');
@@ -6075,7 +6963,7 @@
       if (qGrade && ['prek', 'elementary', 'middle', 'high'].includes(qGrade)) {
         setGradeBand(qGrade);
       }
-      if (qTab && ['museum', 'globalmap', 'arlab', 'stemlab', 'videos', 'dashboard', 'teachers'].includes(qTab)) {
+      if (qTab && ['home', 'museum', 'globalmap', 'arlab', 'stemlab', 'videos', 'dashboard', 'teachers'].includes(qTab)) {
         switchTab(qTab);
       }
       if (qTab === 'museum' && WORLD_ORDER.includes(qWorld)) switchVirtualEnvironment(qWorld);
