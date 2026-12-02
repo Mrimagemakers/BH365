@@ -33,5 +33,9 @@ Marble floor, sand, mud-brick plaster, braziers, minarets, exhibit artifacts and
 
 ## Exhibit films and narration
 films/*.mp4 and audio/*.mp3 were produced by PenGame Publishing for this demo: narration scripts based on the exhibit text,
-visuals rendered from the exhibit's 3D models. Narration voice: Piper text-to-speech, "en-us-libritts-high" model,
-trained on the LibriTTS dataset (CC BY 4.0, http://www.openslr.org/60/).
+visuals rendered from the exhibit's 3D models.
+- Exhibit narration (all six exhibits, all grade bands) and the map bios for Mansa Musa, Sundiata Keita, Ahmed Baba,
+  Queen Nzinga, Nelson Mandela, Harriet Tubman, Frederick Douglass, Garrett Morgan and Katherine Johnson:
+  voice of Lamont Hightower, generated with ElevenLabs (eleven_v4) for PenGame Publishing.
+- Film soundtracks (for now): Piper text-to-speech, "en-us-libritts-high" model, trained on the LibriTTS dataset
+  (CC BY 4.0, http://www.openslr.org/60/). Remaining map bios and stage-book pages use the browser's built-in voice.
