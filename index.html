@@ -29,6 +29,7 @@
     }
   </script>
   <style>
+    #world-trivia-controls { max-width: 34rem; margin-inline: auto; }
     * { box-sizing: border-box; }
     body {
       background-color: #070707;
@@ -108,8 +109,7 @@
       background-size: 36px 36px;
     }
     /* Classroom Presentation Mode */
-    body.presentation-active header,
-    body.presentation-active #bh365-hero-banner,
+    body.presentation-active #site-header,
     body.presentation-active footer {
       display: none !important;
     }
@@ -121,14 +121,9 @@
     @media (max-width: 767px) {
       #site-header { position: relative !important; }
       #site-header h1 { font-size: 15px !important; }
-      #hdr-subtitle { display: none; }
-      #site-header .grade-btn { padding: 4px 8px !important; font-size: 11px !important; }
       #museum-hint { display: none; }
-      #trivia-world-blurb { display: none; }
       #world-trivia-controls, #world-hall-controls, #world-amphitheater-controls { padding: 10px 12px !important; }
       #museum-canvas-container { min-height: 62vh; }
-      #bh365-hero-banner .space-y-1 { display: none; }
-      #bh365-hero-banner > div { padding-top: 10px !important; padding-bottom: 10px !important; }
       #world-switcher, #world-camera-controls { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
       #world-switcher > button, #world-camera-controls > button { white-space: nowrap; flex: 0 0 auto; }
     }
@@ -338,6 +333,92 @@
       .bhx-qr-preview { flex-direction: column; align-items: flex-start; }
     }
     body.presentation-active .bhx-header { display: none !important; }
+
+  <style>
+    .bh365-header-inner { max-width: 1280px; margin: auto; padding: .78rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: .7rem 1.2rem; flex-wrap: wrap; }
+    .bh365-brand, .bh365-nav, .bh365-header-tools, .bh365-grade { display: flex; align-items: center; gap: .45rem; }
+    .bh365-brand { gap: .6rem; text-decoration: none; color: #fff5e4; white-space: nowrap; }
+    .bh365-brand > span { width: 2.25rem; height: 2.25rem; display: grid; place-items: center; border: 1px solid #c98745; border-radius: .58rem; color: #ffd082; background: #381b12; font-weight: 850; font-size: .85rem; }
+    .bh365-brand strong { font-size: .95rem; }
+    .bh365-brand small { font-size: .77rem; font-weight: 500; color: #d2c4b7; }
+    .bh365-nav [data-tab], .bh365-more summary { min-height: 2.45rem; padding: .5rem .75rem; border-radius: .53rem; color: #f3eadd; font-weight: 650; font-size: .86rem; cursor: pointer; white-space: nowrap; }
+    .bh365-nav [data-tab]:hover, .bh365-more summary:hover, .bh365-more-menu button:hover { background: #30241d; }
+    .bh365-nav [aria-current="page"], .bh365-more-menu [aria-current="page"] { background: #71391e; color: #fff4dd; }
+    .bh365-grade { font-size: .8rem; color: #dccdb8; }
+    .bh365-grade select, .bh365-field select { padding: .5rem .65rem; border: 1px solid #526270; border-radius: .52rem; background: #12212c; color: #f9f9f4; min-height: 2.5rem; max-width: 100%; }
+    .bh365-more { position: relative; }
+    .bh365-more-menu { position: absolute; right: 0; top: calc(100% + .35rem); z-index: 43; width: 13rem; padding: .35rem; border: 1px solid #74573f; border-radius: .6rem; background: #171412; box-shadow: 0 12px 28px #0009; }
+    .bh365-more-menu button { display: block; width: 100%; padding: .6rem .65rem; text-align: left; border-radius: .4rem; font-size: .85rem; }
+    .bh365-header-inner :focus-visible, .bh365-atlas-layout :focus-visible, .bh365-field select:focus-visible, .bh365-start-card:focus-visible { outline: 2px solid #9deaf4; outline-offset: 3px; }
+    .bh365-workspace { width: 100%; max-width: 1280px; margin: 0 auto; padding: 1.65rem clamp(.8rem, 3vw, 2rem); }
+    .bh365-page-intro { display: flex; gap: 1rem; align-items: end; justify-content: space-between; flex-wrap: wrap; margin-bottom: 1.05rem; }
+    .bh365-page-intro h2, .bh365-welcome h2 { font-size: clamp(1.8rem, 4.4vw, 3rem); font-weight: 800; line-height: 1.12; color: #fff3e1; }
+    .bh365-page-intro p, .bh365-welcome > p { color: #d4ddd9; margin-top: .55rem; font-size: .95rem; max-width: 660px; }
+    .bh365-field { display: grid; gap: .35rem; color: #d7e6e9; font-size: .83rem; font-weight: 650; min-width: 12rem; max-width: 100%; }
+    .bh365-field select { width: 100%; font-weight: 500; }
+    .bh365-atlas-layout { display: grid; grid-template-columns: minmax(0, 2.35fr) minmax(245px, 1fr); align-items: start; gap: 1rem; }
+    .bh365-atlas, .bh365-map-detail { min-width: 0; background: #0a1927; border: 1px solid #356171; border-radius: .9rem; }
+    .bh365-map-scroll { overflow: auto; border-radius: .86rem .86rem 0 0; background: #081828; }
+    #global-diaspora-svg { display: block; width: 100%; min-width: 710px; height: auto; }
+    .map-item { cursor: pointer; outline: none; }
+    .map-pin-lead { stroke: #65aebb; stroke-width: 3; }
+    .map-pin-dot { fill: #a9faff; }
+    .map-pin-chip { fill: #0c3143; stroke: #a1eef1; stroke-width: 3; }
+    .map-pin-text { fill: #f2fbff; font: 700 24px monospace; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+    .map-pin-hit { fill: transparent; }
+    .map-item:hover .map-pin-chip, .map-item:focus-visible .map-pin-chip, .map-item.is-selected .map-pin-chip { fill: #b7f8ff; stroke: #fff; }
+    .map-item:hover .map-pin-text, .map-item:focus-visible .map-pin-text, .map-item.is-selected .map-pin-text { fill: #0a2634; }
+    .map-route-line { stroke: #ffbe83; stroke-width: 5; fill: none; filter: drop-shadow(0 0 5px #f8996655); }
+    .map-route-hit { fill: none; stroke: transparent; stroke-width: 32; pointer-events: stroke; }
+    .map-item:hover .map-route-line, .map-item:focus-visible .map-route-line, .map-item.is-selected .map-route-line { stroke: #fff2c5; stroke-width: 9; }
+    .bh365-atlas-legend, .bh365-atlas-note { padding: .7rem .9rem; }
+    .bh365-atlas-legend { border-top: 1px solid #356171; display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1.05rem; color: #e0eff3; font-size: .8rem; }
+    .bh365-atlas-legend span { display: inline-flex; align-items: center; gap: .42rem; }
+    .legend-pin { color: #b3f5fb; border: 1px solid #83ccd6; border-radius: .3rem; padding: 0 .22rem; font-family: monospace; }
+    .legend-route { color: #ffbe83; font-size: 1.3rem; font-weight: 750; line-height: 1; }
+    .bh365-atlas-note { padding-top: 0; font-size: .78rem; color: #acc3cc; }
+    .bh365-map-swipe { display: none; }
+    #map-selection-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .bh365-map-detail { padding: 1rem; color: #e5f2f3; display: grid; gap: .62rem; font-size: .9rem; scroll-margin-top: 6rem; }
+    .bh365-map-detail h3 { font-size: 1.38rem; line-height: 1.15; font-weight: 800; }
+    .bh365-detail-kind { color: #a9e7eb; font-weight: 700; font-size: .78rem; }
+    .bh365-detail-subtitle, .bh365-profile-art figcaption, .bh365-sources { color: #bcd0d9; font-size: .8rem; }
+    .bh365-profile-art img { width: 100%; height: clamp(135px, 17vw, 225px); border-radius: .5rem; object-fit: contain; background: #122835; }
+    .bh365-profile-art figcaption { margin-top: .3rem; }
+    .bh365-action { justify-self: start; padding: .58rem .75rem; border-radius: .5rem; background: #a74e22; color: #fff; font-weight: 750; }
+    .bh365-action:hover { background: #c36533; }
+    .bh365-sources summary { cursor: pointer; font-weight: 700; }
+    .bh365-narration { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-block: .35rem; }
+    .bh365-narration button { min-height: 2.35rem; padding: .35rem .62rem; border: 1px solid #9b7152; border-radius: .45rem; color: #fff5e5; background: #432819; font-weight: 700; }
+    .bh365-narration button:disabled { opacity: .42; cursor: default; }
+    .bh365-narration [role="status"] { font-size: .78rem; color: #dfd2c5; }
+    .bh365-narration button:focus-visible { outline: 2px solid #9deaf4; outline-offset: 2px; }
+    #map-selection-links > * { margin-top: .36rem; }
+    #map-selection-links a { color: #aff1f7; text-decoration: underline; display: block; overflow-wrap: anywhere; }
+    .bh365-welcome { padding: clamp(1.05rem, 3vw, 2rem); border: 1px solid #674832; border-radius: .95rem; background: radial-gradient(ellipse at top right, #522b1a 0%, #181613 58%); }
+    .bh365-start-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin-top: 1.15rem; }
+    .bh365-start-card { display: grid; gap: .35rem; padding: .9rem; color: #fff5e4; text-align: left; background: #201a16; border: 1px solid #765642; border-radius: .65rem; }
+    .bh365-start-card:hover { border-color: #ffc17e; }
+    .bh365-start-card strong { font-size: 1.05rem; }
+    .bh365-start-card span { color: #e1d4c5; font-size: .84rem; }
+    .bh365-start-map { background: #4e291a; border-color: #b16a43; }
+    @media (max-width: 960px) {
+      .bh365-atlas-layout { grid-template-columns: minmax(0, 1fr); }
+      .bh365-map-detail { scroll-margin-top: 8rem; }
+      .bh365-map-swipe { display: block; margin-top: .35rem; color: #a9c8d1; font-size: .79rem; }
+    }
+    @media (max-width: 660px) {
+      .bh365-header-inner { gap: .55rem; }
+      .bh365-nav { order: 3; width: 100%; gap: .15rem; }
+      .bh365-nav [data-tab] { flex: 1; padding-inline: .35rem; }
+      .bh365-brand small { display: none; }
+      .bh365-grade { font-size: .75rem; }
+      .bh365-grade select { min-height: 2.22rem; padding: .27rem .3rem; }
+      .bh365-more summary { padding-inline: .38rem; }
+      .bh365-start-grid { grid-template-columns: minmax(0, 1fr); }
+      .bh365-page-intro .bh365-field { width: 100%; }
+      .bh365-profile-art img { height: 190px; }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col font-sans selection:bg-rust-600 selection:text-white">
@@ -461,7 +542,7 @@
                     class="px-3 py-1.5 rounded-xl museum-glass text-xs font-semibold text-parchment-100 hover:text-flame-300 flex items-center gap-1.5 transition">
               <i class="fa-solid fa-compass"></i> Center View
             </button>
-            <button onclick="cycleMuseumExhibit(1)"
+            <button id="next-museum-exhibit-btn" onclick="cycleMuseumExhibit(1)"
                     class="px-3 py-1.5 rounded-xl museum-glass text-xs font-semibold text-parchment-100 hover:text-rust-300 flex items-center gap-1.5 transition">
               <i class="fa-solid fa-forward-step"></i> Next Exhibit
             </button>
@@ -514,14 +595,17 @@
               <button onclick="turnStageBookPage(-1)" class="px-3 py-2 rounded-xl bg-ink-800 hover:bg-ink-700 border border-slate-700 text-xs font-bold">
                 <i class="fa-solid fa-chevron-left"></i> Prev
               </button>
-              <button onclick="readStageBookAloud()" class="px-3 py-2 rounded-xl bg-flame-600 hover:bg-flame-500 text-white text-xs font-bold flex items-center gap-1.5">
-                <i class="fa-solid fa-volume-high"></i> Read Aloud
-              </button>
               <button onclick="turnStageBookPage(1)" class="px-3 py-2 rounded-xl bg-ink-800 hover:bg-ink-700 border border-slate-700 text-xs font-bold">
                 Next <i class="fa-solid fa-chevron-right"></i>
               </button>
             </div>
           </div>
+          <div class="bh365-narration" data-narration="stage" role="group" aria-label="Book narration">
+    <button type="button" data-narration-action="play" aria-label="Play book narration">Play</button>
+    <button type="button" data-narration-action="pause" aria-label="Pause book narration" disabled>Pause</button>
+    <button type="button" data-narration-action="stop" aria-label="Stop book narration" disabled>Stop</button>
+    <span role="status" aria-live="polite"></span>
+  </div>
         </div>
 
         <!-- World 3 Presentation Hall Interactive Controls -->
@@ -548,20 +632,12 @@
         </div>
 
         <!-- World 4 VR Trivia Arena Quick-Launch Controls -->
-        <div id="world-trivia-controls" class="hidden absolute bottom-3 left-3 right-3 z-20 museum-glass rounded-2xl p-4 border-t-4 border-flame-500 max-w-3xl">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <span class="text-[10px] font-mono uppercase text-amber-300 font-bold">VR Trivia Dome • Live Team Podiums Synced</span>
-              <h3 class="font-serif font-bold text-base text-parchment-50">
-                Room PIN: BH-3658 • 4 Team Podiums Active
-              </h3>
-              <p id="trivia-world-blurb" class="text-xs text-slate-200 mt-1">
-                Team Sankofa, Team Harambee, Team Ubuntu, and Team Griot rise in real time as players score points in the VR Trivia Showdown!
-              </p>
-            </div>
+        <div id="world-trivia-controls" class="hidden absolute bottom-3 left-3 right-3 z-20 museum-glass rounded-xl px-3 py-2 border border-amber-400/40 max-w-lg mx-auto">
+          <div class="flex items-center justify-between gap-3">
+            <h3 class="font-serif font-bold text-sm text-parchment-50">VR Trivia Arena</h3>
             <button onclick="switchTab('stemlab'); switchLearningSubtab('trivia');"
-                    class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-rust-600 to-flame-600 text-white text-xs font-extrabold shadow-lg shrink-0">
-              Open Trivia Buzzers <i class="fa-solid fa-bolt ml-1"></i>
+                    class="px-3 py-2 rounded-lg bg-gradient-to-r from-rust-600 to-flame-600 text-white text-xs font-extrabold shadow shrink-0">
+              Open Trivia Controls <i class="fa-solid fa-bolt ml-1"></i>
             </button>
           </div>
         </div>
@@ -684,163 +760,61 @@
     <!-- =================================================================== -->
     <!-- MODULE 2: INTERACTIVE GLOBAL DIASPORA & HISTORICAL FIGURES MAP      -->
     <!-- =================================================================== -->
-    <section id="tab-globalmap" class="module-section hidden flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 space-y-5">
-      <div class="museum-glass rounded-2xl p-5 border-l-4 border-flame-500 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+    <section id="tab-globalmap" class="module-section hidden bh365-workspace">
+      <header class="bh365-page-intro">
         <div>
-          <span class="text-xs font-mono uppercase tracking-wider text-amber-300 font-bold">
-            Pan-African &amp; Global Diaspora Cartography • +50 XP per Pioneer Discovery
-          </span>
-          <h2 class="font-serif font-extrabold text-xl sm:text-2xl text-parchment-50 mt-0.5">
-            Global Map of Black Historical Figures, Kingdoms &amp; Freedom Corridors
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-300 mt-1">
-            Explore 18 pioneers across Africa, North America, the Caribbean, South America, and Europe, with toggleable migration, trade, and liberation corridors.
-          </p>
+          <h2>Atlantic World Map</h2>
+          <p>Select a numbered pin to meet a historical figure or an amber line to explore a transatlantic slave-trade route.</p>
+          <span class="bh365-map-swipe">Swipe sideways to explore, or choose a name or route from the list.</span>
         </div>
-
-        <!-- Region, Era & Route Filters -->
-        <div class="flex flex-wrap items-center gap-2">
-          <select id="map-region-filter" onchange="renderGlobalMapPins()"
-                  class="rounded-xl bg-ink-950 border border-slate-700 px-3 py-2 text-xs text-parchment-50">
-            <option value="all">All Regions (18 Figures)</option>
-            <option value="Africa">Africa</option>
-            <option value="North America">North America</option>
-            <option value="Caribbean & South America">Caribbean &amp; South America</option>
-            <option value="Europe">Europe</option>
-          </select>
-          <select id="map-era-filter" onchange="renderGlobalMapPins()"
-                  class="rounded-xl bg-ink-950 border border-slate-700 px-3 py-2 text-xs text-parchment-50">
-            <option value="all">All Eras &amp; Themes</option>
-            <option value="Ancient & Royal Kingdoms">Ancient &amp; Royal Kingdoms</option>
-            <option value="Abolition & Liberation">Abolition &amp; Liberation</option>
-            <option value="STEM & Innovation">STEM &amp; Innovation</option>
-            <option value="Arts, Literature & Civil Rights">Arts, Literature &amp; Civil Rights</option>
-          </select>
-          <button id="btn-toggle-routes" onclick="toggleMapHistoricalRoutes()"
-                  class="px-3 py-2 rounded-xl bg-rust-600/25 text-rust-300 border border-rust-500/50 text-xs font-bold flex items-center gap-1.5">
-            <i class="fa-solid fa-route"></i>
-            <span id="map-routes-label">Corridors: ON</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <!-- Interactive SVG World Map Canvas -->
-        <div class="lg:col-span-8 museum-glass rounded-2xl p-3 sm:p-4 border border-flame-500/30 space-y-3">
-          <div class="flex items-center justify-between text-xs">
-            <div class="flex flex-wrap items-center gap-3 text-[11px] font-mono">
-              <span class="flex items-center gap-1.5 text-amber-300"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span> Royal / Ancient</span>
-              <span class="flex items-center gap-1.5 text-rust-300"><span class="w-2.5 h-2.5 rounded-full bg-rust-500 inline-block"></span> Liberation / Rights</span>
-              <span class="flex items-center gap-1.5 text-flame-300"><span class="w-2.5 h-2.5 rounded-full bg-flame-400 inline-block"></span> STEM / Arts</span>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <button onclick="zoomGlobalMap(0.2)" class="px-2.5 py-1 rounded-lg bg-ink-800 hover:bg-ink-700 text-xs font-bold border border-slate-700">+</button>
-              <button onclick="zoomGlobalMap(-0.2)" class="px-2.5 py-1 rounded-lg bg-ink-800 hover:bg-ink-700 text-xs font-bold border border-slate-700">−</button>
-              <button onclick="resetGlobalMapZoom()" class="px-2.5 py-1 rounded-lg bg-ink-800 hover:bg-ink-700 text-[11px] font-mono border border-slate-700">Reset</button>
-            </div>
-          </div>
-
-          <div class="relative w-full aspect-[16/9] rounded-xl bg-ink-950 border border-slate-800 overflow-hidden">
-            <svg id="global-diaspora-svg" viewBox="0 0 1000 520" class="w-full h-full select-none">
+        <label class="bh365-field" for="map-find">Find on map
+          <select id="map-find"></select>
+        </label>
+      </header>
+      <div class="bh365-atlas-layout">
+        <div class="bh365-atlas">
+          <div class="bh365-map-scroll" tabindex="0" aria-label="Scrollable Atlantic World map">
+            <svg id="global-diaspora-svg" viewBox="0 0 1625 911" aria-label="Atlantic World with numbered historical figures and amber routes of forced transport">
               <defs>
-                <radialGradient id="oceanGrad" cx="50%" cy="45%" r="65%">
-                  <stop offset="0%" stop-color="#141414" />
-                  <stop offset="100%" stop-color="#050505" />
-                </radialGradient>
+                <marker id="map-direction-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="4" markerHeight="4" orient="auto">
+                  <path d="M0 0L12 6L0 12Z" fill="#ffbe83"/>
+                </marker>
               </defs>
-              <rect width="1000" height="520" fill="url(#oceanGrad)" />
-              <!-- Latitude / Longitude Graticule -->
-              <g stroke="rgba(194, 65, 12,0.16)" stroke-width="0.7" stroke-dasharray="4 4">
-                <line x1="0" y1="130" x2="1000" y2="130" />
-                <line x1="0" y1="260" x2="1000" y2="260" />
-                <line x1="0" y1="390" x2="1000" y2="390" />
-                <line x1="250" y1="0" x2="250" y2="520" />
-                <line x1="500" y1="0" x2="500" y2="520" />
-                <line x1="750" y1="0" x2="750" y2="520" />
-              </g>
-
-              <g id="global-map-viewport" transform="translate(0,0) scale(1)">
-                <!-- Stylized Continents in Liberation Emerald -->
-                <g fill="#1C1C1C" stroke="#F7861E" stroke-width="1.2" stroke-opacity="0.55">
-                  <!-- North America -->
-                  <path d="M95,78 L235,62 L292,115 L268,185 L218,225 L192,255 L165,245 L142,192 L105,148 Z" />
-                  <!-- Caribbean Islands -->
-                  <ellipse cx="255" cy="246" rx="18" ry="6" />
-                  <ellipse cx="282" cy="252" rx="14" ry="5" />
-                  <!-- South America -->
-                  <path d="M268,275 L335,292 L368,352 L334,448 L294,485 L276,422 L258,335 Z" />
-                  <!-- Europe -->
-                  <path d="M448,74 L558,64 L592,112 L552,155 L488,162 L446,136 Z" />
-                  <!-- Africa -->
-                  <path d="M445,178 L538,175 L595,222 L614,282 L574,382 L532,435 L498,378 L482,302 L432,272 L422,222 Z" />
-                  <!-- Asia -->
-                  <path d="M585,72 L815,68 L878,138 L835,225 L735,248 L645,212 L595,155 Z" />
-                  <!-- Australia -->
-                  <path d="M775,345 L868,342 L885,405 L815,425 L768,392 Z" />
-                </g>
-
-                <!-- Historical Migration, Trade & Liberation Corridors -->
-                <g id="global-map-routes" fill="none" stroke-width="2" stroke-linecap="round">
-                  <!-- Mansa Musa 1324 Pilgrimage (Timbuktu -> Cairo -> Mecca) -->
-                  <path d="M468,224 Q515,190 562,196 Q585,204 602,216" stroke="#FF9A3D" stroke-dasharray="5 4" />
-                  <!-- Great Zimbabwe -> Indian Ocean Trade -->
-                  <path d="M556,368 Q625,342 695,265" stroke="#F7861E" stroke-dasharray="5 4" />
-                  <!-- Transatlantic Diaspora Arcs -->
-                  <path d="M448,244 Q355,215 268,248" stroke="#E85D25" stroke-dasharray="4 4" />
-                  <path d="M495,315 Q395,310 336,348" stroke="#E85D25" stroke-dasharray="4 4" />
-                  <!-- Underground Railroad North Star Corridor -->
-                  <path d="M235,205 Q232,165 236,126" stroke="#FFA552" stroke-width="2.4" />
-                  <!-- Harlem <-> Paris Cultural Bridge -->
-                  <path d="M242,152 Q355,95 478,124" stroke="#FFFFFF" stroke-dasharray="6 4" />
-                </g>
-
-                <!-- Dynamic Pioneer Pins Layer -->
-                <g id="global-map-pins-layer"></g>
-              </g>
+              <image href="assets/map/atlantic-hologram.webp" width="1625" height="911" />
+              <g id="global-map-routes"></g>
+              <g id="global-map-pins-layer"></g>
             </svg>
           </div>
+          <div class="bh365-atlas-legend">
+            <span><span class="legend-pin" aria-hidden="true">01</span> Historical figures</span>
+            <span><span class="legend-route" aria-hidden="true">⟶</span> Selected routes of forced transport</span>
+          </div>
+          <p class="bh365-atlas-note">Routes are schematic and show direction. The trade data covers 1501–1866. Figure pins span earlier and later periods.</p>
         </div>
-
-        <!-- Selected Pioneer Biographical Dossier Card -->
-        <aside class="lg:col-span-4 museum-glass rounded-2xl p-5 border-t-4 border-amber-400 space-y-4">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <span id="map-figure-era" class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase bg-amber-400/20 text-amber-300 border border-amber-400/40">
-                Ancient &amp; Royal Kingdoms
-              </span>
-              <h3 id="map-figure-name" class="font-serif font-extrabold text-xl text-parchment-50 mt-1.5">
-                Mansa Musa I of Mali
-              </h3>
-              <p id="map-figure-location" class="text-xs font-mono text-flame-300">
-                <i class="fa-solid fa-location-dot mr-1"></i> Timbuktu &amp; Niani, Mali Empire • c. 1280–1337
-              </p>
-            </div>
-            <button onclick="speakSelectedMapFigure()" title="Read Biography Aloud"
-                    class="w-9 h-9 rounded-xl bg-flame-600 hover:bg-flame-500 text-white flex items-center justify-center shrink-0">
-              <i class="fa-solid fa-volume-high"></i>
-            </button>
-          </div>
-
-          <p id="map-figure-bio" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-            Ruler of the West African Mali Empire who transformed Timbuktu into a world-renowned center of Islamic scholarship, architecture, and trans-Saharan trade.
-          </p>
-
-          <div class="parchment-plaque rounded-xl p-3.5 space-y-1">
-            <div class="text-[10px] font-mono uppercase font-bold text-rust-700">
-              3D Exhibit Connection
-            </div>
-            <p id="map-figure-bh365" class="text-xs font-semibold text-ink-950">
-              Paired with Exhibit 06: Great Zimbabwe &amp; Timbuktu.
-            </p>
-          </div>
-
-          <div class="flex flex-wrap gap-2 pt-1">
-            <button onclick="jumpFromMapTo3DExhibit()"
-                    class="flex-1 px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-rust-600 to-flame-600 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow">
-              <i class="fa-solid fa-vr-cardboard"></i>
-              <span>Explore Related 3D Exhibit</span>
-            </button>
-          </div>
+        <aside class="bh365-map-detail" aria-labelledby="map-selection-title">
+          <p id="map-selection-kind" class="bh365-detail-kind">Historical figure</p>
+          <h3 id="map-selection-title">Mansa Musa I of Mali</h3>
+          <p id="map-selection-subtitle" class="bh365-detail-subtitle"></p>
+          <figure id="map-selection-figure" class="bh365-profile-art">
+            <img id="map-selection-image" width="590" height="420" alt="">
+            <figcaption id="map-selection-caption"></figcaption>
+          </figure>
+          <p id="map-selection-description"></p>
+          <button type="button" id="map-visit-exhibit" class="bh365-action" onclick="jumpFromMapTo3DExhibit()">Visit related exhibit</button>
+          <details class="bh365-sources">
+            <summary>Listen</summary>
+            <div class="bh365-narration" data-narration="map" role="group" aria-label="Map narration">
+    <button type="button" data-narration-action="play" aria-label="Play map narration">Play</button>
+    <button type="button" data-narration-action="pause" aria-label="Pause map narration" disabled>Pause</button>
+    <button type="button" data-narration-action="stop" aria-label="Stop map narration" disabled>Stop</button>
+    <span role="status" aria-live="polite"></span>
+  </div>
+          </details>
+          <details id="map-selection-sources" class="bh365-sources">
+            <summary>Sources &amp; credits</summary>
+            <div id="map-selection-links"></div>
+          </details>
+          <span class="sr-only" id="map-selection-status" aria-live="polite"></span>
         </aside>
       </div>
     </section>
@@ -1016,7 +990,7 @@
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div>
               <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase bg-amber-400/20 text-amber-300 border border-amber-400/40">
-                Live VR Arena Sync • Room PIN: BH-3658
+                VR Arena Scoreboard
               </span>
               <h2 class="font-serif font-extrabold text-xl sm:text-2xl text-parchment-50 mt-1">
                 BH365 VR Trivia Showdown — Solo &amp; Classroom Team Battle
@@ -1709,23 +1683,14 @@
   <!-- ===================================================================== -->
   <!-- FOOTER WITH REQUIRED LEGAL & PARTNERSHIP DESIGNATION                  -->
   <!-- ===================================================================== -->
-  <footer class="bg-ink-950 border-t border-flame-500/25 px-3 sm:px-6 py-4 text-[11px] text-slate-400">
-    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
-      <div class="space-y-1">
-        <p class="text-slate-200 font-semibold">
-          Independent Concept Demonstration by <span class="text-amber-300">PenGame Publishing, LLC</span> (260 Peachtree Rd NW Suite 2200 #2229, Atlanta, GA 30303) — Created for <a href="https://blackhistory365education.com" target="_blank" rel="noopener noreferrer" class="text-flame-400 underline">Black History 365</a> Partnership Review ($35,000 / 90-Day Pilot Roadmap). Not yet an official BH365 publication.
-        </p>
-        <p class="font-mono text-[10px] text-slate-400">
-          Repository: <a href="https://github.com/Mrimagemakers/BH365" target="_blank" rel="noopener noreferrer" class="text-rust-300 hover:underline">github.com/Mrimagemakers/BH365</a> • Live GitHub Pages: <a href="https://mrimagemakers.github.io/BH365/" target="_blank" rel="noopener noreferrer" class="text-flame-300 hover:underline">mrimagemakers.github.io/BH365/</a>
-        </p>
-      </div>
-      <details class="text-[10px] text-slate-400 max-w-md">
-        <summary class="cursor-pointer text-flame-300 font-bold">3D model &amp; texture credits</summary>
-        <p class="mt-1 leading-relaxed">From the Khronos glTF Sample Assets: Lantern (Microsoft, CC0); Traffic Cone (hinndia, CC BY 4.0); Glam Velvet Sofa (Eric Chadwick / Wayfair, CC BY 4.0); Sheen Wood Leather Sofa (Eric Chadwick / Darmstadt Graphics Group, CC BY 4.0). HDR skies from Poly Haven (CC0). Wood, brick and tile textures from the three.js examples (MIT). Models were resized and compressed for the web. Full list in assets/CREDITS.md.</p>
+  <footer class="bg-ink-950 border-t border-flame-500/25 px-3 sm:px-6 py-4 text-xs text-slate-300">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <p>Independent BH365 concept demo by PenGame Publishing, LLC.</p>
+      <details class="bh365-sources">
+        <summary>About &amp; credits</summary>
+        <p class="mt-2">Created for Black History 365 partnership review. PenGame Publishing, LLC, 260 Peachtree Rd NW Suite 2200 #2229, Atlanta, GA 30303.</p>
+        <p class="mt-2"><a href="assets/CREDITS.md">3D model and texture credits</a> · <a href="assets/map/CREDITS.md">Map and profile image credits</a></p>
       </details>
-      <div class="font-mono text-[10px] text-amber-300 shrink-0">
-        Scholar XP: <span id="hub-xp-display">0</span> XP
-      </div>
     </div>
   </footer>
 
@@ -1761,8 +1726,6 @@
       docentDrawerOpen: true,
       presentationMode: false,
       floatingMode: 'harmonic',
-      showMapRoutes: true,
-      mapZoom: 1,
       labExploded: false,
       labXray: false,
       labAutoSpin: true,
@@ -1851,7 +1814,7 @@
           middle: 'The boycott was planned and kept going by organizers. Jo Ann Robinson and the Women’s Political Council printed thousands of flyers overnight, and the Montgomery Improvement Association, led by a young Dr. Martin Luther King Jr., ran a carpool system. Browder v. Gayle, decided in 1956 and affirmed by the U.S. Supreme Court, ended segregated seating.',
           high: 'Examine the boycott as a coordinated economic and legal strategy: mass refusal cut transit revenue while attorney Fred Gray pursued Browder v. Gayle for Aurelia Browder, Claudette Colvin, Mary Louise Smith, and Susie McDonald. Compare the roles of local institutions (churches, the WPC, the MIA) with national narratives that center individual figures.'
         },
-        caseItems: 'Model of a 1950s city transit bus like No. 2857, the Cleveland Avenue bus on which Rosa Parks was arrested. The original is preserved at The Henry Ford museum; this model is an artist’s reconstruction.',
+        caseItems: 'Interpretive cutaway of Montgomery city bus #2857, the bus on which Rosa Parks was arrested. The cutaway shows the seating and center aisle. The original bus is preserved at The Henry Ford.',
         quote: 'There comes a time when people get tired of being trampled over by the iron feet of oppression.',
         cite: '— Dr. Martin Luther King Jr., Holt Street Baptist Church, December 5, 1955',
         wikiSlug: 'Montgomery_bus_boycott',
@@ -1876,16 +1839,16 @@
           middle: 'Each invention solved an industrial problem. McCoy’s lubricator meant engines no longer had to stop for oiling. Latimer’s carbon-filament process (patented 1882) made bulbs cheaper and longer lasting, and he later worked as a draftsman and patent expert for Edison’s company. Woods’s multiplex railway telegraph (1887) connected stations with moving trains.',
           high: 'Use patent records as primary sources: compare claims, drawings, and assignees to see who profited from each invention. Many Black inventors assigned patents to employers or partners. The popular “Real McCoy” origin story is debated by etymologists, which makes it a good case for separating documented history from legend.'
         },
-        caseItems: 'A carbon-filament lamp (Latimer), a sight-glass oil-cup lubricator (McCoy), and a telegraph key (Woods era) on a wooden riser (artist’s models).',
+        caseItems: 'Three teaching models on a wooden riser: a cutaway carbon-filament lamp for Lewis Howard Latimer, twin induction coils for Granville T. Woods, and a cutaway steam-engine lubricator for Elijah McCoy.',
         quote: '“Improvement in Lubricators for Steam-Engines.”',
         cite: '— Elijah McCoy, U.S. Patent No. 129,843, July 23, 1872',
         wikiSlug: 'Elijah_McCoy',
         simpleWikiSlug: 'Elijah_McCoy',
         wikisourceUrl: 'https://en.wikisource.org/w/index.php?search=Lewis+Latimer',
         hotspots: [
-          { title: 'Automatic Lubricator', desc: 'McCoy’s cup dripped oil into moving engine parts, so locomotives and factory engines no longer had to stop for hand oiling.', pos: [0, 0.4, 0.12] },
-          { title: 'Carbon Filament', desc: 'Latimer’s 1882 process for making carbon filaments helped incandescent bulbs last longer and cost less.', pos: [-0.3, 0.44, 0] },
-          { title: 'Induction Telegraph', desc: 'Granville T. Woods’s railway telegraph let dispatchers and moving trains exchange messages, improving safety.', pos: [0.3, 0.27, 0] }
+          { title: 'Automatic Lubricator', desc: 'McCoy’s cup dripped oil into moving engine parts, so locomotives and factory engines no longer had to stop for hand oiling.', pos: [0, 0.41, 0.33] },
+          { title: 'Carbon Filament', desc: 'Latimer’s 1882 process for making carbon filaments helped incandescent bulbs last longer and cost less.', pos: [-0.35, 0.44, 0.08] },
+          { title: 'Induction Telegraph', desc: 'Granville T. Woods’s railway telegraph let dispatchers and moving trains exchange messages, improving safety.', pos: [0.33, 0.34, 0.04] }
         ]
       },
       {
@@ -1927,7 +1890,7 @@
           middle: 'Great Zimbabwe (c. 1100–1450) grew rich from cattle and from gold and ivory trade that reached the Indian Ocean coast; its Great Enclosure wall stands about 11 meters high. In the Mali Empire, Mansa Musa’s 1324 pilgrimage to Mecca displayed West African wealth, and Timbuktu’s Sankoré Mosque became a center of learning.',
           high: 'For decades, colonial writers falsely credited Great Zimbabwe to outsiders; archaeology confirmed African builders. Timbuktu’s manuscripts, many saved by local families and librarians during the 2012–2013 occupation, are primary sources on astronomy, law, and trade. Analyze how they challenge narratives that framed Africa as lacking written history.'
         },
-        caseItems: 'A soapstone Zimbabwe Bird on its pillar, a granite conical tower and curved dry-stone wall (Great Zimbabwe), a mud-brick minaret form, an open manuscript on a reading stand (Timbuktu), and a brass astrolabe (artist’s models).',
+        caseItems: 'Artist’s models of a Zimbabwe Bird, a Timbuktu minaret and manuscript, a brass astrolabe, and a seated terracotta figure inspired by sculpture from the Inland Niger Delta.',
         quote: 'There is complete security in their country.',
         cite: '— Ibn Battuta on the Mali Empire, c. 1352 (trans. H. A. R. Gibb)',
         wikiSlug: 'Great_Zimbabwe',
@@ -1939,89 +1902,13 @@
           { title: 'Sudano-Sahelian Minaret', desc: 'Timbuktu’s mosques were built of sun-dried mud brick and need regular community replastering.', pos: [0.27, 0.42, -0.3] },
           { title: 'Astrolabe', desc: 'Astronomical works in Timbuktu’s manuscript collections show how scholars tracked time, prayer schedules, and the sky with instruments like this.', pos: [0.36, 0.22, 0.24] },
           { title: 'Zimbabwe Bird', desc: 'Eight carved soapstone birds were found at Great Zimbabwe. The bird is now a national emblem and appears on Zimbabwe’s flag.', pos: [0, 0.58, -0.06] },
-          { title: 'Timbuktu Manuscript', desc: 'Scholars in Timbuktu copied manuscripts on astronomy, medicine, law and poetry. Families and librarians hid hundreds of thousands of them to protect them in 2012–2013.', pos: [-0.12, 0.12, 0.38] }
+          { title: 'Timbuktu Manuscript', desc: 'Scholars in Timbuktu copied manuscripts on astronomy, medicine, law and poetry. Families and librarians hid hundreds of thousands of them to protect them in 2012–2013.', pos: [-0.12, 0.12, 0.38] },
+          { title: 'Middle Niger Terracotta Figure', desc: 'This teaching model draws on 13th-century terracotta sculpture from the Inland Niger Delta of present-day Mali. Look for the raised knee, incised bands, and fired-clay texture.', pos: [-0.45, 0.32, 0.49] }
         ]
       }
     ];
 
     // -----------------------------------------------------------------------
-    // 3. GLOBAL DIASPORA FIGURES (18) — map coords on the 1000×520 SVG
-    // -----------------------------------------------------------------------
-    const GLOBAL_FIGURES = [
-      { id: 'mansa-musa', name: 'Mansa Musa I of Mali', region: 'Africa', era: 'Ancient & Royal Kingdoms', loc: 'Niani & Timbuktu, Mali Empire', years: 'r. c. 1312–1337', x: 468, y: 224, exhibitId: 'african-civilizations', banner: true,
-        bio: 'Ruler of the Mali Empire whose 1324 pilgrimage to Mecca through Cairo became legendary for its display of gold. He commissioned mosques and helped make Timbuktu a center of Islamic scholarship.' },
-      { id: 'sundiata', name: 'Sundiata Keita', region: 'Africa', era: 'Ancient & Royal Kingdoms', loc: 'Niani, Mali Empire', years: 'c. 1217–1255', x: 446, y: 246, exhibitId: 'african-civilizations', banner: false,
-        bio: 'Founder of the Mali Empire, remembered in the Epic of Sundiata preserved by griots. His victory at the Battle of Kirina (c. 1235) united the Mande peoples.' },
-      { id: 'ahmed-baba', name: 'Ahmed Baba', region: 'Africa', era: 'Ancient & Royal Kingdoms', loc: 'Timbuktu (present-day Mali)', years: '1556–1627', x: 490, y: 206, exhibitId: 'african-civilizations', banner: false,
-        bio: 'Timbuktu jurist and scholar who wrote dozens of works. Exiled to Morocco after the 1591 invasion, he later returned home. The Ahmed Baba Institute in Timbuktu preserves manuscripts today.' },
-      { id: 'nzinga', name: 'Queen Nzinga of Ndongo & Matamba', region: 'Africa', era: 'Ancient & Royal Kingdoms', loc: 'Ndongo & Matamba (present-day Angola)', years: 'c. 1583–1663', x: 510, y: 330, exhibitId: 'african-civilizations', banner: true,
-        bio: 'Diplomat and ruler who resisted Portuguese colonial expansion and the slave trade for decades through negotiation, alliances, and military campaigns.' },
-      { id: 'wangari-maathai', name: 'Wangari Maathai', region: 'Africa', era: 'STEM & Innovation', loc: 'Nyeri & Nairobi, Kenya', years: '1940–2011', x: 586, y: 300, exhibitId: 'african-civilizations', banner: false,
-        bio: 'Biologist and founder of the Green Belt Movement, which planted tens of millions of trees. In 2004 she became the first African woman awarded the Nobel Peace Prize.' },
-      { id: 'nelson-mandela', name: 'Nelson Mandela', region: 'Africa', era: 'Arts, Literature & Civil Rights', loc: 'Johannesburg & Robben Island, South Africa', years: '1918–2013', x: 540, y: 412, exhibitId: 'montgomery-boycott', banner: true,
-        bio: 'Anti-apartheid leader imprisoned for 27 years who became South Africa’s first democratically elected president in 1994.' },
-      { id: 'harriet-tubman', name: 'Harriet Tubman', region: 'North America', era: 'Abolition & Liberation', loc: 'Dorchester County, Maryland → Auburn, New York', years: 'c. 1822–1913', x: 238, y: 186, exhibitId: 'underground-railroad', banner: true,
-        bio: 'Escaped slavery in 1849 and returned about 13 times to guide roughly 70 people to freedom. During the Civil War she served the Union as a scout and spy.' },
-      { id: 'frederick-douglass', name: 'Frederick Douglass', region: 'North America', era: 'Abolition & Liberation', loc: 'Talbot County, Maryland → Rochester, New York', years: 'c. 1818–1895', x: 256, y: 170, exhibitId: 'underground-railroad', banner: true,
-        bio: 'Escaped slavery to become one of the most influential speakers and writers of the 19th century, publishing his Narrative (1845) and the North Star newspaper.' },
-      { id: 'garrett-morgan', name: 'Garrett Morgan', region: 'North America', era: 'STEM & Innovation', loc: 'Cleveland, Ohio', years: '1877–1963', x: 214, y: 158, exhibitId: 'garrett-morgan', banner: true,
-        bio: 'Inventor of a three-position traffic signal (patented 1923) and a safety hood used in rescues. He also founded the Cleveland Call newspaper.' },
-      { id: 'katherine-johnson', name: 'Katherine Johnson', region: 'North America', era: 'STEM & Innovation', loc: 'Hampton, Virginia (NASA Langley)', years: '1918–2020', x: 268, y: 196, exhibitId: 'black-inventors', banner: true,
-        bio: 'NASA mathematician whose orbital calculations supported the flights of Alan Shepard and John Glenn and the Apollo program. She received the Presidential Medal of Freedom in 2015.' },
-      { id: 'rosa-parks', name: 'Rosa Parks', region: 'North America', era: 'Arts, Literature & Civil Rights', loc: 'Montgomery, Alabama', years: '1913–2005', x: 214, y: 210, exhibitId: 'montgomery-boycott', banner: true,
-        bio: 'Civil rights activist and NAACP secretary whose December 1, 1955 arrest for refusing to give up her bus seat sparked the 381-day Montgomery Bus Boycott.' },
-      { id: 'langston-hughes', name: 'Langston Hughes', region: 'North America', era: 'Arts, Literature & Civil Rights', loc: 'Harlem, New York', years: '1901–1967', x: 246, y: 144, exhibitId: 'harlem-renaissance', banner: true,
-        bio: 'Poet, novelist, and playwright of the Harlem Renaissance whose work drew on jazz and blues rhythms to portray everyday Black life.' },
-      { id: 'toussaint-louverture', name: 'Toussaint Louverture', region: 'Caribbean & South America', era: 'Abolition & Liberation', loc: 'Saint-Domingue (Haiti)', years: 'c. 1743–1803', x: 284, y: 252, exhibitId: 'underground-railroad', banner: true,
-        bio: 'Formerly enslaved leader of the Haitian Revolution. The revolution led to Haiti’s independence in 1804, the first nation founded by people who freed themselves from slavery.' },
-      { id: 'marcus-garvey', name: 'Marcus Garvey', region: 'Caribbean & South America', era: 'Arts, Literature & Civil Rights', loc: 'St. Ann’s Bay, Jamaica → Harlem, New York', years: '1887–1940', x: 254, y: 238, exhibitId: 'harlem-renaissance', banner: false,
-        bio: 'Founder of the Universal Negro Improvement Association (1914), which grew into a mass Pan-African movement promoting self-reliance and Black pride.' },
-      { id: 'zumbi', name: 'Zumbi dos Palmares', region: 'Caribbean & South America', era: 'Abolition & Liberation', loc: 'Quilombo dos Palmares, Brazil', years: '1655–1695', x: 340, y: 330, exhibitId: 'underground-railroad', banner: false,
-        bio: 'Last leader of Palmares, a large community of self-liberated Africans in northeastern Brazil. November 20, the day of his death, is Brazil’s Black Consciousness Day.' },
-      { id: 'mary-seacole', name: 'Mary Seacole', region: 'Europe', era: 'STEM & Innovation', loc: 'Kingston, Jamaica → London & Crimea', years: '1805–1881', x: 462, y: 100, exhibitId: 'black-inventors', banner: false,
-        bio: 'Jamaican-born nurse and businesswoman who cared for soldiers during the Crimean War (1853–1856) at her British Hotel near Balaclava.' },
-      { id: 'josephine-baker', name: 'Josephine Baker', region: 'Europe', era: 'Arts, Literature & Civil Rights', loc: 'St. Louis → Paris, France', years: '1906–1975', x: 488, y: 126, exhibitId: 'harlem-renaissance', banner: false,
-        bio: 'Performer who became a star in 1920s Paris, served the French Resistance during World War II, and spoke at the 1963 March on Washington.' },
-      { id: 'saint-georges', name: 'Chevalier de Saint-Georges', region: 'Europe', era: 'Arts, Literature & Civil Rights', loc: 'Guadeloupe → Paris, France', years: '1745–1799', x: 470, y: 144, exhibitId: 'harlem-renaissance', banner: false,
-        bio: 'Composer, violinist, and champion fencer who led a leading Paris orchestra and commanded a regiment of soldiers of color during the French Revolution.' }
-    ];
-
-    // -----------------------------------------------------------------------
-    // 4. NAVIGATION, DASHBOARD DROPDOWN, GRADE BAND SWITCHER & DEEP-LINKING
-    // -----------------------------------------------------------------------
-    let dashboardDropdownOpen = false;
-
-    function toggleDashboardDropdown(event, forceState = null) {
-      if (event) event.stopPropagation();
-      dashboardDropdownOpen = forceState !== null ? forceState : !dashboardDropdownOpen;
-      const menu = document.getElementById('nav-dashboard-dropdown-menu');
-      const btn = document.getElementById('nav-dashboard-dropdown-btn');
-      const chev = document.getElementById('nav-dashboard-chevron');
-      if (menu) menu.classList.toggle('hidden', !dashboardDropdownOpen);
-      if (btn) btn.setAttribute('aria-expanded', String(dashboardDropdownOpen));
-      if (chev) chev.classList.toggle('rotate-180', dashboardDropdownOpen);
-    }
-
-    function closeDashboardDropdown() {
-      if (dashboardDropdownOpen) toggleDashboardDropdown(null, false);
-    }
-
-    function navigateToDashboardPanel(panelKey, targetElementId) {
-      closeDashboardDropdown();
-      switchTab('dashboard');
-      const filterSelect = document.getElementById('dashboard-panel-filter');
-      if (filterSelect) {
-        filterSelect.value = panelKey;
-      }
-      filterDashboardPanels(panelKey);
-      const targetEl = document.getElementById(targetElementId);
-      if (targetEl) {
-        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        targetEl.classList.add('ring-2', 'ring-amber-400');
-        setTimeout(() => targetEl.classList.remove('ring-2', 'ring-amber-400'), 1400);
-      }
-    }
-
     function filterDashboardPanels(panelKey) {
       const keys = ['quiz', 'badges', 'notebook', 'qr'];
       if (panelKey === 'progress') panelKey = 'all';
@@ -2037,7 +1924,6 @@
     }
 
     function switchTab(tabId) {
-      closeDashboardDropdown();
       if (!document.getElementById(`tab-${tabId}`)) tabId = 'home';
       const changed = state.activeTab !== tabId;
       state.activeTab = tabId;
@@ -2048,17 +1934,18 @@
         if (on) btn.setAttribute('aria-current', 'page'); else btn.removeAttribute('aria-current');
       });
       document.body.dataset.tab = tabId;
-      if (changed) window.scrollTo({ top: 0 });
+      if (changed) { window.scrollTo({ top: 0 }); if (typeof stopNarration === 'function') stopNarration(); }
 
       if (tabId === 'museum') resizeMuseumRenderer();
-      if (tabId === 'globalmap') renderGlobalMapPins();
       if (tabId === 'arlab') resizeLabRenderer();
       if (tabId === 'dashboard') updateDashboardStats();
       if (typeof homeHeroSetActive === 'function') homeHeroSetActive(tabId === 'home');
       if (typeof dashViewerSetActive === 'function') dashViewerSetActive(tabId === 'dashboard');
+      if (tabId === 'globalmap') centerSelectedMapItem();
     }
 
     function setGradeBand(grade) {
+      if (state.gradeBand !== grade) stopNarration('docent');
       state.gradeBand = grade;
       document.querySelectorAll('.bhx-grade [data-grade], .bhx-grade-pick [data-grade]').forEach(btn => {
         const active = btn.dataset.grade === grade;
@@ -2076,8 +1963,6 @@
       };
       const tag = document.getElementById('drawer-grade-tag');
       if (tag) tag.textContent = gradeLabels[grade] || 'ELEM (1ST–6TH)';
-      const ddGrade = document.getElementById('dd-grade-label');
-      if (ddGrade) ddGrade.textContent = gradeLabels[grade] || 'ELEM (1ST–6TH)';
 
       updateExhibitDocentDrawer(state.selectedExhibitId);
       renderStructuredLearningModules();
@@ -2102,183 +1987,775 @@
     }
 
     // -----------------------------------------------------------------------
-    // 5. BLACK HISTORICAL FIGURES BANNER & INTERACTIVE GLOBAL DIASPORA MAP
+    // 5. ATLANTIC WORLD MAP
     // -----------------------------------------------------------------------
-    function initBlackHistoricalFiguresBanner() {
-      const row = document.getElementById('banner-medallions-row');
-      if (row) {
-        const bannerFigures = GLOBAL_FIGURES.filter(f => f.banner);
-        row.innerHTML = bannerFigures.map(f => {
-          const initials = f.name.replace(/^Dr\.\s+|^Queen\s+/, '').split(/[\s-]+/).filter(w => /^[A-Z]/.test(w)).map(w => w[0]).slice(0, 2).join('');
-          return `
-            <button onclick="openFigureOnGlobalMap('${f.id}')"
-                    class="group rounded-xl bg-ink-900/90 hover:bg-ink-800 border border-amber-400/35 hover:border-flame-400 p-2 text-left flex items-center gap-2 transition shadow">
-              <div class="w-8 h-8 rounded-full bg-gradient-to-br from-amber-400 via-rust-600 to-flame-600 p-0.5 shrink-0">
-                <div class="w-full h-full rounded-full bg-ink-950 flex items-center justify-center font-serif font-extrabold text-[11px] text-amber-300 group-hover:text-flame-300">
-                  ${initials}
-                </div>
-              </div>
-              <div class="min-w-0">
-                <div class="text-[11px] font-bold text-parchment-50 truncate group-hover:text-amber-300">${f.name}</div>
-                <div class="text-[9px] font-mono text-flame-300 truncate">${f.region}</div>
-              </div>
-            </button>
-          `;
-        }).join('');
-      }
-
-      // Animated Kente & Constellation Canvas Background
-      const canvas = document.getElementById('bh365-figures-banner-canvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      const nodes = Array.from({ length: 28 }, (_, i) => ({
-        x: (i * 97) % 1000,
-        y: (i * 53) % 240,
-        vx: ((i % 3) - 1) * 0.25 + 0.12,
-        vy: ((i % 2) - 0.5) * 0.18,
-        color: i % 3 === 0 ? '#C2410C' : (i % 3 === 1 ? '#F7861E' : '#FF9A3D')
-      }));
-
-      function drawBanner() {
-        const w = canvas.offsetWidth || 1200;
-        const h = canvas.offsetHeight || 160;
-        if (canvas.width !== w) canvas.width = w;
-        if (canvas.height !== h) canvas.height = h;
-        ctx.clearRect(0, 0, w, h);
-
-        // Soft Pan-African Glow Halos
-        const g1 = ctx.createRadialGradient(w * 0.18, h * 0.5, 10, w * 0.18, h * 0.5, w * 0.35);
-        g1.addColorStop(0, 'rgba(194, 65, 12, 0.24)');
-        g1.addColorStop(1, 'rgba(5, 5, 5, 0)');
-        ctx.fillStyle = g1;
-        ctx.fillRect(0, 0, w, h);
-
-        const g2 = ctx.createRadialGradient(w * 0.82, h * 0.5, 10, w * 0.82, h * 0.5, w * 0.35);
-        g2.addColorStop(0, 'rgba(224, 106, 0, 0.26)');
-        g2.addColorStop(1, 'rgba(5, 5, 5, 0)');
-        ctx.fillStyle = g2;
-        ctx.fillRect(0, 0, w, h);
-
-        // Constellation Nodes & Connecting Lines
-        nodes.forEach((n, idx) => {
-          n.x = (n.x + n.vx + w) % w;
-          n.y = (n.y + n.vy + h) % h;
-          for (let j = idx + 1; j < nodes.length; j++) {
-            const m = nodes[j];
-            const dist = Math.hypot(n.x - m.x, n.y - m.y);
-            if (dist < 135) {
-              ctx.strokeStyle = `rgba(255, 255, 255, ${0.18 * (1 - dist / 135)})`;
-              ctx.lineWidth = 1;
-              ctx.beginPath();
-              ctx.moveTo(n.x, n.y);
-              ctx.lineTo(m.x, m.y);
-              ctx.stroke();
+    const ATLANTIC_MAP = {
+      "pins": {
+        "langston-hughes": {
+          "id": "langston-hughes",
+          "name": "Langston Hughes",
+          "region": "North America",
+          "exhibitId": "harlem-renaissance",
+          "n": 1,
+          "p": [
+            339,
+            201
+          ],
+          "offset": [
+            8,
+            -65
+          ],
+          "bio": "Langston Hughes wrote poetry, plays, fiction, and essays that put everyday Black life at the center of American literature. His rhythms drew on jazz and blues, and his 1926 essay The Negro Artist and the Racial Mountain championed Black artistic expression.",
+          "place": "Harlem, New York, United States",
+          "dates": "c. 1901–1967",
+          "sources": [
+            {
+              "label": "Poetry Foundation",
+              "url": "https://www.poetryfoundation.org/articles/69395/the-negro-artist-and-the-racial-mountain"
+            },
+            {
+              "label": "National Park Service",
+              "url": "https://www.nps.gov/people/langston-hughes.htm"
             }
-          }
-          ctx.fillStyle = n.color;
-          ctx.beginPath();
-          ctx.arc(n.x, n.y, 2.2, 0, Math.PI * 2);
-          ctx.fill();
-        });
-        requestAnimationFrame(drawBanner);
-      }
-      drawBanner();
-    }
+          ],
+          "caption": "Carl Van Vechten’s 1936 portrait of Langston Hughes.",
+          "credit": "Carl Van Vechten. Library of Congress, cph.3a42821.",
+          "source": "https://commons.wikimedia.org/wiki/File:Langston_Hughes_by_Carl_Van_Vechten_1936.jpg",
+          "rights": "No known copyright restrictions",
+          "rightsUrl": "https://wwws.loc.gov/rr/print/res/079_vanv.html",
+          "useNote": "The photographer’s estate asks users to preserve the framing and color and to credit Carl Van Vechten."
+        },
+        "garrett-morgan": {
+          "id": "garrett-morgan",
+          "name": "Garrett Morgan",
+          "region": "North America",
+          "exhibitId": "garrett-morgan",
+          "n": 2,
+          "p": [
+            262,
+            196
+          ],
+          "offset": [
+            -72,
+            -31
+          ],
+          "bio": "Garrett Morgan patented a breathing hood that helped rescuers work in smoke. He used the device during the 1916 Lake Erie tunnel disaster and later patented a traffic signal with an all-stop position between changes in traffic direction.",
+          "place": "Cleveland, Ohio, United States",
+          "dates": "1877–1963",
+          "sources": [
+            {
+              "label": "MIT Lemelson Program",
+              "url": "https://lemelson.mit.edu/resources/garrett-morgan"
+            }
+          ],
+          "caption": "Bronze portrait bust of Garrett Morgan photographed against a blue background.",
+          "credit": "Photograph by CrutchDerm2014, via Wikimedia Commons.",
+          "source": "https://commons.wikimedia.org/wiki/File:Garrett_Morgan.jpg",
+          "rights": "CC BY-SA 4.0",
+          "rightsUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "useNote": "Commons records the underlying bust as public domain in the U.S. and the photograph as CC BY-SA."
+        },
+        "frederick-douglass": {
+          "id": "frederick-douglass",
+          "name": "Frederick Douglass",
+          "region": "North America",
+          "exhibitId": "underground-railroad",
+          "n": 3,
+          "p": [
+            318,
+            216
+          ],
+          "offset": [
+            48,
+            -30
+          ],
+          "bio": "Frederick Douglass escaped slavery and became a leading voice for abolition and equal citizenship. His 1845 autobiography brought his account of enslavement to a wide audience, and he later founded the antislavery newspaper The North Star.",
+          "place": "Maryland, New York, and Washington, D.C.",
+          "dates": "c. 1818–1895",
+          "sources": [
+            {
+              "label": "National Park Service",
+              "url": "https://www.nps.gov/frdo/learn/historyculture/frederickdouglass.htm"
+            },
+            {
+              "label": "National Archives portrait record",
+              "url": "https://www.archives.gov/research/still-pictures/highlights/frederick-douglass"
+            }
+          ],
+          "caption": "Cabinet-card portrait of Frederick Douglass, circa 1879.",
+          "credit": "National Archives, Frank W. Legg Collection, NAID 558770.",
+          "source": "https://commons.wikimedia.org/wiki/File:Frederick_Douglass_%28circa_1879%29.jpg",
+          "rights": "Public domain (U.S.)",
+          "rightsUrl": "https://commons.wikimedia.org/wiki/File:Frederick_Douglass_%28circa_1879%29.jpg",
+          "useNote": ""
+        },
+        "harriet-tubman": {
+          "id": "harriet-tubman",
+          "name": "Harriet Tubman",
+          "region": "North America",
+          "exhibitId": "underground-railroad",
+          "n": 4,
+          "p": [
+            318,
+            219
+          ],
+          "offset": [
+            -69,
+            20
+          ],
+          "bio": "After freeing herself from slavery in 1849, Harriet Tubman returned to Maryland repeatedly to guide others to freedom. During the Civil War she served the Union as a nurse, scout, and spy and helped lead the Combahee River Raid.",
+          "place": "Maryland and New York, United States",
+          "dates": "c. 1822–1913",
+          "sources": [
+            {
+              "label": "National Park Service",
+              "url": "https://www.nps.gov/people/harriet-tubman.htm"
+            }
+          ],
+          "caption": "Seated portrait of Harriet Tubman, taken in 1868 or 1869.",
+          "credit": "Benjamin F. Powelson. National Museum of African American History and Culture and Library of Congress.",
+          "source": "https://commons.wikimedia.org/wiki/File:Carte-de-visite_portrait_of_Harriet_Tubman.jpg",
+          "rights": "Public domain (U.S.)",
+          "rightsUrl": "https://commons.wikimedia.org/wiki/File:Carte-de-visite_portrait_of_Harriet_Tubman.jpg",
+          "useNote": ""
+        },
+        "katherine-johnson": {
+          "id": "katherine-johnson",
+          "name": "Katherine Johnson",
+          "region": "North America",
+          "exhibitId": "black-inventors",
+          "n": 5,
+          "p": [
+            315,
+            229
+          ],
+          "offset": [
+            59,
+            14
+          ],
+          "bio": "Katherine Johnson calculated flight trajectories at NASA Langley. Before John Glenn’s 1962 orbital flight, she checked the computer’s calculations by hand. She later worked on calculations for the Apollo program.",
+          "place": "NASA Langley Research Center, Virginia",
+          "dates": "1918–2020",
+          "sources": [
+            {
+              "label": "NASA",
+              "url": "https://www.nasa.gov/image-article/katherine-johnson-work-1962/"
+            }
+          ],
+          "caption": "NASA portrait of Katherine Johnson in 1966.",
+          "credit": "NASA, via Wikimedia Commons.",
+          "source": "https://commons.wikimedia.org/wiki/File:Katherine_Johnson_at_NASA%2C_in_1966.jpg",
+          "rights": "Public domain (U.S.)",
+          "rightsUrl": "https://commons.wikimedia.org/wiki/File:Katherine_Johnson_at_NASA%2C_in_1966.jpg",
+          "useNote": "Use as an editorial historical image without implying NASA endorsement."
+        },
+        "rosa-parks": {
+          "id": "rosa-parks",
+          "name": "Rosa Parks",
+          "region": "North America",
+          "exhibitId": "montgomery-boycott",
+          "n": 6,
+          "p": [
+            216,
+            264
+          ],
+          "offset": [
+            -56,
+            53
+          ],
+          "bio": "Rosa Parks was an experienced civil rights activist and Montgomery NAACP secretary. Her arrest on December 1, 1955 for refusing to give up her seat helped spark a 381-day bus boycott sustained by Black residents, organizers, and carpools.",
+          "place": "Montgomery, Alabama, United States",
+          "dates": "1913–2005",
+          "sources": [
+            {
+              "label": "Library of Congress",
+              "url": "https://www.loc.gov/exhibitions/rosa-parks-in-her-own-words/about-this-exhibition/the-bus-boycott/"
+            }
+          ],
+          "caption": "Rosa Parks seated at the front of a Montgomery bus in December 1956, after bus segregation ended.",
+          "credit": "United Press International (UPI), via Wikimedia Commons.",
+          "source": "https://commons.wikimedia.org/wiki/File:Rosa_Parks_1956.jpg",
+          "rights": "Public domain (U.S.)",
+          "rightsUrl": "https://commons.wikimedia.org/wiki/File:Rosa_Parks_1956.jpg",
+          "useNote": ""
+        },
+        "marcus-garvey": {
+          "id": "marcus-garvey",
+          "name": "Marcus Garvey",
+          "region": "Caribbean & South America",
+          "exhibitId": "harlem-renaissance",
+          "n": 7,
+          "p": [
+            307,
+            367
+          ],
+          "offset": [
+            -56,
+            32
+          ],
+          "bio": "Marcus Garvey founded the UNIA in Jamaica in 1914. After moving to the United States, he grew it into an international movement advocating Black self-reliance, economic independence, and solidarity among people of African descent.",
+          "place": "Jamaica and Harlem, New York",
+          "dates": "1887–1940",
+          "sources": [
+            {
+              "label": "Jamaica Information Service",
+              "url": "https://jis.gov.jm/information/heroes/marcus-mosiah-garvey/"
+            }
+          ],
+          "caption": "Marcus Garvey photographed on August 5, 1924.",
+          "credit": "George Grantham Bain Collection, Library of Congress, via Wikimedia Commons.",
+          "source": "https://commons.wikimedia.org/wiki/File:Marcus_Garvey_1924-08-05.jpg",
+          "rights": "No known copyright restrictions",
+          "rightsUrl": "https://www.loc.gov/collections/bain/about-this-collection/rights-and-access/",
+          "useNote": ""
+        },
+        "toussaint-louverture": {
+          "id": "toussaint-louverture",
+          "name": "Toussaint Louverture",
+          "region": "Caribbean & South America",
+          "exhibitId": "underground-railroad",
+          "n": 8,
+          "p": [
+            357,
+            359
+          ],
+          "offset": [
+            5,
+            -45
+          ],
+          "bio": "Born into slavery in Saint-Domingue, Toussaint Louverture became a military leader and governor during the Haitian Revolution. French forces captured him in 1802, and he died in prison in France before Haiti declared independence in 1804.",
+          "place": "Saint-Domingue, present-day Haiti",
+          "dates": "c. 1743–1803",
+          "sources": [
+            {
+              "label": "Oxford Research Encyclopedia",
+              "url": "https://academic.oup.com/reference/62333/reference-article-abstract/554086785"
+            }
+          ],
+          "caption": "French print depicting Toussaint Louverture, circa 1800.",
+          "credit": "Artist unknown. Published by Chez Jean, Paris, via Wikimedia Commons.",
+          "source": "https://commons.wikimedia.org/wiki/File:Toussaint_L%27Ouverture.jpg",
+          "rights": "Public domain (U.S.)",
+          "rightsUrl": "https://commons.wikimedia.org/wiki/File:Toussaint_L%27Ouverture.jpg",
+          "useNote": ""
+        },
+        "zumbi": {
+          "id": "zumbi",
+          "name": "Zumbi dos Palmares",
+          "region": "Caribbean & South America",
+          "exhibitId": "underground-railroad",
+          "n": 9,
+          "p": [
+            717,
+            572
+          ],
+          "offset": [
+            43,
+            -12
+          ],
+          "bio": "Zumbi led resistance at Quilombo dos Palmares, a community founded by people who escaped enslavement and their descendants. Brazil observes Black Consciousness Day on November 20, the date of his death in 1695.",
+          "place": "Palmares, northeastern Brazil",
+          "dates": "Died 1695",
+          "sources": [
+            {
+              "label": "Fundação Cultural Palmares, Brazil",
+              "url": "https://www.gov.br/palmares/pt-br/assuntos/noticias/dia-da-consciencia-negra"
+            }
+          ],
+          "caption": "Commemorative bust of Zumbi dos Palmares in Brasília, photographed in 2006.",
+          "credit": "Elza Fiúza/Agência Brasil, via Wikimedia Commons.",
+          "source": "https://commons.wikimedia.org/wiki/File:Zumbidospalmares.jpg",
+          "rights": "CC BY 3.0 BR",
+          "rightsUrl": "https://creativecommons.org/licenses/by/3.0/br/",
+          "useNote": ""
+        },
+        "mary-seacole": {
+          "id": "mary-seacole",
+          "name": "Mary Seacole",
+          "region": "Europe",
+          "exhibitId": "black-inventors",
+          "n": 10,
+          "p": [
+            1075,
+            122
+          ],
+          "offset": [
+            -27,
+            -44
+          ],
+          "bio": "Mary Seacole traveled independently to Crimea during the Crimean War. Her British Hotel near Balaclava sold food and supplies, and she used her nursing experience to help sick and wounded soldiers.",
+          "place": "Jamaica, Britain, and Crimea",
+          "dates": "1805–1881",
+          "sources": [
+            {
+              "label": "National Portrait Gallery, London",
+              "url": "https://www.npg.org.uk/learning/schools-and-colleges/faces-and-places/faces-and-places-people/mary-seacole"
+            }
+          ],
+          "caption": "Albert Charles Challen’s 1869 painted portrait of Mary Seacole.",
+          "credit": "Albert Charles Challen. National Portrait Gallery, London, NPG 6856, via Wikimedia Commons.",
+          "source": "https://commons.wikimedia.org/wiki/File:Seacole_-_Challen.jpg",
+          "rights": "Public domain (U.S.)",
+          "rightsUrl": "https://commons.wikimedia.org/wiki/File:Seacole_-_Challen.jpg",
+          "useNote": ""
+        },
+        "josephine-baker": {
+          "id": "josephine-baker",
+          "name": "Josephine Baker",
+          "region": "Europe",
+          "exhibitId": "harlem-renaissance",
+          "n": 11,
+          "p": [
+            1100,
+            142
+          ],
+          "offset": [
+            35,
+            -10
+          ],
+          "bio": "Josephine Baker grew up in St. Louis and became a star in Paris. During World War II she gathered information for the French Resistance. She also spoke at the 1963 March on Washington.",
+          "place": "St. Louis, United States, and France",
+          "dates": "1906–1975",
+          "sources": [
+            {
+              "label": "Smithsonian Magazine",
+              "url": "https://www.smithsonianmag.com/arts-culture/josephine-baker-memoir-now-published-first-time-english-180985963/"
+            }
+          ],
+          "caption": "Josephine Baker photographed by Carl Van Vechten on October 10, 1949.",
+          "credit": "Carl Van Vechten. Library of Congress, item 2004662544.",
+          "source": "https://commons.wikimedia.org/wiki/File:Josephine_Baker_1949.jpg",
+          "rights": "No known copyright restrictions",
+          "rightsUrl": "https://wwws.loc.gov/rr/print/res/079_vanv.html",
+          "useNote": "The photographer’s estate asks users to preserve the framing and color and to credit Carl Van Vechten."
+        },
+        "saint-georges": {
+          "id": "saint-georges",
+          "name": "Chevalier de Saint-Georges",
+          "region": "Europe",
+          "exhibitId": "harlem-renaissance",
+          "n": 12,
+          "p": [
+            1100,
+            142
+          ],
+          "offset": [
+            34,
+            25
+          ],
+          "bio": "Born in Guadeloupe, Joseph Bologne became a prominent composer, violinist, and orchestra leader in Paris. During the French Revolution he also commanded a regiment of men of color.",
+          "place": "Guadeloupe and France",
+          "dates": "c. 1745–1799",
+          "sources": [
+            {
+              "label": "Atlanta Symphony Orchestra",
+              "url": "https://www.aso.org/artists/detail/joseph-boulogne"
+            },
+            {
+              "label": "1793 French military register, p. 222",
+              "url": "https://assosehri.fr/bibliothequemili/l-gions-franches-et-volontaires-en-1793.pdf#page=27"
+            }
+          ],
+          "caption": "William Ward’s 1788 mezzotint of the Chevalier de Saint-Georges, after Mather Brown.",
+          "credit": "William Ward, after Mather Brown. National Portrait Gallery, London, NPG D4132, via Wikimedia Commons.",
+          "source": "https://commons.wikimedia.org/wiki/File:Mather_Brown%2C_William_Ward_-_Monsieur_de_St_George%2C_1788%2C_NPG_D4132%2C_London.png",
+          "rights": "Public domain (U.S.)",
+          "rightsUrl": "https://commons.wikimedia.org/wiki/File:Mather_Brown%2C_William_Ward_-_Monsieur_de_St_George%2C_1788%2C_NPG_D4132%2C_London.png",
+          "useNote": ""
+        },
+        "ahmed-baba": {
+          "id": "ahmed-baba",
+          "name": "Ahmed Baba",
+          "region": "Africa",
+          "exhibitId": "african-civilizations",
+          "n": 13,
+          "p": [
+            1047,
+            379
+          ],
+          "offset": [
+            52,
+            -20
+          ],
+          "bio": "Ahmed Baba was among the most prolific scholars of late 16th- and early 17th-century Timbuktu. His work as a jurist, teacher, and author reflects the city’s scholarly networks. A manuscript research center in Timbuktu bears his name.",
+          "place": "Timbuktu, present-day Mali",
+          "dates": "1556–1627",
+          "sources": [
+            {
+              "label": "Oxford University Press",
+              "url": "https://academic.oup.com/edited-volume/61663/chapter-abstract/553390046"
+            },
+            {
+              "label": "UNESCO World Heritage Centre",
+              "url": "https://whc.unesco.org/en/documents/139085"
+            }
+          ],
+          "caption": "Photograph of the Ahmed Baba manuscript research center in Timbuktu, taken in 2001.",
+          "credit": "upyernoz, via Wikimedia Commons.",
+          "source": "https://commons.wikimedia.org/wiki/File:CEDRHAB_Timbuktu.jpg",
+          "rights": "CC BY 2.0",
+          "rightsUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "useNote": ""
+        },
+        "mansa-musa": {
+          "id": "mansa-musa",
+          "name": "Mansa Musa I of Mali",
+          "region": "Africa",
+          "exhibitId": "african-civilizations",
+          "n": 14,
+          "p": [
+            1047,
+            379
+          ],
+          "offset": [
+            42,
+            17
+          ],
+          "bio": "Mansa Musa ruled the Mali Empire in the 14th century. His 1324 pilgrimage to Mecca drew attention to Mali’s wealth, and his patronage supported mosque building and Islamic scholarship in Timbuktu.",
+          "place": "Mali Empire, West Africa",
+          "dates": "r. c. 1312–1337",
+          "sources": [
+            {
+              "label": "Encyclopaedia Britannica",
+              "url": "https://www.britannica.com/biography/Musa-I-of-Mali"
+            }
+          ],
+          "caption": "Mansa Musa holding a gold coin in a detail from the 1375 Catalan Atlas.",
+          "credit": "Catalan Atlas, attributed to Abraham Cresques. Bibliothèque nationale de France, via Gallica.",
+          "source": "https://commons.wikimedia.org/wiki/File:Catalan_Atlas_BNF_Sheet_6_Mansa_Musa.jpg",
+          "rights": "Public domain (U.S.)",
+          "rightsUrl": "https://commons.wikimedia.org/wiki/File:Catalan_Atlas_BNF_Sheet_6_Mansa_Musa.jpg",
+          "useNote": ""
+        },
+        "sundiata": {
+          "id": "sundiata",
+          "name": "Sundiata Keita",
+          "region": "Africa",
+          "exhibitId": "african-civilizations",
+          "n": 15,
+          "p": [
+            993,
+            419
+          ],
+          "offset": [
+            -40,
+            -30
+          ],
+          "bio": "Sundiata Keita united Mande communities and laid the foundation for the Mali Empire in the 13th century. His life is also known through the Epic of Sundiata, preserved and retold by generations of griots.",
+          "place": "Mande region, West Africa",
+          "dates": "13th century",
+          "sources": [
+            {
+              "label": "National Geographic Education",
+              "url": "https://education.nationalgeographic.org/resource/sundiata-keita/"
+            },
+            {
+              "label": "Yale National Initiative",
+              "url": "https://teachers.yale.edu/curriculum/units/2009/1/7"
+            }
+          ],
+          "caption": "Modern map showing the Mali Empire at its height, after Sundiata’s founding era.",
+          "credit": "HetmanTheResearcher, via Wikimedia Commons.",
+          "source": "https://commons.wikimedia.org/wiki/File:Map_of_the_Mali_Empire.png",
+          "rights": "CC BY 4.0",
+          "rightsUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "useNote": ""
+        },
+        "nzinga": {
+          "id": "nzinga",
+          "name": "Queen Nzinga of Ndongo & Matamba",
+          "region": "Africa",
+          "exhibitId": "african-civilizations",
+          "n": 16,
+          "p": [
+            1242,
+            573
+          ],
+          "offset": [
+            43,
+            -12
+          ],
+          "bio": "Queen Nzinga, also known as Njinga Mbande, ruled Ndongo and Matamba in the 17th century. She used negotiation, alliances, and military strategy to defend her kingdoms against Portuguese colonial expansion.",
+          "place": "Ndongo and Matamba, present-day Angola",
+          "dates": "c. 1583–1663",
+          "sources": [
+            {
+              "label": "UNESCO",
+              "url": "https://shop.unesco.org/en/products/njinga-mbandi-queen-of-ndongo-and-matamba"
+            }
+          ],
+          "caption": "Historical illustration of Queen Nzinga, reproduced in a 1995 reference book.",
+          "credit": "Artist unidentified in the file record. Scan from Afrika: Natur, samfunn og bistand, via Wikimedia Commons.",
+          "source": "https://commons.wikimedia.org/wiki/File:Queen_Nzinga_1657.png",
+          "rights": "Public domain (U.S.)",
+          "rightsUrl": "https://commons.wikimedia.org/wiki/File:Queen_Nzinga_1657.png",
+          "useNote": ""
+        },
+        "wangari-maathai": {
+          "id": "wangari-maathai",
+          "name": "Wangari Maathai",
+          "region": "Africa",
+          "exhibitId": "african-civilizations",
+          "n": 17,
+          "p": [
+            1436,
+            507
+          ],
+          "offset": [
+            42,
+            12
+          ],
+          "bio": "Wangari Maathai founded Kenya’s Green Belt Movement in 1977, helping women organize tree planting and linking environmental restoration to rights and livelihoods. In 2004, she became the first African woman awarded the Nobel Peace Prize.",
+          "place": "Kenya",
+          "dates": "1940–2011",
+          "sources": [
+            {
+              "label": "United Nations",
+              "url": "https://www.un.org/en/node/55032"
+            },
+            {
+              "label": "Green Belt Movement",
+              "url": "https://www.greenbeltmovement.org/taking-root-documentary/"
+            }
+          ],
+          "caption": "Wangari Maathai at a Kenya National Commission on Human Rights award ceremony in 2006.",
+          "credit": "DEMOSH, via Flickr and Wikimedia Commons.",
+          "source": "https://commons.wikimedia.org/wiki/File:Wangari_Maathai.jpg",
+          "rights": "CC BY 2.0",
+          "rightsUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "useNote": ""
+        },
+        "nelson-mandela": {
+          "id": "nelson-mandela",
+          "name": "Nelson Mandela",
+          "region": "Africa",
+          "exhibitId": "montgomery-boycott",
+          "n": 18,
+          "p": [
+            1358,
+            694
+          ],
+          "offset": [
+            16,
+            39
+          ],
+          "bio": "Nelson Mandela spent 27 years in prison for his role in the struggle against apartheid. After his release, he helped negotiate the transition to multiracial democracy and became South Africa’s first democratically elected president in 1994.",
+          "place": "South Africa",
+          "dates": "1918–2013",
+          "sources": [
+            {
+              "label": "Nelson Mandela Foundation",
+              "url": "https://www.nelsonmandela.org/biography"
+            }
+          ],
+          "caption": "Nelson Mandela photographed in 1994, the year he became president.",
+          "credit": "Kingkongphoto & www.celebrity-photos.com, via Wikimedia Commons.",
+          "source": "https://commons.wikimedia.org/wiki/File:Nelson_Mandela_1994.jpg",
+          "rights": "CC BY-SA 2.0",
+          "rightsUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "useNote": ""
+        }
+      },
+      "routes": [
+        {
+          "id": "senegambia-north-america",
+          "title": "Senegambia → Mainland North America",
+          "description": "This route illustrates forced transport from the Senegambia region of West Africa to mainland North America. The arrow ends near the coast of South Carolina.",
+          "path": "M 908.2 399.2 C 737.7 311.1 478.5 325.9 280.1 265.9",
+          "start": [
+            908.2,
+            399.2
+          ]
+        },
+        {
+          "id": "gold-coast-caribbean",
+          "title": "Gold Coast → Caribbean",
+          "description": "This route illustrates forced transport from the Gold Coast region of West Africa to the Caribbean. Voyages reached many islands and ports.",
+          "path": "M 1066.7 466.6 C 837.4 381.4 548.3 440.7 380.8 369.6",
+          "start": [
+            1066.7,
+            466.6
+          ]
+        },
+        {
+          "id": "biafra-brazil",
+          "title": "Bight of Biafra → Brazil",
+          "description": "This route illustrates forced transport from the Bight of Biafra to Brazil. The line ends near Bahia.",
+          "path": "M 1149.5 471.8 C 897.2 540.7 807.5 555.5 692.9 599.9",
+          "start": [
+            1149.5,
+            471.8
+          ]
+        },
+        {
+          "id": "west-central-africa-brazil",
+          "title": "West Central Africa → Brazil",
+          "description": "This route illustrates forced transport from West Central Africa to southeastern Brazil. The line ends near Rio de Janeiro.",
+          "path": "M 1208.3 568.8 C 987.0 611.0 847.4 670.3 645.5 673.4",
+          "start": [
+            1208.3,
+            568.8
+          ]
+        }
+      ]
+    };
 
-    function openFigureOnGlobalMap(figureId) {
-      switchTab('globalmap');
-      selectGlobalHistoricalFigure(figureId);
+    // Clickable routes and pioneer markers share one map selector and detail panel.
+    function initializeInteractiveMap() {
+      const picker = document.getElementById('map-find');
+      const makeOption = (value, label) => new Option(label, value);
+      const entries = Object.entries(ATLANTIC_MAP.pins);
+
+      for (const region of new Set(entries.map(([, pin]) => pin.region))) {
+        const group = document.createElement('optgroup');
+        group.label = region;
+        for (const [id, pin] of entries) {
+          if (pin.region === region) group.append(makeOption(id, `${pin.n}. ${pin.name}`));
+        }
+        picker.append(group);
+      }
+      const routeOptions = document.createElement('optgroup');
+      routeOptions.label = 'Transatlantic slave-trade routes';
+      for (const route of ATLANTIC_MAP.routes) routeOptions.append(makeOption(route.id, route.title));
+      picker.append(routeOptions);
+
+      const routes = document.getElementById('global-map-routes');
+      routes.innerHTML = ATLANTIC_MAP.routes.map(route => `
+        <g class="map-item" data-map-item="${route.id}" role="button" tabindex="0" aria-pressed="false">
+          <path d="${route.path}" class="map-route-hit"/>
+          <path d="${route.path}" class="map-route-line" marker-end="url(#map-direction-arrow)"/>
+          <circle cx="${route.start[0]}" cy="${route.start[1]}" r="6" fill="#ffbe83"/>
+        </g>`).join('');
+      for (const route of ATLANTIC_MAP.routes) {
+        routes.querySelector(`[data-map-item="${route.id}"]`).setAttribute('aria-label', route.title);
+      }
+
+      const markers = document.getElementById('global-map-pins-layer');
+      markers.innerHTML = entries.map(([id, pin]) => {
+        const [x, y] = pin.p;
+        const cx = x + pin.offset[0];
+        const cy = y + pin.offset[1];
+        return `
+          <g class="map-item" data-map-item="${id}" role="button" tabindex="0" aria-pressed="false">
+            <line class="map-pin-lead" x1="${x}" y1="${y}" x2="${cx}" y2="${cy}"/>
+            <circle class="map-pin-dot" cx="${x}" cy="${y}" r="6"/>
+            <rect class="map-pin-chip" x="${cx - 22}" y="${cy - 16}" width="44" height="32" rx="8"/>
+            <text class="map-pin-text" x="${cx}" y="${cy}">${String(pin.n).padStart(2, '0')}</text>
+            <rect class="map-pin-hit" x="${cx - 26}" y="${cy - 20}" width="52" height="40" rx="8"/>
+          </g>`;
+      }).join('');
+      for (const [id, pin] of entries) {
+        markers.querySelector(`[data-map-item="${id}"]`).setAttribute('aria-label', pin.name);
+      }
+
+      const selectMapItem = id => {
+        const route = ATLANTIC_MAP.routes.find(item => item.id === id);
+        if (route) {
+          updateMapDetail(null, route);
+        } else {
+          selectGlobalHistoricalFigure(id);
+        }
+        if (window.matchMedia('(max-width: 960px)').matches) {
+          document.querySelector('.bh365-map-detail').scrollIntoView({ block: 'nearest' });
+        }
+      };
+      picker.addEventListener('change', () => {
+        selectMapItem(picker.value);
+        centerSelectedMapItem();
+      });
+      const atlas = document.getElementById('global-diaspora-svg');
+      atlas.addEventListener('click', event => {
+        const item = event.target.closest('[data-map-item]');
+        if (item) selectMapItem(item.dataset.mapItem);
+      });
+      atlas.addEventListener('keydown', event => {
+        const item = event.target.closest('[data-map-item]');
+        if (item && (event.key === 'Enter' || event.key === ' ')) {
+          event.preventDefault();
+          selectMapItem(item.dataset.mapItem);
+        }
+      });
+      selectGlobalHistoricalFigure(state.selectedMapFigureId, true);
     }
 
     function spotlightRandomPioneer() {
-      const pick = GLOBAL_FIGURES[Math.floor(Math.random() * GLOBAL_FIGURES.length)];
-      openFigureOnGlobalMap(pick.id);
+      const ids = Object.keys(ATLANTIC_MAP.pins);
+      const id = ids[Math.floor(Math.random() * ids.length)];
+      switchTab('globalmap');
+      selectGlobalHistoricalFigure(id);
+      requestAnimationFrame(centerSelectedMapItem);
     }
 
-    function renderGlobalMapPins() {
-      const layer = document.getElementById('global-map-pins-layer');
-      if (!layer) return;
-      const regFilter = document.getElementById('map-region-filter')?.value || 'all';
-      const eraFilter = document.getElementById('map-era-filter')?.value || 'all';
+    function centerSelectedMapItem() {
+      const viewport = document.querySelector('.bh365-map-scroll');
+      if (!viewport || viewport.scrollWidth <= viewport.clientWidth) return;
+      const item = viewport.querySelector('.map-item.is-selected');
+      if (!item) return;
+      const bounds = item.getBBox();
+      viewport.scrollLeft = (bounds.x + bounds.width / 2) * viewport.scrollWidth / 1625 - viewport.clientWidth / 2;
+    }
 
-      const visible = GLOBAL_FIGURES.filter(f => {
-        const matchReg = regFilter === 'all' || f.region === regFilter;
-        const matchEra = eraFilter === 'all' || f.era === eraFilter;
-        return matchReg && matchEra;
+    function updateMapDetail(pin, route = null) {
+      stopNarration('map');
+      const title = pin?.name || route.title;
+      const selection = pin?.id || route.id;
+      document.getElementById('map-find').value = selection;
+      document.querySelectorAll('#global-diaspora-svg [data-map-item]').forEach(item => {
+        const active = item.dataset.mapItem === selection;
+        item.classList.toggle('is-selected', active);
+        item.setAttribute('aria-pressed', String(active));
       });
+      document.getElementById('map-selection-kind').textContent = pin ? 'Historical figure' : 'Slave-trade route';
+      document.getElementById('map-selection-title').textContent = title;
+      document.getElementById('map-selection-subtitle').textContent = pin ? `${pin.place} · ${pin.dates}` : 'Atlantic crossing · 1501–1866 data period';
+      document.getElementById('map-selection-description').textContent = pin?.bio || route.description;
+      document.getElementById('map-selection-figure').hidden = !pin;
+      document.getElementById('map-visit-exhibit').hidden = !pin;
+      document.getElementById('map-selection-status').textContent = title;
 
-      const smallMap = (document.getElementById('global-diaspora-svg')?.clientWidth || 1000) < 640;
-      layer.innerHTML = visible.map(f => {
-        const isSelected = f.id === state.selectedMapFigureId;
-        const pinColor = f.era.includes('Royal') ? '#FF9A3D' : (f.era.includes('Abolition') ? '#E85D25' : '#F7861E');
-        return `
-          <g class="cursor-pointer" onclick="selectGlobalHistoricalFigure('${f.id}')">
-            <circle cx="${f.x}" cy="${f.y}" r="${isSelected ? 15 : (smallMap ? 12 : 7)}" fill="${pinColor}" fill-opacity="0.28" />
-            <circle cx="${f.x}" cy="${f.y}" r="${isSelected ? 7.5 : (smallMap ? 6.5 : 4.5)}" fill="${pinColor}" stroke="#FAF8F5" stroke-width="1.5" />
-            <text x="${f.x}" y="${f.y - (smallMap ? 14 : 9)}" text-anchor="middle" fill="#FAF8F5" stroke="#0A0A0A" stroke-width="${smallMap ? 4 : 2.5}" paint-order="stroke" display="${smallMap && !isSelected ? 'none' : 'inline'}" font-size="${smallMap ? 26 : (isSelected ? 10 : 8.5)}" font-family="Space Grotesk, sans-serif" font-weight="700">
-              ${f.name}
-            </text>
-          </g>
-        `;
-      }).join('');
+      const credits = document.getElementById('map-selection-links');
+      credits.replaceChildren();
+      const link = (label, href) => {
+        const anchor = document.createElement('a');
+        anchor.textContent = label;
+        anchor.href = href;
+        credits.append(anchor);
+      };
+      const note = value => {
+        const p = document.createElement('p');
+        p.textContent = value;
+        credits.append(p);
+      };
+      if (pin) {
+        const photo = document.getElementById('map-selection-image');
+        photo.src = `assets/map/${pin.id}.webp`;
+        photo.alt = pin.caption;
+        document.getElementById('map-selection-caption').textContent = pin.caption;
+        for (const source of pin.sources) link(source.label, source.url);
+        note(pin.credit + ' Scaled and converted to WebP.');
+        link('Image record', pin.source);
+        link(pin.rights, pin.rightsUrl);
+        if (pin.useNote) note(pin.useNote);
+      } else {
+        note('The curve shows a selected regional connection. Actual voyages followed different paths, and the line does not show voyage counts.');
+        link('SlaveVoyages estimates', 'https://www.slavevoyages.org/assessment/estimates');
+        link('SlaveVoyages historical maps', 'https://legacy.slavevoyages.org/common/getflatpage/maps/introductory-maps/0/en/');
+      }
     }
 
     function selectGlobalHistoricalFigure(figureId, silent = false) {
-      const fig = GLOBAL_FIGURES.find(f => f.id === figureId) || GLOBAL_FIGURES[0];
+      const fig = ATLANTIC_MAP.pins[figureId] || ATLANTIC_MAP.pins['mansa-musa'];
       state.selectedMapFigureId = fig.id;
-
-      document.getElementById('map-figure-era').textContent = fig.era;
-      document.getElementById('map-figure-name').textContent = fig.name;
-      document.getElementById('map-figure-location').innerHTML = `<i class="fa-solid fa-location-dot mr-1"></i> ${fig.loc} • ${fig.years}`;
-      document.getElementById('map-figure-bio').textContent = fig.bio;
-
-      const ex = EXHIBITS.find(e => e.id === fig.exhibitId);
-      document.getElementById('map-figure-bh365').textContent = ex
-        ? `Paired with ${ex.chapter}: ${ex.title}`
-        : 'Paired with BH365 Global Diaspora Curriculum.';
-
-      renderGlobalMapPins();
-
+      updateMapDetail(fig);
       if (!silent && !state.discoveredFigures.has(fig.id)) {
         state.discoveredFigures.add(fig.id);
         safeSet('bh365_discovered_figures', JSON.stringify([...state.discoveredFigures]));
-        awardScholarXP(50, `Discovered ${fig.name} (${fig.loc}) on the Global Diaspora Map!`);
+        awardScholarXP(50, `Discovered ${fig.name} on the Atlantic World map.`);
       }
-    }
-
-    function toggleMapHistoricalRoutes() {
-      state.showMapRoutes = !state.showMapRoutes;
-      const routes = document.getElementById('global-map-routes');
-      const label = document.getElementById('map-routes-label');
-      if (routes) routes.style.display = state.showMapRoutes ? 'inline' : 'none';
-      if (label) label.textContent = `Corridors: ${state.showMapRoutes ? 'ON' : 'OFF'}`;
-    }
-
-    function zoomGlobalMap(delta) {
-      state.mapZoom = Math.min(2.2, Math.max(0.8, +(state.mapZoom + delta).toFixed(2)));
-      const vp = document.getElementById('global-map-viewport');
-      if (vp) {
-        const cx = 500 * (1 - state.mapZoom);
-        const cy = 260 * (1 - state.mapZoom);
-        vp.setAttribute('transform', `translate(${cx},${cy}) scale(${state.mapZoom})`);
-      }
-    }
-
-    function resetGlobalMapZoom() {
-      state.mapZoom = 1;
-      const vp = document.getElementById('global-map-viewport');
-      if (vp) vp.setAttribute('transform', 'translate(0,0) scale(1)');
-    }
-
-    function speakSelectedMapFigure() {
-      const fig = GLOBAL_FIGURES.find(f => f.id === state.selectedMapFigureId);
-      if (!fig) return;
-      narrationLoad(`fig:${fig.id}`, ASSET_BASE + 'audio/figure-' + fig.id + '.mp3', fig.name, `${fig.name}, ${fig.years}, ${fig.loc}. ${fig.bio}`);
-      narrationPlay();
     }
 
     function jumpFromMapTo3DExhibit() {
-      const fig = GLOBAL_FIGURES.find(f => f.id === state.selectedMapFigureId) || GLOBAL_FIGURES[0];
+      const fig = ATLANTIC_MAP.pins[state.selectedMapFigureId];
       switchTab('museum');
       switchVirtualEnvironment('rotunda');
       focusMuseumExhibit(fig.exhibitId || 'african-civilizations');
@@ -2334,7 +2811,7 @@
       return new THREE.CanvasTexture(c);
     }
 
-    function createExhibit3DModel(exhibitId) {
+    function createExhibit3DModel(exhibitId, { showStoneModels = true } = {}) {
       const root = new THREE.Group();
       const brassMat = new THREE.MeshStandardMaterial({ color: 0xD4AF37, metalness: 0.85, roughness: 0.22 });
       const darkIronMat = new THREE.MeshStandardMaterial({ color: 0x222222, metalness: 0.72, roughness: 0.35 });
@@ -2484,8 +2961,7 @@
           (root.userData.busParts = root.userData.busParts || []).push(wheel);
         });
       } else if (exhibitId === 'black-inventors') {
-        // Two-Tiered Velvet Riser + Latimer Lamp + Woods Telegraph + McCoy Lubricator
-        const riser = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.14, 0.48), woodMat);
+        const riser = new THREE.Mesh(new THREE.BoxGeometry(1.19, 0.14, 0.67), woodMat);
         riser.position.y = 0.07;
         registerPart(riser, new THREE.Vector3(0, -0.05, 0));
 
@@ -2524,7 +3000,19 @@
         const mccoy = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.06, 0.24, 18), brassMat);
         mccoy.position.set(0, 0.26, 0.14);
         registerPart(mccoy, new THREE.Vector3(0, 0.35, 0.3));
-        root.userData.mccoy = mccoy;
+
+        placeGLB(root, 'LatimerCarbonFilamentLamp', {
+          height: 0.47, pos: [-0.35, 0.14, -0.04], rotY: 0,
+          explode: [-0.35, 0.3, 0.15], hide: lampGroup
+        });
+        placeGLB(root, 'WoodsInductionTelegraph', {
+          height: 0.29, pos: [0.33, 0.14, -0.08], rotY: 0,
+          explode: [0.35, 0.28, 0.15], hide: teleGroup
+        });
+        placeGLB(root, 'McCoySteamLubricator', {
+          height: 0.36, pos: [0, 0.14, 0.18], rotY: 0,
+          explode: [0, 0.35, 0.3], hide: mccoy
+        });
       } else if (exhibitId === 'harlem-renaissance') {
         // Carved Mahogany Victrola with Spinning Record & Morning-Glory Horn + Saxophone
         const cabinet = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.34, 0.42), woodMat);
@@ -2564,17 +3052,23 @@
         const graniteMat = new THREE.MeshStandardMaterial({ color: 0x6B7280, roughness: 0.85, metalness: 0.1 });
         const adobeMat = new THREE.MeshStandardMaterial({ color: 0xC28B56, roughness: 0.8 });
 
-        const tower = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.22, 0.72, 24), graniteMat);
-        tower.position.set(-0.28, 0.216, -0.3);
-        tower.scale.setScalar(0.6);
-        registerPart(tower, new THREE.Vector3(-0.35, 0.2, 0));
+        if (showStoneModels) {
+          const tower = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.22, 0.72, 24), graniteMat);
+          tower.name = 'Great Zimbabwe Conical Tower';
+          tower.position.set(-0.28, 0.216, -0.3);
+          tower.scale.setScalar(0.6);
+          registerPart(tower, new THREE.Vector3(-0.35, 0.2, 0));
+          (root.userData.zimbabweGranite = root.userData.zimbabweGranite || []).push(tower);
+        }
 
-        const wall = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.06, 10, 24, Math.PI * 1.1), graniteMat);
-        wall.rotation.x = Math.PI / 2;
-        wall.position.set(-0.26, 0.084, -0.26);
-        wall.scale.setScalar(0.6);
-        registerPart(wall, new THREE.Vector3(-0.25, -0.05, 0.25));
-        root.userData.zimbabweGranite = [tower, wall];
+        if (showStoneModels) {
+          const wall = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.06, 10, 24, Math.PI * 1.1), graniteMat);
+          wall.rotation.x = Math.PI / 2;
+          wall.position.set(-0.26, 0.084, -0.26);
+          wall.scale.setScalar(0.6);
+          registerPart(wall, new THREE.Vector3(-0.25, -0.05, 0.25));
+          (root.userData.zimbabweGranite = root.userData.zimbabweGranite || []).push(wall);
+        }
 
         const minaret = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.82, 4), adobeMat);
         minaret.position.set(0.27, 0.246, -0.32);
@@ -2595,18 +3089,22 @@
         placeGLB(root, 'MeshyCompass', { height: 0.34, pos: [0.28, 0.02, 0.22], rotY: -0.35, explode: [0.35, 0.2, 0.25], hide: root.userData.compassGroup });
         placeGLB(root, 'MeshyStarChart', { height: 0.46, pos: [0.02, 0.02, -0.26], explode: [0, 0.15, -0.35], hide: root.userData.scroll });
       } else if (exhibitId === 'black-inventors') {
-        placeGLB(root, 'MeshyLatimerBulb', { height: 0.36, pos: [-0.3, 0.14, 0], explode: [-0.35, 0.3, 0.15], hide: root.userData.lamp });
-        placeGLB(root, 'MeshyMcCoyLubricator', { height: 0.26, pos: [0, 0.14, 0.12], explode: [0, 0.35, 0.3], hide: root.userData.mccoy });
-        placeGLB(root, 'MeshyTelegraphKey', { height: 0.14, pos: [0.3, 0.14, 0], rotY: -0.3, explode: [0.35, 0.28, 0.15], hide: root.userData.tele });
-      } else if (exhibitId === 'montgomery-boycott') {
-        placeGLB(root, 'MeshyTransitBus', { height: 0.37, pos: [0, 0.01, 0], explode: [0, 0.2, 0], hide: root.userData.busParts });
+        // Black Inventors models are placed with the procedural display above
       } else if (exhibitId === 'african-civilizations') {
         placeGLB(root, 'MeshyTimbuktuTower', { height: 0.5, pos: [0.27, 0.01, -0.3], rotY: -0.4, explode: [0.35, 0.25, -0.1], hide: root.userData.minaret });
         placeGLB(root, 'MeshyZimbabweBird', { height: 0.62, pos: [0, 0.01, -0.06], explode: [0, 0.3, -0.3], hide: root.userData.zimbabweGranite });
         placeGLB(root, 'MeshyTimbuktuManuscript', { height: 0.13, pos: [-0.12, 0.01, 0.38], rotY: 0, explode: [0, 0.2, 0.3] });
         placeGLB(root, 'MeshyAstrolabe', { height: 0.3, pos: [0.36, 0.01, 0.24], rotY: -0.5, explode: [0.3, 0.25, 0.25], hide: root.userData.astrolabe });
+        placeGLB(root, 'MiddleNigerTerracottaFigure', { height: 0.42, pos: [-0.45, 0.01, 0.43], explode: [-0.18, 0.25, 0.32] });
       } else if (exhibitId === 'harlem-renaissance') {
         placeGLB(root, 'MeshyHarlemCollection', { height: 0.62, pos: [0, 0.01, 0], explode: [0, 0.3, 0], hide: root.userData.victrolaParts });
+      } else if (exhibitId === 'montgomery-boycott') {
+        placeGLB(root, 'TripoMontgomeryBus2857', {
+          height: 0.6,
+          rotY: -Math.PI / 2 + 0.2,
+          hide: root.children.slice(),
+          showFallbackWhenExploded: true
+        });
       } else if (exhibitId === 'garrett-morgan') {
         placeGLB(root, 'MeshyTrafficSignal', { height: 1.3, pos: [0, 0, 0], explode: [0, 0.25, 0], hide: root.userData.signalParts });
         placeGLB(root, 'TrafficCone', { height: 0.24, pos: [0.36, 0, 0.26], explode: [0.4, 0, 0.35] });
@@ -2623,8 +3121,7 @@
     let worldRoots = {};
     let museumPedestalGroups = {};
     let museumAnimatedParts = [];
-    let arenaTeamTotems = [];
-    let arenaConfettiParticles = [];
+    let arenaStageDisplay = null;
     let museumCamTargetPos = new THREE.Vector3(0, 4.2, 13.5);
     let museumLookAtTarget = new THREE.Vector3(0, 1.5, 0);
     let museumIsFlying = false;
@@ -2813,6 +3310,7 @@
     }
     function narrationPlay() {
       if (!narration.key) return;
+      if (typeof stopNarration === 'function') stopNarration(); // stop the browser-voice readers (map, book)
       filmVideo.pause();
       if (mediaStation && mediaStationExhibit) setStationPoster(mediaStationExhibit);
       if (narration.speech && 'speechSynthesis' in window) {
@@ -3327,7 +3825,7 @@
     }
 
     // Adds a scaled copy of a glTF model to `parent`, standing on y = pos[1].
-    function placeGLB(parent, name, { height = 1, pos = [0, 0, 0], rotY = 0, explode = null, hide = null } = {}) {
+    function placeGLB(parent, name, { height = 1, pos = [0, 0, 0], rotY = 0, explode = null, hide = null, showFallbackWhenExploded = false } = {}) {
       loadGLB(name).then(src => {
         const obj = src.clone(true);
         obj.traverse(n => {
@@ -3348,6 +3846,7 @@
         wrap.rotation.y = rotY;
         wrap.userData.isGLB = true;
         if (explode) wrap.userData.explodedOffset = new THREE.Vector3(explode[0], explode[1], explode[2]);
+        if (showFallbackWhenExploded) parent.userData.explodedFallback = { model: wrap, parts: hide };
         if (hide) [].concat(hide).forEach(h => { if (h) h.visible = false; });
         parent.add(wrap);
         if (typeof labCurrentMesh !== 'undefined' && parent === labCurrentMesh) applyLabVisualStates();
@@ -3422,7 +3921,7 @@
       rotunda: { bg: 0x0B0907, fog: () => new THREE.FogExp2(0x0B0907, 0.016), env: 'room', exposure: 1.05 },
       amphitheater: { bg: null, fog: () => new THREE.Fog(0xC98B5A, 28, 110), env: 'venice_sunset_1k', exposure: 0.85 },
       hall: { bg: 0x0B0908, fog: () => new THREE.FogExp2(0x0B0908, 0.018), env: 'room', exposure: 1.0 },
-      trivia: { bg: 0x03040A, fog: () => null, env: 'moonless_golf_1k', exposure: 1.15 }
+      trivia: { bg: 0x0B1021, fog: () => null, env: 'room', exposure: 1.05 }
     };
 
     function applyWorldAtmosphere(worldId) {
@@ -3558,7 +4057,7 @@
         glassLid.rotation.x = -Math.PI / 2;
         glassLid.position.y = 3.05;
 
-        const artifactMesh = createExhibit3DModel(ex.id);
+        const artifactMesh = createExhibit3DModel(ex.id, { showStoneModels: false });
         artifactMesh.position.y = 1.42;
         enableShadows(artifactMesh);
 
@@ -3883,198 +4382,259 @@
       return root;
     }
 
-    // ---------------- World 4: VR Trivia Arena Dome (night stadium) ----------------
+    // ---------------- World 4: VR Trivia Arena ----------------
     function buildTriviaArenaWorld() {
       const root = new THREE.Group();
-      root.add(new THREE.HemisphereLight(0xCFD8FF, 0x0A0A0A, 0.35));
-      const floorMat = applyPBR(new THREE.MeshPhysicalMaterial({ color: 0x2A2A2A, roughness: 0.3, clearcoat: 0.9, clearcoatRoughness: 0.08 }),
-        { map: 'FloorsCheckerboard_S_Diffuse.webp', normalMap: 'FloorsCheckerboard_S_Normal.webp' }, [10, 10]);
-      const floor = new THREE.Mesh(new THREE.CircleGeometry(16, 96), floorMat);
-      floor.rotation.x = -Math.PI / 2;
-      floor.receiveShadow = true;
-      root.add(floor);
-
-      // Floor-edge LED ring
-      const ledRing = new THREE.Mesh(new THREE.TorusGeometry(16.05, 0.06, 8, 128), new THREE.MeshBasicMaterial({ color: 0xF7861E }));
-      ledRing.rotation.x = Math.PI / 2;
-      ledRing.position.y = 0.03;
-      root.add(ledRing);
-
-      // Stage: round platform under the team podiums, with a glowing lip
-      const STAGE_Y = 0.3, STAGE_Z = -3.0;
-      const stage = new THREE.Mesh(new THREE.CylinderGeometry(5.4, 5.6, STAGE_Y, 72),
-        new THREE.MeshPhysicalMaterial({ color: 0x141414, roughness: 0.35, metalness: 0.2, clearcoat: 0.8 }));
-      stage.position.set(0, STAGE_Y / 2, STAGE_Z);
-      stage.receiveShadow = stage.castShadow = true;
-      const stageLip = new THREE.Mesh(new THREE.TorusGeometry(5.45, 0.035, 8, 128), new THREE.MeshBasicMaterial({ color: 0xF7861E }));
-      stageLip.rotation.x = Math.PI / 2; stageLip.position.set(0, STAGE_Y + 0.01, STAGE_Z);
-      root.add(stage, stageLip);
-
-      // Game-show backdrop behind the contestants (instead of seating)
-      const backSpan = Math.PI * 0.72;
-      const backdrop = new THREE.Mesh(new THREE.CylinderGeometry(7.2, 7.2, 5.2, 72, 1, true, Math.PI - backSpan / 2, backSpan),
-        new THREE.MeshStandardMaterial({ color: 0x101010, roughness: 0.55, metalness: 0.3, side: THREE.DoubleSide }));
-      backdrop.position.set(0, 2.6, STAGE_Z);
-      root.add(backdrop);
-      for (let k = 0; k <= 10; k++) {
-        const a = Math.PI - backSpan / 2 + (backSpan * k) / 10;
-        const strip = new THREE.Mesh(new THREE.BoxGeometry(0.06, 4.6, 0.06),
-          new THREE.MeshBasicMaterial({ color: k % 2 ? 0xF7861E : 0xFFE4CC }));
-        strip.position.set(Math.sin(a) * 7.12, 2.6, STAGE_Z + Math.cos(a) * 7.12);
-        root.add(strip);
-      }
-      const archGlow = new THREE.Mesh(new THREE.TorusGeometry(7.1, 0.05, 8, 96, backSpan),
-        new THREE.MeshBasicMaterial({ color: 0xF7861E }));
-      archGlow.rotation.x = Math.PI / 2;
-      archGlow.rotation.z = Math.PI / 2 - backSpan / 2 + Math.PI;
-      archGlow.position.set(0, 5.15, STAGE_Z);
-      root.add(archGlow);
-
-      // Audience: tiered rows of theatre seats in front of the stage, every seat facing the podiums
-      const ROWS = [6.6, 7.9, 9.2, 10.5, 11.8], RISE = 0.4, ARC = THREE.MathUtils.degToRad(64), AISLE = THREE.MathUtils.degToRad(4.5);
-      const riserMat = new THREE.MeshStandardMaterial({ color: 0x1A1A1A, roughness: 0.8 });
-      const sector = (r0, r1, h) => {
-        const sh = new THREE.Shape();
-        const n = 48;
-        for (let k = 0; k <= n; k++) { const a = -ARC + (2 * ARC * k) / n; const v = [r1 * Math.sin(a), -r1 * Math.cos(a)]; k ? sh.lineTo(...v) : sh.moveTo(...v); }
-        for (let k = n; k >= 0; k--) { const a = -ARC + (2 * ARC * k) / n; sh.lineTo(r0 * Math.sin(a), -r0 * Math.cos(a)); }
-        const g = new THREE.ExtrudeGeometry(sh, { depth: h, bevelEnabled: false, curveSegments: 1 });
-        g.rotateX(-Math.PI / 2);
-        return g;
+      root.name = 'BH365 Trivia Arena';
+      const unitBox = new THREE.BoxGeometry(1, 1, 1);
+      const slate = new THREE.MeshStandardMaterial({ color: 0x171E34, metalness: 0.32, roughness: 0.43 });
+      const steel = new THREE.MeshStandardMaterial({ color: 0x384967, metalness: 0.48, roughness: 0.32 });
+      const stageDeck = new THREE.MeshStandardMaterial({ color: 0x222956, metalness: 0.22, roughness: 0.38 });
+      const gold = new THREE.MeshBasicMaterial({ color: 0xFBC678, toneMapped: false });
+      const blue = new THREE.MeshBasicMaterial({ color: 0x668EFF, toneMapped: false });
+      const teamAccents = ['#F38362', '#FFC66B', '#70C9FF', '#73E4B7'];
+      const box = (parent, size, position, material) => {
+        const mesh = new THREE.Mesh(unitBox, material);
+        mesh.scale.set(...size);
+        mesh.position.set(...position);
+        parent.add(mesh);
+        return mesh;
       };
-      const seatSlots = [];
-      ROWS.forEach((r, i) => {
-        const y = i * RISE;
-        if (i > 0) {
-          const riser = new THREE.Mesh(sector(r - 0.65, r + 0.65, y), riserMat);
-          riser.position.z = STAGE_Z; riser.receiveShadow = true; root.add(riser);
-        }
-        const strip = new THREE.Mesh(sector(r - 0.67, r - 0.62, 0.025), new THREE.MeshBasicMaterial({ color: 0xF7861E }));
-        strip.position.set(0, y + 0.002, STAGE_Z); root.add(strip);
-        const count = Math.floor((2 * ARC * r) / 0.72);
-        for (let k = 0; k < count; k++) {
-          const a = -ARC + ((k + 0.5) * 2 * ARC) / count;
-          if (Math.abs(a) < AISLE) continue; // centre aisle
-          seatSlots.push({ x: r * Math.sin(a), y, z: STAGE_Z + r * Math.cos(a), a });
-        }
-      });
-      // Seat parts as instanced meshes (seat faces -z locally; rotation.y = a turns it toward the stage)
-      const seatMat = new THREE.MeshStandardMaterial({ color: 0xA8361A, roughness: 0.85 });
-      const frameMat = new THREE.MeshStandardMaterial({ color: 0x1C1C1C, roughness: 0.5, metalness: 0.5 });
-      const parts = [
-        { geo: new THREE.BoxGeometry(0.56, 0.1, 0.5), mat: seatMat, off: [0, 0.46, 0] },
-        { geo: new THREE.BoxGeometry(0.56, 0.62, 0.1), mat: seatMat, off: [0, 0.8, 0.24] },
-        { geo: new THREE.BoxGeometry(0.06, 0.62, 0.5), mat: frameMat, off: [-0.31, 0.31, 0.02] },
-        { geo: new THREE.BoxGeometry(0.06, 0.62, 0.5), mat: frameMat, off: [0.31, 0.31, 0.02] }
-      ];
-      const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), one = new THREE.Vector3(1, 1, 1), up = new THREE.Vector3(0, 1, 0);
-      parts.forEach(pt => {
-        const im = new THREE.InstancedMesh(pt.geo, pt.mat, seatSlots.length);
-        seatSlots.forEach((sl, k) => {
-          q.setFromAxisAngle(up, sl.a);
-          const off = new THREE.Vector3(...pt.off).applyQuaternion(q);
-          m4.compose(new THREE.Vector3(sl.x + off.x, sl.y + off.y, sl.z + off.z), q, one);
-          im.setMatrixAt(k, m4);
-        });
-        im.castShadow = im.receiveShadow = true;
-        root.add(im);
-      });
-      // Seated fans in about half the seats, in team colours
-      const fans = seatSlots.filter((_, k) => (k * 7) % 10 < 5);
-      const fanColors = [0xC2410C, 0xF7861E, 0xE8E0D4, 0x3A3A3A];
-      const bodyIM = new THREE.InstancedMesh(new THREE.CapsuleGeometry(0.17, 0.42, 4, 10), new THREE.MeshStandardMaterial({ roughness: 0.7 }), fans.length);
-      const headIM = new THREE.InstancedMesh(new THREE.SphereGeometry(0.12, 14, 12), new THREE.MeshStandardMaterial({ color: 0x5A3A26, roughness: 0.6 }), fans.length);
-      const col = new THREE.Color();
-      fans.forEach((sl, k) => {
-        q.setFromAxisAngle(up, sl.a);
-        m4.compose(new THREE.Vector3(sl.x, sl.y + 0.78, sl.z), q, one); bodyIM.setMatrixAt(k, m4);
-        m4.compose(new THREE.Vector3(sl.x, sl.y + 1.2, sl.z), q, one); headIM.setMatrixAt(k, m4);
-        bodyIM.setColorAt(k, col.setHex(fanColors[k % 4]));
-      });
-      bodyIM.castShadow = headIM.castShadow = true;
-      root.add(bodyIM, headIM);
+      const screen = (parent, width, height, position, resolution) => {
+        const canvas = document.createElement('canvas');
+        [canvas.width, canvas.height] = resolution;
+        const texture = new THREE.CanvasTexture(canvas);
+        texture.colorSpace = THREE.SRGBColorSpace;
+        texture.anisotropy = 4;
+        const material = new THREE.MeshBasicMaterial({ map: texture, toneMapped: false });
+        const panel = new THREE.Mesh(new THREE.PlaneGeometry(width, height), material);
+        panel.position.set(...position);
+        parent.add(panel);
+        return { canvas, texture };
+      };
 
-      const jumbotron = new THREE.Mesh(
-        new THREE.CylinderGeometry(2.6, 2.6, 2.2, 4),
-        (() => {
-          const tex = createCanvasLabelTexture('TRIVIA ARENA • BH-3658', '#0A0A0A', '#FFF4E8', '#F7861E');
-          tex.colorSpace = THREE.SRGBColorSpace;
-          tex.wrapS = THREE.RepeatWrapping;
-          tex.repeat.set(4, 1); // full label on each of the 4 faces
-          return new THREE.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: 0xFFFFFF, emissiveIntensity: 0.9, roughness: 0.4 });
-        })()
+      root.add(new THREE.HemisphereLight(0xDDE6FF, 0x3A2141, 1.15));
+      const key = new THREE.DirectionalLight(0xFFF0D7, 2.0);
+      key.position.set(-4, 8, 6);
+      const rim = new THREE.DirectionalLight(0x8BA6FF, 1.3);
+      rim.position.set(6, 7, -8);
+      root.add(key, rim);
+
+      const floor = new THREE.Mesh(new THREE.CircleGeometry(19, 64), new THREE.MeshStandardMaterial({
+        color: 0x070F25, metalness: 0.18, roughness: 0.62
+      }));
+      floor.rotation.x = -Math.PI / 2;
+      floor.position.z = -3;
+      root.add(floor);
+      const arenaWall = new THREE.Mesh(
+        new THREE.CylinderGeometry(19, 19, 9.8, 64, 1, true),
+        new THREE.MeshStandardMaterial({ color: 0x10152D, roughness: 0.75, side: THREE.BackSide })
       );
-      jumbotron.position.set(0, 5.2, -2);
-      jumbotron.rotation.y = Math.PI / 4;
-      root.add(jumbotron);
+      arenaWall.position.set(0, 4.9, -3);
+      root.add(arenaWall);
+      for (const y of [2.75, 7.1]) {
+        const wallTrim = new THREE.Mesh(new THREE.TorusGeometry(18.91, 0.034, 5, 64), blue);
+        wallTrim.rotation.x = Math.PI / 2;
+        wallTrim.position.set(0, y, -3);
+        root.add(wallTrim);
+      }
 
-      const teamColors = [0xC2410C, 0xF7861E, 0xFFFFFF, 0x3A3A3A];
-      [-4.2, -1.4, 1.4, 4.2].forEach((px, idx) => {
-        const h = 1.05; // all team podiums share one height
-        const teamNames = ['SANKOFA', 'HARAMBEE', 'UBUNTU', 'GRIOT'];
-        // Game-show style podium: tapered body, dark trim, glowing rim, team nameplate
-        const pod = new THREE.Group();
-        pod.position.set(px, STAGE_Y, -2.5);
-        const body = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.78, h, 48), new THREE.MeshPhysicalMaterial({ color: teamColors[idx], roughness: 0.3, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.15 }));
-        body.position.y = h / 2;
-        const base = new THREE.Mesh(new THREE.CylinderGeometry(0.86, 0.9, 0.12, 48), new THREE.MeshStandardMaterial({ color: 0x111111, metalness: 0.7, roughness: 0.3 }));
-        base.position.y = 0.06;
-        const top = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.66, 0.1, 48), new THREE.MeshStandardMaterial({ color: 0x161616, metalness: 0.6, roughness: 0.25 }));
-        top.position.y = h + 0.05;
-        const rim = new THREE.Mesh(new THREE.TorusGeometry(0.69, 0.025, 12, 64), new THREE.MeshStandardMaterial({ color: 0xFFB870, emissive: 0xF7861E, emissiveIntensity: 2.2 }));
-        rim.rotation.x = Math.PI / 2;
-        rim.position.y = h + 0.1;
-        const pc = document.createElement('canvas'); pc.width = 512; pc.height = 128;
-        const pctx = pc.getContext('2d');
-        pctx.fillStyle = '#0A0A0A'; pctx.fillRect(0, 0, 512, 128);
-        pctx.strokeStyle = '#F7861E'; pctx.lineWidth = 8; pctx.strokeRect(4, 4, 504, 120);
-        pctx.fillStyle = '#FFFFFF'; pctx.font = '900 62px "Arial Black", Impact, sans-serif'; pctx.textAlign = 'center'; pctx.textBaseline = 'middle';
-        pctx.fillText(teamNames[idx], 256, 68);
-        const ptex = new THREE.CanvasTexture(pc); ptex.colorSpace = THREE.SRGBColorSpace;
-        const plate = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.25), new THREE.MeshStandardMaterial({ map: ptex, emissive: 0xFFFFFF, emissiveMap: ptex, emissiveIntensity: 0.6, roughness: 0.4 }));
-        plate.position.set(0, h * 0.62, 0.74);
-        [body, base, top].forEach(m => { m.castShadow = m.receiveShadow = true; });
-        pod.add(body, base, top, rim, plate);
-        // Floating team emblem: glowing core inside a spinning ring
-        const totem = new THREE.Group();
-        totem.position.set(px, STAGE_Y + h + 0.75, -2.5);
-        const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.18, 2), new THREE.MeshStandardMaterial({ color: 0xFFFFFF, emissive: teamColors[idx] === 0xFFFFFF ? 0xFFE4CC : teamColors[idx], emissiveIntensity: 1.6, metalness: 0.3, roughness: 0.2 }));
-        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.03, 12, 48), new THREE.MeshStandardMaterial({ color: 0xFFE4CC, metalness: 0.95, roughness: 0.15 }));
-        totem.add(core, ring);
-        totem.castShadow = true;
-        arenaTeamTotems.push({ pod, totem });
-        const beam = new THREE.SpotLight(idx % 2 ? 0xFF9A3D : 0xFFFFFF, 60, 16, Math.PI / 12, 0.4, 2);
-        beam.position.set(px * 1.4, 9, 3);
-        beam.target = pod;
-        if (idx === 1) {
-          beam.castShadow = true;
-          beam.shadow.mapSize.set(1024, 1024);
+      box(root, [14, 0.4, 7.6], [0, 0.19, -4], slate);
+      box(root, [13.8, 0.075, 7.42], [0, 0.41, -4], stageDeck);
+      box(root, [14.02, 0.055, 0.045], [0, 0.28, -0.18], gold);
+      box(root, [4.2, 0.16, 0.86], [0, 0.08, 0.22], steel);
+      box(root, [4.2, 0.055, 0.04], [0, 0.11, 0.64], blue);
+      box(root, [2.9, 0.012, 4.4], [0, 0.457, -2.65], slate);
+      for (const side of [-1, 1]) {
+        box(root, [0.035, 0.016, 4.1], [side * 1.45, 0.466, -2.7], blue);
+      }
+
+      // LED video wall, vertical light bars, and overhead lighting gantry.
+      box(root, [14, 6.4, 0.36], [0, 3.55, -7.84], slate);
+      box(root, [7.8, 3.56, 0.28], [0, 4.24, -7.52], steel);
+      box(root, [8.15, 0.065, 0.07], [0, 6.11, -7.32], gold);
+      box(root, [13.9, 0.19, 0.54], [0, 6.85, -7.62], steel);
+      const main = screen(root, 7.5, 3.27, [0, 4.24, -7.36], [1024, 446]);
+
+      for (const side of [-1, 1]) {
+        box(root, [0.20, 6.42, 0.45], [side * 6.94, 3.54, -7.5], steel);
+        for (let i = 0; i < 5; i++) {
+          const x = side * (4.28 + 0.49 * i);
+          box(root, [0.29, 4.9, 0.11], [x, 3.39, -7.56], steel);
+          box(root, [0.047, 4.52, 0.028], [x, 3.39, -7.484], i === 0 || i === 4 ? gold : blue);
         }
-        root.add(pod, totem, beam);
-      });
-      // Night sky starfield
-      const starPos = new Float32Array(1500 * 3);
-      for (let i = 0; i < 1500; i++) {
-        const v = new THREE.Vector3().setFromSphericalCoords(48, Math.acos(Math.random() * 0.9), Math.random() * Math.PI * 2);
-        starPos.set([v.x, v.y, v.z], i * 3);
+        for (let i = 0; i < 4; i++) {
+          const x = side * (1.2 + i * 1.55);
+          box(root, [0.43, 0.27, 0.51], [x, 6.65, -7.32], slate);
+          box(root, [0.29, 0.13, 0.023], [x, 6.64, -7.05], i % 2 ? blue : gold);
+        }
       }
-      const starGeo = new THREE.BufferGeometry();
-      starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
-      root.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xFFF4E8, size: 0.12, fog: false })));
-      placeGLB(root, 'TrafficCone', { height: 0.55, pos: [-6, 0, -1] });
-      placeGLB(root, 'TrafficCone', { height: 0.55, pos: [6, 0, -1] });
 
-      for (let i = 0; i < 48; i++) {
-        const p = new THREE.Mesh(new THREE.PlaneGeometry(0.14, 0.09), new THREE.MeshStandardMaterial({ color: teamColors[i % 3], metalness: 0.6, roughness: 0.3, side: THREE.DoubleSide }));
-        p.position.set(((i * 37) % 12) - 6, 2 + (i % 6), ((i * 23) % 10) - 5);
-        p.userData.velY = 0.012 + (i % 4) * 0.004;
-        arenaConfettiParticles.push(p);
-        root.add(p);
+      const host = new THREE.Group();
+      host.name = 'Host Podium';
+      host.position.set(0, 0.45, -4.7);
+      box(host, [1.9, 0.12, 1.08], [0, 0.06, 0], steel);
+      box(host, [1.42, 1.29, 0.64], [0, 0.68, 0], slate);
+      box(host, [1.77, 0.15, 0.94], [0, 1.40, 0], steel);
+      box(host, [1.78, 0.042, 0.035], [0, 1.33, 0.477], gold);
+      box(host, [1.36, 0.82, 0.035], [0, 0.76, 0.336], steel);
+      const hostSign = screen(host, 1.22, 0.65, [0, 0.76, 0.36], [480, 256]);
+      const hostText = hostSign.canvas.getContext('2d');
+      hostText.fillStyle = '#101729';
+      hostText.fillRect(0, 0, 480, 256);
+      hostText.textAlign = 'center';
+      hostText.fillStyle = '#FFD084';
+      hostText.font = '900 40px system-ui';
+      hostText.fillText('BH365', 240, 90);
+      hostText.fillStyle = '#F3F6FF';
+      hostText.font = '900 82px system-ui';
+      hostText.fillText('HOST', 240, 185);
+      hostSign.texture.needsUpdate = true;
+      const mic = box(host, [0.036, 0.37, 0.036], [0.43, 1.61, -0.17], steel);
+      mic.rotation.z = 0.22;
+      box(host, [0.13, 0.105, 0.15], [0.39, 1.79, -0.14], slate).rotation.x = 0.22;
+      root.add(host);
+
+      const buzzerGeometry = new THREE.CylinderGeometry(0.16, 0.19, 0.10, 16);
+      const stands = [-5.15, -2.7, 2.7, 5.15].map((x, i) => {
+        const stand = new THREE.Group();
+        stand.name = `${triviaState.teams[i].name} Contestant Stand`;
+        stand.position.set(x, 0.45, -2.3); // all four stands in one line, same size
+        stand.rotation.y = -x * 0.026;
+        const accent = teamAccents[i];
+        const edge = new THREE.MeshBasicMaterial({ color: accent, toneMapped: false });
+        const lamp = new THREE.MeshBasicMaterial({ color: 0x46516B, toneMapped: false });
+        box(stand, [2.13, 0.10, 0.98], [0, 0.05, 0], steel);
+        box(stand, [1.88, 1.04, 0.72], [0, 0.58, 0], slate);
+        box(stand, [2.12, 0.13, 0.97], [0, 1.14, 0], steel);
+        box(stand, [2.12, 0.045, 0.025], [0, 1.097, 0.491], edge);
+        box(stand, [0.065, 0.84, 0.036], [-0.87, 0.6, 0.376], edge);
+        box(stand, [0.065, 0.84, 0.036], [0.87, 0.6, 0.376], edge);
+        box(stand, [1.68, 0.043, 0.036], [0, 0.15, 0.36], lamp);
+        const buzzer = new THREE.Mesh(buzzerGeometry, lamp);
+        buzzer.position.set(0, 1.25, 0.19);
+        stand.add(buzzer);
+        const panel = screen(stand, 1.58, 0.69, [0, 0.63, 0.375], [512, 224]);
+        root.add(stand);
+        return { ...panel, accent, lamp };
+      });
+
+      // Tiered spectator sections in front of the stage, facing the contestants, with an open center aisle.
+      const rows = 4;
+      const seatsPerSide = 12;
+      const seatMaterial = new THREE.MeshStandardMaterial({ color: 0x2C3757, roughness: 0.74 });
+      const tierMaterial = new THREE.MeshStandardMaterial({ color: 0x20283F, roughness: 0.8, side: THREE.DoubleSide });
+      const seats = new THREE.InstancedMesh(unitBox, seatMaterial, rows * seatsPerSide * 6);
+      seats.name = 'Audience Seating';
+      const pose = new THREE.Object3D();
+      let index = 0;
+      for (const side of [-1, 1]) {
+        for (let row = 0; row < rows; row++) {
+          const radius = 9 + row * 1.23;
+          const deckY = 0.22 + row * 0.39;
+          const start = side === 1 ? -1.34 : Math.PI + 0.26;
+          const tier = new THREE.Mesh(new THREE.RingGeometry(radius - 0.47, radius + 0.58, 24, 1, start, 1.08), steel);
+          tier.rotation.x = -Math.PI / 2;
+          tier.position.set(0, deckY, -4);
+          const fascia = new THREE.Mesh(
+            new THREE.CylinderGeometry(radius - 0.47, radius - 0.47, deckY, 24, 1, true, start + Math.PI / 2, 1.08),
+            tierMaterial
+          );
+          fascia.position.set(0, deckY / 2, -4);
+          root.add(tier, fascia);
+          for (let i = 0; i < seatsPerSide; i++) {
+            const angle = 0.3 + (i / (seatsPerSide - 1)) * 1.0;
+            const x = side * Math.cos(angle) * radius;
+            const z = Math.sin(angle) * radius - 4;
+            pose.rotation.set(0, Math.atan2(-x, -4 - z), 0);
+            pose.position.set(x, deckY + 0.38, z);
+            pose.scale.set(0.61, 0.14, 0.57);
+            pose.updateMatrix();
+            seats.setMatrixAt(index++, pose.matrix);
+            pose.position.set(x + side * Math.cos(angle) * 0.21, deckY + 0.65, z + Math.sin(angle) * 0.21);
+            pose.scale.set(0.61, 0.47, 0.12);
+            pose.updateMatrix();
+            seats.setMatrixAt(index++, pose.matrix);
+            pose.position.set(x, deckY + 0.17, z);
+            pose.scale.set(0.32, 0.34, 0.31);
+            pose.updateMatrix();
+            seats.setMatrixAt(index++, pose.matrix);
+          }
+        }
       }
+      seats.instanceMatrix.needsUpdate = true;
+      root.add(seats);
+      arenaStageDisplay = { main, stands };
       return root;
     }
 
+    function drawTriviaArenaDisplay() {
+      if (!arenaStageDisplay) return;
+      const { main, stands } = arenaStageDisplay;
+      const solo = document.getElementById('trivia-mode-select')?.value === 'solo';
+      const finished = triviaState.qIdx >= TRIVIA_QUESTIONS.length;
+      const question = triviaState.active ? TRIVIA_QUESTIONS[triviaState.qIdx] : null;
+      const turn = solo ? 0 : triviaState.turnIdx % stands.length;
+      const winner = finished ? triviaState.teams.reduce((lead, team) => team.score > lead.score ? team : lead) : null;
+      const ctx = main.canvas.getContext('2d');
+      const { width, height } = main.canvas;
+      const background = ctx.createLinearGradient(0, 0, width, height);
+      background.addColorStop(0, '#111B33');
+      background.addColorStop(1, '#222248');
+      ctx.fillStyle = background;
+      ctx.fillRect(0, 0, width, height);
+      ctx.strokeStyle = '#E9AD66';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(24, 24, width - 48, height - 48);
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#FFD18E';
+      ctx.font = '800 36px system-ui';
+      ctx.fillText('BH365', width / 2, 91);
+      ctx.fillStyle = '#F4F7FF';
+      if (question) {
+        ctx.font = '800 48px system-ui';
+        wrapCanvasText(ctx, question.q, width / 2, 165, width - 170, 55);
+      } else {
+        ctx.font = '900 75px system-ui';
+        ctx.fillText(finished ? 'MATCH COMPLETE' : 'TRIVIA ARENA', width / 2, 231);
+      }
+      ctx.fillStyle = '#A8C6FF';
+      ctx.font = '700 32px system-ui';
+      const footer = question
+        ? `QUESTION ${triviaState.qIdx + 1} OF ${TRIVIA_QUESTIONS.length}  •  ${triviaState.timeLeft}s  •  ${solo ? 'Solo Scholar' : triviaState.teams[turn].name}`
+        : (winner ? `${solo ? 'Solo Scholar' : winner.name}  •  ${winner.score} PTS` : 'BLACK HISTORY TRIVIA SHOWDOWN');
+      ctx.fillText(footer, width / 2, 355);
+      main.texture.needsUpdate = true;
+
+      stands.forEach((stand, i) => {
+        const { canvas, texture, accent, lamp } = stand;
+        const active = Boolean(question && i === turn);
+        const inPlay = !solo || i === 0;
+        const team = triviaState.teams[i];
+        const panel = canvas.getContext('2d');
+        panel.fillStyle = '#0D172B';
+        panel.fillRect(0, 0, canvas.width, canvas.height);
+        panel.strokeStyle = active ? accent : '#344467';
+        panel.lineWidth = active ? 9 : 5;
+        panel.strokeRect(5, 5, canvas.width - 10, canvas.height - 10);
+        panel.textAlign = 'center';
+        panel.fillStyle = inPlay ? accent : '#A3AFC3';
+        panel.font = '900 44px system-ui';
+        const name = solo && i === 0 ? 'SOLO SCHOLAR' : team.name.replace('Team ', '').toUpperCase();
+        panel.fillText(name, 256, 70);
+        panel.fillStyle = '#F4F7FF';
+        panel.font = '900 72px system-ui';
+        panel.fillText(inPlay ? String(team.score) : '—', 256, 154);
+        panel.fillStyle = '#B6C6E6';
+        panel.font = '700 24px system-ui';
+        panel.fillText(active ? 'ACTIVE TURN' : inPlay ? 'POINTS' : 'STANDBY', 256, 195);
+        texture.needsUpdate = true;
+        lamp.color.set(active ? accent : 0x46516B);
+      });
+    }
+
     function switchVirtualEnvironment(worldId) {
+      if (state.virtualEnv !== worldId) stopNarration();
       state.virtualEnv = worldId;
       applyWorldAtmosphere(worldId);
       Object.entries(worldRoots).forEach(([key, grp]) => { grp.visible = key === worldId; });
@@ -4090,6 +4650,8 @@
       document.getElementById('world-amphitheater-controls').classList.toggle('hidden', worldId !== 'amphitheater');
       document.getElementById('world-hall-controls').classList.toggle('hidden', worldId !== 'hall');
       document.getElementById('world-trivia-controls').classList.toggle('hidden', worldId !== 'trivia');
+      document.getElementById('museum-hint').classList.toggle('hidden', worldId === 'trivia');
+      document.getElementById('next-museum-exhibit-btn').classList.toggle('hidden', worldId !== 'rotunda');
 
       if (worldId !== 'rotunda') stopExhibitMedia();
       if (worldId !== 'rotunda' && state.docentDrawerOpen) toggleDocentDrawer(false);
@@ -4215,19 +4777,6 @@
         }
       });
 
-      if (state.virtualEnv === 'trivia') {
-        arenaTeamTotems.forEach((item, idx) => {
-          item.totem.rotation.y = t * (1.1 + idx * 0.15);
-          item.totem.position.y += Math.sin(t * 2.4 + idx) * 0.004 * floatScale;
-        });
-        arenaConfettiParticles.forEach((p, idx) => {
-          p.position.y -= p.userData.velY;
-          p.rotation.x += 0.04;
-          p.rotation.y += 0.05;
-          if (p.position.y < 0.2) p.position.y = 7.5 + (idx % 3);
-        });
-      }
-
       if (museumIsFlying && !xrOn) {
         museumCamera.position.lerp(museumCamTargetPos, 0.08);
         museumControls.target.lerp(museumLookAtTarget, 0.08);
@@ -4270,6 +4819,7 @@
     function focusMuseumExhibit(exhibitId) {
       const ex = EXHIBITS.find(e => e.id === exhibitId);
       if (!ex) return;
+      if (state.selectedExhibitId !== ex.id) stopNarration('docent');
       state.selectedExhibitId = ex.id;
       renderMuseumPills();
       updateExhibitDocentDrawer(ex.id);
@@ -4300,8 +4850,14 @@
     }
 
     function resetMuseumCamera() {
-      museumCamTargetPos.set(0, 4.2, 13.5);
-      museumLookAtTarget.set(0, 1.5, 0);
+      if (state.virtualEnv === 'trivia') {
+        const narrow = museumCamera?.aspect < 0.9;
+        museumCamTargetPos.set(0, narrow ? 4.4 : 4.1, narrow ? 13.6 : 10.2);
+        museumLookAtTarget.set(0, 2.9, -4.4);
+      } else {
+        museumCamTargetPos.set(0, 4.2, 13.5);
+        museumLookAtTarget.set(0, 1.5, 0);
+      }
       museumIsFlying = true;
     }
 
@@ -4310,7 +4866,7 @@
       const drawer = document.getElementById('museum-docent-drawer');
       const reopen = document.getElementById('reopen-drawer-btn');
       if (drawer) drawer.classList.toggle('hidden', !state.docentDrawerOpen);
-      if (reopen) reopen.classList.toggle('hidden', state.docentDrawerOpen);
+      if (reopen) reopen.classList.toggle('hidden', state.docentDrawerOpen || state.virtualEnv !== 'rotunda');
     }
 
     async function updateExhibitDocentDrawer(exhibitId) {
@@ -4390,6 +4946,85 @@
       v.play().catch(() => {});
     }
 
+    let currentNarration = null;
+
+    function updateNarrationControls() {
+      const supported = 'speechSynthesis' in window;
+      document.querySelectorAll('[data-narration]').forEach(group => {
+        const status = currentNarration?.id === group.dataset.narration ? currentNarration.status : 'stopped';
+        group.querySelector('[data-narration-action="play"]').disabled = !supported || status === 'playing';
+        group.querySelector('[data-narration-action="pause"]').disabled = status !== 'playing';
+        group.querySelector('[data-narration-action="stop"]').disabled = status === 'stopped';
+        group.querySelector('[role="status"]').textContent = supported
+          ? { playing: 'Playing', paused: 'Paused', stopped: '' }[status]
+          : 'Narration unavailable in this browser.';
+      });
+    }
+
+    function stopNarration(id = null) {
+      if (!currentNarration || (id && currentNarration.id !== id)) return;
+      currentNarration = null;
+      window.speechSynthesis.cancel();
+      updateNarrationControls();
+    }
+
+    function narrationText(id) {
+      if (id === 'stage') {
+        const page = STAGE_BOOK_PAGES[state.stageBookPage];
+        return page.excerpt.replace(/\s*\(Placeholder narration[^)]*\)\s*$/, '');
+      }
+      if (id === 'map') {
+        return ['map-selection-title', 'map-selection-description']
+          .map(key => document.getElementById(key).textContent).join('. ');
+      }
+      const exhibit = EXHIBITS.find(item => item.id === state.selectedExhibitId);
+      return `${exhibit.title}. ${exhibit.narratives[state.gradeBand]} Primary source quote: ${exhibit.quote} ${exhibit.cite}`;
+    }
+
+    function handleNarrationControl(id, action) {
+      if (!('speechSynthesis' in window)) return;
+      const player = window.speechSynthesis;
+      if (action === 'stop') {
+        stopNarration(id);
+        return;
+      }
+      if (action === 'pause' && currentNarration?.id === id && currentNarration.status === 'playing') {
+        player.pause();
+        currentNarration.status = 'paused';
+        updateNarrationControls();
+        return;
+      }
+      if (action !== 'play') return;
+      if (currentNarration?.id === id && currentNarration.status === 'paused') {
+        player.resume();
+        currentNarration.status = 'playing';
+        updateNarrationControls();
+        return;
+      }
+      if (currentNarration?.id === id) return;
+      stopNarration();
+      if (typeof narrationStop === 'function') narrationStop(); // stop any recorded narration first
+
+      const utterance = new SpeechSynthesisUtterance(narrationText(id));
+      utterance.lang = 'en-US';
+      const restoreControls = () => {
+        if (currentNarration?.utterance !== utterance) return;
+        currentNarration = null;
+        updateNarrationControls();
+      };
+      utterance.onend = restoreControls;
+      utterance.onerror = event => {
+        if (currentNarration?.utterance !== utterance) return;
+        restoreControls();
+        if (!['interrupted', 'canceled'].includes(event.error)) {
+          document.querySelector(`[data-narration="${id}"] [role="status"]`).textContent = 'Could not play narration.';
+        }
+      };
+      currentNarration = { id, utterance, status: 'playing' };
+      player.speak(utterance);
+      updateNarrationControls();
+    }
+
     function openExhibitInARLab() {
       switchTab('arlab');
       selectLabArtifact(state.selectedExhibitId);
@@ -4420,6 +5055,7 @@
     ];
 
     function turnStageBookPage(dir) {
+      stopNarration('stage');
       state.stageBookPage = (state.stageBookPage + dir + STAGE_BOOK_PAGES.length) % STAGE_BOOK_PAGES.length;
       const p = STAGE_BOOK_PAGES[state.stageBookPage];
       document.getElementById('stage-book-title').textContent = p.title;
@@ -4511,6 +5147,7 @@
       { file: 'MeshyZimbabweBird', title: 'Zimbabwe Bird (PenGame / Meshy AI)', height: 0.9, note: 'Eight soapstone birds were carved at Great Zimbabwe. Look for the bird on Zimbabwe’s national flag.', credit: 'PenGame Publishing, made with Meshy AI' },
       { file: 'MeshyTimbuktuManuscript', title: 'Timbuktu Manuscript (PenGame / Meshy AI)', height: 0.35, note: 'Timbuktu’s scholars wrote and copied works on astronomy, medicine, law and poetry. The script on these pages is decorative.', credit: 'PenGame Publishing, made with Meshy AI' },
       { file: 'MeshyAstrolabe', title: 'Brass Astrolabe (PenGame / Meshy AI)', height: 0.7, note: 'Astrolabes measured the height of stars and the sun to tell time and find direction.', credit: 'PenGame Publishing, made with Meshy AI' },
+      { file: 'MiddleNigerTerracottaFigure', title: 'Middle Niger Terracotta Figure (PenGame / Meshy AI)', height: 0.8, note: 'A seated figure inspired by 13th-century terracotta sculpture from the Inland Niger Delta of present-day Mali.', credit: 'PenGame Publishing, made with Meshy AI' },
       { file: 'MeshyStormLantern', title: 'Storm Lantern (PenGame / Meshy AI)', height: 0.8, note: 'A 19th-century kerosene storm lantern. Conductors used light sparingly: a lantern could signal a safe house, or give travelers away.', credit: 'PenGame Publishing, made with Meshy AI' },
       { file: 'MeshyHarlemCollection', title: 'Harlem Renaissance Collection (PenGame / Meshy AI)', height: 0.8, note: 'A phonograph, trumpet, inkwell and books by Langston Hughes, Zora Neale Hurston, Claude McKay, Countee Cullen and James Weldon Johnson. Which of these writers have you read?', credit: 'PenGame Publishing, made with Meshy AI' },
       { file: 'MeshyCompass', title: 'Antique Pocket Compass (PenGame / Meshy AI)', height: 0.7, note: 'A brass pocket compass like those occasionally carried on the Underground Railroad. Most freedom seekers relied on the North Star instead.', credit: 'PenGame Publishing, made with Meshy AI' },
@@ -4648,6 +5285,11 @@
 
     function applyLabVisualStates() {
       if (!labCurrentMesh) return;
+      const fallback = labCurrentMesh.userData.explodedFallback;
+      if (fallback) {
+        fallback.model.visible = !state.labExploded;
+        fallback.parts.forEach(part => { part.visible = state.labExploded; });
+      }
       labCurrentMesh.children.forEach(child => {
         if (!child.userData.basePos) child.userData.basePos = child.position.clone();
         const off = child.userData.explodedOffset || new THREE.Vector3();
@@ -4879,6 +5521,7 @@
       qIdx: 0,
       timeLeft: 20,
       timerId: null,
+      advanceId: null,
       turnIdx: 0,
       teams: [
         { name: 'Team Sankofa', score: 0, color: 'border-rust-500 text-rust-300' },
@@ -4911,10 +5554,14 @@
           <span class="font-mono font-extrabold text-sm text-amber-300">${t.score} pts</span>
         </div>
       `).join('');
+      drawTriviaArenaDisplay();
     }
 
     function resetTriviaMatch() {
       clearInterval(triviaState.timerId);
+      clearTimeout(triviaState.advanceId);
+      triviaState.timerId = null;
+      triviaState.advanceId = null;
       triviaState.active = false;
       triviaState.qIdx = 0;
       triviaState.turnIdx = 0;
@@ -4930,10 +5577,13 @@
 
     function loadTriviaQuestion() {
       clearInterval(triviaState.timerId);
+      triviaState.timerId = null;
+      triviaState.advanceId = null;
       if (triviaState.qIdx >= TRIVIA_QUESTIONS.length) {
         triviaState.active = false;
         const winner = [...triviaState.teams].sort((a, b) => b.score - a.score)[0];
         document.getElementById('trivia-question-text').textContent = `Match Complete! Champion: ${winner.name} (${winner.score} pts)`;
+        drawTriviaArenaDisplay();
         awardScholarXP(150, `Completed BH365 VR Trivia Showdown!`, 'VR Trivia Champion');
         return;
       }
@@ -4949,20 +5599,23 @@
 
       const labels = document.querySelectorAll('.trivia-opt-label');
       qObj.opts.forEach((optText, i) => { if (labels[i]) labels[i].textContent = optText; });
+      drawTriviaArenaDisplay();
 
       triviaState.timerId = setInterval(() => {
         triviaState.timeLeft--;
         document.getElementById('trivia-timer').textContent = String(triviaState.timeLeft);
         if (triviaState.timeLeft <= 0) {
-          clearInterval(triviaState.timerId);
           submitTriviaAnswer(-1);
+        } else {
+          drawTriviaArenaDisplay();
         }
       }, 1000);
     }
 
     function submitTriviaAnswer(choiceIdx) {
-      if (!triviaState.active) return;
+      if (!triviaState.active || triviaState.timerId === null) return;
       clearInterval(triviaState.timerId);
+      triviaState.timerId = null;
       const qObj = TRIVIA_QUESTIONS[triviaState.qIdx];
       const mode = document.getElementById('trivia-mode-select')?.value || 'teams';
       const teamIdx = mode === 'solo' ? 0 : (triviaState.turnIdx % 4);
@@ -4982,7 +5635,7 @@
       renderTriviaScoreboard();
       triviaState.qIdx++;
       triviaState.turnIdx++;
-      setTimeout(loadTriviaQuestion, 1500);
+      triviaState.advanceId = setTimeout(loadTriviaQuestion, 1500);
     }
 
     // 6 Structured Grade-Adaptive Learning Modules + Flip Flashcards
@@ -5930,9 +6583,6 @@
     Object.assign(window, {
       state,
       switchTab,
-      toggleDashboardDropdown,
-      closeDashboardDropdown,
-      navigateToDashboardPanel,
       filterDashboardPanels,
       setGradeBand,
       togglePresentationMode,
@@ -5942,20 +6592,11 @@
       cycleMuseumExhibit,
       focusMuseumExhibit,
       toggleDocentDrawer,
-      speakCurrentExhibit,
       openExhibitInARLab,
       triggerEnterVR,
       turnStageBookPage,
-      readStageBookAloud,
       cycleHallPresentationSlide,
-      openFigureOnGlobalMap,
-      spotlightRandomPioneer,
-      renderGlobalMapPins,
       selectGlobalHistoricalFigure,
-      toggleMapHistoricalRoutes,
-      zoomGlobalMap,
-      resetGlobalMapZoom,
-      speakSelectedMapFigure,
       jumpFromMapTo3DExhibit,
       selectLabArtifact,
       toggleLabExploded,
@@ -5988,6 +6629,7 @@
       downloadQRBookmarkPNG,
       downloadSocialAchievementCardPNG,
       enterExperience,
+      spotlightRandomPioneer,
       enterExhibit,
       enterNextExhibit,
       saveFieldNotebook,
@@ -6008,17 +6650,15 @@
       closeMediaLightbox
     });
 
-    // Close Dashboard Dropdown on Outside Click or Escape Key
-    document.addEventListener('click', e => {
-      const menu = document.getElementById('nav-dashboard-dropdown-menu');
-      const btn = document.getElementById('nav-dashboard-dropdown-btn');
-      if (dashboardDropdownOpen && menu && btn && !menu.contains(e.target) && !btn.contains(e.target)) {
-        closeDashboardDropdown();
-      }
+    document.addEventListener('click', event => {
+      const more = document.getElementById('bh365-more');
+      if (more && more.open && !more.contains(event.target)) more.open = false;
     });
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && dashboardDropdownOpen) {
-        closeDashboardDropdown();
+      const more = document.getElementById('bh365-more');
+      if (e.key === 'Escape' && more && more.open) {
+        more.open = false;
+        more.querySelector('summary').focus();
       }
       const lb = document.getElementById('media-lightbox');
       if (lb && !lb.classList.contains('hidden')) {
@@ -6282,8 +6922,14 @@
     window.bh365Debug = () => ({ museumScene, labScene, museumRenderer });
 
     window.addEventListener('load', () => {
-      initBlackHistoricalFiguresBanner();
-      selectGlobalHistoricalFigure('mansa-musa', true);
+      initializeInteractiveMap();
+      document.querySelectorAll('[data-narration]').forEach(group => {
+        group.addEventListener('click', event => {
+          const button = event.target.closest('[data-narration-action]');
+          if (button) handleNarrationControl(group.dataset.narration, button.dataset.narrationAction);
+        });
+      });
+      updateNarrationControls();
       initMuseum3D();
       initLab3D();
       renderMuseumPills();
@@ -6313,12 +6959,14 @@
       const qGrade = params.get('grade');
       const qExhibit = params.get('exhibit');
       const qTab = params.get('tab');
+      const qWorld = params.get('world');
       if (qGrade && ['prek', 'elementary', 'middle', 'high'].includes(qGrade)) {
         setGradeBand(qGrade);
       }
       if (qTab && ['home', 'museum', 'globalmap', 'arlab', 'stemlab', 'videos', 'dashboard', 'teachers'].includes(qTab)) {
         switchTab(qTab);
       }
+      if (qTab === 'museum' && WORLD_ORDER.includes(qWorld)) switchVirtualEnvironment(qWorld);
       if (qExhibit && EXHIBITS.some(e => e.id === qExhibit)) {
         switchTab('museum');
         focusMuseumExhibit(qExhibit);
