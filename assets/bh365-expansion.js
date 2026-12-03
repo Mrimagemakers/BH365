@@ -9,8 +9,8 @@ export const ADDITIONAL_PIONEERS = {
     "exhibitId": "underground-railroad",
     "n": 19,
     "p": [
-      282,
-      211
+      265,
+      199
     ],
     "offset": [
       0,
@@ -40,8 +40,8 @@ export const ADDITIONAL_PIONEERS = {
     "exhibitId": "black-inventors",
     "n": 20,
     "p": [
-      339,
-      201
+      340,
+      202
     ],
     "offset": [
       0,
@@ -71,8 +71,8 @@ export const ADDITIONAL_PIONEERS = {
     "exhibitId": null,
     "n": 21,
     "p": [
-      271,
-      247
+      180,
+      243
     ],
     "offset": [
       0,
@@ -106,8 +106,8 @@ export const ADDITIONAL_PIONEERS = {
     "exhibitId": null,
     "n": 22,
     "p": [
-      319,
-      275
+      270,
+      287
     ],
     "offset": [
       0,
@@ -137,8 +137,8 @@ export const ADDITIONAL_PIONEERS = {
     "exhibitId": "black-inventors",
     "n": 23,
     "p": [
-      289,
-      259
+      223,
+      263
     ],
     "offset": [
       0,
@@ -168,8 +168,8 @@ export const ADDITIONAL_PIONEERS = {
     "exhibitId": null,
     "n": 24,
     "p": [
-      283,
-      218
+      218,
+      209
     ],
     "offset": [
       0,
@@ -199,8 +199,8 @@ export const ADDITIONAL_PIONEERS = {
     "exhibitId": null,
     "n": 25,
     "p": [
-      769,
-      157
+      1096,
+      132
     ],
     "offset": [
       0,
@@ -234,8 +234,8 @@ export const ADDITIONAL_PIONEERS = {
     "exhibitId": null,
     "n": 26,
     "p": [
-      437,
-      360
+      469,
+      395
     ],
     "offset": [
       0,
@@ -263,14 +263,14 @@ export const ADDITIONAL_PIONEERS = {
     "id": "hattie-mcdaniel",
     "name": "Hattie McDaniel",
     "dates": "1895–1952",
-    "place": "Los Angeles, California, United States",
+    "place": "Wichita, Kansas, United States",
     "field": "Film and radio",
     "region": "North America",
     "exhibitId": null,
     "n": 27,
     "p": [
-      126,
-      247
+      107,
+      224
     ],
     "offset": [
       0,
@@ -304,8 +304,8 @@ export const ADDITIONAL_PIONEERS = {
     "exhibitId": "black-inventors",
     "n": 28,
     "p": [
-      325,
-      216
+      310,
+      215
     ],
     "offset": [
       0,
@@ -339,8 +339,8 @@ export const ADDITIONAL_PIONEERS = {
     "exhibitId": "montgomery-boycott",
     "n": 29,
     "p": [
-      324,
-      240
+      294,
+      238
     ],
     "offset": [
       0,
@@ -370,8 +370,8 @@ export const ADDITIONAL_PIONEERS = {
     "exhibitId": null,
     "n": 30,
     "p": [
-      341,
-      295
+      307,
+      318
     ],
     "offset": [
       0,
@@ -409,8 +409,8 @@ export const ADDITIONAL_PIONEERS = {
     "exhibitId": null,
     "n": 31,
     "p": [
-      339,
-      201
+      340,
+      202
     ],
     "offset": [
       0,
@@ -440,8 +440,8 @@ export const ADDITIONAL_PIONEERS = {
     "exhibitId": "black-inventors",
     "n": 32,
     "p": [
-      339,
-      201
+      342,
+      202
     ],
     "offset": [
       0,
@@ -476,8 +476,8 @@ export const ADDITIONAL_PIONEERS = {
     "exhibitId": null,
     "n": 33,
     "p": [
-      360,
-      340
+      312,
+      370
     ],
     "offset": [
       0,
@@ -507,8 +507,8 @@ export const ADDITIONAL_PIONEERS = {
     "exhibitId": null,
     "n": 34,
     "p": [
-      279,
-      208
+      204,
+      193
     ],
     "offset": [
       0,
@@ -538,8 +538,8 @@ export const ADDITIONAL_PIONEERS = {
     "exhibitId": "black-inventors",
     "n": 35,
     "p": [
-      240,
-      275
+      126,
+      283
     ],
     "offset": [
       0,
@@ -577,8 +577,8 @@ export const ADDITIONAL_PIONEERS = {
     "exhibitId": null,
     "n": 36,
     "p": [
-      298,
-      211
+      258,
+      196
     ],
     "offset": [
       0,
@@ -606,14 +606,14 @@ export const ADDITIONAL_PIONEERS = {
     "id": "ava-duvernay",
     "name": "Ava DuVernay",
     "dates": "Born 1972",
-    "place": "Los Angeles, California, United States",
+    "place": "Selma, Alabama, United States (filming location)",
     "field": "Film, television, and distribution",
     "region": "North America",
     "exhibitId": null,
     "n": 37,
     "p": [
-      126,
-      247
+      210,
+      263
     ],
     "offset": [
       0,
@@ -643,8 +643,8 @@ export const ADDITIONAL_PIONEERS = {
     "exhibitId": null,
     "n": 38,
     "p": [
-      325,
-      216
+      310,
+      215
     ],
     "offset": [
       0,
