@@ -177,7 +177,7 @@
     .bhx-icon-btn { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; color: var(--bx-orange); background: var(--bx-panel); border: 1px solid var(--bx-line); }
     .bhx-icon-btn:hover { background: var(--bx-panel2); }
     @media (max-width: 1500px) { .bhx-brand-text small { display: none; } }
-    @media (max-width: 1380px) { .bhx-nav .nav-tab-btn span { display: none; } .bhx-nav .nav-tab-btn { padding: 9px 11px; } .bhx-nav .nav-tab-btn.is-active span { display: inline; } }
+    @media (max-width: 1540px) { .bhx-nav .nav-tab-btn span { display: none; } .bhx-nav .nav-tab-btn { padding: 9px 11px; } .bhx-nav .nav-tab-btn.is-active span { display: inline; } }
     @media (max-width: 767px) {
       .bhx-header { position: relative; }
       .bhx-header-inner { flex-wrap: wrap; padding: 10px 12px; gap: 10px; }
@@ -472,7 +472,208 @@
       .bh365-page-intro .bh365-field { width: 100%; }
       .bh365-profile-art img { height: 190px; }
     }
-  </style>
+  
+    /* ===== Flashcards & puzzles ===== */
+    .bxp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; color: var(--bx-text, #F5EDE3); }
+    .bxp.hidden { display: none; }
+    .bxp-panel { background: rgba(22,18,15,.86); border: 1px solid rgba(255,255,255,.08); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+    .bxp-fc { grid-column: 1 / -1; }
+    .bxp-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .bxp-head h3 { font-size: 19px; font-weight: 800; }
+    .bxp-kicker { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #F7861E; }
+    .bxp-muted { font-size: 12.5px; color: #A89B8C; }
+    .bxp-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .bxp-chip { padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: #CFC3B5; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); transition: background .2s, color .2s; }
+    .bxp-chip:hover { color: #fff; background: rgba(255,255,255,.1); }
+    .bxp-chip.is-on { color: #140B04; background: #F7861E; border-color: #F7861E; }
+    .bxp-btn { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; color: #140B04; background: linear-gradient(135deg, #FFB25E, #F7861E 60%); }
+    .bxp-btn.ghost { color: #F5EDE3; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); }
+    .bxp-btn.ghost:hover { background: rgba(255,255,255,.12); }
+    .bxp-btn:disabled { opacity: .4; }
+    .bxp-spacer { flex: 1; }
+    .bxp-meter { min-width: 220px; }
+    .bxp-meter-bar { height: 8px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; margin-bottom: 4px; }
+    .bxp-meter-bar i { display: block; height: 100%; background: linear-gradient(90deg, #FFB25E, #F7861E); transition: width .4s; }
+    .bxp-meter small { font-size: 12px; color: #A89B8C; }
+    .bxp-fc-card { position: relative; width: 100%; height: 230px; perspective: 1200px; transform-style: preserve-3d; text-align: center; }
+    .bxp-fc-face { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 26px 34px; border-radius: 18px; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+    .bxp-fc-front { background: radial-gradient(circle at 30% 20%, rgba(247,134,30,.25), transparent 60%), #1D1612; border: 1px solid rgba(247,134,30,.45); }
+    .bxp-fc-back { background: linear-gradient(135deg, #3A1E0E, #22140C); border: 1px solid #F7861E; transform: rotateY(180deg); }
+    .bxp-fc-card.is-flipped .bxp-fc-front { transform: rotateY(-180deg); }
+    .bxp-fc-card.is-flipped .bxp-fc-back { transform: rotateY(0deg); }
+    .bxp-fc-face small { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #FFB25E; }
+    .bxp-fc-face strong { font-family: 'Archivo Black', Impact, sans-serif; font-weight: 400; font-size: clamp(24px, 3.4vw, 38px); line-height: 1.1; color: #FFF4E8; }
+    .bxp-fc-face p { font-size: 17px; line-height: 1.5; color: #F5EDE3; max-width: 640px; }
+    .bxp-fc-face em { font-style: normal; font-size: 12px; color: #A89B8C; }
+    .bxp-fc-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .bxp-ws { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 14px; align-items: start; }
+    .bxp-ws-grid { display: grid; grid-template-columns: repeat(var(--n, 12), 1fr); gap: 3px; user-select: none; }
+    .bxp-ws-cell { aspect-ratio: 1; border-radius: 6px; font-size: clamp(11px, 1.3vw, 15px); font-weight: 800; color: #E9DDCF; background: rgba(255,255,255,.04); transition: background .15s; }
+    .bxp-ws-cell:hover { background: rgba(247,134,30,.25); }
+    .bxp-ws-cell.is-start { background: #F7861E; color: #140B04; }
+    .bxp-ws-cell.is-found { background: rgba(247,134,30,.55); color: #fff; }
+    .bxp-ws-words { display: grid; gap: 4px; margin-bottom: 10px; }
+    .bxp-ws-words li { font-size: 13px; font-weight: 700; letter-spacing: .06em; color: #E9DDCF; }
+    .bxp-ws-words li.is-found { color: #8F8376; text-decoration: line-through; }
+    .bxp-tl { display: grid; gap: 7px; }
+    .bxp-tl-item { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); transition: border-color .3s, background .3s; }
+    .bxp-tl-item.is-right { border-color: #4ADE80; background: rgba(74,222,128,.08); }
+    .bxp-tl-item.is-wrong { border-color: #F87171; background: rgba(248,113,113,.08); }
+    .bxp-tl-year { font-family: 'Archivo Black', Impact, sans-serif; color: #F7861E; font-size: 14px; }
+    .bxp-tl-text { font-size: 13.5px; }
+    .bxp-tl-btns { display: flex; gap: 4px; }
+    .bxp-tl-btns button { width: 30px; height: 30px; border-radius: 8px; background: rgba(255,255,255,.07); color: #F5EDE3; }
+    .bxp-tl-btns button:disabled { opacity: .25; }
+    .bxp-mm { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .bxp-mm-card { aspect-ratio: 1; perspective: 800px; }
+    .bxp-mm-inner { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .5s; }
+    .bxp-mm-card.is-up .bxp-mm-inner { transform: rotateY(180deg); }
+    .bxp-mm-back, .bxp-mm-face { position: absolute; inset: 0; border-radius: 12px; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 8px; }
+    .bxp-mm-back { background: repeating-linear-gradient(45deg, #2A1C13 0 8px, #241710 8px 16px); border: 1px solid rgba(247,134,30,.4); font-family: 'Archivo Black', Impact, sans-serif; color: #F7861E; font-size: 20px; }
+    .bxp-mm-face { transform: rotateY(180deg); background: #2A1A10; border: 1px solid #F7861E; }
+    .bxp-mm-face img { width: 52%; aspect-ratio: 1; object-fit: cover; object-position: 50% 20%; border-radius: 50%; border: 2px solid #F7861E; }
+    .bxp-mm-face b { font-size: 12px; line-height: 1.2; color: #FFF4E8; }
+    .bxp-mm-face p { font-size: 12px; line-height: 1.35; color: #F5EDE3; }
+    .bxp-mm-card.is-matched .bxp-mm-face { background: #3A2410; box-shadow: 0 0 0 2px #4ADE80 inset; }
+    .bxp-shoplink { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 14px; border-radius: 14px; font-weight: 700; color: #FFB25E; background: rgba(247,134,30,.08); border: 1px dashed rgba(247,134,30,.45); }
+    .bxp-shoplink:hover { background: rgba(247,134,30,.16); }
+    @media (max-width: 900px) { .bxp { grid-template-columns: 1fr; } .bxp-ws { grid-template-columns: 1fr; } .bxp-ws-words { grid-template-columns: repeat(3, 1fr); } .bxp-mm { grid-template-columns: repeat(3, 1fr); } .bxp-fc-card { height: 260px; } }
+
+    /* ===== Subscription tiers ===== */
+    .bxs-plans { margin-bottom: 40px; }
+    .bxs-plans-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+    .bxs-plans-head h2 { font-family: 'Archivo Black', Impact, sans-serif; font-size: clamp(24px, 3vw, 34px); color: #FFF4E8; margin: 4px 0 6px; }
+    .bxs-bill { display: inline-flex; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); }
+    .bxs-bill button { padding: 7px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; color: #CFC3B5; }
+    .bxs-bill button em { font-style: normal; font-size: 11px; color: #4ADE80; margin-left: 4px; }
+    .bxs-bill button.is-on { background: #F7861E; color: #140B04; }
+    .bxs-bill button.is-on em { color: #14532D; }
+    .bxs-tiers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .bxs-tier { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 22px 18px 18px; border-radius: 18px; background: #17120F; border: 1px solid rgba(255,255,255,.08); transition: transform .25s, border-color .25s; }
+    .bxs-tier:hover { transform: translateY(-4px); border-color: rgba(247,134,30,.45); }
+    .bxs-tier.is-popular { background: linear-gradient(180deg, #2C190D, #17120F 70%); border-color: #F7861E; box-shadow: 0 18px 40px rgba(247,134,30,.15); }
+    .bxs-pop { position: absolute; top: -11px; left: 18px; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; color: #140B04; background: #FFB25E; }
+    .bxs-tier-ico { font-size: 22px; color: #F7861E; }
+    .bxs-tier h3 { font-size: 19px; font-weight: 800; color: #FFF4E8; }
+    .bxs-price { display: flex; align-items: baseline; gap: 6px; margin: 6px 0 4px; }
+    .bxs-price b { font-family: 'Archivo Black', Impact, sans-serif; font-weight: 400; font-size: 32px; color: #FFF4E8; }
+    .bxs-price small { color: #A89B8C; font-size: 13px; }
+    .bxs-tier ul { display: grid; gap: 7px; flex: 1; margin-bottom: 12px; }
+    .bxs-tier li { display: flex; gap: 8px; font-size: 13px; line-height: 1.4; color: #E9DDCF; }
+    .bxs-tier li i { color: #F7861E; margin-top: 3px; font-size: 11px; }
+    .bxs-tier .bxp-btn { justify-content: center; }
+    @media (max-width: 1100px) { .bxs-tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .bxs-tiers { grid-template-columns: 1fr; } }
+    /* ===== Bookmark Studio ===== */
+    .bms { background: radial-gradient(ellipse at 15% 0%, rgba(247,134,30,.14), transparent 55%), #0E0B09; color: #F5EDE3; min-height: calc(100vh - 59px); }
+    .bms.hidden { display: none; }
+    .bms-wrap { max-width: 1320px; margin: 0 auto; padding: 40px 20px 56px; display: grid; gap: 18px; }
+    .bms-head h1 { font-family: 'Archivo Black', Impact, sans-serif; font-size: clamp(34px, 4.6vw, 60px); line-height: 1.02; margin: 14px 0 10px; color: #FFF4E8; }
+    .bms-head h1 span { background: linear-gradient(90deg, #FFB25E, #F7861E 45%, #E2541A); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .bms-head p { max-width: 680px; font-size: 16.5px; line-height: 1.6; color: #CFC3B5; }
+    .bms-grid { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 18px; align-items: start; }
+    .bms-panel { background: rgba(22,18,15,.9); border: 1px solid rgba(255,255,255,.08); border-radius: 18px; padding: 20px; display: grid; gap: 12px; }
+    .bms-controls h2 { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 800; color: #FFF4E8; margin-top: 6px; }
+    .bms-controls h2 span { width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; color: #140B04; background: #F7861E; }
+    .bms-kinds { width: 100%; } .bms-kinds button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .bms-field { display: grid; gap: 6px; font-size: 12.5px; font-weight: 700; color: #CFC3B5; }
+    .bms-field small, .bms-check small { font-weight: 500; color: #8F8376; }
+    .bms-field select, .bms-field input, .bms-adv input { width: 100%; padding: 10px 12px; border-radius: 10px; font-size: 14px; color: #F5EDE3; background: #0E0B09; border: 1px solid rgba(255,255,255,.14); }
+    .bms-field select:focus, .bms-field input:focus { outline: 2px solid #F7861E; outline-offset: 1px; }
+    .bms-check { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; color: #E9DDCF; }
+    .bms-check input { margin-top: 3px; accent-color: #F7861E; }
+    .bms-adv summary { cursor: pointer; font-size: 12.5px; color: #A89B8C; margin-bottom: 6px; }
+    .bms-themes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .bm-swatch { display: flex; align-items: center; gap: 9px; padding: 8px; border-radius: 12px; font-size: 13px; font-weight: 700; color: #E9DDCF; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); }
+    .bm-swatch i { width: 30px; height: 30px; border-radius: 8px; flex: none; border: 1px solid rgba(255,255,255,.2); }
+    .bm-swatch.is-on { border-color: #F7861E; background: rgba(247,134,30,.12); color: #fff; }
+    .bms-preview { display: flex; justify-content: center; gap: 26px; padding: 18px; border-radius: 14px; background: repeating-linear-gradient(45deg, rgba(255,255,255,.02) 0 12px, transparent 12px 24px), #120E0B; }
+    .bms-preview figure { display: grid; gap: 8px; justify-items: center; }
+    .bms-preview canvas { width: 190px; height: 608px; border-radius: 8px; box-shadow: 0 22px 50px rgba(0,0,0,.6); transition: transform .3s; }
+    .bms-preview canvas:hover { transform: translateY(-4px) rotate(-1deg); }
+    .bms-preview figcaption { font-size: 12px; color: #A89B8C; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .bms-url { font: 500 11.5px/1.4 'JetBrains Mono', monospace; color: #8F8376; word-break: break-all; text-align: center; }
+    .bms-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .bmc { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
+    .bmc-item { position: relative; display: grid; gap: 6px; justify-items: center; padding: 10px 8px; border-radius: 14px; background: rgba(255,255,255,.03); border: 1px dashed rgba(255,255,255,.14); transition: transform .2s, border-color .2s; }
+    .bmc-item:hover { transform: translateY(-3px); border-color: rgba(247,134,30,.6); }
+    .bmc-item img, .bmc-item > span { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; filter: grayscale(1) brightness(.55); }
+    .bmc-item > span { display: flex; align-items: center; justify-content: center; font-family: 'Archivo Black', Impact, sans-serif; font-size: 20px; color: #140B04; background: #6B5A4A; filter: none; }
+    .bmc-item small { font-size: 11px; line-height: 1.25; color: #8F8376; text-align: center; }
+    .bmc-item.is-on { border-style: solid; border-color: rgba(247,134,30,.55); background: rgba(247,134,30,.08); }
+    .bmc-item.is-on img { filter: none; box-shadow: 0 0 0 2px #F7861E; } .bmc-item.is-on > span { background: #F7861E; }
+    .bmc-item.is-on small { color: #F5EDE3; }
+    .bmc-item > i { position: absolute; top: 6px; right: 8px; color: #4ADE80; font-size: 14px; }
+    @media (max-width: 960px) { .bms-grid { grid-template-columns: 1fr; } .bms-preview { gap: 12px; } .bms-preview canvas { width: 140px; height: 448px; } }
+
+    /* ===== Scan-to-unlock overlay ===== */
+    .bmu { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(5,3,2,.72); backdrop-filter: blur(6px); opacity: 0; pointer-events: none; transition: opacity .3s; }
+    .bmu.is-open { opacity: 1; pointer-events: auto; }
+    .bmu-card { position: relative; width: min(420px, 100%); padding: 30px 26px 24px; border-radius: 24px; text-align: center; background: linear-gradient(180deg, #2A170C, #140E0A 60%); border: 1px solid #F7861E; box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 60px rgba(247,134,30,.2); transform: scale(.9) translateY(20px); transition: transform .45s cubic-bezier(.2,1.4,.3,1); overflow: hidden; }
+    .bmu.is-open .bmu-card { transform: none; }
+    .bmu-x { position: absolute; top: 12px; right: 14px; width: 34px; height: 34px; border-radius: 50%; color: #CFC3B5; background: rgba(255,255,255,.06); }
+    .bmu-burst { position: absolute; left: 50%; top: 92px; width: 420px; height: 420px; margin: -210px 0 0 -210px; background: repeating-conic-gradient(rgba(247,134,30,.16) 0 10deg, transparent 10deg 20deg); border-radius: 50%; animation: bmuSpin 18s linear infinite; pointer-events: none; -webkit-mask-image: radial-gradient(circle, #000 20%, transparent 70%); mask-image: radial-gradient(circle, #000 20%, transparent 70%); }
+    @keyframes bmuSpin { to { transform: rotate(360deg); } }
+    .bmu-art { position: relative; width: 124px; height: 124px; margin: 0 auto 14px; border-radius: 50%; overflow: hidden; border: 3px solid #F7861E; box-shadow: 0 0 0 8px rgba(247,134,30,.15); background: #F7861E; display: flex; align-items: center; justify-content: center; }
+    .bmu-art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+    .bmu-art span { font-family: 'Archivo Black', Impact, sans-serif; font-size: 52px; color: #140B04; }
+    .bmu-hello { position: relative; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #FFB25E; }
+    .bmu-title { position: relative; font-family: 'Archivo Black', Impact, sans-serif; font-size: 28px; line-height: 1.1; color: #FFF4E8; margin: 6px 0 10px; }
+    .bmu-text { position: relative; font-size: 14.5px; line-height: 1.55; color: #CFC3B5; }
+    .bmu-bar { height: 8px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; margin: 18px 0 6px; }
+    .bmu-bar i { display: block; height: 100%; background: linear-gradient(90deg, #FFB25E, #F7861E); transition: width .8s .3s; }
+    .bmu-count { font-size: 12.5px; color: #A89B8C; }
+    .bmu-actions { display: grid; gap: 8px; margin-top: 18px; }
+    .bmu-actions .bxp-btn { justify-content: center; padding: 12px; }
+    @media (prefers-reduced-motion: reduce) { .bmu-burst { animation: none; } .bmu-card { transition: none; } }
+    /* ===== Shop page ===== */
+    .bxs { background: radial-gradient(ellipse at 80% 0%, rgba(247,134,30,.16), transparent 55%), #0E0B09; color: #F5EDE3; min-height: calc(100vh - 59px); }
+    .bxs.hidden { display: none; }
+    .bxs-hero { max-width: 1320px; margin: 0 auto; padding: 48px 20px 24px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 30px; align-items: center; }
+    .bxs-hero h1 { font-family: 'Archivo Black', Impact, sans-serif; font-size: clamp(40px, 5.4vw, 72px); line-height: 1; margin: 16px 0 14px; color: #FFF4E8; }
+    .bxs-hero h1 span { background: linear-gradient(90deg, #FFB25E, #F7861E 45%, #E2541A); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .bxs-hero p { font-size: 17px; line-height: 1.6; color: #CFC3B5; max-width: 560px; }
+    .bxs-hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .bxs-hero-art { position: relative; height: 300px; }
+    .bxs-hero-art img { position: absolute; width: 46%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 14px; box-shadow: 0 24px 50px rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.1); animation: bxsFloat 7s ease-in-out infinite; }
+    .bxs-hero-art img:nth-child(1) { left: 4%; top: 30px; transform: rotate(-8deg); }
+    .bxs-hero-art img:nth-child(2) { left: 28%; top: 0; z-index: 2; animation-delay: -2s; }
+    .bxs-hero-art img:nth-child(3) { right: 2%; top: 40px; transform: rotate(8deg); animation-delay: -4s; }
+    @keyframes bxsFloat { 50% { translate: 0 -10px; } }
+    .bxs-wrap { max-width: 1320px; margin: 0 auto; padding: 8px 20px 48px; }
+    .bxs-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .bxs-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: #CFC3B5; border: 1px solid rgba(255,255,255,.14); }
+    .bxs-toggle.is-on { color: #140B04; background: #FFB25E; border-color: #FFB25E; }
+    .bxs-h2 { font-family: 'Archivo Black', Impact, sans-serif; font-size: clamp(22px, 2.6vw, 30px); color: #FFF4E8; margin-bottom: 14px; }
+    .bxs-meta { margin: 12px 0 16px; font-size: 12px; color: #8F8376; }
+    .bxs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+    .bxs-card { display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; background: #17120F; border: 1px solid rgba(255,255,255,.08); transition: transform .25s, border-color .25s, box-shadow .25s; }
+    .bxs-card:hover { transform: translateY(-4px); border-color: rgba(247,134,30,.5); box-shadow: 0 16px 34px rgba(0,0,0,.45); }
+    .bxs-img { position: relative; display: block; aspect-ratio: 1; background: radial-gradient(circle at 50% 40%, #2B1E15, #17120F); overflow: hidden; }
+    .bxs-img img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+    .bxs-card:hover .bxs-img img { transform: scale(1.05); }
+    .bxs-img.no-img img { display: none; }
+    .bxs-img > i { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 42px; color: rgba(247,134,30,.55); }
+    .bxs-badge { position: absolute; z-index: 2; left: 10px; top: 10px; padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; color: #140B04; background: #FFB25E; }
+    .bxs-body { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px 14px; flex: 1; }
+    .bxs-body small { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #F7861E; }
+    .bxs-body h3 { font-size: 14.5px; font-weight: 700; line-height: 1.3; color: #FFF4E8; flex: 1; }
+    .bxs-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .bxs-row b { font-size: 15px; color: #FFF4E8; }
+    .bxs-row a { font-size: 12.5px; font-weight: 700; color: #FFB25E; }
+    .bxs-row a:hover { text-decoration: underline; }
+    .bxs-pair { margin-top: 4px; padding: 7px 10px; border-radius: 10px; font-size: 12px; font-weight: 700; text-align: left; color: #E9DDCF; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); }
+    .bxs-pair:hover { background: rgba(247,134,30,.14); color: #fff; }
+    .bxs-empty { color: #A89B8C; }
+    .bxs-aud { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 28px; }
+    .bxs-aud a { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; padding: 16px; border-radius: 14px; background: #17120F; border: 1px solid rgba(255,255,255,.08); }
+    .bxs-aud a:hover { border-color: rgba(247,134,30,.5); }
+    .bxs-aud i { grid-row: span 2; font-size: 22px; color: #F7861E; }
+    .bxs-aud small { color: #A89B8C; font-size: 12px; }
+    .bxs-fine { margin-top: 18px; font-size: 11.5px; color: #8F8376; }
+    @media (max-width: 860px) { .bxs-hero { grid-template-columns: 1fr; padding-top: 28px; } .bxs-hero-art { height: 220px; } .bxs-aud { grid-template-columns: 1fr; } .bxs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+    @media (prefers-reduced-motion: reduce) { .bxs-hero-art img { animation: none; } .bxp-fc-face, .bxp-mm-inner { transition: none; } }
+</style>
 </head>
 <body class="min-h-screen flex flex-col font-sans selection:bg-rust-600 selection:text-white">
 
@@ -495,6 +696,8 @@
         <button type="button" data-tab="stemlab" class="nav-tab-btn" onclick="switchTab('stemlab')"><i class="fa-solid fa-gamepad"></i><span>Games</span></button>
         <button type="button" data-tab="videos" class="nav-tab-btn" onclick="switchTab('videos')"><i class="fa-solid fa-film"></i><span>Books &amp; Media</span></button>
         <button type="button" data-tab="dashboard" class="nav-tab-btn" onclick="switchTab('dashboard')"><i class="fa-solid fa-gauge-high"></i><span>My Dashboard</span></button>
+        <button type="button" data-tab="bookmarks" class="nav-tab-btn" onclick="switchTab('bookmarks')"><i class="fa-solid fa-bookmark"></i><span>Bookmarks</span></button>
+        <button type="button" data-tab="shop" class="nav-tab-btn" onclick="switchTab('shop')"><i class="fa-solid fa-bag-shopping"></i><span>Shop</span></button>
         <button type="button" data-tab="teachers" class="nav-tab-btn" onclick="switchTab('teachers')"><i class="fa-solid fa-chalkboard-user"></i><span>Teachers</span></button>
       </nav>
 
@@ -1043,6 +1246,11 @@
           <i class="fa-solid fa-gamepad text-flame-400"></i>
           <span>4 Interactive History &amp; STEM Games</span>
         </button>
+        <button id="subtab-btn-play" onclick="switchLearningSubtab('play')"
+                class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-ink-800 text-parchment-100 hover:bg-ink-700 border border-slate-700 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-puzzle-piece text-amber-300"></i>
+          <span>Flashcards &amp; Puzzles</span>
+        </button>
         <button onclick="switchTab('videos')"
                 class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-ink-900 text-amber-300 hover:bg-ink-800 border border-amber-400/40 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2">
           <i class="fa-solid fa-film text-amber-400"></i>
@@ -1068,6 +1276,15 @@
                       class="rounded-xl bg-ink-950 border border-slate-700 px-3 py-2 text-xs font-bold text-parchment-50">
                 <option value="teams">Team Battle (4 Heritage Teams)</option>
                 <option value="solo">Solo Speed Run</option>
+              </select>
+              <select id="trivia-topic-select" onchange="resetTriviaMatch()" aria-label="Trivia topic"
+                      class="rounded-xl bg-ink-950 border border-slate-700 px-3 py-2 text-xs font-bold text-parchment-50">
+                <option value="all">All topics (42 questions)</option>
+                <option value="freedom">Freedom &amp; Civil Rights</option>
+                <option value="stem">Inventors &amp; STEM</option>
+                <option value="africa">Ancient Africa &amp; Empires</option>
+                <option value="diaspora">Global Diaspora</option>
+                <option value="arts">Arts &amp; Letters</option>
               </select>
               <button onclick="startTriviaMatch()"
                       class="px-4 py-2 rounded-xl bg-flame-600 hover:bg-flame-500 text-white font-extrabold text-xs shadow flex items-center gap-1.5">
@@ -1128,6 +1345,50 @@
         <div id="structured-modules-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           <!-- Populated by renderStructuredLearningModules() -->
         </div>
+      </div>
+
+      <!-- SUBTAB D: FLASHCARDS & PUZZLES -->
+      <div id="learning-subtab-play" class="hidden bxp">
+        <div class="bxp-panel bxp-fc">
+          <div class="bxp-head">
+            <div><span class="bxp-kicker">Flashcards</span><h3>Study deck: 33 key ideas</h3></div>
+            <div class="bxp-meter"><div class="bxp-meter-bar"><i id="bxp-fc-progress"></i></div><small id="bxp-fc-known"></small></div>
+          </div>
+          <div class="bxp-chips" id="bxp-fc-topics"></div>
+          <button type="button" id="bxp-fc-card" class="bxp-fc-card" aria-live="polite"><span class="bxp-fc-face bxp-fc-front"></span><span class="bxp-fc-face bxp-fc-back"></span></button>
+          <div class="bxp-fc-bar">
+            <button type="button" class="bxp-btn ghost" data-fc-act="prev" aria-label="Previous card"><i class="fa-solid fa-arrow-left"></i></button>
+            <span id="bxp-fc-count" class="bxp-muted"></span>
+            <button type="button" class="bxp-btn ghost" data-fc-act="next" aria-label="Next card"><i class="fa-solid fa-arrow-right"></i></button>
+            <span class="bxp-spacer"></span>
+            <button type="button" class="bxp-btn ghost" data-fc-act="shuffle"><i class="fa-solid fa-shuffle"></i> Shuffle</button>
+            <button type="button" class="bxp-btn ghost" data-fc-act="again"><i class="fa-solid fa-rotate"></i> Study again</button>
+            <button type="button" class="bxp-btn" data-fc-act="got"><i class="fa-solid fa-check"></i> Got it</button>
+          </div>
+        </div>
+
+        <div class="bxp-panel">
+          <div class="bxp-head"><div><span class="bxp-kicker">Puzzle 1</span><h3>Word search</h3></div><button type="button" class="bxp-btn ghost" data-ws-new><i class="fa-solid fa-rotate-right"></i> New grid</button></div>
+          <div class="bxp-chips" id="bxp-ws-sets"></div>
+          <div class="bxp-ws">
+            <div id="bxp-ws-grid" class="bxp-ws-grid"></div>
+            <div><ul id="bxp-ws-words" class="bxp-ws-words"></ul><p id="bxp-ws-status" class="bxp-muted"></p></div>
+          </div>
+        </div>
+
+        <div class="bxp-panel">
+          <div class="bxp-head"><div><span class="bxp-kicker">Puzzle 2</span><h3>Timeline challenge</h3></div><button type="button" class="bxp-btn ghost" data-tl-act="new"><i class="fa-solid fa-rotate-right"></i> New events</button></div>
+          <ol id="bxp-tl-list" class="bxp-tl"></ol>
+          <div class="bxp-fc-bar"><p id="bxp-tl-status" class="bxp-muted"></p><span class="bxp-spacer"></span><button type="button" class="bxp-btn" data-tl-act="check"><i class="fa-solid fa-check-double"></i> Check my order</button></div>
+        </div>
+
+        <div class="bxp-panel">
+          <div class="bxp-head"><div><span class="bxp-kicker">Puzzle 3</span><h3>Pioneer memory match</h3></div><button type="button" class="bxp-btn ghost" data-mm-new><i class="fa-solid fa-rotate-right"></i> New game</button></div>
+          <div id="bxp-mm-grid" class="bxp-mm"></div>
+          <p id="bxp-mm-status" class="bxp-muted"></p>
+        </div>
+
+        <a class="bxp-shoplink" href="#shop" onclick="event.preventDefault(); switchTab('shop')"><i class="fa-solid fa-bag-shopping"></i> Love puzzles? The BH365 Activity Book has more. Visit the Shop <i class="fa-solid fa-arrow-right"></i></a>
       </div>
 
       <!-- SUBTAB C: 4 INTERACTIVE HISTORY & STEM GAMES -->
@@ -1519,6 +1780,7 @@
         <div id="dashboard-panel-qr" class="dashboard-panel-card bhx-card">
           <div class="bhx-card-head">
             <div><p class="bhx-eyebrow-sm">For teachers &amp; families</p><h3>QR bookmark studio</h3></div>
+            <button type="button" class="bhx-btn bhx-btn-primary bhx-btn-sm" onclick="switchTab('bookmarks')"><i class="fa-solid fa-wand-magic-sparkles"></i> Open the full Bookmark Studio</button>
           </div>
           <div class="bhx-form">
             <label>Book / grade band
@@ -1563,6 +1825,110 @@
     <!-- =================================================================== -->
     <!-- MODULE 7: TEACHER RESOURCE CENTER, BH365 SOCIAL & PARTNERSHIP PILOT -->
     <!-- =================================================================== -->
+    <section id="tab-bookmarks" class="module-section hidden bms">
+      <div class="bms-wrap">
+        <header class="bms-head">
+          <span class="bhx-eyebrow"><span class="bhx-dot"></span>Bookmark Studio</span>
+          <h1>Bookmarks that <span>come alive</span></h1>
+          <p>Design a custom bookmark for any exhibit, pioneer or challenge. Tuck it in a BH365 book; when a reader scans it, the Companion unlocks that story and adds it to their collection.</p>
+        </header>
+
+        <div class="bms-grid">
+          <div class="bms-panel bms-controls">
+            <h2><span>1</span> What should it unlock?</h2>
+            <div class="bxs-bill bms-kinds" role="group" aria-label="Bookmark type">
+              <button type="button" data-bm-kind="exhibit" class="is-on"><i class="fa-solid fa-landmark"></i> Exhibit</button>
+              <button type="button" data-bm-kind="pioneer"><i class="fa-solid fa-user"></i> Pioneer</button>
+              <button type="button" data-bm-kind="challenge"><i class="fa-solid fa-puzzle-piece"></i> Challenge</button>
+            </div>
+            <label class="bms-field">Choose one<select id="bm-item"></select></label>
+            <label class="bms-field">Reading level
+              <select id="bm-grade"><option value="prek">Pre-K (proposed)</option><option value="elementary">Elementary (Grades 1–6)</option><option value="middle">Middle School (Grades 7–8)</option><option value="high">9th Grade &amp; Above</option></select>
+            </label>
+            <h2><span>2</span> Pick a design</h2>
+            <div id="bm-themes" class="bms-themes"></div>
+            <h2><span>3</span> Make it theirs</h2>
+            <label class="bms-field">Reader’s name <small>(optional; printed on the front)</small><input id="bm-name" type="text" maxlength="28" placeholder="e.g. Amara"></label>
+            <label class="bms-check"><input id="bm-greet" type="checkbox"> Greet them by first name when they scan it <small>(adds the first name to the QR link)</small></label>
+            <label class="bms-field">Message on the back <small>(optional)</small><input id="bm-msg" type="text" maxlength="70" placeholder="e.g. Ms. Clark’s 4th grade readers"></label>
+            <details class="bms-adv"><summary>Advanced: site address</summary><input id="bm-base-url" type="url" value="https://mrimagemakers.github.io/BH365/"></details>
+          </div>
+
+          <div class="bms-panel" id="bm-preview">
+            <div class="bms-preview">
+              <figure><canvas id="bm-front" width="600" height="1920" aria-label="Bookmark front preview"></canvas><figcaption>Front</figcaption></figure>
+              <figure><canvas id="bm-back" width="600" height="1920" aria-label="Bookmark back preview"></canvas><figcaption>Back</figcaption></figure>
+            </div>
+            <p class="bms-url" id="bm-url"></p>
+            <div class="bms-actions">
+              <button type="button" class="bxp-btn" data-bm-dl="fold"><i class="fa-solid fa-download"></i> Download fold-over (front + back)</button>
+              <button type="button" class="bxp-btn ghost" data-bm-dl="sheet"><i class="fa-solid fa-print"></i> Class set (3 per page)</button>
+              <button type="button" class="bxp-btn ghost" data-bm-try><i class="fa-solid fa-qrcode"></i> Test the scan</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bms-panel">
+          <div class="bxp-head"><div><span class="bxp-kicker">Collect them all</span><h3>My bookmark collection</h3></div><span class="bxp-muted" id="bm-collection-count"></span></div>
+          <p class="bxp-muted">Every bookmark you scan lights up here and earns Scholar XP. Collect 10 for the Bookmark Collector badge. Tap any one to design it.</p>
+          <div id="bm-collection" class="bmc"></div>
+        </div>
+
+        <a class="bxp-shoplink" href="#shop" onclick="event.preventDefault(); switchTab('shop')"><i class="fa-solid fa-bag-shopping"></i> Pair your bookmarks with a BH365 book from the Shop <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </section>
+
+    <section id="tab-shop" class="module-section hidden bxs">
+      <div class="bxs-hero">
+        <div class="bxs-hero-copy">
+          <span class="bhx-eyebrow"><span class="bhx-dot"></span>Official Black History 365 store</span>
+          <h1>Take the story <span>home</span></h1>
+          <p>Every exhibit in this companion pairs with a BH365 book. Browse textbooks, eBooks, music, activity books and apparel. Checkout happens on BH365’s own store.</p>
+          <div class="bxs-hero-ctas">
+            <a class="bhx-btn bhx-btn-primary" href="https://blackhistory365education.shop" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-bag-shopping"></i> Visit the BH365 store</a>
+            <a class="bhx-btn bhx-btn-ghost" href="https://blackhistory365education.com/preview/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-eye"></i> Preview a textbook</a>
+          </div>
+        </div>
+        <div class="bxs-hero-art" aria-hidden="true">
+          <img src="https://cdn.shopify.com/s/files/1/0533/1409/3220/files/WEB_7thGrade.jpg?v=1790702857" alt="" referrerpolicy="no-referrer" onerror="this.remove()">
+          <img src="https://cdn.shopify.com/s/files/1/0533/1409/3220/files/WEB_8thGrade.jpg?v=1790702809" alt="" referrerpolicy="no-referrer" onerror="this.remove()">
+          <img src="https://cdn.shopify.com/s/files/1/0533/1409/3220/files/WEB_6thGrade.jpg?v=1790702953" alt="" referrerpolicy="no-referrer" onerror="this.remove()">
+        </div>
+      </div>
+
+      <div class="bxs-wrap">
+        <div class="bxs-plans" id="bxs-plans">
+          <div class="bxs-plans-head">
+            <div>
+              <span class="bxp-kicker">Companion plans</span>
+              <h2>Pick the plan that fits your learners</h2>
+              <p class="bxp-muted">Proposed pricing for the concept demo. Plans aren’t on sale yet; choosing one adds you to the early-access list.</p>
+            </div>
+            <div class="bxs-bill" role="group" aria-label="Billing period">
+              <button type="button" data-bill="month" class="is-on">Monthly</button>
+              <button type="button" data-bill="year">Yearly <em>2 months free</em></button>
+            </div>
+          </div>
+          <div class="bxs-tiers" id="bxs-tiers"></div>
+          <p class="bxs-meta">Every plan works best alongside a BH365 book. Schools can bundle plans with textbook orders.</p>
+        </div>
+        <h2 class="bxs-h2">Books, music &amp; merch</h2>
+        <div class="bxs-tools">
+          <div class="bxp-chips" id="bxs-cats"></div>
+          <button type="button" id="bxs-grade-toggle" class="bxs-toggle"><i class="fa-solid fa-graduation-cap"></i> <span>Only show picks for my grade</span></button>
+        </div>
+        <p class="bxs-meta"><span id="bxs-count"></span> · Prices as listed on BH365’s store on Dec 2, 2026; final price and availability are on the store.</p>
+        <div id="bxs-grid" class="bxs-grid"></div>
+
+        <div class="bxs-aud">
+          <a href="https://blackhistory365education.com/schools-2/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-school"></i><b>For Schools</b><small>District and classroom programs</small></a>
+          <a href="https://blackhistory365education.com/families/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-people-roof"></i><b>For Families</b><small>Learn together at home</small></a>
+          <a href="https://blackhistory365education.com/homeschool/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-house-chimney-user"></i><b>For Homeschool</b><small>Full-year homeschool bundles</small></a>
+        </div>
+        <p class="bxs-fine">Independent concept demo by PenGame Publishing, not yet an official BH365 publication. Product names, images and prices belong to Black History 365 and are shown to link to their store.</p>
+      </div>
+    </section>
+
     <section id="tab-teachers" class="module-section hidden flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <!-- Left: Teacher Resource Center & Partnership Pilot Framework -->
@@ -2008,11 +2374,14 @@
       if (typeof homeHeroSetActive === 'function') homeHeroSetActive(tabId === 'home');
       if (typeof dashViewerSetActive === 'function') dashViewerSetActive(tabId === 'dashboard');
       if (tabId === 'globalmap') centerSelectedMapItem();
+      if (tabId === 'shop') initShop();
+      if (tabId === 'bookmarks') initBookmarkStudio();
     }
 
     function setGradeBand(grade) {
       if (state.gradeBand !== grade) stopNarration('docent');
       state.gradeBand = grade;
+      if (typeof renderShop === 'function') renderShop();
       document.querySelectorAll('.bhx-grade [data-grade], .bhx-grade-pick [data-grade]').forEach(btn => {
         const active = btn.dataset.grade === grade;
         btn.classList.toggle('is-active', active);
@@ -5601,7 +5970,8 @@
     };
 
     function switchLearningSubtab(sub) {
-      ['trivia', 'modules', 'games'].forEach(key => {
+      if (sub === 'play') initPlayZone();
+      ['trivia', 'modules', 'games', 'play'].forEach(key => {
         document.getElementById(`learning-subtab-${key}`).classList.toggle('hidden', key !== sub);
         const btn = document.getElementById(`subtab-btn-${key}`);
         if (btn) {
@@ -5640,6 +6010,7 @@
 
     function startTriviaMatch() {
       resetTriviaMatch();
+      drawTriviaRound();
       triviaState.active = true;
       loadTriviaQuestion();
     }
@@ -6084,10 +6455,755 @@
       }
     }
 
-    function openBH365Shop() {
-      switchTab('videos');
-      setTimeout(() => document.getElementById('bh365-shop')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+    // ===== Trivia bank (rounds of 10 are drawn from here) =====
+    const TRIVIA_BANK = [
+      { c: 'freedom', q: 'Which star did Harriet Tubman and Underground Railroad conductors use to navigate north at night?', opts: ['Polaris (The North Star)', 'Sirius', 'Betelgeuse', 'Vega'], ans: 0 },
+      { c: 'stem', q: 'What safety innovation did Garrett Morgan patent in November 1923?', opts: ['Steam Locomotive Brake', 'Three-Position Traffic Signal', 'Carbon Lightbulb Filament', 'Airbag Cushion'], ans: 1 },
+      { c: 'freedom', q: 'How many days did the Montgomery Bus Boycott last in 1955–1956?', opts: ['90 Days', '180 Days', '381 Days', '500 Days'], ans: 2 },
+      { c: 'africa', q: 'Which West African city was home to Sankoré University and hundreds of thousands of manuscripts?', opts: ['Great Zimbabwe', 'Timbuktu', 'Axum', 'Carthage'], ans: 1 },
+      { c: 'stem', q: 'Who patented an improved process for making carbon lightbulb filaments in 1882?', opts: ['Elijah McCoy', 'Granville T. Woods', 'Lewis Howard Latimer', 'Jan Matzeliger'], ans: 2 },
+      { c: 'arts', q: 'Which Harlem Renaissance poet wrote "The Negro Speaks of Rivers"?', opts: ['Langston Hughes', 'Countee Cullen', 'Claude McKay', 'Paul Laurence Dunbar'], ans: 0 },
+      { c: 'africa', q: 'Mansa Musa, famous for his 1324 pilgrimage to Mecca, ruled which empire?', opts: ['Songhai Empire', 'Mali Empire', 'Kingdom of Kush', 'Ghana Empire'], ans: 1 },
+      { c: 'stem', q: 'Katherine Johnson checked the orbital math for which astronaut’s 1962 flight?', opts: ['Neil Armstrong', 'Alan Shepard', 'John Glenn', 'Buzz Aldrin'], ans: 2 },
+      { c: 'stem', q: 'In 1992, Dr. Mae Jemison became the first Black woman in space aboard which shuttle?', opts: ['Endeavour', 'Challenger', 'Columbia', 'Atlantis'], ans: 0 },
+      { c: 'freedom', q: 'In 1947, Jackie Robinson broke Major League Baseball’s color barrier with which team?', opts: ['New York Yankees', 'Brooklyn Dodgers', 'Boston Red Sox', 'Chicago Cubs'], ans: 1 },
+      { c: 'freedom', q: 'What was the name of the abolitionist newspaper Frederick Douglass founded in 1847?', opts: ['The Liberator', 'The Crisis', 'The North Star', 'Freedom’s Journal'], ans: 2 },
+      { c: 'freedom', q: 'Who was the first African American justice on the U.S. Supreme Court?', opts: ['Thurgood Marshall', 'Clarence Thomas', 'Charles Hamilton Houston', 'W.E.B. Du Bois'], ans: 0 },
+      { c: 'freedom', q: 'Juneteenth marks June 19, 1865, when news of freedom reached enslaved people in which Texas city?', opts: ['Houston', 'Dallas', 'San Antonio', 'Galveston'], ans: 3 },
+      { c: 'freedom', q: 'In 1960, six-year-old Ruby Bridges integrated an elementary school in which city?', opts: ['New Orleans', 'Atlanta', 'Little Rock', 'Birmingham'], ans: 0 },
+      { c: 'diaspora', q: 'Toussaint Louverture led the revolution that created which independent nation in 1804?', opts: ['Jamaica', 'Haiti', 'Cuba', 'Barbados'], ans: 1 },
+      { c: 'diaspora', q: 'Nelson Mandela was imprisoned for 27 years before becoming president of which country in 1994?', opts: ['Kenya', 'Zimbabwe', 'South Africa', 'Ghana'], ans: 2 },
+      { c: 'diaspora', q: 'Wangari Maathai won the 2004 Nobel Peace Prize after founding which tree-planting movement?', opts: ['The Green Belt Movement', 'The Baobab Project', 'Roots for Africa', 'The Sahel Initiative'], ans: 0 },
+      { c: 'stem', q: 'George Washington Carver taught farmers crop rotation and found hundreds of uses for which crop?', opts: ['Cotton', 'Peanuts', 'Tobacco', 'Rice'], ans: 1 },
+      { c: 'stem', q: 'Dr. Charles Drew pioneered large-scale storage of what life-saving resource?', opts: ['Vaccines', 'Insulin', 'Blood plasma', 'Antibiotics'], ans: 2 },
+      { c: 'freedom', q: 'In 1968, who became the first Black woman elected to the U.S. Congress?', opts: ['Barbara Jordan', 'Shirley Chisholm', 'Fannie Lou Hamer', 'Maxine Waters'], ans: 1 },
+      { c: 'africa', q: 'Great Zimbabwe is famous for its massive walls built from what?', opts: ['Mud bricks', 'Fitted stone without mortar', 'Timber', 'Fired clay tiles'], ans: 1 },
+      { c: 'stem', q: 'Benjamin Banneker helped survey the boundaries of which new city in 1791?', opts: ['Philadelphia', 'Boston', 'Washington, D.C.', 'Baltimore'], ans: 2 },
+      { c: 'diaspora', q: 'Marcus Garvey founded which organization to unite people of African descent worldwide?', opts: ['NAACP', 'UNIA', 'SCLC', 'Urban League'], ans: 1 },
+      { c: 'diaspora', q: 'Mary Seacole nursed wounded soldiers during which war?', opts: ['The Crimean War', 'World War I', 'The Boer War', 'The U.S. Civil War'], ans: 0 },
+      { c: 'arts', q: 'Entertainer Josephine Baker also served which cause during World War II?', opts: ['The French Resistance', 'The Red Cross in London', 'The U.S. Navy', 'The Royal Air Force'], ans: 0 },
+      { c: 'arts', q: 'The Chevalier de Saint-Georges was a celebrated 18th-century violinist, composer and what else?', opts: ['Astronomer', 'Champion fencer', 'Ship captain', 'Architect'], ans: 1 },
+      { c: 'diaspora', q: 'Zumbi led Palmares, the largest community of self-liberated people, in which present-day country?', opts: ['Brazil', 'Colombia', 'Jamaica', 'Suriname'], ans: 0 },
+      { c: 'africa', q: 'Queen Nzinga defended the kingdoms of Ndongo and Matamba in what is now which country?', opts: ['Nigeria', 'Angola', 'Ethiopia', 'Senegal'], ans: 1 },
+      { c: 'stem', q: 'Elijah McCoy’s automatic lubricator kept which machines running?', opts: ['Steam engines', 'Sewing machines', 'Printing presses', 'Typewriters'], ans: 0 },
+      { c: 'stem', q: 'In 1921, Bessie Coleman became the first African American woman to earn what?', opts: ['A medical degree', 'An international pilot’s license', 'A law license', 'A captain’s license'], ans: 1 },
+      { c: 'freedom', q: 'The Tuskegee Airmen were the first Black military pilots in which U.S. branch during World War II?', opts: ['The Navy', 'The Marines', 'The Army Air Forces', 'The Coast Guard'], ans: 2 },
+      { c: 'arts', q: 'Which author wrote the 1937 novel "Their Eyes Were Watching God"?', opts: ['Toni Morrison', 'Zora Neale Hurston', 'Maya Angelou', 'Alice Walker'], ans: 1 },
+      { c: 'freedom', q: 'Dr. Martin Luther King Jr. gave his "I Have a Dream" speech at which 1963 event?', opts: ['The Selma March', 'The March on Washington', 'The Freedom Rides', 'The Poor People’s Campaign'], ans: 1 },
+      { c: 'freedom', q: 'Sojourner Truth delivered her famous "Ain’t I a Woman?" speech in 1851 in which state?', opts: ['New York', 'Ohio', 'Massachusetts', 'Michigan'], ans: 1 },
+      { c: 'freedom', q: 'Harriet Tubman was given which nickname for leading people to freedom?', opts: ['Moses', 'The General', 'The Lantern', 'Freedom’s Star'], ans: 0 },
+      { c: 'africa', q: 'Which modern country has more ancient pyramids than any other, built by the Kingdom of Kush?', opts: ['Egypt', 'Sudan', 'Ethiopia', 'Libya'], ans: 1 },
+      { c: 'arts', q: 'In 1950, who became the first African American to win a Pulitzer Prize?', opts: ['Gwendolyn Brooks', 'Langston Hughes', 'Ralph Ellison', 'Richard Wright'], ans: 0 },
+      { c: 'stem', q: 'Granville T. Woods, nicknamed "the Black Edison," invented a telegraph that let what communicate?', opts: ['Moving trains', 'Ships at sea', 'Underground miners', 'Hot-air balloons'], ans: 0 },
+      { c: 'stem', q: 'Dr. Patricia Bath invented the Laserphaco Probe to treat which condition?', opts: ['Hearing loss', 'Cataracts', 'Asthma', 'Broken bones'], ans: 1 },
+      { c: 'africa', q: 'Ahmed Baba was a renowned 16th-century scholar from which city?', opts: ['Cairo', 'Timbuktu', 'Kano', 'Zanzibar'], ans: 1 },
+      { c: 'freedom', q: 'In December 1955, Rosa Parks was arrested for refusing to give up her bus seat in which city?', opts: ['Birmingham', 'Montgomery', 'Selma', 'Atlanta'], ans: 1 },
+      { c: 'africa', q: 'Around 1235, Sundiata Keita founded which West African empire?', opts: ['Songhai Empire', 'Ghana Empire', 'Mali Empire', 'Kingdom of Benin'], ans: 2 }
+    ];
+    const TRIVIA_TOPICS = { all: 'All topics', freedom: 'Freedom & Civil Rights', stem: 'Inventors & STEM', africa: 'Ancient Africa & Empires', diaspora: 'Global Diaspora', arts: 'Arts & Letters' };
+
+    // ===== Flashcard deck =====
+    const FLASHCARDS = [
+      { c: 'freedom', f: 'Underground Railroad', b: 'A secret network of routes, safe houses and helpers that guided enslaved people to freedom in the North and Canada before 1865.' },
+      { c: 'freedom', f: 'Abolitionist', b: 'A person who worked to end slavery, like Frederick Douglass, Harriet Tubman and Sojourner Truth.' },
+      { c: 'freedom', f: 'Emancipation Proclamation (1863)', b: 'President Lincoln’s order declaring enslaved people in Confederate states free; it made ending slavery a goal of the Civil War.' },
+      { c: 'freedom', f: '13th Amendment (1865)', b: 'The change to the U.S. Constitution that abolished slavery nationwide.' },
+      { c: 'freedom', f: 'Juneteenth', b: 'June 19, 1865: Union troops brought news of freedom to Galveston, Texas. It became a federal holiday in 2021.' },
+      { c: 'freedom', f: 'Jim Crow laws', b: 'State and local laws that enforced racial segregation in the South from the late 1800s until the 1960s.' },
+      { c: 'freedom', f: 'Brown v. Board of Education (1954)', b: 'The Supreme Court ruled that segregated public schools were unconstitutional. Thurgood Marshall argued the case.' },
+      { c: 'freedom', f: 'Montgomery Bus Boycott', b: 'A 381-day protest (1955–56) sparked by Rosa Parks’ arrest. It ended with buses being desegregated.' },
+      { c: 'freedom', f: 'Sit-in', b: 'Peaceful protest of sitting at segregated counters until served, made famous by four students in Greensboro, NC, in 1960.' },
+      { c: 'freedom', f: 'Freedom Riders (1961)', b: 'Black and white activists who rode interstate buses into the South to test laws banning segregated travel.' },
+      { c: 'freedom', f: 'Voting Rights Act (1965)', b: 'A federal law that outlawed literacy tests and other tricks used to keep Black citizens from voting.' },
+      { c: 'freedom', f: 'Tuskegee Airmen', b: 'The first Black military pilots in the U.S. Army Air Forces, celebrated for escort missions in World War II.' },
+      { c: 'stem', f: 'Patent', b: 'A legal right that protects an inventor’s idea. Garrett Morgan, Lewis Latimer and Elijah McCoy all held patents.' },
+      { c: 'stem', f: 'Three-position traffic signal', b: 'Garrett Morgan’s 1923 invention added a warning position so drivers had time to stop, an idea behind today’s yellow light.' },
+      { c: 'stem', f: 'Carbon filament', b: 'Lewis Latimer improved how carbon filaments were made, helping electric light bulbs last longer and cost less.' },
+      { c: 'stem', f: '“The real McCoy”', b: 'A phrase linked to Elijah McCoy, whose automatic lubricators were so reliable engineers asked for the genuine one.' },
+      { c: 'stem', f: 'Crop rotation', b: 'Planting different crops in turn to restore the soil, taught to Southern farmers by George Washington Carver.' },
+      { c: 'stem', f: 'Blood bank', b: 'Dr. Charles Drew developed ways to process and store blood plasma, saving lives during World War II.' },
+      { c: 'stem', f: 'Hidden Figures', b: 'Black women mathematicians at NASA, including Katherine Johnson, Dorothy Vaughan and Mary Jackson, who powered the space race.' },
+      { c: 'africa', f: 'Griot', b: 'A West African storyteller, historian and musician who keeps a community’s history alive through spoken word and song.' },
+      { c: 'africa', f: 'Sankoré', b: 'A great center of learning in Timbuktu, Mali, where scholars studied law, astronomy, medicine and mathematics.' },
+      { c: 'africa', f: 'Mansa Musa’s Hajj (1324)', b: 'The Mali emperor’s pilgrimage to Mecca, so rich with gold that it put Mali on European maps.' },
+      { c: 'africa', f: 'Great Zimbabwe', b: 'A stone city in southern Africa (c. 1100–1450) whose walls were built without mortar; the country is named after it.' },
+      { c: 'africa', f: 'Kingdom of Kush', b: 'An ancient Nubian kingdom along the Nile in today’s Sudan. Its kings ruled Egypt and built more pyramids than Egypt did.' },
+      { c: 'africa', f: 'Kente cloth', b: 'Brightly woven silk and cotton cloth from the Asante and Ewe peoples of Ghana, where each pattern carries meaning.' },
+      { c: 'africa', f: 'Sankofa', b: 'An Akan symbol of a bird looking back: “go back and get it,” meaning learn from the past to build the future.' },
+      { c: 'diaspora', f: 'African Diaspora', b: 'The communities of people of African descent spread across the world, especially the Americas, the Caribbean and Europe.' },
+      { c: 'diaspora', f: 'Haitian Revolution (1791–1804)', b: 'The only uprising of enslaved people that founded a nation. Toussaint Louverture was its most famous leader.' },
+      { c: 'diaspora', f: 'Quilombo', b: 'A community in Brazil founded by people who escaped slavery. Palmares, led by Zumbi, lasted for most of the 1600s.' },
+      { c: 'diaspora', f: 'Pan-Africanism', b: 'A movement to unite people of African descent worldwide, championed by Marcus Garvey and W.E.B. Du Bois.' },
+      { c: 'diaspora', f: 'Apartheid', b: 'South Africa’s system of racial segregation (1948–early 1990s), brought down by activists including Nelson Mandela.' },
+      { c: 'arts', f: 'Harlem Renaissance', b: 'A 1920s–30s burst of Black art, music and writing in Harlem, New York, with Langston Hughes and Zora Neale Hurston.' },
+      { c: 'arts', f: 'The Great Migration', b: 'About six million Black Americans moved from the rural South to cities in the North and West between 1910 and 1970.' }
+    ];
+
+    // ===== Puzzles =====
+    const WORDSEARCH_SETS = {
+      inventors: { title: 'Inventors & STEM', words: ['LATIMER', 'MORGAN', 'MCCOY', 'WOODS', 'CARVER', 'DREW', 'BATH', 'BANNEKER', 'JEMISON', 'JOHNSON'] },
+      freedom: { title: 'Freedom Fighters', words: ['TUBMAN', 'DOUGLASS', 'PARKS', 'TRUTH', 'KING', 'WELLS', 'BRIDGES', 'CHISHOLM', 'MARSHALL', 'LEWIS'] },
+      africa: { title: 'Ancient Africa', words: ['MALI', 'TIMBUKTU', 'KUSH', 'ZIMBABWE', 'AXUM', 'GRIOT', 'NZINGA', 'SONGHAI', 'SANKORE', 'KENTE'] }
+    };
+    const PUZZLE_TIMELINE = [
+      { y: 1324, t: 'Mansa Musa makes his famous pilgrimage to Mecca' },
+      { y: 1791, t: 'The Haitian Revolution begins' },
+      { y: 1847, t: 'Frederick Douglass launches The North Star newspaper' },
+      { y: 1863, t: 'The Emancipation Proclamation takes effect' },
+      { y: 1865, t: 'Juneteenth: freedom news reaches Galveston, Texas' },
+      { y: 1882, t: 'Lewis Latimer patents his carbon filament process' },
+      { y: 1921, t: 'Bessie Coleman earns her pilot’s license' },
+      { y: 1923, t: 'Garrett Morgan patents his traffic signal' },
+      { y: 1947, t: 'Jackie Robinson joins the Brooklyn Dodgers' },
+      { y: 1954, t: 'Brown v. Board of Education decision' },
+      { y: 1955, t: 'Rosa Parks’ arrest sparks the Montgomery Bus Boycott' },
+      { y: 1962, t: 'John Glenn orbits Earth using Katherine Johnson’s math' },
+      { y: 1963, t: 'The March on Washington' },
+      { y: 1968, t: 'Shirley Chisholm is elected to Congress' },
+      { y: 1992, t: 'Mae Jemison flies to space aboard Endeavour' },
+      { y: 1994, t: 'Nelson Mandela becomes president of South Africa' },
+      { y: 2004, t: 'Wangari Maathai wins the Nobel Peace Prize' }
+    ];
+    const MATCH_PAIRS = [
+      { id: 'harriet-tubman', name: 'Harriet Tubman', fact: 'Led people to freedom on the Underground Railroad' },
+      { id: 'frederick-douglass', name: 'Frederick Douglass', fact: 'Founded The North Star newspaper' },
+      { id: 'katherine-johnson', name: 'Katherine Johnson', fact: 'Calculated orbits for NASA' },
+      { id: 'garrett-morgan', name: 'Garrett Morgan', fact: 'Patented a three-position traffic signal' },
+      { id: 'mansa-musa', name: 'Mansa Musa', fact: 'Ruled the wealthy Mali Empire' },
+      { id: 'nelson-mandela', name: 'Nelson Mandela', fact: 'First Black president of South Africa' },
+      { id: 'wangari-maathai', name: 'Wangari Maathai', fact: 'Founded the Green Belt Movement' },
+      { id: 'mary-seacole', name: 'Mary Seacole', fact: 'Nursed soldiers in the Crimean War' },
+      { id: 'toussaint-louverture', name: 'Toussaint Louverture', fact: 'Led the Haitian Revolution' },
+      { id: 'langston-hughes', name: 'Langston Hughes', fact: 'Poet of the Harlem Renaissance' },
+      { id: 'rosa-parks', name: 'Rosa Parks', fact: 'Sparked the Montgomery Bus Boycott' },
+      { id: 'josephine-baker', name: 'Josephine Baker', fact: 'Star performer and French Resistance agent' }
+    ];
+
+    // ===== BH365 store catalog (from blackhistory365education.shop, checked Dec 2, 2026) =====
+    const BH365_STORE = 'https://blackhistory365education.shop';
+    const SHOP_IMG = f => `https://cdn.shopify.com/s/files/1/0533/1409/3220/${f}`;
+    const SHOP_CATS = { all: 'Everything', books: 'Books by grade', digital: 'eBooks & bundles', music: 'Music', classroom: 'Activities & classroom', apparel: 'Apparel & gear' };
+    const SHOP_PRODUCTS = [
+      { h: 'kindergarten-collection', n: 'BH365 Big Books', p: '$29.99', c: 'books', g: ['prek'], tag: 'Kindergarten', img: 'files/ChatGPT_Image_Sep_29_2026_at_10_55_12_AM.png?v=1790701759' },
+      { h: 'bh365-1st-grade-4-book-collection', n: 'BH365 1st Grade Books', p: '$29.99', c: 'books', g: ['elementary'], tag: '1st grade', img: 'files/ChatGPT_Image_Sep_29_2026_at_10_56_27_AM.png?v=1790701759' },
+      { h: 'bh365-2nd-grade-textbook-african-american-life-and-culture', n: '2nd Grade: Contributions of African-Americans', p: '$29.99', c: 'books', g: ['elementary'], tag: '2nd grade', img: 'files/ChatGPT_Image_Sep_29_2026_at_11_25_39_AM.png?v=1790701761' },
+      { h: 'bh365-3rd-grade-textbook', n: '3rd Grade: African American Life and Culture', p: '$99.99', c: 'books', g: ['elementary'], tag: '3rd grade', img: 'files/ChatGPT_Image_Sep_29_2026_at_11_27_14_AM.png?v=1790701761' },
+      { h: 'bh365-4th-grade-textbook', n: '4th Grade: Shaping a Nation', p: '$99.99', c: 'books', g: ['elementary'], tag: '4th grade', img: 'files/ChatGPT_Image_Sep_29_2026_at_11_28_35_AM.png?v=1790701761' },
+      { h: 'bh365-5th-grade-textbook', n: '5th Grade: African Americans and the Arts', p: '$99.99', c: 'books', g: ['elementary'], tag: '5th grade', img: 'files/ChatGPT_Image_Sep_29_2026_at_12_01_10_PM.png?v=1790701761' },
+      { h: 'bh365-6th-grade-textbook', n: '6th Grade: Modern Day Africa', p: '$109.99', c: 'books', g: ['elementary', 'middle'], tag: '6th grade', img: 'files/WEB_6thGrade.jpg?v=1790702953' },
+      { h: 'bh365-7th-grade-textbook', n: '7th Grade: Black Influence from Ancient Africa to Modern Times', p: '$109.99', c: 'books', g: ['middle'], tag: '7th grade', img: 'files/WEB_7thGrade.jpg?v=1790702857' },
+      { h: 'bh365-8th-grade-textbook', n: '8th Grade: The Black Experience in America', p: '$109.99', c: 'books', g: ['middle'], tag: '8th grade', img: 'files/WEB_8thGrade.jpg?v=1790702809' },
+      { h: 'bh365-national-textbook', n: 'BH365 9th & Above Textbook', p: '$175.00', c: 'books', g: ['high'], tag: '9th & above', img: 'products/2.png?v=1659916899' },
+      { h: 'latin-history-textbook', n: 'Latin History 365 Textbook', p: '$175.00', c: 'books', g: ['high'], tag: 'High school', img: 'files/WEB_LATIN_9th-12thGrade.jpg?v=1790701630' },
+      { h: 'bh365-e-book-app-for-lower-grade-levels', n: 'eBook App: Elementary (1st–5th)', p: 'See options', c: 'digital', g: ['elementary'], tag: 'eBook', img: 'files/WEB_EBOOKS_elementary.jpg?v=1793414127' },
+      { h: 'bh365-middle-school-grades-6th-8th-e-book-app', n: 'eBook App: Middle School (6th–8th)', p: '$69.99', c: 'digital', g: ['middle'], tag: 'eBook', img: 'files/WEB_EBOOKS_middle.jpg?v=1793414128' },
+      { h: 'bh365-national-e-book', n: 'eBook App: 9th Grade & Above', p: '$150.00', c: 'digital', g: ['high'], tag: 'eBook', img: 'products/ScreenShot2021-02-08at2.40.59PM_6abba6d2-4e33-4689-bd86-a47402b1d5d0.png?v=1612899537' },
+      { h: 'bh365-bundle-lower-grade-levels-textbook-digital-mp3-album-choose-your-edition', n: 'Bundle: Elementary Textbook + MP3 Album', p: 'From $119.99', c: 'digital', g: ['elementary'], tag: 'Bundle', img: 'products/Elementary_textbook_and_album_1.png?v=1654774788' },
+      { h: 'copy-of-bh365-bundle-3rd-8th-grade-ebook-digital-mp3-album-choose-your-edition', n: 'eBook Bundle: Elementary eBook + MP3 Album', p: 'From $21.99', c: 'digital', g: ['elementary'], tag: 'Bundle', img: 'files/WEB_EBOOKS_elementary___album.jpg?v=1793414128' },
+      { h: 'bh365-bundle-middle-school-textbook-digital-mp3-album', n: 'Bundle: Middle School Textbook + MP3 Album', p: '$129.99', c: 'digital', g: ['middle'], tag: 'Bundle', img: 'products/Grade_Middle_PopUp.png?v=1652197960' },
+      { h: 'bh365-bundle-middle-school-ebook-digital-mp3-album', n: 'eBook Bundle: Middle School eBook + MP3 Album', p: '$89.99', c: 'digital', g: ['middle'], tag: 'Bundle', img: 'files/WEB_EBOOKS_middle___album.jpg?v=1793414128' },
+      { h: 'bh365-bundle-national-with-album', n: 'Bundle: 9th & Above Textbook + MP3 Album', p: '$195.00', c: 'digital', g: ['high'], tag: 'Bundle', img: 'products/9_above__textbooks_and_album_1.png?v=1654774661' },
+      { h: 'bh365-national-textbook-e-book-bundle', n: 'eBook Bundle: 9th & Above eBook + MP3 Album', p: '$170.00', c: 'digital', g: ['high'], tag: 'Bundle', img: 'products/9_above_eBook_and_album.png?v=1654774469' },
+      { h: 'elementary-home-school-bundle', n: 'Elementary Homeschool Bundle', p: '$750.00', c: 'digital', g: ['elementary'], tag: 'Homeschool', img: 'files/ChatGPT_Image_Sep_29_2026_at_10_44_13_AM.png?v=1790701759' },
+      { h: 'middle-school-homeschool-bundle-copy', n: 'Middle School Homeschool Bundle', p: '$650.00', c: 'digital', g: ['middle'], tag: 'Homeschool', img: 'files/ChatGPT_Image_Sep_29_2026_at_10_53_02_AM.png?v=1790701759' },
+      { h: 'high-school-homeschool-bundle', n: 'High School Homeschool Bundle', p: '$850.00', c: 'digital', g: ['high'], tag: 'Homeschool', img: 'files/WEB_BH365_9th-12thGrade.jpg?v=1790702953' },
+      { h: 'black-history-365-the-album-vol-1-2', n: 'Black History 365: The Album (Digital MP3)', p: '$20.00', c: 'music', g: [], tag: '40 tracks', img: 'products/ScreenShot2021-02-08at2.40.41PM_fb0e93e5-0d90-45ee-834c-bd1a852d0bee.png?v=1613061781' },
+      { h: 'bh365-album-songbook', n: 'BH365 Album Songbook', p: '$24.99', c: 'music', g: [], tag: 'Songbook', img: 'files/2_608cd59a-106b-4a15-bc1a-294d7d333d7d.png?v=1693336642' },
+      { h: 'bh365-activity-book', n: 'BH365 Activity Book', p: 'From $12.00', c: 'classroom', g: ['prek', 'elementary'], tag: 'Puzzles & activities', img: 'products/Resources_Activity_boooks_thumbnail_8101998c-2fc8-4adb-af46-4e5523f144fb.png?v=1649463412' },
+      { h: 'bh365-kindergarten-coloring-book', n: 'BH365 Kindergarten Coloring Book', p: '$4.99', c: 'classroom', g: ['prek'], tag: 'Coloring', img: 'files/3_f896f9af-bab1-4fc5-91e2-0b48efa010f5.png?v=1693336604' },
+      { h: 'bh365-2023-calendar', n: 'BH365 18-Month Calendar (through 4/2027)', p: '$9.99', c: 'classroom', g: [], tag: 'Calendar', img: 'files/IMG_8457.jpg?v=1770951155' },
+      { h: 'latin-history-365-teacher-instructional-guide', n: 'Latin History 365 Teacher Instructional Guide', p: '$119.99', c: 'classroom', g: ['high'], tag: 'Teachers', img: 'files/Untitleddesign_30.png?v=1735960988' },
+      { h: 'i-am-black-history-365-short-sleeve-t-shirt', n: '“I Am Black History 365” T-Shirt', p: 'From $25.00', c: 'apparel', g: [], tag: 'T-shirt', img: 'products/Untitleddesign_6.png?v=1612988266' },
+      { h: 'i-am-united-with-black-history-365-short-sleeve-t-shirt', n: '“I Am United With Black History 365” T-Shirt', p: 'From $25.00', c: 'apparel', g: [], tag: 'T-shirt', img: 'products/Untitleddesign_9.png?v=1612988734' },
+      { h: 'im-black-everyday-black-history-365-short-sleeve-t-shirt', n: '“I’m Black Everyday!” T-Shirt', p: 'From $25.00', c: 'apparel', g: [], tag: 'T-shirt', img: 'products/Untitleddesign_7.png?v=1612988493' },
+      { h: 'afro-t-shirt-copy', n: 'Black History Through the Eyes of Hip Hop T-Shirt', p: '$25.00', c: 'apparel', g: [], tag: 'T-shirt', img: 'files/ChatGPTImageSep29_2026at11_03_39AM.png?v=1790701663' },
+      { h: 'i-said-what-i-said-short-sleeve-t-shirt', n: '“I Said What I Said” T-Shirt', p: 'From $25.00', c: 'apparel', g: [], tag: 'T-shirt', img: 'files/BlackHistory365T-ShirtMockup.png?v=1791390756' },
+      { h: 'afro-t-shirt', n: 'Afro T-Shirt', p: '$25.00', c: 'apparel', g: [], tag: 'T-shirt', img: 'files/ChatGPT_Image_Sep_29_2026_at_12_21_34_PM.png?v=1790702567' },
+      { h: 'bh365-bling-t-shirt', n: 'BH365 Bling T-Shirt', p: '$30.00', c: 'apparel', g: [], tag: 'T-shirt', img: 'files/ChatGPT_Image_Sep_29_2026_at_10_59_53_AM.png?v=1790701759' },
+      { h: 'i-am-black-history-365-hoodie', n: '“I Am Black History 365” Hoodie', p: 'From $40.00', c: 'apparel', g: [], tag: 'Hoodie', img: 'files/iamblackhistorymock.png?v=1710095345' },
+      { h: 'bh365-bling-hoodie', n: 'BH365 Bling Hoodie', p: 'From $50.00', c: 'apparel', g: [], tag: 'Hoodie', img: 'files/ChatGPT_Image_Sep_29_2026_at_11_02_24_AM.png?v=1790701760' },
+      { h: 'bh365-embroidered-hat', n: 'BH365 Embroidered Hat', p: '$20.00', c: 'apparel', g: [], tag: 'Hat', img: 'products/Untitleddesign_12.png?v=1613068182' },
+      { h: 'black-history-365-mask', n: 'Black History 365 Mask', p: '$10.00', c: 'apparel', g: [], tag: 'Mask', img: 'products/Untitleddesign_10.png?v=1612989179' }
+    ];
+
+    // ===== Trivia: draw a fresh round of 10 from the bank =====
+    function drawTriviaRound() {
+      const topic = document.getElementById('trivia-topic-select')?.value || 'all';
+      let pool = TRIVIA_BANK.filter(q => topic === 'all' || q.c === topic);
+      pool = shuffleArr(pool).slice(0, 10).map(q => {
+        const order = shuffleArr(q.opts.map((_, i) => i));
+        return { q: q.q, opts: order.map(i => q.opts[i]), ans: order.indexOf(q.ans) };
+      });
+      TRIVIA_QUESTIONS.splice(0, TRIVIA_QUESTIONS.length, ...pool);
     }
+    function shuffleArr(a) { const r = a.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; }
+    const escHTML = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+
+    // ===== Flashcards =====
+    const fc = { topic: 'all', deck: [], i: 0, known: new Set(JSON.parse(safeGet('bh365_fc_known') || '[]')), flipped: false, awarded: false };
+    function fcBuild() {
+      fc.deck = FLASHCARDS.map((card, idx) => ({ ...card, idx })).filter(card => fc.topic === 'all' || card.c === fc.topic);
+      fc.i = 0; fc.flipped = false; renderFlashcard();
+    }
+    function fcSetTopic(t) { fc.topic = t; document.querySelectorAll('[data-fc-topic]').forEach(b => b.classList.toggle('is-on', b.dataset.fcTopic === t)); fcBuild(); }
+    function fcShuffle() { fc.deck = shuffleArr(fc.deck); fc.i = 0; fc.flipped = false; renderFlashcard(); }
+    function fcFlip() { fc.flipped = !fc.flipped; document.getElementById('bxp-fc-card')?.classList.toggle('is-flipped', fc.flipped); }
+    function fcMove(d) { if (!fc.deck.length) return; fc.i = (fc.i + d + fc.deck.length) % fc.deck.length; fc.flipped = false; renderFlashcard(); }
+    function fcMark(knew) {
+      const card = fc.deck[fc.i]; if (!card) return;
+      if (knew) fc.known.add(card.idx); else fc.known.delete(card.idx);
+      safeSet('bh365_fc_known', JSON.stringify([...fc.known]));
+      if (!fc.awarded && fc.known.size >= FLASHCARDS.length) { fc.awarded = true; awardScholarXP(150, 'You mastered every BH365 flashcard!', 'Flashcard Master'); }
+      fcMove(1);
+    }
+    function renderFlashcard() {
+      const el = document.getElementById('bxp-fc-card'); if (!el) return;
+      const card = fc.deck[fc.i];
+      el.classList.toggle('is-flipped', fc.flipped);
+      el.querySelector('.bxp-fc-front').innerHTML = card ? `<small>${TRIVIA_TOPICS[card.c]}</small><strong>${escHTML(card.f)}</strong><em>Tap or press Space to flip</em>` : '';
+      el.querySelector('.bxp-fc-back').innerHTML = card ? `<small>${escHTML(card.f)}</small><p>${escHTML(card.b)}</p><em>${fc.known.has(card.idx) ? '✓ In your “Got it” pile' : 'Did you know it?'}</em>` : '';
+      document.getElementById('bxp-fc-count').textContent = fc.deck.length ? `Card ${fc.i + 1} of ${fc.deck.length}` : 'No cards';
+      const total = FLASHCARDS.length;
+      document.getElementById('bxp-fc-progress').style.width = `${(fc.known.size / total) * 100}%`;
+      document.getElementById('bxp-fc-known').textContent = `${fc.known.size} of ${total} mastered`;
+    }
+
+    // ===== Word search =====
+    const ws = { set: 'inventors', grid: [], size: 12, placed: [], found: new Set(), start: null };
+    function wsNew(setKey) {
+      if (setKey) ws.set = setKey;
+      document.querySelectorAll('[data-ws-set]').forEach(b => b.classList.toggle('is-on', b.dataset.wsSet === ws.set));
+      const N = ws.size, dirs = [[0, 1], [1, 0], [1, 1], [-1, 1]];
+      for (let attempt = 0; attempt < 30; attempt++) {
+        const g = Array.from({ length: N }, () => Array(N).fill(''));
+        const placed = []; let ok = true;
+        for (const w of shuffleArr(WORDSEARCH_SETS[ws.set].words)) {
+          let done = false;
+          for (let k = 0; k < 200 && !done; k++) {
+            const [dr, dc] = dirs[Math.floor(Math.random() * dirs.length)];
+            const r0 = Math.floor(Math.random() * N), c0 = Math.floor(Math.random() * N);
+            const r1 = r0 + dr * (w.length - 1), c1 = c0 + dc * (w.length - 1);
+            if (r1 < 0 || r1 >= N || c1 < 0 || c1 >= N) continue;
+            let fits = true;
+            for (let i = 0; i < w.length; i++) { const ch = g[r0 + dr * i][c0 + dc * i]; if (ch && ch !== w[i]) { fits = false; break; } }
+            if (!fits) continue;
+            const cells = [];
+            for (let i = 0; i < w.length; i++) { g[r0 + dr * i][c0 + dc * i] = w[i]; cells.push(`${r0 + dr * i},${c0 + dc * i}`); }
+            placed.push({ w, cells }); done = true;
+          }
+          if (!done) { ok = false; break; }
+        }
+        if (!ok) continue;
+        const AZ = 'ABCDEFGHIJKLMNOPRSTUWY';
+        ws.grid = g.map(row => row.map(ch => ch || AZ[Math.floor(Math.random() * AZ.length)]));
+        ws.placed = placed; ws.found = new Set(); ws.start = null;
+        renderWordSearch(); return;
+      }
+    }
+    function renderWordSearch() {
+      const gridEl = document.getElementById('bxp-ws-grid'); if (!gridEl) return;
+      const foundCells = new Set(ws.placed.filter(p => ws.found.has(p.w)).flatMap(p => p.cells));
+      gridEl.style.setProperty('--n', ws.size);
+      gridEl.innerHTML = ws.grid.map((row, r) => row.map((ch, c) => {
+        const k = `${r},${c}`;
+        return `<button type="button" class="bxp-ws-cell${foundCells.has(k) ? ' is-found' : ''}${ws.start === k ? ' is-start' : ''}" data-ws-cell="${k}" aria-label="Row ${r + 1}, column ${c + 1}: ${ch}">${ch}</button>`;
+      }).join('')).join('');
+      document.getElementById('bxp-ws-words').innerHTML = WORDSEARCH_SETS[ws.set].words.map(w => `<li class="${ws.found.has(w) ? 'is-found' : ''}">${w}</li>`).join('');
+      document.getElementById('bxp-ws-status').textContent = ws.found.size === ws.placed.length ? 'All words found! +75 XP' : `${ws.found.size} of ${ws.placed.length} found · tap the first letter, then the last letter`;
+    }
+    function wsTap(k) {
+      if (!ws.start) { ws.start = k; renderWordSearch(); return; }
+      const [r0, c0] = ws.start.split(',').map(Number), [r1, c1] = k.split(',').map(Number);
+      ws.start = null;
+      const dr = Math.sign(r1 - r0), dc = Math.sign(c1 - c0), len = Math.max(Math.abs(r1 - r0), Math.abs(c1 - c0)) + 1;
+      const straight = (r0 === r1 || c0 === c1 || Math.abs(r1 - r0) === Math.abs(c1 - c0));
+      if (straight && len > 1) {
+        const cells = Array.from({ length: len }, (_, i) => `${r0 + dr * i},${c0 + dc * i}`);
+        const key = cells.join('|'), rev = cells.slice().reverse().join('|');
+        const hit = ws.placed.find(p => !ws.found.has(p.w) && (p.cells.join('|') === key || p.cells.join('|') === rev));
+        if (hit) {
+          ws.found.add(hit.w);
+          if (ws.found.size === ws.placed.length) awardScholarXP(75, `You found every word in “${WORDSEARCH_SETS[ws.set].title}”!`);
+        }
+      }
+      renderWordSearch();
+    }
+
+    // ===== Timeline sort =====
+    const tl = { items: [], checked: false };
+    function tlNew() { tl.items = shuffleArr(shuffleArr(PUZZLE_TIMELINE).slice(0, 6)); tl.checked = false; renderTimeline(); }
+    function tlMove(i, d) { const j = i + d; if (j < 0 || j >= tl.items.length) return; [tl.items[i], tl.items[j]] = [tl.items[j], tl.items[i]]; tl.checked = false; renderTimeline(); }
+    function tlCheck() {
+      tl.checked = true; renderTimeline();
+      const right = tl.items.every((e, i) => i === 0 || tl.items[i - 1].y <= e.y);
+      if (right) awardScholarXP(60, 'Perfect timeline! You put every event in order.');
+    }
+    function renderTimeline() {
+      const el = document.getElementById('bxp-tl-list'); if (!el) return;
+      const sorted = tl.items.slice().sort((a, b) => a.y - b.y);
+      el.innerHTML = tl.items.map((e, i) => {
+        const ok = tl.checked ? sorted[i] === e : null;
+        return `<li class="bxp-tl-item${ok === true ? ' is-right' : ok === false ? ' is-wrong' : ''}">
+          <span class="bxp-tl-year">${tl.checked ? e.y : '????'}</span><span class="bxp-tl-text">${escHTML(e.t)}</span>
+          <span class="bxp-tl-btns"><button type="button" data-tl-move="${i},-1" aria-label="Move earlier" ${i === 0 ? 'disabled' : ''}><i class="fa-solid fa-arrow-up"></i></button><button type="button" data-tl-move="${i},1" aria-label="Move later" ${i === tl.items.length - 1 ? 'disabled' : ''}><i class="fa-solid fa-arrow-down"></i></button></span></li>`;
+      }).join('');
+      const nRight = tl.items.filter((e, i) => sorted[i] === e).length;
+      document.getElementById('bxp-tl-status').textContent = tl.checked ? (nRight === tl.items.length ? 'Perfect order! +60 XP' : `${nRight} of ${tl.items.length} in the right spot. Keep moving them!`) : 'Put the events in order, earliest at the top.';
+    }
+
+    // ===== Memory match =====
+    const mm = { cards: [], open: [], matched: new Set(), moves: 0, lock: false };
+    function mmNew() {
+      const pairs = shuffleArr(MATCH_PAIRS).slice(0, 6);
+      mm.cards = shuffleArr(pairs.flatMap(p => [{ key: p.id, kind: 'name', p }, { key: p.id, kind: 'fact', p }]));
+      mm.open = []; mm.matched = new Set(); mm.moves = 0; mm.lock = false;
+      renderMemory();
+    }
+    function mmTap(i) {
+      if (mm.lock || mm.open.includes(i) || mm.matched.has(mm.cards[i].key)) return;
+      mm.open.push(i);
+      if (mm.open.length === 2) {
+        mm.moves++;
+        const [a, b] = mm.open.map(k => mm.cards[k]);
+        if (a.key === b.key) {
+          mm.matched.add(a.key); mm.open = [];
+          if (mm.matched.size === 6) awardScholarXP(60, `Memory match cleared in ${mm.moves} moves!`);
+        } else { mm.lock = true; setTimeout(() => { mm.open = []; mm.lock = false; renderMemory(); }, 900); }
+      }
+      renderMemory();
+    }
+    function renderMemory() {
+      const el = document.getElementById('bxp-mm-grid'); if (!el) return;
+      el.innerHTML = mm.cards.map((c, i) => {
+        const up = mm.open.includes(i) || mm.matched.has(c.key);
+        const face = c.kind === 'name'
+          ? `<img src="assets/map/${c.p.id}.webp" alt="" loading="lazy"><b>${c.p.name}</b>`
+          : `<p>${escHTML(c.p.fact)}</p>`;
+        return `<button type="button" class="bxp-mm-card${up ? ' is-up' : ''}${mm.matched.has(c.key) ? ' is-matched' : ''}" data-mm="${i}" aria-label="${up ? (c.kind === 'name' ? c.p.name : c.p.fact) : 'Hidden card'}">
+          <span class="bxp-mm-inner"><span class="bxp-mm-back">365</span><span class="bxp-mm-face ${c.kind}">${face}</span></span></button>`;
+      }).join('');
+      document.getElementById('bxp-mm-status').textContent = mm.matched.size === 6 ? `Cleared in ${mm.moves} moves! +60 XP` : `Match each pioneer to what they did · ${mm.moves} moves · ${mm.matched.size}/6 pairs`;
+    }
+
+    function initPlayZone() {
+      const root = document.getElementById('learning-subtab-play'); if (!root || root.dataset.ready) return;
+      root.dataset.ready = '1';
+      document.getElementById('bxp-fc-topics').innerHTML = Object.entries(TRIVIA_TOPICS).map(([k, v]) => `<button type="button" class="bxp-chip${k === 'all' ? ' is-on' : ''}" data-fc-topic="${k}">${v}</button>`).join('');
+      document.getElementById('bxp-ws-sets').innerHTML = Object.entries(WORDSEARCH_SETS).map(([k, v]) => `<button type="button" class="bxp-chip${k === ws.set ? ' is-on' : ''}" data-ws-set="${k}">${v.title}</button>`).join('');
+      root.addEventListener('click', e => {
+        const t = e.target.closest('button'); if (!t || !root.contains(t)) return;
+        if (t.dataset.fcTopic) fcSetTopic(t.dataset.fcTopic);
+        else if (t.dataset.fcAct) ({ prev: () => fcMove(-1), next: () => fcMove(1), flip: fcFlip, shuffle: fcShuffle, got: () => fcMark(true), again: () => fcMark(false) })[t.dataset.fcAct]();
+        else if (t.id === 'bxp-fc-card') fcFlip();
+        else if (t.dataset.wsSet) wsNew(t.dataset.wsSet);
+        else if (t.dataset.wsCell) wsTap(t.dataset.wsCell);
+        else if (t.dataset.wsNew !== undefined) wsNew();
+        else if (t.dataset.tlMove) { const [i, d] = t.dataset.tlMove.split(',').map(Number); tlMove(i, d); }
+        else if (t.dataset.tlAct === 'check') tlCheck();
+        else if (t.dataset.tlAct === 'new') tlNew();
+        else if (t.dataset.mm) mmTap(+t.dataset.mm);
+        else if (t.dataset.mmNew !== undefined) mmNew();
+      });
+      document.addEventListener('keydown', e => {
+        if (root.classList.contains('hidden') || state.activeTab !== 'stemlab' || /INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName)) return;
+        if (!document.getElementById('bxp-fc-card').matches(':hover, :focus') && !document.activeElement?.closest('.bxp-fc')) return;
+        if (e.key === ' ') { e.preventDefault(); fcFlip(); } else if (e.key === 'ArrowRight') fcMove(1); else if (e.key === 'ArrowLeft') fcMove(-1);
+      });
+      fcBuild(); wsNew(); tlNew(); mmNew();
+    }
+
+    // ===== Shop page =====
+    const shopView = { cat: 'all', forGrade: false };
+    function renderShop() {
+      const grid = document.getElementById('bxs-grid'); if (!grid) return;
+      document.querySelectorAll('[data-shop-cat]').forEach(b => b.classList.toggle('is-on', b.dataset.shopCat === shopView.cat));
+      const gb = state.gradeBand, gName = { prek: 'Pre-K', elementary: 'Elementary', middle: 'Middle School', high: '9th & Above' }[gb] || 'your grade';
+      const toggle = document.getElementById('bxs-grade-toggle');
+      if (toggle) { toggle.classList.toggle('is-on', shopView.forGrade); toggle.querySelector('span').textContent = `Only show picks for ${gName}`; }
+      const items = SHOP_PRODUCTS.filter(p => (shopView.cat === 'all' || p.c === shopView.cat) && (!shopView.forGrade || !p.g.length || p.g.includes(gb)));
+      grid.innerHTML = items.map(p => {
+        const forYou = p.g.includes(gb);
+        return `<article class="bxs-card">
+          <a class="bxs-img" href="${BH365_STORE}/products/${p.h}" target="_blank" rel="noopener noreferrer" aria-label="${escHTML(p.n)} on the BH365 store">
+            <img src="${SHOP_IMG(p.img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('no-img')">
+            <i class="fa-solid ${{ books: 'fa-book', digital: 'fa-tablet-screen-button', music: 'fa-music', classroom: 'fa-pencil', apparel: 'fa-shirt' }[p.c]}"></i>
+            ${forYou ? `<span class="bxs-badge">For ${gName}</span>` : ''}
+          </a>
+          <div class="bxs-body">
+            <small>${escHTML(p.tag)}</small>
+            <h3>${escHTML(p.n)}</h3>
+            <div class="bxs-row"><b>${p.p}</b><a href="${BH365_STORE}/products/${p.h}" target="_blank" rel="noopener noreferrer">View in store <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+            ${p.c === 'books' && p.g.length ? `<button type="button" class="bxs-pair" data-shop-grade="${p.g[p.g.length - 1]}"><i class="fa-solid fa-vr-cardboard"></i> Explore the companion exhibits at this level</button>` : ''}
+          </div>
+        </article>`;
+      }).join('') || '<p class="bxs-empty">Nothing here for this grade yet. Try “Everything”.</p>';
+      document.getElementById('bxs-count').textContent = `${items.length} item${items.length === 1 ? '' : 's'}`;
+    }
+    function initShop() {
+      const root = document.getElementById('tab-shop'); if (!root || root.dataset.ready) return;
+      root.dataset.ready = '1';
+      document.getElementById('bxs-cats').innerHTML = Object.entries(SHOP_CATS).map(([k, v]) => `<button type="button" class="bxp-chip" data-shop-cat="${k}">${v}</button>`).join('');
+      root.addEventListener('click', e => {
+        const t = e.target.closest('button'); if (!t) return;
+        if (t.dataset.shopCat) { shopView.cat = t.dataset.shopCat; renderShop(); }
+        else if (t.id === 'bxs-grade-toggle') { shopView.forGrade = !shopView.forGrade; renderShop(); }
+        else if (t.dataset.shopGrade) { setGradeBand(t.dataset.shopGrade); switchTab('museum'); }
+        else if (t.dataset.bill) { planBilling = t.dataset.bill; renderPlans(); }
+        else if (t.dataset.plan) choosePlan(t.dataset.plan);
+      });
+      renderShop();
+      renderPlans();
+    }
+
+
+    // ===== Companion subscription tiers (proposed pricing; edit here) =====
+    const PLAN_TIERS = [
+      { id: 'explorer', name: 'Explorer', who: 'Try it free', month: 0, year: 0, icon: 'fa-compass',
+        cta: 'Start exploring', perks: ['2 museum exhibits with narration', 'World Map with all 18 pioneers', 'Daily trivia round & flashcards', 'Works on phone, tablet and computer'] },
+      { id: 'family', name: 'Family', who: 'For home & homeschool', month: 4.99, year: 49.90, icon: 'fa-people-roof', popular: true,
+        cta: 'Join early access', perks: ['All 6 exhibits and 4 virtual worlds', 'Every narrated story in Lamont Hightower’s voice', 'AR Lab: place artifacts in your room', 'Up to 4 learner profiles with XP & badges', 'All puzzles, with progress saved'] },
+      { id: 'classroom', name: 'Classroom', who: 'Per teacher, up to 35 students', month: 9.99, year: 99.90, icon: 'fa-chalkboard-user',
+        cta: 'Join early access', perks: ['Everything in Family', 'Teacher hub with ready-made lesson plans', 'Team trivia mode for the projector', 'QR bookmarks that link each page of the book', 'Class progress reports'] },
+      { id: 'district', name: 'School & District', who: 'Whole schools and districts', month: null, year: null, icon: 'fa-school',
+        cta: 'Request a quote', perks: ['Everything in Classroom for every teacher', 'Single sign-on and rostering', 'School-wide usage dashboard', 'Teacher training sessions', 'Bundle pricing with BH365 textbooks'] }
+    ];
+    let planBilling = 'month';
+    function renderPlans() {
+      const el = document.getElementById('bxs-tiers'); if (!el) return;
+      document.querySelectorAll('[data-bill]').forEach(b => b.classList.toggle('is-on', b.dataset.bill === planBilling));
+      el.innerHTML = PLAN_TIERS.map(t => {
+        const amt = t[planBilling];
+        const price = amt === null ? '<b>Custom</b><small>pricing</small>' : amt === 0 ? '<b>Free</b><small>forever</small>' : `<b>$${amt.toFixed(2).replace(/\.00$/, '')}</b><small>/ ${planBilling === 'month' ? 'month' : 'year'}</small>`;
+        return `<article class="bxs-tier${t.popular ? ' is-popular' : ''}">
+          ${t.popular ? '<span class="bxs-pop">Most popular</span>' : ''}
+          <i class="fa-solid ${t.icon} bxs-tier-ico"></i>
+          <h3>${t.name}</h3><p class="bxp-muted">${t.who}</p>
+          <div class="bxs-price">${price}</div>
+          <ul>${t.perks.map(p => `<li><i class="fa-solid fa-check"></i>${escHTML(p)}</li>`).join('')}</ul>
+          <button type="button" class="bxp-btn${t.popular ? '' : ' ghost'}" data-plan="${t.id}">${t.cta}</button>
+        </article>`;
+      }).join('');
+    }
+    function choosePlan(id) {
+      const t = PLAN_TIERS.find(x => x.id === id); if (!t) return;
+      safeSet('bh365_plan_interest', id);
+      if (id === 'explorer') { showToast('You’re all set', 'Explorer is free. Jump into the museum any time.'); switchTab('museum'); return; }
+      showToast(id === 'district' ? 'Quote request noted' : `${t.name} early access`, 'Thanks! Plans open when the BH365 partnership launches. We saved your choice on this device.');
+      document.querySelectorAll('[data-plan]').forEach(b => { if (b.dataset.plan === id) b.innerHTML = '<i class="fa-solid fa-check"></i> You’re on the list'; });
+    }
+
+
+    // ===================== BOOKMARK STUDIO & SCAN-TO-UNLOCK =====================
+    const BM_CHALLENGES = {
+      trivia: { title: 'Trivia Showdown', sub: '42 questions · team or solo', big: '?', fact: 'Race the clock through rounds of 10 questions on inventors, freedom fighters, ancient empires and more.' },
+      flashcards: { title: 'Flashcard Deck', sub: '33 key ideas to master', big: '33', fact: 'Flip through 33 key ideas, from the Underground Railroad to Sankofa, and build your “Got it” pile.' },
+      puzzles: { title: 'Puzzle Pack', sub: 'Word search · timeline · memory match', big: '3', fact: 'Find hidden names, put history in order and match pioneers to what they achieved.' },
+      worldmap: { title: 'World Map Quest', sub: '18 pioneers across the Atlantic world', big: '18', fact: 'Travel from Timbuktu to Harlem to Rio and meet the people who shaped the African diaspora.' }
+    };
+    const BM_THEMES = {
+      classic: { name: 'Classic BH365', ink: '#FAF8F5', sub: '#FFC58F', accent: '#F7861E', frame: '#FF9A3D', swatch: 'linear-gradient(135deg,#161616,#050505 60%,#F7861E)' },
+      kente: { name: 'Kente', ink: '#FFF4E0', sub: '#F4C430', accent: '#F4C430', frame: '#F4C430', swatch: 'repeating-linear-gradient(90deg,#F4C430 0 8px,#1B5E20 8px 14px,#B71C1C 14px 20px,#111 20px 26px)' },
+      nightsky: { name: 'North Star', ink: '#F1F5FF', sub: '#A9C3FF', accent: '#FFD27A', frame: '#FFD27A', swatch: 'radial-gradient(circle at 70% 30%,#FFD27A 0 3px,transparent 4px),linear-gradient(160deg,#0B1636,#02040C)' },
+      parchment: { name: 'Ink-saver', ink: '#1B120B', sub: '#9A4A10', accent: '#E2541A', frame: '#E2541A', swatch: 'linear-gradient(135deg,#FBF4E6,#EFDFC4)' }
+    };
+    const bm = { kind: 'exhibit', item: 'underground-railroad', theme: 'classic', grade: null, name: '', greet: false, msg: '' };
+    const bmImgCache = new Map();
+    function bmLoadImg(src) {
+      if (!src) return Promise.resolve(null);
+      if (!bmImgCache.has(src)) bmImgCache.set(src, new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; }));
+      return bmImgCache.get(src);
+    }
+    function bmHash(str) { let h = 2166136261; for (const ch of str) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+    function bmCatalog() {
+      return [
+        ...EXHIBITS.map(e => ({ key: `ex.${e.id}`, kind: 'exhibit', id: e.id, title: e.title, img: EXHIBIT_THUMB(e.id) })),
+        ...Object.values(ATLANTIC_MAP.pins).map(p => ({ key: `pi.${p.id}`, kind: 'pioneer', id: p.id, title: p.name, img: `assets/map/${p.id}.webp` })),
+        ...Object.entries(BM_CHALLENGES).map(([id, c]) => ({ key: `ch.${id}`, kind: 'challenge', id, title: c.title, img: null }))
+      ];
+    }
+    function bmInfo(kind, id, grade) {
+      if (kind === 'exhibit') { const e = EXHIBITS.find(x => x.id === id) || EXHIBITS[0]; return { title: e.shortTitle || e.title, sub: e.years.split('•')[0].trim(), fact: e.narratives[grade] || e.narratives.elementary, img: EXHIBIT_THUMB(e.id), focus: 0.5, unlock: 'Walk into this exhibit in 3D, hear it narrated and place it in your room with AR.' }; }
+      if (kind === 'pioneer') { const p = ATLANTIC_MAP.pins[id] || Object.values(ATLANTIC_MAP.pins)[0]; const hp = HERO_PORTRAITS.find(h => h.id === p.id); return { title: p.name, sub: `${p.region} · ${p.dates || ''}`, fact: p.bio, img: `assets/map/${p.id}.webp`, focus: hp ? hp.focus : 0.25, unlock: `Meet ${p.name} on the interactive World Map and follow the story to a 3D exhibit.` }; }
+      const c = BM_CHALLENGES[id] || BM_CHALLENGES.trivia; return { title: c.title, sub: c.sub, fact: c.fact, img: null, big: c.big, unlock: c.fact };
+    }
+    function bmQuestion(kind, id) {
+      const info = bmInfo(kind, id, 'elementary');
+      const EX_KEYS = { 'underground-railroad': /Tubman|North Star|Polaris|Underground/, 'garrett-morgan': /Morgan/, 'montgomery-boycott': /Montgomery|Parks/,
+        'black-inventors': /Latimer|McCoy|Woods|Carver|Banneker|Drew|Bath/, 'harlem-renaissance': /Harlem|Hughes|Hurston|Brooks/, 'african-civilizations': /Timbuktu|Zimbabwe|Mansa|Kush|Ahmed Baba/ };
+      const CH_TOPIC = { trivia: null, flashcards: 'freedom', puzzles: 'stem', worldmap: 'diaspora' };
+      const last = kind === 'pioneer' ? info.title.split(' ').slice(-1)[0] : '';
+      let pool = last ? TRIVIA_BANK.filter(q => (q.q + q.opts.join(' ')).includes(last))
+        : kind === 'exhibit' && EX_KEYS[id] ? TRIVIA_BANK.filter(q => EX_KEYS[id].test(q.q))
+        : kind === 'challenge' && CH_TOPIC[id] ? TRIVIA_BANK.filter(q => q.c === CH_TOPIC[id]) : [];
+      if (!pool.length) pool = TRIVIA_BANK;
+      const q = pool[bmHash(kind + id) % pool.length];
+      const wrong = q.opts.filter((_, i) => i !== q.ans).slice(0, 2);
+      const opts = [q.opts[q.ans], ...wrong].sort((a, b) => (bmHash(a) % 97) - (bmHash(b) % 97));
+      return { q: q.q, opts, ans: 'ABC'[opts.indexOf(q.opts[q.ans])] };
+    }
+    function bmURL() {
+      const base = (document.getElementById('bm-base-url')?.value || '').trim() || 'https://mrimagemakers.github.io/BH365/';
+      let url; try { url = new URL(base); } catch { url = new URL('https://mrimagemakers.github.io/BH365/'); }
+      url.search = '';
+      url.searchParams.set('bm', `${{ exhibit: 'ex', pioneer: 'pi', challenge: 'ch' }[bm.kind]}.${bm.item}`);
+      url.searchParams.set('grade', bm.grade || state.gradeBand);
+      if (bm.greet && bm.name.trim()) url.searchParams.set('for', bm.name.trim().split(/\s+/)[0].slice(0, 20));
+      return url.toString();
+    }
+    function bmQRCanvas(text) {
+      if (!window.QRCode) return null;
+      const div = document.createElement('div');
+      new window.QRCode(div, { text, width: 256, height: 256, colorDark: '#0A0A0A', colorLight: '#FFFFFF', correctLevel: window.QRCode.CorrectLevel.M });
+      return div.querySelector('canvas');
+    }
+    function bmWrap(ctx, text, x, y, maxW, lh, maxLines = 99) {
+      const words = String(text).split(/\s+/); let line = '', n = 0;
+      for (let i = 0; i < words.length; i++) {
+        const t = line ? line + ' ' + words[i] : words[i];
+        if (ctx.measureText(t).width > maxW && line) {
+          n++; if (n >= maxLines) { ctx.fillText(line.replace(/[,.;:]?$/, '…'), x, y); return y + lh; }
+          ctx.fillText(line, x, y); y += lh; line = words[i];
+        } else line = t;
+      }
+      if (line) { ctx.fillText(line, x, y); y += lh; }
+      return y;
+    }
+    function bmBackground(ctx, W, H, theme, seed) {
+      const T = BM_THEMES[theme];
+      if (theme === 'parchment') {
+        ctx.fillStyle = '#FBF4E6'; ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = T.frame; ctx.lineWidth = 5; ctx.strokeRect(22, 22, W - 44, H - 44);
+        ctx.lineWidth = 1.5; ctx.strokeRect(34, 34, W - 68, H - 68);
+        return;
+      }
+      if (theme === 'nightsky') {
+        const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0B1636'); g.addColorStop(1, '#02040C');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        let r = seed || 7; const rnd = () => ((r = Math.imul(r ^ (r >>> 15), 2246822519) >>> 0) % 10000) / 10000;
+        for (let i = 0; i < 160; i++) { ctx.fillStyle = `rgba(255,255,255,${0.25 + rnd() * 0.6})`; ctx.beginPath(); ctx.arc(rnd() * W, rnd() * H, rnd() * 1.8 + 0.3, 0, Math.PI * 2); ctx.fill(); }
+        // the Drinking Gourd (Big Dipper) pointing to the North Star
+        const pts = [[90, 150], [150, 170], [205, 160], [255, 185], [270, 250], [345, 255], [350, 190]];
+        ctx.strokeStyle = 'rgba(169,195,255,.45)'; ctx.lineWidth = 2; ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.lineTo(255, 185); ctx.stroke();
+        pts.forEach(([x, y]) => { ctx.fillStyle = '#E8EEFF'; ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fill(); });
+        ctx.setLineDash([6, 8]); ctx.beginPath(); ctx.moveTo(350, 190); ctx.lineTo(470, 95); ctx.stroke(); ctx.setLineDash([]);
+        const sg = ctx.createRadialGradient(480, 88, 0, 480, 88, 40); sg.addColorStop(0, 'rgba(255,210,122,1)'); sg.addColorStop(1, 'rgba(255,210,122,0)');
+        ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(480, 88, 40, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = T.frame; ctx.lineWidth = 4; ctx.strokeRect(24, 24, W - 48, H - 48);
+        return;
+      }
+      const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, theme === 'kente' ? '#1E140C' : '#161616'); g.addColorStop(1, '#050505');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      if (theme === 'kente') {
+        const cols = ['#F4C430', '#1B5E20', '#F4C430', '#B71C1C', '#111111', '#F4C430', '#E65100'];
+        for (const x0 of [0, W - 36]) for (let y = 0, i = 0; y < H; y += 26, i++) {
+          ctx.fillStyle = cols[i % cols.length]; ctx.fillRect(x0, y, 36, 26);
+          ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(x0 + (i % 2 ? 0 : 18), y, 18, 13);
+        }
+        ctx.strokeStyle = T.frame; ctx.lineWidth = 4; ctx.strokeRect(48, 18, W - 96, H - 36);
+        return;
+      }
+      drawBrandRibbon(ctx, W, 0, 22); drawBrandRibbon(ctx, W, H - 22, 22);
+      ctx.strokeStyle = T.frame; ctx.lineWidth = 6; ctx.strokeRect(24, 46, W - 48, H - 92);
+    }
+    async function bmDrawFront(ctx, cfg) {
+      const W = 600, H = 1920, T = BM_THEMES[cfg.theme], info = bmInfo(cfg.kind, cfg.item, cfg.grade);
+      bmBackground(ctx, W, H, cfg.theme, bmHash(cfg.item));
+      const pad = cfg.theme === 'kente' ? 70 : 56;
+      ctx.textAlign = 'center';
+      ctx.fillStyle = T.ink; ctx.font = '400 34px "Archivo Black", Impact, sans-serif'; ctx.fillText('BH365 × PenGame', W / 2, 128);
+      ctx.fillStyle = T.sub; ctx.font = '700 19px "Space Grotesk", sans-serif'; ctx.fillText('FROM PAGE TO PRESENCE', W / 2, 162);
+      // art
+      const ax = pad, ay = 196, aw = W - pad * 2, ah = 470;
+      const rr = () => { const r = 26; ctx.beginPath(); ctx.moveTo(ax + r, ay); ctx.arcTo(ax + aw, ay, ax + aw, ay + ah, r); ctx.arcTo(ax + aw, ay + ah, ax, ay + ah, r); ctx.arcTo(ax, ay + ah, ax, ay, r); ctx.arcTo(ax, ay, ax + aw, ay, r); ctx.closePath(); };
+      const img = await bmLoadImg(info.img);
+      ctx.save(); rr(); ctx.clip();
+      if (img) {
+        const s = Math.max(aw / img.width, ah / img.height), dw = img.width * s, dh = img.height * s;
+        ctx.drawImage(img, ax + (aw - dw) / 2, ay - (dh - ah) * (info.focus ?? 0.5), dw, dh);
+      } else {
+        const g = ctx.createRadialGradient(W / 2, ay + ah / 2, 10, W / 2, ay + ah / 2, aw / 1.4); g.addColorStop(0, T.accent); g.addColorStop(1, cfg.theme === 'parchment' ? '#F3E2C6' : '#1A0F08');
+        ctx.fillStyle = g; ctx.fillRect(ax, ay, aw, ah);
+        ctx.fillStyle = cfg.theme === 'parchment' ? '#FFFFFF' : '#140B04'; ctx.font = `400 ${info.big && info.big.length > 1 ? 190 : 260}px "Archivo Black", Impact, sans-serif`; ctx.textBaseline = 'middle';
+        ctx.fillText(info.big || '?', W / 2, ay + ah / 2 + 10); ctx.textBaseline = 'alphabetic';
+      }
+      ctx.restore();
+      ctx.strokeStyle = T.frame; ctx.lineWidth = 4; rr(); ctx.stroke();
+      // titles
+      ctx.fillStyle = T.ink; ctx.font = '400 44px "Archivo Black", Impact, sans-serif';
+      let y = bmWrap(ctx, info.title, W / 2, 740, W - pad * 2 - 10, 52, 3);
+      ctx.fillStyle = T.sub; ctx.font = '600 22px "Space Grotesk", sans-serif'; y = bmWrap(ctx, info.sub, W / 2, y + 2, W - pad * 2, 30, 2);
+      ctx.fillStyle = T.ink; ctx.font = '700 20px "Space Grotesk", sans-serif'; ctx.fillText((GRADE_NAMES[cfg.grade] || '').toUpperCase(), W / 2, y + 14);
+      // QR
+      const qs = 320, qx = (W - qs) / 2, blockH = qs + 44 + 130, qy = Math.round(y + 14 + Math.max(0, (1610 - (y + 14) - blockH) / 2) + 22);
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(qx - 22, qy - 22, qs + 44, qs + 44);
+      ctx.strokeStyle = T.accent; ctx.lineWidth = 4; ctx.strokeRect(qx - 22, qy - 22, qs + 44, qs + 44);
+      const qr = bmQRCanvas(cfg.url);
+      if (qr) { ctx.imageSmoothingEnabled = false; ctx.drawImage(qr, qx, qy, qs, qs); ctx.imageSmoothingEnabled = true; }
+      else { ctx.fillStyle = '#555'; ctx.font = '600 18px sans-serif'; ctx.fillText('QR code', W / 2, qy + qs / 2); }
+      ctx.fillStyle = T.accent; ctx.font = '400 30px "Archivo Black", Impact, sans-serif'; ctx.fillText('SCAN TO UNLOCK', W / 2, qy + qs + 78);
+      ctx.fillStyle = T.ink; ctx.font = '500 19px "Space Grotesk", sans-serif'; bmWrap(ctx, cfg.kind === 'challenge' ? 'Play it in the BH365 Companion' : 'Explore it in 3D, AR & VR', W / 2, qy + qs + 112, W - pad * 2, 26, 2);
+      // owner line
+      const oy = 1650;
+      ctx.fillStyle = T.sub; ctx.font = '700 17px "Space Grotesk", sans-serif'; ctx.fillText('THIS BOOKMARK BELONGS TO', W / 2, oy);
+      if (cfg.name.trim()) { ctx.fillStyle = T.ink; ctx.font = '400 38px "Archivo Black", Impact, sans-serif'; bmWrap(ctx, cfg.name.trim(), W / 2, oy + 52, W - pad * 2, 44, 1); }
+      ctx.strokeStyle = T.sub; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(pad + 20, oy + 70); ctx.lineTo(W - pad - 20, oy + 70); ctx.stroke();
+      ctx.fillStyle = T.sub; ctx.font = '500 13px "Space Grotesk", sans-serif';
+      bmWrap(ctx, 'Independent concept demo by PenGame Publishing, LLC. Not an official BH365 publication.', W / 2, H - 92, W - pad * 2, 18, 2);
+    }
+    function bmDrawBack(ctx, cfg) {
+      const W = 600, H = 1920, T = BM_THEMES[cfg.theme], info = bmInfo(cfg.kind, cfg.item, cfg.grade), pad = cfg.theme === 'kente' ? 78 : 62;
+      bmBackground(ctx, W, H, cfg.theme, bmHash(cfg.item) + 1);
+      ctx.textAlign = 'left';
+      ctx.fillStyle = T.accent; ctx.font = '400 40px "Archivo Black", Impact, sans-serif'; ctx.fillText('Did you know?', pad, 140);
+      ctx.fillStyle = T.ink; ctx.font = '500 24px "Space Grotesk", sans-serif';
+      let y = bmWrap(ctx, info.fact, pad, 194, W - pad * 2, 35, 10);
+      // challenge
+      const qz = bmQuestion(cfg.kind, cfg.item);
+      y += 30; ctx.fillStyle = T.accent; ctx.font = '400 30px "Archivo Black", Impact, sans-serif'; ctx.fillText('Bookmark challenge', pad, y);
+      ctx.fillStyle = T.ink; ctx.font = '700 22px "Space Grotesk", sans-serif'; y = bmWrap(ctx, qz.q, pad, y + 42, W - pad * 2, 30, 5);
+      ctx.font = '500 21px "Space Grotesk", sans-serif';
+      qz.opts.forEach((o, i) => { ctx.strokeStyle = T.sub; ctx.lineWidth = 2; ctx.strokeRect(pad, y + 4, 24, 24); ctx.fillStyle = T.ink; y = bmWrap(ctx, `${'ABC'[i]}. ${o}`, pad + 38, y + 24, W - pad * 2 - 40, 28, 2) + 8; });
+      // reading log fills the space down to the message / footer
+      const msgH = cfg.msg.trim() ? 150 : 0, bottom = 1740 - msgH;
+      const rows = Math.max(3, Math.min(10, Math.floor((bottom - (y + 40) - 54) / 56)));
+      y = bottom - 54 - rows * 56 + 30;
+      ctx.fillStyle = T.accent; ctx.font = '400 30px "Archivo Black", Impact, sans-serif'; ctx.fillText('My reading log', pad, y);
+      ctx.font = '600 18px "Space Grotesk", sans-serif';
+      for (let i = 0; i < rows; i++) {
+        const ly = y + 56 + i * 56; ctx.fillStyle = T.sub; ctx.fillText('Date', pad, ly); ctx.fillText('Pages', pad + 250, ly);
+        ctx.strokeStyle = T.sub; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(pad + 52, ly + 2); ctx.lineTo(pad + 230, ly + 2); ctx.moveTo(pad + 312, ly + 2); ctx.lineTo(W - pad, ly + 2); ctx.stroke();
+      }
+      y = bottom + 10;
+      if (cfg.msg.trim()) {
+        ctx.fillStyle = cfg.theme === 'parchment' ? 'rgba(226,84,26,.08)' : 'rgba(255,255,255,.07)'; ctx.fillRect(pad - 10, y, W - pad * 2 + 20, 120);
+        ctx.fillStyle = T.ink; ctx.textAlign = 'center'; ctx.font = 'italic 600 24px "Space Grotesk", sans-serif'; bmWrap(ctx, `“${cfg.msg.trim()}”`, W / 2, y + 50, W - pad * 2 - 20, 32, 3);
+      }
+      // answer, printed upside down
+      ctx.save(); ctx.translate(W / 2, H - 120); ctx.rotate(Math.PI); ctx.textAlign = 'center';
+      ctx.fillStyle = T.sub; ctx.font = '700 18px "Space Grotesk", sans-serif'; ctx.fillText(`Challenge answer: ${qz.ans}`, 0, 0); ctx.restore();
+      ctx.textAlign = 'center'; ctx.fillStyle = T.ink; ctx.font = '400 22px "Archivo Black", Impact, sans-serif'; ctx.fillText('BH365 × PenGame', W / 2, H - 62);
+    }
+    function bmCfg() { return { ...bm, grade: bm.grade || state.gradeBand, url: bmURL() }; }
+    let bmRenderTok = 0;
+    async function renderBookmarkStudio() {
+      const f = document.getElementById('bm-front'), b = document.getElementById('bm-back'); if (!f || !b) return;
+      const tok = ++bmRenderTok, cfg = bmCfg();
+      const off = document.createElement('canvas'); off.width = 600; off.height = 1920;
+      await bmDrawFront(off.getContext('2d'), cfg);
+      if (tok !== bmRenderTok) return;
+      f.getContext('2d').drawImage(off, 0, 0);
+      bmDrawBack(b.getContext('2d'), cfg);
+      document.getElementById('bm-url').textContent = cfg.url;
+    }
+    function bmFillItems() {
+      const sel = document.getElementById('bm-item'); if (!sel) return;
+      const list = bmCatalog().filter(c => c.kind === bm.kind);
+      if (!list.some(c => c.id === bm.item)) bm.item = list[0].id;
+      sel.innerHTML = list.map(c => `<option value="${c.id}"${c.id === bm.item ? ' selected' : ''}>${escHTML(c.title)}</option>`).join('');
+      document.querySelectorAll('[data-bm-kind]').forEach(x => x.classList.toggle('is-on', x.dataset.bmKind === bm.kind));
+      document.querySelectorAll('[data-bm-theme]').forEach(x => x.classList.toggle('is-on', x.dataset.bmTheme === bm.theme));
+    }
+    async function bmDownload(mode) {
+      const cfg = bmCfg(), name = `BH365_Bookmark_${cfg.item}_${cfg.theme}`;
+      if (mode === 'fold') {
+        const c = document.createElement('canvas'); c.width = 1200; c.height = 1920; const ctx = c.getContext('2d');
+        const fc = document.createElement('canvas'); fc.width = 600; fc.height = 1920; await bmDrawFront(fc.getContext('2d'), cfg);
+        const bc = document.createElement('canvas'); bc.width = 600; bc.height = 1920; bmDrawBack(bc.getContext('2d'), cfg);
+        ctx.drawImage(bc, 0, 0); ctx.drawImage(fc, 600, 0);
+        ctx.strokeStyle = 'rgba(128,128,128,.8)'; ctx.setLineDash([10, 10]); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(600, 0); ctx.lineTo(600, 1920); ctx.stroke();
+        downloadCanvas(c, `${name}_foldover.png`);
+        showToast('Fold-over bookmark ready', 'Print at 5" × 8" on card stock, fold on the dashed line and glue the halves.');
+      } else {
+        // class set: 3 fronts on a US Letter sheet at 300 dpi (bookmarks are 2.5" × 8")
+        const c = document.createElement('canvas'); c.width = 2550; c.height = 3300; const ctx = c.getContext('2d');
+        ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, c.width, c.height);
+        const fc = document.createElement('canvas'); fc.width = 600; fc.height = 1920; await bmDrawFront(fc.getContext('2d'), cfg);
+        const bw = 750, bh = 2400, gx = (2550 - bw * 3) / 4, top = 450;
+        for (let i = 0; i < 3; i++) {
+          const x = gx + i * (bw + gx); ctx.drawImage(fc, x, top, bw, bh);
+          ctx.strokeStyle = '#999'; ctx.lineWidth = 2;
+          [[x, top], [x + bw, top], [x, top + bh], [x + bw, top + bh]].forEach(([cx, cy]) => { ctx.beginPath(); ctx.moveTo(cx - 30, cy); ctx.lineTo(cx + 30, cy); ctx.moveTo(cx, cy - 30); ctx.lineTo(cx, cy + 30); ctx.stroke(); });
+        }
+        ctx.fillStyle = '#444'; ctx.font = '600 40px "Space Grotesk", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('BH365 × PenGame bookmarks · print at 100% on US Letter card stock · cut on the crop marks', 1275, 300);
+        downloadCanvas(c, `${name}_class-set.png`);
+        showToast('Class set ready', 'Three bookmarks per US Letter page. Print at 100% scale and cut on the crop marks.');
+      }
+    }
+    function bmTryScan() { handleBookmarkScan(new URL(bmURL()).searchParams, true); }
+
+    // ----- what happens when a printed bookmark is scanned -----
+    function bmCollected() { try { return new Set(JSON.parse(safeGet('bh365_bm_collected') || '[]')); } catch { return new Set(); } }
+    function handleBookmarkScan(params, demo = false) {
+      const raw = params.get('bm'); if (!raw) return false;
+      const m = /^(ex|pi|ch)\.([a-z0-9-]+)$/.exec(raw); if (!m) return false;
+      const kind = { ex: 'exhibit', pi: 'pioneer', ch: 'challenge' }[m[1]], id = m[2];
+      const valid = kind === 'exhibit' ? EXHIBITS.some(e => e.id === id) : kind === 'pioneer' ? !!ATLANTIC_MAP.pins[id] : !!BM_CHALLENGES[id];
+      if (!valid) return false;
+      const grade = params.get('grade'); if (['prek', 'elementary', 'middle', 'high'].includes(grade)) setGradeBand(grade);
+      const who = (params.get('for') || '').replace(/[^\p{L}\p{M}' -]/gu, '').slice(0, 20);
+      const info = bmInfo(kind, id, state.gradeBand), key = `${m[1]}.${id}`;
+      const got = bmCollected(), isNew = !got.has(key);
+      got.add(key); safeSet('bh365_bm_collected', JSON.stringify([...got]));
+      const total = bmCatalog().length;
+      const ov = document.getElementById('bm-unlock');
+      ov.querySelector('.bmu-art').innerHTML = info.img ? `<img src="${info.img}" alt="">` : `<span>${info.big || '?'}</span>`;
+      ov.querySelector('.bmu-hello').textContent = who ? `Welcome, ${who}!` : 'Bookmark unlocked!';
+      ov.querySelector('.bmu-title').textContent = info.title;
+      ov.querySelector('.bmu-text').textContent = info.unlock;
+      ov.querySelector('.bmu-count').textContent = `${got.size} of ${total} bookmarks collected${isNew ? ' · new!' : ''}`;
+      ov.querySelector('.bmu-bar i').style.width = `${(got.size / total) * 100}%`;
+      ov.querySelector('.bmu-go').textContent = kind === 'exhibit' ? 'Enter the exhibit' : kind === 'pioneer' ? `Meet ${info.title.split(' ')[0]}` : `Play ${info.title}`;
+      ov.dataset.kind = kind; ov.dataset.id = id;
+      ov.classList.add('is-open'); ov.setAttribute('aria-hidden', 'false');
+      setTimeout(() => ov.querySelector('.bmu-go').focus(), 50);
+      if (isNew) awardScholarXP(25, `Unlocked the “${info.title}” bookmark${demo ? ' (test scan)' : ''}.`, got.size === 10 ? 'Bookmark Collector' : null);
+      renderBookmarkCollection();
+      return true;
+    }
+    function bmUnlockGo() {
+      const ov = document.getElementById('bm-unlock'); const { kind, id } = ov.dataset; bmUnlockClose();
+      if (kind === 'exhibit') enterExhibit(id);
+      else if (kind === 'pioneer') openPioneer(id);
+      else if (id === 'worldmap') switchTab('globalmap');
+      else { switchTab('stemlab'); switchLearningSubtab(id === 'trivia' ? 'trivia' : 'play'); }
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('bm-unlock')?.classList.contains('is-open')) bmUnlockClose(); });
+    function bmUnlockClose() { const ov = document.getElementById('bm-unlock'); ov.classList.remove('is-open'); ov.setAttribute('aria-hidden', 'true'); }
+    function renderBookmarkCollection() {
+      const el = document.getElementById('bm-collection'); if (!el) return;
+      const got = bmCollected(), cat = bmCatalog();
+      el.innerHTML = cat.map(c => {
+        const k = `${{ exhibit: 'ex', pioneer: 'pi', challenge: 'ch' }[c.kind]}.${c.id}`, on = got.has(k);
+        return `<button type="button" class="bmc-item${on ? ' is-on' : ''}" data-bm-pick="${c.kind}|${c.id}" title="${on ? 'Collected' : 'Not scanned yet'}: ${escHTML(c.title)}">
+          ${c.img ? `<img src="${c.img}" alt="" loading="lazy">` : `<span>${BM_CHALLENGES[c.id].big}</span>`}<small>${escHTML(c.title)}</small>${on ? '<i class="fa-solid fa-circle-check"></i>' : ''}</button>`;
+      }).join('');
+      const n = document.getElementById('bm-collection-count'); if (n) n.textContent = `${got.size} of ${cat.length} collected`;
+    }
+    function initBookmarkStudio() {
+      const root = document.getElementById('tab-bookmarks'); if (!root || root.dataset.ready) { renderBookmarkCollection(); return; }
+      root.dataset.ready = '1';
+      document.getElementById('bm-themes').innerHTML = Object.entries(BM_THEMES).map(([k, t]) => `<button type="button" class="bm-swatch" data-bm-theme="${k}"><i style="background:${t.swatch}"></i>${t.name}</button>`).join('');
+      const gradeSel = document.getElementById('bm-grade'); gradeSel.value = state.gradeBand;
+      root.addEventListener('click', e => {
+        const t = e.target.closest('button'); if (!t) return;
+        if (t.dataset.bmKind) { bm.kind = t.dataset.bmKind; bmFillItems(); renderBookmarkStudio(); }
+        else if (t.dataset.bmTheme) { bm.theme = t.dataset.bmTheme; bmFillItems(); renderBookmarkStudio(); }
+        else if (t.dataset.bmDl) bmDownload(t.dataset.bmDl);
+        else if (t.dataset.bmTry !== undefined) bmTryScan();
+        else if (t.dataset.bmPick) { const [k, id] = t.dataset.bmPick.split('|'); bm.kind = k; bm.item = id; bmFillItems(); renderBookmarkStudio(); document.getElementById('bm-preview').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      });
+      root.addEventListener('input', e => {
+        const t = e.target;
+        if (t.id === 'bm-item') bm.item = t.value; else if (t.id === 'bm-grade') bm.grade = t.value;
+        else if (t.id === 'bm-name') bm.name = t.value; else if (t.id === 'bm-greet') bm.greet = t.checked;
+        else if (t.id === 'bm-msg') bm.msg = t.value; else if (t.id !== 'bm-base-url') return;
+        clearTimeout(bmRenderTok.t); renderBookmarkStudio();
+      });
+      bmFillItems(); renderBookmarkStudio(); renderBookmarkCollection();
+    }
+
+    function openBH365Shop() { switchTab('shop'); }
 
     function playBH365Video(i, btn) {
       const v = BH365_VIDEOS[i];
@@ -6667,6 +7783,8 @@
       cycleHallPresentationSlide,
       selectGlobalHistoricalFigure,
       openPioneer,
+      bmUnlockGo,
+      bmUnlockClose,
       jumpFromMapTo3DExhibit,
       selectLabArtifact,
       toggleLabExploded,
@@ -7187,7 +8305,7 @@
       if (qGrade && ['prek', 'elementary', 'middle', 'high'].includes(qGrade)) {
         setGradeBand(qGrade);
       }
-      if (qTab && ['home', 'museum', 'globalmap', 'arlab', 'stemlab', 'videos', 'dashboard', 'teachers'].includes(qTab)) {
+      if (qTab && ['home', 'museum', 'globalmap', 'arlab', 'stemlab', 'videos', 'dashboard', 'bookmarks', 'shop', 'teachers'].includes(qTab)) {
         switchTab(qTab);
       }
       if (qTab === 'museum' && WORLD_ORDER.includes(qWorld)) switchVirtualEnvironment(qWorld);
@@ -7195,7 +8313,24 @@
         switchTab('museum');
         focusMuseumExhibit(qExhibit);
       }
+      handleBookmarkScan(params);
     });
   </script>
+  <div id="bm-unlock" class="bmu" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="bmu-title">
+    <div class="bmu-card">
+      <button type="button" class="bmu-x" onclick="bmUnlockClose()" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      <div class="bmu-burst" aria-hidden="true"></div>
+      <div class="bmu-art"></div>
+      <p class="bmu-hello"></p>
+      <h2 class="bmu-title" id="bmu-title"></h2>
+      <p class="bmu-text"></p>
+      <div class="bmu-bar"><i></i></div>
+      <p class="bmu-count"></p>
+      <div class="bmu-actions">
+        <button type="button" class="bxp-btn bmu-go" onclick="bmUnlockGo()"></button>
+        <button type="button" class="bxp-btn ghost" onclick="bmUnlockClose(); switchTab('bookmarks')"><i class="fa-solid fa-bookmark"></i> My collection</button>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
