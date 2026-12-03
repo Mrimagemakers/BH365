@@ -3370,7 +3370,7 @@
     // EXHIBIT MEDIA: narrated films + recorded narration, shown on a 3D media
     // station beside the focused exhibit (works in VR, on desktop and on phones)
     // -----------------------------------------------------------------------
-    const FILM_URL = id => ASSET_BASE + 'films/' + id + '.mp4';
+    const FILM_URL = id => new URL(`${ASSET_BASE}films/${id}.mp4?v=museum-voice-1`, document.baseURI).href;
     const POSTER_URL = id => ASSET_BASE + 'films/' + id + '.jpg';
     const NARRATION_URL = (id, grade) => ASSET_BASE + 'audio/' + id + '-' + grade + '.mp3';
     const filmVideo = document.createElement('video');
@@ -3506,7 +3506,7 @@
       const v = document.getElementById('ar-film');
       if (!id || !v) return;
       narrationPause();
-      if (!v.src.endsWith(id + '.mp4')) { v.src = FILM_URL(id); v.poster = POSTER_URL(id); }
+      if (v.src !== FILM_URL(id)) { v.src = FILM_URL(id); v.poster = POSTER_URL(id); }
       const show = !v.classList.contains('show');
       v.classList.toggle('show', show);
       if (show) v.play().catch(() => {}); else v.pause();
@@ -3515,7 +3515,7 @@
     function playExhibitFilm() {
       const id = mediaStationExhibit || state.selectedExhibitId;
       narrationPause();
-      if (!filmVideo.src.endsWith(id + '.mp4')) filmVideo.src = FILM_URL(id);
+      if (filmVideo.src !== FILM_URL(id)) filmVideo.src = FILM_URL(id);
       if (!filmTexture) { filmTexture = new THREE.VideoTexture(filmVideo); filmTexture.colorSpace = THREE.SRGBColorSpace; }
       if (filmVideo.paused) {
         filmVideo.play().then(() => {
@@ -5101,7 +5101,7 @@
       const ex = EXHIBITS.find(e => e.id === exhibitId) || EXHIBITS[0];
       document.getElementById('drawer-exhibit-chapter').textContent = ex.chapter;
       const df = document.getElementById('drawer-film');
-      if (df && !df.src.endsWith(ex.id + '.mp4')) { df.pause(); df.poster = POSTER_URL(ex.id); df.src = FILM_URL(ex.id); }
+      if (df && df.src !== FILM_URL(ex.id)) { df.pause(); df.poster = POSTER_URL(ex.id); df.src = FILM_URL(ex.id); }
       const shop = BH365_SHOP_BY_GRADE[state.gradeBand] || BH365_SHOP_BY_GRADE.elementary;
       const bookLink = document.getElementById('drawer-book-link');
       if (bookLink) bookLink.href = shop.url;
