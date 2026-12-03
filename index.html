@@ -440,6 +440,16 @@
     .bh365-profile-art figcaption { margin-top: .3rem; }
     .bh365-action { justify-self: start; padding: .58rem .75rem; border-radius: .5rem; background: #a74e22; color: #fff; font-weight: 750; }
     .bh365-action:hover { background: #c36533; }
+    .bh365-product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; }
+    .bh365-product-card { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid #decfc0; border-radius: .9rem; background: #fff; }
+    .bh365-product-card:hover, .bh365-product-card:focus-visible { border-color: #a74e22; }
+    .bh365-product-card:hover .font-bold:last-child { text-decoration: underline; }
+    .bh365-product-card:focus-visible { outline: 2px solid #a74e22; outline-offset: 2px; }
+    .bh365-product-image { display: grid; place-items: center; aspect-ratio: 4 / 3; min-width: 0; padding: .75rem; background: #f9f3eb; }
+    .bh365-product-image img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+    @media (max-width: 620px) {
+      .bh365-product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+    }
     .bh365-sources summary { cursor: pointer; font-weight: 700; }
     .bh365-narration { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-block: .35rem; }
     .bh365-narration button { min-height: 2.35rem; padding: .35rem .62rem; border: 1px solid #9b7152; border-radius: .45rem; color: #fff5e5; background: #432819; font-weight: 700; }
@@ -549,7 +559,7 @@
             <button type="button" class="bhx-btn bhx-btn-ghost" onclick="enterExperience('globalmap')"><i class="fa-solid fa-earth-africa"></i> World Map</button>
             <button type="button" class="bhx-btn bhx-btn-ghost" onclick="enterExperience('dashboard')"><i class="fa-solid fa-gauge-high"></i> My Dashboard</button>
           </div>
-          <p class="bhx-fine">Independent concept demo, not yet an official BH365 publication · <a href="#bh365-shop" onclick="event.preventDefault(); openBH365Shop();">Shop BH365 books</a></p>
+          <p class="bhx-fine">Independent concept demo, not yet an official BH365 publication · <a href="#bh365-shop" onclick="event.preventDefault(); openBH365Shop();">Shop BH365 books &amp; merch</a></p>
         </div>
         <div id="bhx-hero-tip" class="bhx-tip" role="status"></div>
       </div>
@@ -558,7 +568,7 @@
         <div class="bhx-pioneers-head">
           <div>
             <h2>Meet the pioneers</h2>
-            <p class="bhx-hstats" id="bhx-stats"><b data-count="18">18</b> pioneers · <b data-count="6">6</b> exhibits · <b data-count="4">4</b> worlds · <b data-count="33">33</b> narrated stories</p>
+            <p class="bhx-hstats" id="bhx-stats"><b data-count="38">38</b> pioneers · <b data-count="6">6</b> exhibits · <b data-count="4">4</b> worlds · <b data-count="33">33</b> narrated stories</p>
           </div>
           <a class="bhx-credit" href="https://github.com/Mrimagemakers/BH365/blob/main/assets/map/CREDITS.md" target="_blank" rel="noopener">Portrait credits &amp; licenses</a>
         </div>
@@ -855,7 +865,7 @@
             <span><span class="legend-pin" aria-hidden="true">01</span> Historical figures</span>
             <span><span class="legend-route" aria-hidden="true">⟶</span> Selected routes of forced transport</span>
           </div>
-          <p class="bh365-atlas-note">Routes are schematic and show direction. The trade data covers 1501–1866. Figure pins span earlier and later periods.</p>
+          <p class="bh365-atlas-note">Routes show direction. The trade data covers 1501–1866. Choose a pioneer in the list to see their location.</p>
         </div>
         <aside class="bh365-map-detail" aria-labelledby="map-selection-title">
           <p id="map-selection-kind" class="bh365-detail-kind">Historical figure</p>
@@ -866,6 +876,10 @@
             <figcaption id="map-selection-caption"></figcaption>
           </figure>
           <p id="map-selection-description"></p>
+          <p id="map-selection-fun-fact" class="rounded-lg border border-amber-500/40 px-3 py-2" hidden>
+            <strong>Fun fact</strong> <span></span>
+          </p>
+          <a id="map-selection-video" class="bh365-action" target="_blank" rel="noopener noreferrer" hidden></a>
           <button type="button" id="map-visit-exhibit" class="bh365-action" onclick="jumpFromMapTo3DExhibit()">Visit related exhibit</button>
           <details class="bh365-sources">
             <summary>Listen</summary>
@@ -1064,7 +1078,13 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-              <select id="trivia-mode-select" onchange="resetTriviaMatch()"
+              <select id="trivia-round-select" aria-label="Trivia round" onchange="resetTriviaMatch()"
+                      class="rounded-xl bg-ink-950 border border-slate-700 px-3 py-2 text-xs font-bold text-parchment-50">
+                <option value="history">Black History</option>
+                <option value="classics">Pop Culture · Classics</option>
+                <option value="modern">Pop Culture · Modern</option>
+              </select>
+              <select id="trivia-mode-select" aria-label="Trivia mode" onchange="resetTriviaMatch()"
                       class="rounded-xl bg-ink-950 border border-slate-700 px-3 py-2 text-xs font-bold text-parchment-50">
                 <option value="teams">Team Battle (4 Heritage Teams)</option>
                 <option value="solo">Solo Speed Run</option>
@@ -1088,7 +1108,7 @@
           <!-- Active Question Stage -->
           <div id="trivia-stage-box" class="rounded-2xl bg-ink-950/95 border border-slate-800 p-5 space-y-4">
             <div class="flex items-center justify-between text-xs font-mono">
-              <span id="trivia-q-counter" class="text-amber-300 font-bold">Question 1 of 6 • Active Turn: Team Sankofa</span>
+              <span id="trivia-q-counter" class="text-amber-300 font-bold">Ready to play</span>
               <span class="px-3 py-1 rounded-full bg-rust-600/25 border border-rust-500/50 text-rust-300 font-bold">
                 <i class="fa-solid fa-stopwatch mr-1"></i> <span id="trivia-timer">20</span>s
               </span>
@@ -1316,13 +1336,132 @@
           <div>
             <span class="text-xs font-mono uppercase tracking-wider text-rust-600 font-bold">Official Black History 365 Store</span>
             <h2 class="font-serif font-extrabold text-xl sm:text-2xl text-ink-950 mt-0.5">BH365 Books &amp; Products</h2>
-            <p class="text-xs sm:text-sm text-ink-700 mt-1">Every immersive exhibit pairs with a BH365 book. Links open BH365’s own store.</p>
+            <p class="text-xs sm:text-sm text-ink-700 mt-1">Explore textbooks, learning resources, and merch from the BH365 store.</p>
           </div>
-          <a href="https://blackhistory365education.com/preview/" target="_blank" rel="noopener noreferrer"
+          <a href="https://blackhistory365education.shop/" target="_blank" rel="noopener noreferrer"
              class="px-3.5 py-2 rounded-xl bg-ink-950 hover:bg-ink-800 text-white font-bold text-xs flex items-center gap-1.5 shrink-0">
-            <i class="fa-solid fa-eye text-flame-400"></i> Preview “High School &amp; Beyond”
+            Visit the official store ↗
           </a>
         </div>
+        <ul class="bh365-product-grid" aria-label="Featured BH365 products">
+          <li>
+            <a href="https://blackhistory365education.shop/products/bh365-5th-grade-textbook" target="_blank" rel="noopener noreferrer"
+               class="bh365-product-card">
+              <span class="bh365-product-image">
+                <img src="https://cdn.shopify.com/s/files/1/0533/1409/3220/files/ChatGPT_Image_Sep_29_2026_at_12_01_10_PM.png?v=1790701761&amp;width=480" alt="" loading="lazy" decoding="async" width="480" height="480">
+              </span>
+              <span class="block p-3 sm:p-4">
+                <span class="block text-[11px] font-bold uppercase tracking-wide text-rust-600">Textbook</span>
+                <span class="block text-sm font-bold group-hover:underline">5th Grade Textbook</span>
+                <span class="block text-xs text-ink-700 mt-1">African Americans and the Arts Throughout US History</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="https://blackhistory365education.shop/products/bh365-8th-grade-textbook" target="_blank" rel="noopener noreferrer"
+               class="bh365-product-card">
+              <span class="bh365-product-image">
+                <img src="https://cdn.shopify.com/s/files/1/0533/1409/3220/files/WEB_8thGrade.jpg?v=1790702809&amp;width=480" alt="" loading="lazy" decoding="async" width="480" height="480">
+              </span>
+              <span class="block p-3 sm:p-4">
+                <span class="block text-[11px] font-bold uppercase tracking-wide text-rust-600">Textbook</span>
+                <span class="block text-sm font-bold group-hover:underline">8th Grade Textbook</span>
+                <span class="block text-xs text-ink-700 mt-1">The Black Experience in America</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="https://blackhistory365education.shop/products/bh365-national-textbook" target="_blank" rel="noopener noreferrer"
+               class="bh365-product-card">
+              <span class="bh365-product-image">
+                <img src="https://cdn.shopify.com/s/files/1/0533/1409/3220/products/2.png?v=1659916899&amp;width=480" alt="" loading="lazy" decoding="async" width="480" height="480">
+              </span>
+              <span class="block p-3 sm:p-4">
+                <span class="block text-[11px] font-bold uppercase tracking-wide text-rust-600">Textbook</span>
+                <span class="block text-sm font-bold group-hover:underline">9th &amp; Above Textbook</span>
+                <span class="block text-xs text-ink-700 mt-1">High school and beyond</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="https://blackhistory365education.shop/products/bh365-kindergarten-coloring-book" target="_blank" rel="noopener noreferrer"
+               class="bh365-product-card">
+              <span class="bh365-product-image">
+                <img src="https://cdn.shopify.com/s/files/1/0533/1409/3220/files/3_f896f9af-bab1-4fc5-91e2-0b48efa010f5.png?v=1693336604&amp;width=480" alt="" loading="lazy" decoding="async" width="480" height="480">
+              </span>
+              <span class="block p-3 sm:p-4">
+                <span class="block text-[11px] font-bold uppercase tracking-wide text-rust-600">Activity book</span>
+                <span class="block text-sm font-bold group-hover:underline">Kindergarten Coloring Book</span>
+                
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="https://blackhistory365education.shop/products/bh365-activity-book" target="_blank" rel="noopener noreferrer"
+               class="bh365-product-card">
+              <span class="bh365-product-image">
+                <img src="https://cdn.shopify.com/s/files/1/0533/1409/3220/products/Resources_Activity_boooks_thumbnail_8101998c-2fc8-4adb-af46-4e5523f144fb.png?v=1649463412&amp;width=480" alt="" loading="lazy" decoding="async" width="480" height="480">
+              </span>
+              <span class="block p-3 sm:p-4">
+                <span class="block text-[11px] font-bold uppercase tracking-wide text-rust-600">Activity book</span>
+                <span class="block text-sm font-bold group-hover:underline">BH365 Activity Book</span>
+                
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="https://blackhistory365education.shop/products/bh365-album-songbook" target="_blank" rel="noopener noreferrer"
+               class="bh365-product-card">
+              <span class="bh365-product-image">
+                <img src="https://cdn.shopify.com/s/files/1/0533/1409/3220/files/2_608cd59a-106b-4a15-bc1a-294d7d333d7d.png?v=1693336642&amp;width=480" alt="" loading="lazy" decoding="async" width="480" height="480">
+              </span>
+              <span class="block p-3 sm:p-4">
+                <span class="block text-[11px] font-bold uppercase tracking-wide text-rust-600">Music resource</span>
+                <span class="block text-sm font-bold group-hover:underline">BH365 Album Songbook</span>
+                
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="https://blackhistory365education.shop/products/afro-t-shirt-copy" target="_blank" rel="noopener noreferrer"
+               class="bh365-product-card">
+              <span class="bh365-product-image">
+                <img src="https://cdn.shopify.com/s/files/1/0533/1409/3220/files/ChatGPTImageSep29_2026at11_03_39AM.png?v=1790701663&amp;width=480" alt="" loading="lazy" decoding="async" width="480" height="480">
+              </span>
+              <span class="block p-3 sm:p-4">
+                <span class="block text-[11px] font-bold uppercase tracking-wide text-rust-600">Apparel</span>
+                <span class="block text-sm font-bold group-hover:underline">Black History Through the Eyes of Hip Hop T-Shirt</span>
+                
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="https://blackhistory365education.shop/products/i-am-black-history-365-hoodie" target="_blank" rel="noopener noreferrer"
+               class="bh365-product-card">
+              <span class="bh365-product-image">
+                <img src="https://cdn.shopify.com/s/files/1/0533/1409/3220/files/iamblackhistorymock.png?v=1710095345&amp;width=480" alt="" loading="lazy" decoding="async" width="480" height="480">
+              </span>
+              <span class="block p-3 sm:p-4">
+                <span class="block text-[11px] font-bold uppercase tracking-wide text-rust-600">Apparel</span>
+                <span class="block text-sm font-bold group-hover:underline">“I Am Black History 365” Hoodie</span>
+                
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="https://blackhistory365education.shop/products/bh365-embroidered-hat" target="_blank" rel="noopener noreferrer"
+               class="bh365-product-card">
+              <span class="bh365-product-image">
+                <img src="https://cdn.shopify.com/s/files/1/0533/1409/3220/products/Untitleddesign_12.png?v=1613068182&amp;width=480" alt="" loading="lazy" decoding="async" width="480" height="480">
+              </span>
+              <span class="block p-3 sm:p-4">
+                <span class="block text-[11px] font-bold uppercase tracking-wide text-rust-600">Apparel</span>
+                <span class="block text-sm font-bold group-hover:underline">BH365 Embroidered Hat</span>
+                <span class="block text-xs text-ink-700 mt-1">Adjustable fit</span>
+              </span>
+            </a>
+          </li>
+        </ul>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           <a href="https://blackhistory365education.shop/collections/elementary-books-3rd-5th" target="_blank" rel="noopener noreferrer" class="group rounded-2xl bg-white border-2 border-ink-950/10 hover:border-flame-500 p-4 flex items-start gap-3 transition shadow-sm">
             <span class="w-11 h-11 rounded-xl bg-flame-500 text-white flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-book-open-reader"></i></span>
@@ -1351,6 +1490,7 @@
         </div>
         <div class="flex flex-wrap items-center gap-2 text-xs">
           <span class="font-mono text-[10px] uppercase font-bold text-ink-700 mr-1">Shop by audience:</span>
+          <a href="https://blackhistory365education.com/preview/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-ink-950 text-white font-bold hover:bg-rust-600">Preview High School &amp; Beyond</a>
           <a href="https://blackhistory365education.com/schools-2/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-ink-950 text-white font-bold hover:bg-rust-600">For Schools</a>
           <a href="https://blackhistory365education.com/families/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-ink-950 text-white font-bold hover:bg-rust-600">For Families</a>
           <a href="https://blackhistory365education.com/homeschool/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-ink-950 text-white font-bold hover:bg-rust-600">For Homeschool</a>
@@ -1771,6 +1911,7 @@
     import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
     import { Sky } from 'three/addons/objects/Sky.js';
+    import { ADDITIONAL_PIONEERS, POP_CULTURE_QUESTIONS } from './assets/bh365-expansion.js';
 
     // -----------------------------------------------------------------------
     // 1. SAFE STORAGE & GLOBAL APPLICATION STATE
@@ -2665,6 +2806,7 @@
         }
       ]
     };
+    Object.assign(ATLANTIC_MAP.pins, ADDITIONAL_PIONEERS);
 
     // Clickable routes and pioneer markers share one map selector and detail panel.
     function initializeInteractiveMap() {
@@ -2702,7 +2844,7 @@
         const cx = x + pin.offset[0];
         const cy = y + pin.offset[1];
         return `
-          <g class="map-item" data-map-item="${id}" role="button" tabindex="0" aria-pressed="false">
+          <g class="map-item" data-map-item="${id}" role="button" tabindex="0" aria-pressed="false"${pin.funFact ? ' display="none"' : ''}>
             <line class="map-pin-lead" x1="${x}" y1="${y}" x2="${cx}" y2="${cy}"/>
             <circle class="map-pin-dot" cx="${x}" cy="${y}" r="6"/>
             <rect class="map-pin-chip" x="${cx - 22}" y="${cy - 16}" width="44" height="32" rx="8"/>
@@ -2773,13 +2915,30 @@
         const active = item.dataset.mapItem === selection;
         item.classList.toggle('is-selected', active);
         item.setAttribute('aria-pressed', String(active));
+        // The new profiles share several cities. Show the selected marker at its location.
+        if (ADDITIONAL_PIONEERS[item.dataset.mapItem]) {
+          if (active) item.removeAttribute('display');
+          else item.setAttribute('display', 'none');
+        }
       });
-      document.getElementById('map-selection-kind').textContent = pin ? 'Historical figure' : 'Slave-trade route';
+      document.getElementById('map-selection-kind').textContent = pin ? pin.field || 'Historical figure' : 'Slave-trade route';
       document.getElementById('map-selection-title').textContent = title;
       document.getElementById('map-selection-subtitle').textContent = pin ? `${pin.place} · ${pin.dates}` : 'Atlantic crossing · 1501–1866 data period';
       document.getElementById('map-selection-description').textContent = pin?.bio || route.description;
       document.getElementById('map-selection-figure').hidden = !pin;
-      document.getElementById('map-visit-exhibit').hidden = !pin;
+      const fact = document.getElementById('map-selection-fun-fact');
+      fact.hidden = !pin?.funFact;
+      fact.querySelector('span').textContent = pin?.funFact || '';
+      const video = document.getElementById('map-selection-video');
+      video.hidden = !pin?.video;
+      if (pin?.video) {
+        video.href = pin.video.url;
+        video.textContent = `Watch video · ${pin.video.label} ↗`;
+      } else {
+        video.removeAttribute('href');
+        video.textContent = '';
+      }
+      document.getElementById('map-visit-exhibit').hidden = !pin?.exhibitId;
       document.getElementById('map-selection-status').textContent = title;
 
       const credits = document.getElementById('map-selection-links');
@@ -2802,7 +2961,7 @@
         document.getElementById('map-selection-caption').textContent = pin.caption;
         for (const source of pin.sources) link(source.label, source.url);
         note(pin.credit + ' Scaled and converted to WebP.');
-        link('Image record', pin.source);
+        link(pin.imageType === 'artifact' ? 'Patent record' : 'Image record', pin.source);
         link(pin.rights, pin.rightsUrl);
         if (pin.useNote) note(pin.useNote);
       } else {
@@ -4641,8 +4800,8 @@
       if (!arenaStageDisplay) return;
       const { main, stands } = arenaStageDisplay;
       const solo = document.getElementById('trivia-mode-select')?.value === 'solo';
-      const finished = triviaState.qIdx >= TRIVIA_QUESTIONS.length;
-      const question = triviaState.active ? TRIVIA_QUESTIONS[triviaState.qIdx] : null;
+      const finished = triviaState.qIdx >= triviaState.questions.length;
+      const question = triviaState.active ? triviaState.questions[triviaState.qIdx] : null;
       const turn = solo ? 0 : triviaState.turnIdx % stands.length;
       const winner = finished ? triviaState.teams.reduce((lead, team) => team.score > lead.score ? team : lead) : null;
       const ctx = main.canvas.getContext('2d');
@@ -4670,7 +4829,7 @@
       ctx.fillStyle = '#A8C6FF';
       ctx.font = '700 32px system-ui';
       const footer = question
-        ? `QUESTION ${triviaState.qIdx + 1} OF ${TRIVIA_QUESTIONS.length}  •  ${triviaState.timeLeft}s  •  ${solo ? 'Solo Scholar' : triviaState.teams[turn].name}`
+        ? `QUESTION ${triviaState.qIdx + 1} OF ${triviaState.questions.length}  •  ${triviaState.timeLeft}s  •  ${solo ? 'Solo Scholar' : triviaState.teams[turn].name}`
         : (winner ? `${solo ? 'Solo Scholar' : winner.name}  •  ${winner.score} PTS` : 'BLACK HISTORY TRIVIA SHOWDOWN');
       ctx.fillText(footer, width / 2, 355);
       main.texture.needsUpdate = true;
@@ -5586,6 +5745,7 @@
     ];
 
     const triviaState = {
+      questions: TRIVIA_QUESTIONS,
       active: false,
       qIdx: 0,
       timeLeft: 20,
@@ -5635,11 +5795,30 @@
       triviaState.qIdx = 0;
       triviaState.turnIdx = 0;
       triviaState.teams.forEach(t => t.score = 0);
+      document.getElementById('trivia-q-counter').textContent = 'Ready to play';
+      document.getElementById('trivia-timer').textContent = '20';
+      document.getElementById('trivia-question-text').textContent = 'Press Start / Restart Match to play.';
+      document.getElementById('trivia-feedback-banner').classList.add('hidden');
+      document.querySelectorAll('.trivia-opt-label').forEach((label, index) => {
+        label.textContent = `Option ${String.fromCharCode(65 + index)} (Key ${index + 1})`;
+      });
       renderTriviaScoreboard();
     }
 
     function startTriviaMatch() {
       resetTriviaMatch();
+      const round = document.getElementById('trivia-round-select').value;
+      const bank = POP_CULTURE_QUESTIONS[round];
+      if (bank) {
+        const shuffled = [...bank];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        triviaState.questions = shuffled.slice(0, 8);
+      } else {
+        triviaState.questions = TRIVIA_QUESTIONS;
+      }
       triviaState.active = true;
       loadTriviaQuestion();
     }
@@ -5648,7 +5827,7 @@
       clearInterval(triviaState.timerId);
       triviaState.timerId = null;
       triviaState.advanceId = null;
-      if (triviaState.qIdx >= TRIVIA_QUESTIONS.length) {
+      if (triviaState.qIdx >= triviaState.questions.length) {
         triviaState.active = false;
         const winner = [...triviaState.teams].sort((a, b) => b.score - a.score)[0];
         document.getElementById('trivia-question-text').textContent = `Match Complete! Champion: ${winner.name} (${winner.score} pts)`;
@@ -5656,12 +5835,12 @@
         awardScholarXP(150, `Completed BH365 VR Trivia Showdown!`, 'VR Trivia Champion');
         return;
       }
-      const qObj = TRIVIA_QUESTIONS[triviaState.qIdx];
+      const qObj = triviaState.questions[triviaState.qIdx];
       const mode = document.getElementById('trivia-mode-select')?.value || 'teams';
       const activeTeam = mode === 'solo' ? 'Solo Scholar' : triviaState.teams[triviaState.turnIdx % 4].name;
       triviaState.timeLeft = 20;
 
-      document.getElementById('trivia-q-counter').textContent = `Question ${triviaState.qIdx + 1} of ${TRIVIA_QUESTIONS.length} • Active Turn: ${activeTeam}`;
+      document.getElementById('trivia-q-counter').textContent = `Question ${triviaState.qIdx + 1} of ${triviaState.questions.length} • Active Turn: ${activeTeam}`;
       document.getElementById('trivia-timer').textContent = '20';
       document.getElementById('trivia-question-text').textContent = qObj.q;
       document.getElementById('trivia-feedback-banner').classList.add('hidden');
@@ -5685,7 +5864,7 @@
       if (!triviaState.active || triviaState.timerId === null) return;
       clearInterval(triviaState.timerId);
       triviaState.timerId = null;
-      const qObj = TRIVIA_QUESTIONS[triviaState.qIdx];
+      const qObj = triviaState.questions[triviaState.qIdx];
       const mode = document.getElementById('trivia-mode-select')?.value || 'teams';
       const teamIdx = mode === 'solo' ? 0 : (triviaState.turnIdx % 4);
       const fb = document.getElementById('trivia-feedback-banner');
@@ -5704,7 +5883,8 @@
       renderTriviaScoreboard();
       triviaState.qIdx++;
       triviaState.turnIdx++;
-      triviaState.advanceId = setTimeout(loadTriviaQuestion, 1500);
+      if (qObj.explanation) fb.textContent += ` ${qObj.explanation}`;
+      triviaState.advanceId = setTimeout(loadTriviaQuestion, qObj.explanation ? 3200 : 1500);
     }
 
     // 6 Structured Grade-Adaptive Learning Modules + Flip Flashcards
@@ -6766,7 +6946,8 @@
       ['harriet-tubman', 0.22], ['frederick-douglass', 0.25], ['katherine-johnson', 0.2], ['nelson-mandela', 0.3],
       ['mansa-musa', 0.35], ['mary-seacole', 0.3], ['langston-hughes', 0.3], ['wangari-maathai', 0.25],
       ['toussaint-louverture', 0.3], ['josephine-baker', 0.12], ['saint-georges', 0.25], ['marcus-garvey', 0.3],
-      ['garrett-morgan', 0.3], ['rosa-parks', 0.4], ['zumbi', 0.2]
+      ['garrett-morgan', 0.3], ['rosa-parks', 0.4], ['zumbi', 0.2],
+      ...Object.values(ADDITIONAL_PIONEERS).filter(pin => !pin.imageType).map(pin => [pin.id, 0.28])
     ].filter(([id]) => ATLANTIC_MAP.pins[id]).map(([id, focus]) => ({ id, focus, name: ATLANTIC_MAP.pins[id].name, region: ATLANTIC_MAP.pins[id].region, dates: ATLANTIC_MAP.pins[id].dates || '' }));
 
     function renderPioneerStrip() {
@@ -7184,6 +7365,7 @@
       const qExhibit = params.get('exhibit');
       const qTab = params.get('tab');
       const qWorld = params.get('world');
+      const qPioneer = params.get('pioneer');
       if (qGrade && ['prek', 'elementary', 'middle', 'high'].includes(qGrade)) {
         setGradeBand(qGrade);
       }
@@ -7191,6 +7373,8 @@
         switchTab(qTab);
       }
       if (qTab === 'museum' && WORLD_ORDER.includes(qWorld)) switchVirtualEnvironment(qWorld);
+      if (qPioneer && Object.hasOwn(ATLANTIC_MAP.pins, qPioneer)) openPioneer(qPioneer);
+      if (location.hash === '#bh365-shop') openBH365Shop();
       if (qExhibit && EXHIBITS.some(e => e.id === qExhibit)) {
         switchTab('museum');
         focusMuseumExhibit(qExhibit);
