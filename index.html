@@ -1907,6 +1907,7 @@
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
     import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
     import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -3768,7 +3769,13 @@
     const texPromises = {};
     const hdrPromises = {};
     const glbPromises = {};
+    // Models in assets/models are Draco-compressed (about 3x smaller downloads).
+    // The decoder lives in assets/libs/draco so it also works offline (Quest builds).
+    const dracoLoader = new DRACOLoader();
+    dracoLoader.setDecoderPath(ASSET_BASE + 'libs/draco/');
+    dracoLoader.setDecoderConfig({ type: 'wasm' });
     const gltfLoader = new GLTFLoader();
+    gltfLoader.setDRACOLoader(dracoLoader);
     let museumPMREM = null;
     let roomEnvTex = null;
     let hallScreenCanvas = null, hallScreenTex = null;
@@ -5718,7 +5725,7 @@
       if (ext === 'obj') {
         new OBJLoader().load(url, obj => normalizeImportedModel(obj));
       } else {
-        new GLTFLoader().load(url, gltf => normalizeImportedModel(gltf.scene));
+        gltfLoader.load(url, gltf => normalizeImportedModel(gltf.scene));
       }
     }
 
@@ -5728,7 +5735,7 @@
       if (url.toLowerCase().endsWith('.obj')) {
         new OBJLoader().load(url, obj => normalizeImportedModel(obj), undefined, () => showToast('Load Error', 'Ensure CORS is enabled on the model URL.'));
       } else {
-        new GLTFLoader().load(url, gltf => normalizeImportedModel(gltf.scene), undefined, () => showToast('Load Error', 'Ensure CORS is enabled on the .glb/.gltf URL.'));
+        gltfLoader.load(url, gltf => normalizeImportedModel(gltf.scene), undefined, () => showToast('Load Error', 'Ensure CORS is enabled on the .glb/.gltf URL.'));
       }
     }
 

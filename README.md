@@ -27,6 +27,8 @@ Exhibit ids: `underground-railroad`, `garrett-morgan`, `montgomery-boycott`, `bl
 - Trivia Arena: night starfield, polished tile floor, stadium bowl, spotlights.
 - Free glTF models in `assets/models` (Khronos sample assets, CC0 / CC BY). Credits: `assets/CREDITS.md`.
 - Assets load over http(s) only; opening `index.html` straight from disk falls back to procedural materials.
+- Models in `assets/models` are Draco-compressed (Dec 2026: 39.6 MB down to 12.9 MB, same look). The decoder is in `assets/libs/draco` so it also works offline.
+  To add a new model, compress it first: `npx @gltf-transform/cli draco in.glb assets/models/Name.glb --method edgebreaker` (uncompressed models still load).
 
 ## Editing styles
 Tailwind CSS is compiled and inlined (no CDN). After changing classes in `index.html`, run `npm install` once, then `npm run build:css`.
