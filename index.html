@@ -483,6 +483,36 @@
       .bh365-profile-art img { height: 190px; }
     }
   </style>
+  <style id="bh365-heritage-edition">
+    :root { --bx-bg:#100e0b; --bx-panel:#1b1814; --bx-panel2:#26211a; --bx-line:rgba(213,165,91,.28); --bx-text:#fff7e9; --bx-muted:#c9bbaa; --bx-orange:#f4ad54; --bx-cream:#fff4df; }
+    body { background:#100e0b; }
+    .bhx-header { background:rgba(16,14,11,.96); border-bottom:1px solid rgba(213,165,91,.23); }
+    .bhx-logo { border:1px solid #ffcf84; box-shadow:0 3px 16px #0005; }
+    .bhx-hero { background:linear-gradient(90deg,#100e0b 5%,#100e0be8 37%,#100e0b38 74%,#100e0b90),radial-gradient(ellipse at 75% 40%,#98603148,transparent 58%),url('assets/img/exhibits/african-civilizations.jpg') 72% 42% / cover no-repeat; }
+    .bhx-hero::before { content:""; position:absolute; inset:0; background:linear-gradient(0deg,#100e0b 0%,transparent 46%); pointer-events:none; }
+    .bhx-hero-copy { text-shadow:0 2px 18px #0008; }
+    .bhx-title { font-size:clamp(44px,6.15vw,82px); }
+    .bhx-title .hl { background-image:linear-gradient(110deg,#ffdf9c,#f4ad54 50%,#d28a3e); }
+    .bhx-sub { color:#f0e4d5; }
+    .bhx-btn-primary { background:linear-gradient(135deg,#ffda95,#f4ad54); box-shadow:0 6px 24px #e3a55732; color:#221409; }
+    .bhx-btn-ghost,.bhx-grade-pick button { background:#171410d9; border-color:#dfb66b43; }
+    .bhx-grade-pick button.is-active { background:#fff4df; }
+    .bhx-ex { border-radius:14px; background:linear-gradient(150deg,#252019,#15120f); border-color:#b28b4b45; }
+    .bhx-ex img { filter:contrast(1.06) saturate(.95); }
+    .bhx-ex-body { padding:13px; }
+    .bhx-fine { color:#c4b7a7; }
+    .bhx-dash { color:var(--bx-text); }
+    .museum-glass { border-color:#d6a75b48 !important; background:#181510e8 !important; }
+    #museum-canvas-container canvas,#lab-canvas-container canvas { display:block; width:100%;height:100%; }
+    #museum-graphics { background:#211c16;color:#ffe9bf;border:1px solid #d5a55b66;border-radius:10px;padding:.38rem .5rem;font-size:.75rem;font-weight:600;max-width:9.5rem; }
+    #museum-graphics:focus-visible { outline:2px solid #f4ad54; outline-offset:2px; }
+    @media(max-width:767px) {
+      .bhx-hero { background:linear-gradient(0deg,#100e0b 25%,#100e0b70 86%),url('assets/img/exhibits/african-civilizations.jpg') center top / auto 420px no-repeat,#100e0b; }
+      .bhx-hero-copy { text-shadow:none; }
+    }
+    @media(prefers-reduced-motion:reduce) { .bhx-ex,.bhx-ex img,.bhx-btn { transition:none; } .bhx-title .hl { animation:none; } }
+  </style>
+
 </head>
 <body class="min-h-screen flex flex-col font-sans selection:bg-rust-600 selection:text-white">
 
@@ -628,6 +658,11 @@
               <i class="fa-solid fa-wand-magic-sparkles"></i>
               <span id="museum-float-mode-label">Float: Harmonic</span>
             </button>
+            <select id="museum-graphics" aria-label="Museum graphics quality" title="Auto adapts to device; Cinematic enables desktop bloom" onchange="setMuseumGraphics(this.value)">
+              <option value="auto">Graphics: Auto</option>
+              <option value="cinematic">Cinematic</option>
+              <option value="performance">Performance</option>
+            </select>
             <button onclick="triggerEnterVR()"
                     class="px-3 py-1.5 rounded-xl bg-rust-600 hover:bg-rust-500 text-white text-xs font-bold flex items-center gap-1.5 shadow transition">
               <i class="fa-solid fa-vr-cardboard"></i> Enter VR Headset
@@ -2995,9 +3030,10 @@
     // -----------------------------------------------------------------------
     function createProceduralMarbleTexture() {
       const c = document.createElement('canvas');
-      c.width = 512; c.height = 512;
+      c.width = 1024; c.height = 1024;
       const ctx = c.getContext('2d');
-      ctx.fillStyle = '#121212';
+      ctx.scale(2,2);
+      ctx.fillStyle = '#27231f';
       ctx.fillRect(0, 0, 512, 512);
       // Veins in emerald, crimson, and warm gold
       for (let i = 0; i < 24; i++) {
@@ -3013,6 +3049,14 @@
         }
         ctx.stroke();
       }
+      // Fine stone grain and subtle floor tile joints.
+      for(let i=0;i<18000;i++){
+        const x=(i*137.31)%512, y=(i*71.97)%512;
+        ctx.fillStyle=i%2?'rgba(255,240,214,.045)':'rgba(0,0,0,.07)';
+        ctx.fillRect(x,y,1.1,1.1);
+      }
+      ctx.strokeStyle='rgba(190,168,135,.18)';ctx.lineWidth=.8;
+      for(let i=64;i<512;i+=64){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i,512);ctx.stroke();ctx.beginPath();ctx.moveTo(0,i);ctx.lineTo(512,i);ctx.stroke();}
       // Compass rose rings
       ctx.strokeStyle = 'rgba(255,255,255,0.45)';
       ctx.lineWidth = 3;
@@ -3020,6 +3064,7 @@
       ctx.strokeStyle = 'rgba(247, 134, 30,0.45)';
       ctx.beginPath(); ctx.arc(256, 256, 150, 0, Math.PI * 2); ctx.stroke();
       const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
       return tex;
     }
 
@@ -3662,9 +3707,9 @@
       museumDolly.add(museumCamera);
       museumScene.add(museumDolly);
 
-      museumRenderer = new THREE.WebGLRenderer({ antialias: true });
+      museumRenderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
       museumRenderer.setSize(container.clientWidth, container.clientHeight);
-      museumRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      museumRenderer.setPixelRatio(graphicsDPR());
       setupMuseumRendering();
       museumRenderer.xr.enabled = true;
       museumRenderer.xr.setReferenceSpaceType('local-floor');
@@ -3678,7 +3723,7 @@
         museumDolly.position.set(0, 0, 0);
         museumDolly.rotation.set(0, 0, 0);
         resetMuseumCamera();
-        resizeMuseumRenderer();
+        syncGraphicsMode();
       });
       [0, 1].forEach(i => {
         const ctrl = museumRenderer.xr.getController(i);
@@ -3705,6 +3750,10 @@
       worldRoots.amphitheater = buildAmphitheaterWorld();
       worldRoots.hall = buildPresentationHallWorld();
       worldRoots.trivia = buildTriviaArenaWorld();
+      enrichRotunda(worldRoots.rotunda);
+      enrichAmphitheater(worldRoots.amphitheater);
+      enrichHall(worldRoots.hall);
+      enrichTrivia(worldRoots.trivia);
       mediaStation = buildMediaStation();
       worldRoots.rotunda.add(mediaStation);
 
@@ -3713,6 +3762,7 @@
         museumScene.add(grp);
       });
       applyWorldAtmosphere(state.virtualEnv);
+      syncGraphicsMode();
 
       // Click-to-Inspect Raycaster for Museum Display Cases
       const raycaster = new THREE.Raycaster();
@@ -4143,7 +4193,239 @@
       return t;
     }
 
+    // BH365 Heritage Edition: a shared, lightweight material and lighting layer.
+    // Desktop bloom is optional; XR always renders directly to its native framebuffer.
+    const graphicsPrefs = ['auto', 'cinematic', 'performance'];
+    let graphicsMode = graphicsPrefs.includes(safeGet('bh365_graphics')) ? safeGet('bh365_graphics') : 'auto';
+    let museumComposer = null, composerPending = false, composerUnavailable = false;
+    const lowPowerGraphics = () => matchMedia('(pointer: coarse)').matches ||
+      /OculusBrowser|Quest/i.test(navigator.userAgent) || (navigator.deviceMemory && navigator.deviceMemory <= 4);
+    const cinematicGraphics = () => graphicsMode === 'cinematic' || (graphicsMode === 'auto' && !lowPowerGraphics());
+    const graphicsDPR = () => Math.min(devicePixelRatio || 1, cinematicGraphics() ? 1.75 : 1.15);
+    function syncGraphicsMode() {
+      const select = document.getElementById('museum-graphics');
+      if (select) select.value = graphicsMode;
+      if (!museumRenderer || museumRenderer.xr.isPresenting) return;
+      museumRenderer.setPixelRatio(graphicsDPR());
+      Object.values(worldRoots).forEach(root => root.traverse(n => {
+        if (!n.isLight || !n.castShadow || !n.shadow) return;
+        const size = cinematicGraphics() ? 2048 : 1024;
+        if (n.shadow.mapSize.x !== size) {
+          n.shadow.mapSize.set(size, size);
+          if (n.shadow.map) { n.shadow.map.dispose(); n.shadow.map = null; }
+          n.shadow.needsUpdate = true;
+        }
+      }));
+      resizeMuseumRenderer();
+    }
+    window.setMuseumGraphics = function setMuseumGraphics(value) {
+      if (!graphicsPrefs.includes(value)) return;
+      graphicsMode = value; safeSet('bh365_graphics', value); syncGraphicsMode();
+    };
+    async function prepareMuseumComposer() {
+      if (museumComposer || composerPending || composerUnavailable || !cinematicGraphics()) return;
+      composerPending = true;
+      try {
+        const [{ EffectComposer }, { RenderPass }, { UnrealBloomPass }, { OutputPass }] = await Promise.all([
+          import('three/addons/postprocessing/EffectComposer.js'),
+          import('three/addons/postprocessing/RenderPass.js'),
+          import('three/addons/postprocessing/UnrealBloomPass.js'),
+          import('three/addons/postprocessing/OutputPass.js')
+        ]);
+        const size = museumRenderer.getSize(new THREE.Vector2());
+        const target = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 2 });
+        const composer = new EffectComposer(museumRenderer, target);
+        composer.addPass(new RenderPass(museumScene, museumCamera));
+        composer.addPass(new UnrealBloomPass(size, 0.22, 0.35, 1.15));
+        composer.addPass(new OutputPass());
+        composer.setPixelRatio(graphicsDPR());
+        composer.setSize(size.x, size.y);
+        museumComposer = composer;
+      } catch (err) { composerUnavailable = true; console.warn('BH365: direct rendering fallback', err); }
+      finally { composerPending = false; }
+    }
+    function renderEnhancedMuseum(xrOn) {
+      if (!xrOn && cinematicGraphics() && !composerUnavailable) {
+        if (museumComposer) {
+          try { museumComposer.render(); return; }
+          catch (err) {
+            composerUnavailable = true;
+            museumComposer.dispose(); museumComposer = null;
+            museumRenderer.setRenderTarget(null);
+            console.warn('BH365: post-processing disabled', err);
+          }
+        } else prepareMuseumComposer();
+      }
+      museumRenderer.render(museumScene, museumCamera);
+    }
+
+    // Seamless, deterministic micro-surface maps: detail without new download weight.
+    const surfaceMaps = new Map();
+    function heritageSurface(kind) {
+      if (surfaceMaps.has(kind)) return surfaceMaps.get(kind);
+      const size = 128, heights = new Float32Array(size * size);
+      const isFabric = kind === 'fabric', isMetal = kind === 'metal';
+      for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+        const u = x / size * Math.PI * 2, v = y / size * Math.PI * 2;
+        const grain = Math.sin(u * 11 + Math.sin(v * 7)) * Math.cos(v * 13 - u * 3);
+        heights[y*size+x] = isFabric ? Math.sin(u*24)*Math.sin(v*24)*0.45 + grain*0.08 :
+          isMetal ? Math.sin(u*42 + 0.15*Math.sin(v*5))*0.13 + grain*0.04 :
+          Math.sin(u*7+Math.sin(v*4))*Math.cos(v*9)*0.25 + grain*0.16;
+      }
+      const normals = new Uint8Array(size*size*4), roughness = new Uint8Array(size*size*4);
+      const h = (x,y) => heights[((y+size)%size)*size+(x+size)%size];
+      for (let y=0;y<size;y++) for(let x=0;x<size;x++) {
+        const dx=(h(x-1,y)-h(x+1,y))*0.65, dy=(h(x,y-1)-h(x,y+1))*0.65, z=1;
+        const l=Math.hypot(dx,dy,z), i=(y*size+x)*4;
+        normals.set([128+127*dx/l,128+127*dy/l,128+127/l,255],i);
+        const r=Math.round(223+heights[y*size+x]*48);
+        roughness.set([r,r,r,255],i);
+      }
+      const make = data => {
+        const t = new THREE.DataTexture(data,size,size,THREE.RGBAFormat);
+        t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(4,4);
+        t.magFilter=THREE.LinearFilter; t.minFilter=THREE.LinearMipmapLinearFilter;
+        t.generateMipmaps=true; t.needsUpdate=true; return t;
+      };
+      const result={normal:make(normals),roughness:make(roughness)};
+      surfaceMaps.set(kind,result); return result;
+    }
+    function detailSurface(material, kind, scale = 0.28) {
+      const maps=heritageSurface(kind);
+      if (!material.normalMap && !material.bumpMap) {
+        material.normalMap=maps.normal; material.normalScale.set(scale,scale);
+      }
+      if (!material.roughnessMap) material.roughnessMap=maps.roughness;
+      return material;
+    }
+    let contactTexture, glowTexture;
+    function radialTexture(glow=false) {
+      if (glow ? glowTexture : contactTexture) return glow ? glowTexture : contactTexture;
+      const c=document.createElement('canvas'); c.width=c.height=128;
+      const ctx=c.getContext('2d'), g=ctx.createRadialGradient(64,64,4,64,64,64);
+      g.addColorStop(0,glow?'rgba(255,255,255,.7)':'rgba(0,0,0,.54)');
+      g.addColorStop(.48,glow?'rgba(255,255,255,.16)':'rgba(0,0,0,.25)');
+      g.addColorStop(1,glow?'rgba(255,255,255,0)':'rgba(0,0,0,0)');
+      ctx.fillStyle=g; ctx.fillRect(0,0,128,128);
+      const t=new THREE.CanvasTexture(c);
+      if(glow) glowTexture=t; else contactTexture=t;
+      return t;
+    }
+    function contactAO(root,x,z,w,d,y=.018) {
+      const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshBasicMaterial({
+        map:radialTexture(),transparent:true,depthWrite:false,opacity:.85,polygonOffset:true,polygonOffsetFactor:-1
+      }));
+      m.rotation.x=-Math.PI/2; m.position.set(x,y,z);
+      m.raycast=()=>{}; root.add(m);
+    }
+    function warmGlow(root,x,y,z,size,color=0xffbe74) {
+      const s=new THREE.Sprite(new THREE.SpriteMaterial({map:radialTexture(true),color,transparent:true,
+        opacity:.48,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));
+      s.position.set(x,y,z); s.scale.set(size,size,1); s.raycast=()=>{}; root.add(s);
+    }
+    const worldDust = new Map();
+    function addWorldDust(root, id, radius, height, color) {
+      const n=110, data=new Float32Array(n*3);
+      for(let i=0;i<n;i++){
+        const a=i*2.399963, r=radius*Math.sqrt((i+.5)/n);
+        data[i*3]=Math.cos(a)*r; data[i*3+1]=.7+((i*37)%101)/101*height; data[i*3+2]=Math.sin(a)*r;
+      }
+      const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(data,3));
+      const p=new THREE.Points(g,new THREE.PointsMaterial({ color,size:.045,map:radialTexture(true),transparent:true,
+        opacity:.28,depthWrite:false,blending:THREE.AdditiveBlending }));
+      p.raycast=()=>{}; root.add(p); worldDust.set(id,p);
+    }
+    function updateWorldDust(t, xrOn) {
+      const p=worldDust.get(state.virtualEnv); if(!p) return;
+      p.visible=!xrOn && cinematicGraphics() && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if(p.visible && state.floatingMode!=='paused') {p.rotation.y=t*.009; p.position.y=Math.sin(t*.35)*.22;}
+    }
+    function addGalleryLighting(root, fill=.65, rim=.85) {
+      const cool=new THREE.DirectionalLight(0xB6D4FF,fill); cool.position.set(-8,6,7);
+      const edge=new THREE.DirectionalLight(0xF9BE79,rim); edge.position.set(2,8,-9);
+      root.add(cool,edge);
+    }
+    function heritageRing(root, radius, y, thickness, material) {
+      const r=new THREE.Mesh(new THREE.TorusGeometry(radius,thickness,8,96),material);
+      r.rotation.x=Math.PI/2;r.position.y=y;root.add(r);return r;
+    }
+    function enrichRotunda(root) {
+      addGalleryLighting(root,.7,.6);
+      const brass=detailSurface(new THREE.MeshStandardMaterial({color:0xB68947,roughness:.4,metalness:.85}),'metal');
+      const stone=detailSurface(new THREE.MeshStandardMaterial({color:0x37332D,roughness:.68}),'stone');
+      heritageRing(root,14.95,.15,.12,stone);
+      heritageRing(root,14.95,6.75,.055,brass);
+      heritageRing(root,14.94,7.55,.065,brass);
+      heritageRing(root,13.15,.025,.032,brass);
+      heritageRing(root,4.05,.028,.025,brass);
+      contactAO(root,0,0,5,5);
+      const frameGeo=new THREE.BoxGeometry(3.45,2.55,.14);
+      const photoGeo=new THREE.PlaneGeometry(3.16,2.10);
+      const names=['african-civilizations','underground-railroad','black-inventors','garrett-morgan','harlem-renaissance','montgomery-boycott'];
+      names.forEach((id,i)=>{
+        // Frames are mounted on the wall, behind the circulation area.
+        const angle=(i+.5)*Math.PI/3, x=Math.cos(angle)*14.6,z=Math.sin(angle)*14.6;
+        const frame=new THREE.Group();frame.position.set(x,4.65,z);frame.rotation.y=Math.atan2(-x,-z);
+        frame.add(new THREE.Mesh(frameGeo,brass));
+        const mat=new THREE.MeshStandardMaterial({color:0x30251B,roughness:.85,metalness:0,envMapIntensity:.35});
+        const photo=new THREE.Mesh(photoGeo,mat);photo.position.z=.081;frame.add(photo);
+        texLoader.load(ASSET_BASE+'img/exhibits/'+id+'.jpg',t=>{
+          t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;mat.map=t;mat.color.set(0xffffff);mat.needsUpdate=true;
+        },undefined,()=>{});
+        const plaque=new THREE.Mesh(new THREE.PlaneGeometry(2.5,.24),new THREE.MeshBasicMaterial({
+          map:createCanvasLabelTexture((EXHIBITS.find(e=>e.id===id)?.shortTitle||id).toUpperCase(),'#171410','#F5D6A0','#A87B40')
+        })); plaque.position.set(0,-1.13,.083);frame.add(plaque);
+        root.add(frame);
+      });
+      EXHIBITS.forEach(e=>contactAO(root,e.pedestalPos.x,e.pedestalPos.z,3.1,3.1));
+      addWorldDust(root,'rotunda',12,7,0xFFE0A9);
+    }
+    function enrichAmphitheater(root) {
+      addGalleryLighting(root,.5,.32);
+      const adobe=detailSurface(new THREE.MeshStandardMaterial({color:0xA57D55,roughness:.96}),'stone',.46);
+      const wood=detailSurface(new THREE.MeshStandardMaterial({color:0x624528,roughness:.9}),'stone');
+      // Low, distant architectural silhouettes are stylized scenery, not replicas of a particular monument.
+      const box=new THREE.BoxGeometry(1,1,1), post=new THREE.BoxGeometry(.12,.12,.75);
+      for(let i=0;i<12;i++){
+        const a=Math.PI+(i/11)*Math.PI,x=Math.cos(a)*29,z=Math.sin(a)*29-4;
+        const h=2.7+(i%4)*.65,s=new THREE.Mesh(box,adobe);
+        s.scale.set(3.7,h,3.1);s.position.set(x,h/2,z);root.add(s);
+        for(let j=-1;j<=1;j++){const p=new THREE.Mesh(post,wood);p.position.set(x+j*1.05,h*.82,z+1.65);root.add(p);}
+      }
+      [-3.4,3.4].forEach(x=>warmGlow(root,x,1.85,-1.6,1.25));
+      addWorldDust(root,'amphitheater',20,5,0xFFD3A0);
+    }
+    function enrichHall(root) {
+      addGalleryLighting(root,.78,.7);
+      const panel=detailSurface(new THREE.MeshStandardMaterial({color:0x392B24,roughness:.91}),'fabric');
+      const trim=detailSurface(new THREE.MeshStandardMaterial({color:0xB18B53,metalness:.8,roughness:.38}),'metal');
+      const panelGeo=new THREE.BoxGeometry(.16,4.8,1.7), slatGeo=new THREE.BoxGeometry(.18,4.8,.035);
+      for(const side of [-1,1]) for(let i=0;i<9;i++){
+        const z=-9.8+i*2.3;
+        const p=new THREE.Mesh(panelGeo,panel);p.position.set(side*11.84,3.6,z);root.add(p);
+        const s=new THREE.Mesh(slatGeo,trim);s.position.set(side*11.7,3.6,z+.84);root.add(s);
+      }
+      [-3.3,3.3].forEach(x=>[-1.2,2.2].forEach(z=>contactAO(root,x,z,3,1.8)));
+      for(let i=-2;i<=2;i++) warmGlow(root,i*3.6,7.21,-3,1.25);
+    }
+    function enrichTrivia(root) {
+      addGalleryLighting(root,.37,.25);
+      const mat=detailSurface(new THREE.MeshStandardMaterial({color:0x26334C,metalness:.45,roughness:.52}),'metal');
+      const stripe=detailSurface(new THREE.MeshStandardMaterial({color:0xC39B61,metalness:.72,roughness:.35}),'metal');
+      const geom=new THREE.BoxGeometry(.18,6.5,.32);
+      for(let i=0;i<24;i++){
+        const a=i*Math.PI/12,x=Math.cos(a)*18.78,z=-3+Math.sin(a)*18.78;
+        const rib=new THREE.Mesh(geom,i%3===0?stripe:mat);rib.position.set(x,4.2,z);rib.rotation.y=-a;root.add(rib);
+      }
+      [-5.15,-2.7,2.7,5.15].forEach(x=>contactAO(root,x,-2.3,2.6,1.8,.463));
+      contactAO(root,0,-4.7,2.5,1.8,.463);
+      for(let i=-3;i<=3;i++) warmGlow(root,i*1.65,6.58,-7.03,.64,i%2?0x719AFF:0xFFD088);
+      addWorldDust(root,'trivia',13,7,0x8CAEFF);
+    }
+
+
     function setupMuseumRendering() {
+      museumRenderer.outputColorSpace = THREE.SRGBColorSpace;
       museumRenderer.toneMapping = THREE.ACESFilmicToneMapping;
       museumRenderer.toneMappingExposure = 1.05;
       museumRenderer.shadowMap.enabled = true;
@@ -4197,16 +4479,17 @@
       // Polished marble floor with compass-rose inlay and a lacquer clearcoat
       const marble = createProceduralMarbleTexture();
       marble.colorSpace = THREE.SRGBColorSpace;
+      marble.anisotropy = 8;
       const floor = new THREE.Mesh(
         new THREE.CircleGeometry(15.2, 96),
-        new THREE.MeshPhysicalMaterial({ map: marble, roughness: 0.2, metalness: 0.05, clearcoat: 0.85, clearcoatRoughness: 0.1 })
+        detailSurface(new THREE.MeshPhysicalMaterial({ map: marble, roughness: 0.35, metalness: 0.02, clearcoat: 0.45, clearcoatRoughness: 0.25 }), 'stone', 0.13)
       );
       floor.rotation.x = -Math.PI / 2;
       floor.receiveShadow = true;
       root.add(floor);
 
       // Brick drum wall, orange cornice band, dome and glowing oculus
-      const wallMat = applyPBR(new THREE.MeshStandardMaterial({ color: 0xB89C86, roughness: 0.95, side: THREE.BackSide }),
+      const wallMat = applyPBR(new THREE.MeshStandardMaterial({ color: 0xD4BA9B, roughness: 0.93, side: THREE.BackSide }),
         { map: 'brick_diffuse.webp', bumpMap: 'brick_bump.webp', roughnessMap: 'brick_roughness.webp' }, [14, 2.2]);
       const wall = new THREE.Mesh(new THREE.CylinderGeometry(15.2, 15.2, 8, 96, 1, true), wallMat);
       wall.position.y = 4;
@@ -4216,7 +4499,7 @@
       cornice.position.y = 7.85;
       const dome = new THREE.Mesh(
         new THREE.SphereGeometry(15.2, 64, 24, 0, Math.PI * 2, 0, Math.PI / 2),
-        new THREE.MeshStandardMaterial({ color: 0x2A2018, roughness: 0.9, side: THREE.BackSide })
+        detailSurface(new THREE.MeshStandardMaterial({ color: 0x4B3A29, roughness: 0.9, side: THREE.BackSide }), 'stone', 0.2)
       );
       dome.position.y = 8;
       const oculus = new THREE.Mesh(new THREE.CircleGeometry(2.4, 48), new THREE.MeshBasicMaterial({ color: 0xFFF1DE }));
@@ -4225,8 +4508,8 @@
       root.add(wall, cornice, dome, oculus);
 
       // Colonnade: stone shafts with bases and orange capitals
-      const stoneMat = new THREE.MeshPhysicalMaterial({ color: 0x1D1A17, roughness: 0.35, clearcoat: 0.4 });
-      const capMat = new THREE.MeshStandardMaterial({ color: 0xC2410C, metalness: 0.35, roughness: 0.35 });
+      const stoneMat = detailSurface(new THREE.MeshPhysicalMaterial({ color: 0x4A3F34, roughness: 0.58, clearcoat: 0.15 }), 'stone');
+      const capMat = detailSurface(new THREE.MeshStandardMaterial({ color: 0xB88B52, metalness: 0.75, roughness: 0.4 }), 'metal');
       for (let i = 0; i < 12; i++) {
         const angle = (i / 12) * Math.PI * 2 + Math.PI / 12;
         const px = Math.cos(angle) * 13.4, pz = Math.sin(angle) * 13.4;
@@ -4259,9 +4542,9 @@
       museumAnimatedParts.push({ type: 'floatingOrb', group: armillaryGroup, ring2, ring3, coreOrb, baseY: 2.15, amp: 0.16, speed: 1.5, phase: 0.4 });
 
       // Six exhibit vitrines
-      const plinthMat = new THREE.MeshPhysicalMaterial({ color: 0x15120F, roughness: 0.28, clearcoat: 0.6 });
-      const velvetMat = new THREE.MeshStandardMaterial({ color: 0x3A1404, roughness: 0.95 });
-      const glassMat = new THREE.MeshPhysicalMaterial({ color: 0xFFFFFF, roughness: 0.02, metalness: 0, transparent: true, opacity: 0.16, clearcoat: 1, envMapIntensity: 1.6, depthWrite: false, side: THREE.DoubleSide });
+      const plinthMat = detailSurface(new THREE.MeshPhysicalMaterial({ color: 0x2B231B, roughness: 0.44, clearcoat: 0.35 }), 'stone');
+      const velvetMat = detailSurface(new THREE.MeshStandardMaterial({ color: 0x4B2218, roughness: 0.98 }), 'fabric', 0.35);
+      const glassMat = new THREE.MeshPhysicalMaterial({ color: 0xFFFFFF, roughness: 0.02, metalness: 0, transparent: true, opacity: 0.09, clearcoat: 1, envMapIntensity: 1.15, depthWrite: false, side: THREE.DoubleSide });
       EXHIBITS.forEach((ex, exIdx) => {
         const group = new THREE.Group();
         group.position.set(ex.pedestalPos.x, 0, ex.pedestalPos.z);
@@ -4308,7 +4591,7 @@
         haloGroup.add(haloRing, beaconNode);
 
         // Gallery spotlight from the ceiling onto the artifact
-        const spot = new THREE.SpotLight(0xFFE8CC, 38, 10, Math.PI / 10, 0.55, 2);
+        const spot = new THREE.SpotLight(0xFFE8CC, 48, 12, Math.PI / 8, 0.72, 2);
         spot.position.set(0, 7.2, 0.6);
         spot.target = artifactMesh;
 
@@ -4622,8 +4905,8 @@
       const root = new THREE.Group();
       root.name = 'BH365 Trivia Arena';
       const unitBox = new THREE.BoxGeometry(1, 1, 1);
-      const slate = new THREE.MeshStandardMaterial({ color: 0x171E34, metalness: 0.32, roughness: 0.43 });
-      const steel = new THREE.MeshStandardMaterial({ color: 0x384967, metalness: 0.48, roughness: 0.32 });
+      const slate = detailSurface(new THREE.MeshStandardMaterial({ color: 0x202A43, metalness: 0.32, roughness: 0.46 }), "stone");
+      const steel = detailSurface(new THREE.MeshStandardMaterial({ color: 0x53617B, metalness: 0.65, roughness: 0.37 }), "metal");
       const stageDeck = new THREE.MeshStandardMaterial({ color: 0x222956, metalness: 0.22, roughness: 0.38 });
       const gold = new THREE.MeshBasicMaterial({ color: 0xFBC678, toneMapped: false });
       const blue = new THREE.MeshBasicMaterial({ color: 0x668EFF, toneMapped: false });
@@ -4631,6 +4914,7 @@
       const box = (parent, size, position, material) => {
         const mesh = new THREE.Mesh(unitBox, material);
         mesh.scale.set(...size);
+        if (material.isMeshStandardMaterial) {mesh.castShadow=true;mesh.receiveShadow=true;}
         mesh.position.set(...position);
         parent.add(mesh);
         return mesh;
@@ -4653,13 +4937,19 @@
       key.position.set(-4, 8, 6);
       const rim = new THREE.DirectionalLight(0x8BA6FF, 1.3);
       rim.position.set(6, 7, -8);
+      key.castShadow = true;
+      key.shadow.mapSize.set(2048, 2048);
+      Object.assign(key.shadow.camera,{left:-12,right:12,top:12,bottom:-12,near:1,far:35});
+      key.shadow.normalBias=.035;
       root.add(key, rim);
 
       const floor = new THREE.Mesh(new THREE.CircleGeometry(19, 64), new THREE.MeshStandardMaterial({
-        color: 0x070F25, metalness: 0.18, roughness: 0.62
+        color: 0x111B30, metalness: 0.16, roughness: 0.65
       }));
       floor.rotation.x = -Math.PI / 2;
       floor.position.z = -3;
+      floor.receiveShadow = true;
+      detailSurface(floor.material, "stone", .2);
       root.add(floor);
       const arenaWall = new THREE.Mesh(
         new THREE.CylinderGeometry(19, 19, 9.8, 64, 1, true),
@@ -4757,7 +5047,7 @@
       // Tiered spectator sections in front of the stage, facing the contestants, with an open center aisle.
       const rows = 4;
       const seatsPerSide = 12;
-      const seatMaterial = new THREE.MeshStandardMaterial({ color: 0x2C3757, roughness: 0.74 });
+      const seatMaterial = detailSurface(new THREE.MeshStandardMaterial({ color: 0x364562, roughness: 0.84 }), "fabric");
       const tierMaterial = new THREE.MeshStandardMaterial({ color: 0x20283F, roughness: 0.8, side: THREE.DoubleSide });
       const seats = new THREE.InstancedMesh(unitBox, seatMaterial, rows * seatsPerSide * 6);
       seats.name = 'Audience Seating';
@@ -5019,7 +5309,8 @@
       }
 
       if (!xrOn) museumControls.update();
-      museumRenderer.render(museumScene, museumCamera);
+      updateWorldDust(t, xrOn);
+      renderEnhancedMuseum(xrOn);
     }
 
     function resizeMuseumRenderer() {
@@ -5029,7 +5320,12 @@
       museumCamera.aspect = container.clientWidth / container.clientHeight;
       museumCamera.fov = museumCamera.aspect < 0.9 ? 66 : 50;
       museumCamera.updateProjectionMatrix();
+      if (museumRenderer.xr.isPresenting) return;
       museumRenderer.setSize(container.clientWidth, container.clientHeight);
+      if (museumComposer && !museumRenderer.xr.isPresenting) {
+        museumComposer.setPixelRatio(graphicsDPR());
+        museumComposer.setSize(container.clientWidth, container.clientHeight);
+      }
     }
 
     function renderMuseumPills() {
@@ -5341,13 +5637,14 @@
       labRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
       labRenderer.xr.enabled = true;
       labRenderer.setSize(container.clientWidth, container.clientHeight);
-      labRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      labRenderer.setPixelRatio(graphicsDPR());
       container.appendChild(labRenderer.domElement);
 
       labControls = new OrbitControls(labCamera, labRenderer.domElement);
       labControls.enableDamping = true;
       labControls.target.set(0, 0.45, 0);
 
+      labRenderer.outputColorSpace = THREE.SRGBColorSpace;
       labRenderer.toneMapping = THREE.ACESFilmicToneMapping;
       labRenderer.shadowMap.enabled = true;
       labRenderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -5357,10 +5654,11 @@
       const keyLight = new THREE.DirectionalLight(0xFFF3D1, 1.6);
       keyLight.position.set(2.5, 5, 3);
       keyLight.castShadow = true;
-      keyLight.shadow.mapSize.set(1024, 1024);
+      keyLight.shadow.mapSize.set(cinematicGraphics() ? 2048 : 1024, cinematicGraphics() ? 2048 : 1024);
       Object.assign(keyLight.shadow.camera, { left: -1.5, right: 1.5, top: 1.5, bottom: -1.5, near: 0.5, far: 12 });
       keyLight.shadow.normalBias = 0.02;
       labScene.add(keyLight);
+      addGalleryLighting(labScene,.62,.8);
       labShadowCatcher = new THREE.Mesh(new THREE.CircleGeometry(1.6, 64), new THREE.ShadowMaterial({ opacity: 0.35 }));
       labShadowCatcher.rotation.x = -Math.PI / 2;
       labShadowCatcher.position.y = -0.04;
@@ -7035,7 +7333,7 @@
     // Shared lightweight renderer setup for the hero and the dashboard viewer
     function makeFloatRenderer(canvas) {
       const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
+      renderer.setPixelRatio(Math.min(graphicsDPR(),1.6));
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.15;
@@ -7044,7 +7342,8 @@
       scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
       scene.add(new THREE.HemisphereLight(0xFFE8D1, 0x1A0E06, 0.6));
       const key = new THREE.DirectionalLight(0xFFD2A0, 2.2); key.position.set(3, 4, 5); scene.add(key);
-      const rim = new THREE.PointLight(0xF7861E, 30, 14, 2); rim.position.set(-2.5, 1.5, -2); scene.add(rim);
+      const fill = new THREE.DirectionalLight(0xC4DEFF,.7); fill.position.set(-4,2,4); scene.add(fill);
+      const rim = new THREE.PointLight(0xF9B968, 24, 14, 2); rim.position.set(-2.5, 1.5, -2); scene.add(rim);
       return { renderer, scene };
     }
 
