@@ -440,6 +440,16 @@
     .bh365-profile-art figcaption { margin-top: .3rem; }
     .bh365-action { justify-self: start; padding: .58rem .75rem; border-radius: .5rem; background: #a74e22; color: #fff; font-weight: 750; }
     .bh365-action:hover { background: #c36533; }
+    .bh365-product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; }
+    .bh365-product-card { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid #decfc0; border-radius: .9rem; background: #fff; }
+    .bh365-product-card:hover, .bh365-product-card:focus-visible { border-color: #a74e22; }
+    .bh365-product-card:hover .font-bold:last-child { text-decoration: underline; }
+    .bh365-product-card:focus-visible { outline: 2px solid #a74e22; outline-offset: 2px; }
+    .bh365-product-image { display: grid; place-items: center; aspect-ratio: 4 / 3; min-width: 0; padding: .75rem; background: #f9f3eb; }
+    .bh365-product-image img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+    @media (max-width: 620px) {
+      .bh365-product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+    }
     .bh365-sources summary { cursor: pointer; font-weight: 700; }
     .bh365-narration { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-block: .35rem; }
     .bh365-narration button { min-height: 2.35rem; padding: .35rem .62rem; border: 1px solid #9b7152; border-radius: .45rem; color: #fff5e5; background: #432819; font-weight: 700; }
@@ -802,6 +812,81 @@
     @media (max-width: 860px) { .bxs-hero { grid-template-columns: 1fr; padding-top: 28px; } .bxs-hero-art { height: 220px; } .bxs-aud { grid-template-columns: 1fr; } .bxs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
     @media (prefers-reduced-motion: reduce) { .bxs-hero-art img { animation: none; } .bxp-fc-face, .bxp-mm-inner { transition: none; } }
 </style>
+  <style id="bh365-heritage-edition">
+    :root { --bx-bg:#100e0b; --bx-panel:#1b1814; --bx-panel2:#26211a; --bx-line:rgba(213,165,91,.28); --bx-text:#fff7e9; --bx-muted:#c9bbaa; --bx-orange:#f4ad54; --bx-cream:#fff4df; }
+    body { background:#100e0b; }
+    .bhx-header { background:rgba(16,14,11,.96); border-bottom:1px solid rgba(213,165,91,.23); }
+    .bhx-logo { border:1px solid #ffcf84; box-shadow:0 3px 16px #0005; }
+    .bhx-hero { background:linear-gradient(90deg,#100e0b 5%,#100e0be8 37%,#100e0b38 74%,#100e0b90),radial-gradient(ellipse at 75% 40%,#98603148,transparent 58%),url('assets/img/exhibits/african-civilizations.jpg') 72% 42% / cover no-repeat; }
+    .bhx-hero::before { content:""; position:absolute; inset:0; background:linear-gradient(0deg,#100e0b 0%,transparent 46%); pointer-events:none; }
+    .bhx-hero-copy { text-shadow:0 2px 18px #0008; }
+    .bhx-title { font-size:clamp(44px,6.15vw,82px); }
+    .bhx-title .hl { background-image:linear-gradient(110deg,#ffdf9c,#f4ad54 50%,#d28a3e); }
+    .bhx-sub { color:#f0e4d5; }
+    .bhx-btn-primary { background:linear-gradient(135deg,#ffda95,#f4ad54); box-shadow:0 6px 24px #e3a55732; color:#221409; }
+    .bhx-btn-ghost,.bhx-grade-pick button { background:#171410d9; border-color:#dfb66b43; }
+    .bhx-grade-pick button.is-active { background:#fff4df; }
+    .bhx-ex { border-radius:14px; background:linear-gradient(150deg,#252019,#15120f); border-color:#b28b4b45; }
+    .bhx-ex img { filter:contrast(1.06) saturate(.95); }
+    .bhx-ex-body { padding:13px; }
+    .bhx-fine { color:#c4b7a7; }
+    .bhx-dash { color:var(--bx-text); }
+    .museum-glass { border-color:#d6a75b48 !important; background:#181510e8 !important; }
+    #museum-canvas-container canvas,#lab-canvas-container canvas { display:block; width:100%;height:100%; }
+    #museum-graphics { background:#211c16;color:#ffe9bf;border:1px solid #d5a55b66;border-radius:10px;padding:.38rem .5rem;font-size:.75rem;font-weight:600;max-width:9.5rem; }
+    #museum-graphics:focus-visible { outline:2px solid #f4ad54; outline-offset:2px; }
+    @media(max-width:767px) {
+      .bhx-hero { background:linear-gradient(0deg,#100e0b 25%,#100e0b70 86%),url('assets/img/exhibits/african-civilizations.jpg') center top / auto 420px no-repeat,#100e0b; }
+      .bhx-hero-copy { text-shadow:none; }
+    }
+    @media(prefers-reduced-motion:reduce) { .bhx-ex,.bhx-ex img,.bhx-btn { transition:none; } .bhx-title .hl { animation:none; } }
+  </style>
+<style id="bh365-news-music-style">
+.history-hub { width:min(100%,1320px);margin:0 auto;padding:28px 20px 52px;color:#fff4df;display:flex;flex-direction:column;gap:24px; }
+.history-hub.hidden {display:none;}
+.history-hero {position:relative;overflow:hidden;min-height:230px;padding:32px clamp(20px,4vw,52px);display:flex;align-items:end;border:1px solid #b8905155;border-radius:21px;background:linear-gradient(90deg,#15120ff5,#1e1914d9 55%,#1c150e55),url('assets/img/exhibits/harlem-renaissance.jpg') center 43% / cover;}
+.history-hero h1 {font-size:clamp(34px,5vw,58px);font-weight:850;line-height:1.02;margin:10px 0 12px;letter-spacing:-.035em;max-width:700px;}
+.history-hero p {max-width:650px;line-height:1.6;color:#e1d1b9;}
+.history-kicker {font-size:12px;color:#f4ad54;font-weight:700;letter-spacing:.12em;text-transform:uppercase;}
+.history-actions {display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;}
+.history-link,.history-filter {display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #a9814966;border-radius:10px;padding:10px 14px;background:#30261c;color:#ffe8bc;font-size:13px;font-weight:700;}
+.history-link:hover,.history-filter:hover {background:#4b3823;color:white;}
+.history-link:focus-visible,.history-filter:focus-visible,.history-hub input:focus-visible,.history-hub summary:focus-visible {outline:2px solid #f4ad54;outline-offset:3px;}
+.history-section {scroll-margin-top:115px;display:flex;flex-direction:column;gap:14px;}
+.history-section h2 {font-size:25px;font-weight:800;letter-spacing:-.02em;}
+.history-sub {color:#d0c2ae;line-height:1.55;font-size:14px;}
+.history-filters {display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.history-filter[aria-pressed=true] {background:#f4ad54;color:#221409;}
+.history-search {flex:1;min-width:160px;padding:10px 13px;border-radius:10px;background:#211d18;border:1px solid #ae8d5555;color:#fff4df;font-size:14px;}
+.history-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+.history-card {padding:20px;border-radius:15px;background:linear-gradient(145deg,#252018,#191612);border:1px solid #b08a4a42;display:flex;flex-direction:column;gap:10px;}
+.history-card[hidden], #bh365-video-stop[hidden] {display:none!important;}
+.history-card time {font-size:12px;font-weight:750;color:#efba70;}
+.history-card h3 {font-size:20px;font-weight:800;line-height:1.2;}
+.history-card p {font-size:14px;color:#e1d5c4;line-height:1.55;}
+.history-card .source {margin-top:auto;color:#f7c480;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px;}
+.history-category {color:#d7c2a0;font-size:12px;border:1px solid #a9814966;padding:3px 8px;border-radius:99px;}
+.history-card details {border-top:1px solid #b08a4a32;padding-top:8px;color:#f5d4a4;font-size:13px;}
+.history-card summary {cursor:pointer;font-weight:700;}
+.history-music {display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;}
+.music-panel {background:#1c1813;border:1px solid #a9814966;padding:20px;border-radius:16px;display:flex;flex-direction:column;gap:12px;min-width:0;}
+.music-panel h3 {font-size:21px;font-weight:800;}
+.music-video {aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:radial-gradient(ellipse,#4d3425,#15110e);display:grid;place-items:center;text-align:center;}
+.music-video iframe {width:100%;height:100%;border:0;}
+.music-video button {border-radius:50%;background:#f4ad54;color:#1b1209;width:60px;height:60px;font-size:22px;}
+.music-album {display:flex;gap:12px;align-items:center;padding:14px;background:#2b241b;border-radius:12px;}
+.music-album i {font-size:25px;color:#f4ad54;}
+.music-album a {color:#ffcb88;text-decoration:underline;text-underline-offset:3px;font-weight:700;}
+@media(max-width:900px){.history-grid {grid-template-columns:repeat(2,minmax(0,1fr));}.history-music{grid-template-columns:1fr;}}
+@media(max-width:570px){.history-hub{padding:16px 12px 32px;}.history-grid{grid-template-columns:1fr;}.history-hero{min-height:auto;padding:24px 18px;}.history-card{padding:16px;}}
+</style>
+<style id="bh-future-style">
+.bh-future{color:#f7eedb;max-width:1480px;margin:auto;padding:18px 0 48px;--gold:#f4ca75;--line:#ffffff20}
+.bh-future h1{font-size:clamp(2rem,5vw,4.3rem);line-height:1.02;font-weight:900;letter-spacing:-.045em;margin:10px 0 14px;color:#fff}.bh-future h2{font-size:clamp(1.25rem,2.5vw,1.8rem);font-weight:800;margin:24px 0 14px;color:#fff}.bh-future h3{font-size:1.1rem;font-weight:800;color:#fff;margin:8px 0}.bh-future h4{font-size:1.05rem;font-weight:700;margin:12px 0}.bh-future p{line-height:1.55;color:#e4d9c7;margin:8px 0}.bf-kicker{font-size:.76rem;font-weight:900;letter-spacing:.17em;color:var(--gold)!important}.bf-muted{font-size:.83rem;color:#d5c6ac!important}.bf-hero{min-height:320px;padding:clamp(24px,5vw,64px);display:flex;align-items:center;background:linear-gradient(90deg,#101317 5%,#101317eb 35%,#10131720 100%),var(--hero) center/cover;border:1px solid #ead29b39;border-radius:20px;overflow:hidden;box-shadow:0 18px 45px #0006}.bf-hero>div{max-width:680px}.bf-hero p:not(.bf-kicker){max-width:550px;font-size:1.09rem}.bf-actions{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:14px 0}.bh-future button,.bf-actions a{font:inherit;font-size:.88rem;font-weight:750;border:1px solid #e8cf9255;background:#293033;color:#f9e9c9;padding:10px 15px;border-radius:9px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px}.bh-future button:hover,.bf-actions a:hover{background:#45504b}.bh-future button:focus-visible,.bh-future a:focus-visible{outline:3px solid #ffe297;outline-offset:3px}.bh-future .bf-gold{background:linear-gradient(135deg,#ffe2a1,#d6a650);color:#141414;border-color:#f6d490}.bh-future button:disabled{opacity:.6;cursor:default}.bf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin:14px 0}.bf-three{grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr))}.bf-panel,.bf-grid>article,.bf-hud{background:linear-gradient(135deg,#242927,#111918);border:1px solid var(--line);padding:20px;border-radius:14px;box-shadow:0 9px 24px #0003}.bf-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}.bf-metrics>div{border:1px solid var(--line);border-radius:12px;background:#1d2624;padding:16px;min-width:0}.bf-metrics small{display:block;color:#d8d0bd;font-size:.76rem}.bf-metrics strong{color:var(--gold);font-size:clamp(1.05rem,2.8vw,1.8rem);word-break:break-word;display:block}.bf-tile{padding:0!important;overflow:hidden;display:flex!important;flex-direction:column;align-items:stretch!important;text-align:left!important;height:100%;background:#1e2925!important}.bf-tile img{width:100%;height:152px;object-fit:cover;object-position:center 30%}.bf-tile .bf-tile-body{padding:12px 16px;display:block}.bf-tile small{display:block;font-weight:400;color:#d9d3c5}.bf-tile[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 2px #e9bb5d55}.bf-game{display:grid;grid-template-columns:minmax(180px,.8fr) 1.4fr;gap:22px;margin:20px 0}.bf-game h2{margin:7px 0 15px}.bf-game-img{width:100%;height:252px;object-fit:cover;object-position:center 25%;border-radius:9px;background:#26312e}.bf-choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bf-choice-grid button{justify-content:flex-start;text-align:left}.bf-choice-grid .bf-correct{background:#1b6445!important;color:white}.bf-choice-grid .bf-wrong{background:#793b35!important;color:white}#bf-feedback{min-height:3.5em;margin:12px 0;font-size:.94rem;line-height:1.45}.bf-guide{padding-left:22px;list-style:decimal;line-height:1.8}.bf-hud{border:1px solid #71e4ca77;box-shadow:0 0 28px #3bbca521;background:radial-gradient(ellipse at top,#1a4541,#101a20 68%)}.bf-hud-head{display:flex;justify-content:space-between;color:#8debdc;font-size:.78rem;letter-spacing:.1em}.bf-hud .bf-grid button{min-height:90px;flex-direction:column;font-size:1rem;background:#143331}.bf-hud .bf-grid i{font-size:1.6rem;color:#79dfc8}.bf-hud.bf-contrast{background:#000;--gold:#ffff00;--line:#fff}.bf-hud.bf-contrast button{background:#000;color:white;border-color:white}.bf-resource{display:flex;flex-direction:column;gap:8px}.bf-resource .bf-actions{margin-top:auto}.bf-icon{height:42px;width:42px;display:grid;place-items:center;border-radius:10px;background:#e6b55d20;color:var(--gold);font-size:1.25rem}.bf-tag{font-size:.72rem;color:#f1ce83;font-weight:800}.bf-resource a{color:#f8d385;text-decoration:underline}.bf-resource .bf-date{font-weight:800;color:#91e2c8;font-size:.86rem}.bh-future input:not([type=checkbox]),.bh-future textarea,.bh-future select{display:block;width:100%;padding:10px;background:#111b19;border:1px solid #e4d5af55;color:#fff;border-radius:8px;font:inherit;min-height:42px}.bh-future label{display:block;font-size:.86rem;font-weight:650;margin:10px 0}.bh-future form button{margin-top:10px}.bf-filters input{flex:2;min-width:180px}.bf-filters select{flex:1;min-width:150px}.bf-progress{height:8px;border-radius:10px;background:#ffffff22;overflow:hidden;margin:15px 0}.bf-progress span{height:100%;display:block;background:var(--gold);width:0}.bf-app-row{border-top:1px solid var(--line);padding:10px 0}.bf-path-list{display:flex;gap:8px;flex-wrap:wrap}.bf-path-step{flex:1;min-width:125px;background:#ffffff0b;border:1px solid var(--line);padding:12px;border-radius:9px}.bf-news-visual{height:92px;border-radius:9px;margin:0 0 10px;background:linear-gradient(120deg,#344b3c,#19231f);display:flex;align-items:center;gap:12px;padding:14px;color:#ffe4a0;overflow:hidden}.bf-news-visual i{font-size:2rem}.bf-news-visual span{font-weight:800}.bf-news-visual img{height:70px;width:70px;object-fit:cover;border-radius:8px}.bf-xr-overlay{position:fixed;inset:0;z-index:9999;background:#0a1715;display:grid;place-items:center;color:white}.bf-xr-overlay button{position:absolute;top:12px;right:12px;padding:12px;background:#fff;color:#000;border-radius:8px}.bf-xr-overlay canvas{display:block}
+@media(max-width:600px){.bf-game{grid-template-columns:1fr}.bf-game-img{height:175px}.bf-hero{min-height:300px;background-image:linear-gradient(90deg,#111711ee,#11171177),var(--hero)}.bf-choice-grid{grid-template-columns:1fr}.bf-metrics>div{padding:10px}.bf-panel{padding:14px}.bf-hud-head{letter-spacing:0}}
+@media print{body[data-tab=classroom] header,body[data-tab=classroom] .bf-hero,body[data-tab=classroom] button,body[data-tab=classroom] #bf-missions,body[data-tab=classroom] .bf-game{display:none!important}.bh-future,.bh-future p,.bh-future h2,.bh-future h3{color:#000!important}.bf-panel,.bf-metrics>div{background:#fff!important;color:#000!important;box-shadow:none}.bf-metrics strong{color:#000}}
+</style>
+
 </head>
 <body class="min-h-screen flex flex-col font-sans selection:bg-rust-600 selection:text-white">
 
@@ -823,6 +908,10 @@
         <button type="button" data-tab="arlab" class="nav-tab-btn" onclick="switchTab('arlab')"><i class="fa-solid fa-cube"></i><span>AR Lab</span></button>
         <button type="button" data-tab="stemlab" class="nav-tab-btn" onclick="switchTab('stemlab')"><i class="fa-solid fa-gamepad"></i><span>Games</span></button>
         <button type="button" data-tab="videos" class="nav-tab-btn" onclick="switchTab('videos')"><i class="fa-solid fa-film"></i><span>Books &amp; Media</span></button>
+        <button type="button" data-tab="historynews" class="nav-tab-btn" onclick="switchTab('historynews')" title="Black History News &amp; Music" aria-label="Black History News and Music"><i class="fa-solid fa-newspaper"></i><span>News &amp; Music</span></button>
+        <button type="button" data-tab="classroom" class="nav-tab-btn" onclick="switchTab('classroom')"><i class="fa-solid fa-chalkboard"></i><span>Classroom XR</span></button>
+        <button type="button" data-tab="glasses" class="nav-tab-btn" onclick="switchTab('glasses')"><i class="fa-solid fa-glasses"></i><span>Smart Glasses</span></button>
+        <button type="button" data-tab="career" class="nav-tab-btn" onclick="switchTab('career')"><i class="fa-solid fa-briefcase"></i><span>Career Portal</span></button>
         <button type="button" data-tab="dashboard" class="nav-tab-btn" onclick="switchTab('dashboard')"><i class="fa-solid fa-gauge-high"></i><span>My Dashboard</span></button>
         <button type="button" data-tab="events" class="nav-tab-btn" onclick="switchTab('events')"><i class="fa-solid fa-microphone-lines"></i><span>Events</span></button>
         <button type="button" data-tab="bookmarks" class="nav-tab-btn" onclick="switchTab('bookmarks')"><i class="fa-solid fa-bookmark"></i><span>Bookmarks</span></button>
@@ -881,7 +970,9 @@
             <button type="button" class="bhx-btn bhx-btn-ghost" onclick="enterExperience('globalmap')"><i class="fa-solid fa-earth-africa"></i> World Map</button>
             <button type="button" class="bhx-btn bhx-btn-ghost" onclick="enterExperience('dashboard')"><i class="fa-solid fa-gauge-high"></i> My Dashboard</button>
           </div>
-          <p class="bhx-fine">Independent concept demo, not yet an official BH365 publication · <a href="#bh365-shop" onclick="event.preventDefault(); openBH365Shop();">Shop BH365 books</a></p>
+          <p style="margin-top:16px"><button type="button" class="bhx-link" onclick="switchTab('historynews')"><i class="fa-solid fa-newspaper"></i> Explore Black History today &amp; BH365 music <i class="fa-solid fa-arrow-right"></i></button></p>
+          <div class="bhx-cta" style="margin-top:12px"><button type="button" class="bhx-btn bhx-btn-ghost" onclick="switchTab('classroom')"><i class="fa-solid fa-chalkboard"></i> Classroom XR</button><button type="button" class="bhx-btn bhx-btn-ghost" onclick="switchTab('glasses')"><i class="fa-solid fa-glasses"></i> Smart Glasses</button><button type="button" class="bhx-btn bhx-btn-ghost" onclick="switchTab('career')"><i class="fa-solid fa-briefcase"></i> Career Portal</button></div>
+          <p class="bhx-fine">Independent concept demo, not yet an official BH365 publication · <a href="#bh365-shop" onclick="event.preventDefault(); openBH365Shop();">Shop BH365 books &amp; merch</a></p>
         </div>
         <div id="bhx-hero-tip" class="bhx-tip" role="status"></div>
       </div>
@@ -890,7 +981,7 @@
         <div class="bhx-pioneers-head">
           <div>
             <h2>Meet the pioneers</h2>
-            <p class="bhx-hstats" id="bhx-stats"><b data-count="18">18</b> pioneers · <b data-count="6">6</b> exhibits · <b data-count="4">4</b> worlds · <b data-count="33">33</b> narrated stories</p>
+            <p class="bhx-hstats" id="bhx-stats"><b data-count="38">38</b> pioneers · <b data-count="6">6</b> exhibits · <b data-count="4">4</b> worlds · <b data-count="33">33</b> narrated stories</p>
           </div>
           <a class="bhx-credit" href="https://github.com/Mrimagemakers/BH365/blob/main/assets/map/CREDITS.md" target="_blank" rel="noopener">Portrait credits &amp; licenses</a>
         </div>
@@ -950,6 +1041,11 @@
               <i class="fa-solid fa-wand-magic-sparkles"></i>
               <span id="museum-float-mode-label">Float: Harmonic</span>
             </button>
+            <select id="museum-graphics" aria-label="Museum graphics quality" title="Auto adapts to device; Cinematic enables desktop bloom" onchange="setMuseumGraphics(this.value)">
+              <option value="auto">Graphics: Auto</option>
+              <option value="cinematic">Cinematic</option>
+              <option value="performance">Performance</option>
+            </select>
             <button onclick="triggerEnterVR()"
                     class="px-3 py-1.5 rounded-xl bg-rust-600 hover:bg-rust-500 text-white text-xs font-bold flex items-center gap-1.5 shadow transition">
               <i class="fa-solid fa-vr-cardboard"></i> Enter VR Headset
@@ -1187,7 +1283,7 @@
             <span><span class="legend-pin" aria-hidden="true">01</span> Historical figures</span>
             <span><span class="legend-route" aria-hidden="true">⟶</span> Selected routes of forced transport</span>
           </div>
-          <p class="bh365-atlas-note">Routes are schematic and show direction. The trade data covers 1501–1866. Figure pins span earlier and later periods.</p>
+          <p class="bh365-atlas-note">Routes show direction. The trade data covers 1501–1866. Choose a pioneer in the list to see their location.</p>
         </div>
         <aside class="bh365-map-detail" aria-labelledby="map-selection-title">
           <p id="map-selection-kind" class="bh365-detail-kind">Historical figure</p>
@@ -1198,6 +1294,10 @@
             <figcaption id="map-selection-caption"></figcaption>
           </figure>
           <p id="map-selection-description"></p>
+          <p id="map-selection-fun-fact" class="rounded-lg border border-amber-500/40 px-3 py-2" hidden>
+            <strong>Fun fact</strong> <span></span>
+          </p>
+          <a id="map-selection-video" class="bh365-action" target="_blank" rel="noopener noreferrer" hidden></a>
           <button type="button" id="map-visit-exhibit" class="bh365-action" onclick="jumpFromMapTo3DExhibit()">Visit related exhibit</button>
           <details class="bh365-sources">
             <summary>Listen</summary>
@@ -1401,7 +1501,13 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-              <select id="trivia-mode-select" onchange="resetTriviaMatch()"
+              <select id="trivia-round-select" aria-label="Trivia round" onchange="resetTriviaMatch()"
+                      class="rounded-xl bg-ink-950 border border-slate-700 px-3 py-2 text-xs font-bold text-parchment-50">
+                <option value="history">Black History</option>
+                <option value="classics">Pop Culture · Classics</option>
+                <option value="modern">Pop Culture · Modern</option>
+              </select>
+              <select id="trivia-mode-select" aria-label="Trivia mode" onchange="resetTriviaMatch()"
                       class="rounded-xl bg-ink-950 border border-slate-700 px-3 py-2 text-xs font-bold text-parchment-50">
                 <option value="teams">Team Battle (4 Heritage Teams)</option>
                 <option value="solo">Solo Speed Run</option>
@@ -1434,7 +1540,7 @@
           <!-- Active Question Stage -->
           <div id="trivia-stage-box" class="rounded-2xl bg-ink-950/95 border border-slate-800 p-5 space-y-4">
             <div class="flex items-center justify-between text-xs font-mono">
-              <span id="trivia-q-counter" class="text-amber-300 font-bold">Question 1 of 6 • Active Turn: Team Sankofa</span>
+              <span id="trivia-q-counter" class="text-amber-300 font-bold">Ready to play</span>
               <span class="px-3 py-1 rounded-full bg-rust-600/25 border border-rust-500/50 text-rust-300 font-bold">
                 <i class="fa-solid fa-stopwatch mr-1"></i> <span id="trivia-timer">20</span>s
               </span>
@@ -1610,6 +1716,7 @@
     <!-- MODULE 5: FREE BLACK HISTORY VIDEOS HUB & WATCH LOG                 -->
     <!-- =================================================================== -->
     <section id="tab-videos" class="module-section hidden flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 space-y-6">
+      <button type="button" onclick="switchTab('historynews');document.getElementById('bh365-music').scrollIntoView({behavior:'smooth'})" class="history-link"><i class="fa-solid fa-headphones"></i> Explore the BH365 Music Lounge</button>
       <div class="museum-glass rounded-2xl p-5 sm:p-6 border-l-4 border-amber-400 space-y-4">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
@@ -1706,13 +1813,132 @@
           <div>
             <span class="text-xs font-mono uppercase tracking-wider text-rust-600 font-bold">Official Black History 365 Store</span>
             <h2 class="font-serif font-extrabold text-xl sm:text-2xl text-ink-950 mt-0.5">BH365 Books &amp; Products</h2>
-            <p class="text-xs sm:text-sm text-ink-700 mt-1">Every immersive exhibit pairs with a BH365 book. Links open BH365’s own store.</p>
+            <p class="text-xs sm:text-sm text-ink-700 mt-1">Explore textbooks, learning resources, and merch from the BH365 store.</p>
           </div>
-          <a href="https://blackhistory365education.com/preview/" target="_blank" rel="noopener noreferrer"
+          <a href="https://blackhistory365education.shop/" target="_blank" rel="noopener noreferrer"
              class="px-3.5 py-2 rounded-xl bg-ink-950 hover:bg-ink-800 text-white font-bold text-xs flex items-center gap-1.5 shrink-0">
-            <i class="fa-solid fa-eye text-flame-400"></i> Preview “High School &amp; Beyond”
+            Visit the official store ↗
           </a>
         </div>
+        <ul class="bh365-product-grid" aria-label="Featured BH365 products">
+          <li>
+            <a href="https://blackhistory365education.shop/products/bh365-5th-grade-textbook" target="_blank" rel="noopener noreferrer"
+               class="bh365-product-card">
+              <span class="bh365-product-image">
+                <img src="https://cdn.shopify.com/s/files/1/0533/1409/3220/files/ChatGPT_Image_Sep_29_2026_at_12_01_10_PM.png?v=1790701761&amp;width=480" alt="" loading="lazy" decoding="async" width="480" height="480">
+              </span>
+              <span class="block p-3 sm:p-4">
+                <span class="block text-[11px] font-bold uppercase tracking-wide text-rust-600">Textbook</span>
+                <span class="block text-sm font-bold group-hover:underline">5th Grade Textbook</span>
+                <span class="block text-xs text-ink-700 mt-1">African Americans and the Arts Throughout US History</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="https://blackhistory365education.shop/products/bh365-8th-grade-textbook" target="_blank" rel="noopener noreferrer"
+               class="bh365-product-card">
+              <span class="bh365-product-image">
+                <img src="https://cdn.shopify.com/s/files/1/0533/1409/3220/files/WEB_8thGrade.jpg?v=1790702809&amp;width=480" alt="" loading="lazy" decoding="async" width="480" height="480">
+              </span>
+              <span class="block p-3 sm:p-4">
+                <span class="block text-[11px] font-bold uppercase tracking-wide text-rust-600">Textbook</span>
+                <span class="block text-sm font-bold group-hover:underline">8th Grade Textbook</span>
+                <span class="block text-xs text-ink-700 mt-1">The Black Experience in America</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="https://blackhistory365education.shop/products/bh365-national-textbook" target="_blank" rel="noopener noreferrer"
+               class="bh365-product-card">
+              <span class="bh365-product-image">
+                <img src="https://cdn.shopify.com/s/files/1/0533/1409/3220/products/2.png?v=1659916899&amp;width=480" alt="" loading="lazy" decoding="async" width="480" height="480">
+              </span>
+              <span class="block p-3 sm:p-4">
+                <span class="block text-[11px] font-bold uppercase tracking-wide text-rust-600">Textbook</span>
+                <span class="block text-sm font-bold group-hover:underline">9th &amp; Above Textbook</span>
+                <span class="block text-xs text-ink-700 mt-1">High school and beyond</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="https://blackhistory365education.shop/products/bh365-kindergarten-coloring-book" target="_blank" rel="noopener noreferrer"
+               class="bh365-product-card">
+              <span class="bh365-product-image">
+                <img src="https://cdn.shopify.com/s/files/1/0533/1409/3220/files/3_f896f9af-bab1-4fc5-91e2-0b48efa010f5.png?v=1693336604&amp;width=480" alt="" loading="lazy" decoding="async" width="480" height="480">
+              </span>
+              <span class="block p-3 sm:p-4">
+                <span class="block text-[11px] font-bold uppercase tracking-wide text-rust-600">Activity book</span>
+                <span class="block text-sm font-bold group-hover:underline">Kindergarten Coloring Book</span>
+                
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="https://blackhistory365education.shop/products/bh365-activity-book" target="_blank" rel="noopener noreferrer"
+               class="bh365-product-card">
+              <span class="bh365-product-image">
+                <img src="https://cdn.shopify.com/s/files/1/0533/1409/3220/products/Resources_Activity_boooks_thumbnail_8101998c-2fc8-4adb-af46-4e5523f144fb.png?v=1649463412&amp;width=480" alt="" loading="lazy" decoding="async" width="480" height="480">
+              </span>
+              <span class="block p-3 sm:p-4">
+                <span class="block text-[11px] font-bold uppercase tracking-wide text-rust-600">Activity book</span>
+                <span class="block text-sm font-bold group-hover:underline">BH365 Activity Book</span>
+                
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="https://blackhistory365education.shop/products/bh365-album-songbook" target="_blank" rel="noopener noreferrer"
+               class="bh365-product-card">
+              <span class="bh365-product-image">
+                <img src="https://cdn.shopify.com/s/files/1/0533/1409/3220/files/2_608cd59a-106b-4a15-bc1a-294d7d333d7d.png?v=1693336642&amp;width=480" alt="" loading="lazy" decoding="async" width="480" height="480">
+              </span>
+              <span class="block p-3 sm:p-4">
+                <span class="block text-[11px] font-bold uppercase tracking-wide text-rust-600">Music resource</span>
+                <span class="block text-sm font-bold group-hover:underline">BH365 Album Songbook</span>
+                
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="https://blackhistory365education.shop/products/afro-t-shirt-copy" target="_blank" rel="noopener noreferrer"
+               class="bh365-product-card">
+              <span class="bh365-product-image">
+                <img src="https://cdn.shopify.com/s/files/1/0533/1409/3220/files/ChatGPTImageSep29_2026at11_03_39AM.png?v=1790701663&amp;width=480" alt="" loading="lazy" decoding="async" width="480" height="480">
+              </span>
+              <span class="block p-3 sm:p-4">
+                <span class="block text-[11px] font-bold uppercase tracking-wide text-rust-600">Apparel</span>
+                <span class="block text-sm font-bold group-hover:underline">Black History Through the Eyes of Hip Hop T-Shirt</span>
+                
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="https://blackhistory365education.shop/products/i-am-black-history-365-hoodie" target="_blank" rel="noopener noreferrer"
+               class="bh365-product-card">
+              <span class="bh365-product-image">
+                <img src="https://cdn.shopify.com/s/files/1/0533/1409/3220/files/iamblackhistorymock.png?v=1710095345&amp;width=480" alt="" loading="lazy" decoding="async" width="480" height="480">
+              </span>
+              <span class="block p-3 sm:p-4">
+                <span class="block text-[11px] font-bold uppercase tracking-wide text-rust-600">Apparel</span>
+                <span class="block text-sm font-bold group-hover:underline">“I Am Black History 365” Hoodie</span>
+                
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="https://blackhistory365education.shop/products/bh365-embroidered-hat" target="_blank" rel="noopener noreferrer"
+               class="bh365-product-card">
+              <span class="bh365-product-image">
+                <img src="https://cdn.shopify.com/s/files/1/0533/1409/3220/products/Untitleddesign_12.png?v=1613068182&amp;width=480" alt="" loading="lazy" decoding="async" width="480" height="480">
+              </span>
+              <span class="block p-3 sm:p-4">
+                <span class="block text-[11px] font-bold uppercase tracking-wide text-rust-600">Apparel</span>
+                <span class="block text-sm font-bold group-hover:underline">BH365 Embroidered Hat</span>
+                <span class="block text-xs text-ink-700 mt-1">Adjustable fit</span>
+              </span>
+            </a>
+          </li>
+        </ul>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           <a href="https://blackhistory365education.shop/collections/elementary-books-3rd-5th" target="_blank" rel="noopener noreferrer" class="group rounded-2xl bg-white border-2 border-ink-950/10 hover:border-flame-500 p-4 flex items-start gap-3 transition shadow-sm">
             <span class="w-11 h-11 rounded-xl bg-flame-500 text-white flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-book-open-reader"></i></span>
@@ -1741,6 +1967,7 @@
         </div>
         <div class="flex flex-wrap items-center gap-2 text-xs">
           <span class="font-mono text-[10px] uppercase font-bold text-ink-700 mr-1">Shop by audience:</span>
+          <a href="https://blackhistory365education.com/preview/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-ink-950 text-white font-bold hover:bg-rust-600">Preview High School &amp; Beyond</a>
           <a href="https://blackhistory365education.com/schools-2/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-ink-950 text-white font-bold hover:bg-rust-600">For Schools</a>
           <a href="https://blackhistory365education.com/families/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-ink-950 text-white font-bold hover:bg-rust-600">For Families</a>
           <a href="https://blackhistory365education.com/homeschool/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-ink-950 text-white font-bold hover:bg-rust-600">For Homeschool</a>
@@ -1826,6 +2053,145 @@
     <!-- =================================================================== -->
     <!-- MODULE 6: CUSTOM QR BOOKMARK STUDIO & STUDENT LEARNING DASHBOARD    -->
     <!-- =================================================================== -->
+<section id="tab-historynews" class="module-section history-hub hidden" aria-label="Black History News and Music">
+ <div class="history-hero"><div><div class="history-kicker">Black History 365 · Modern history</div><h1>History is still being made.</h1>
+ <p>Discover recent milestones in civil rights, politics, culture, science and sports—from 2020 to today. Then experience the curriculum soundtrack.</p>
+ <div class="history-actions"><button class="history-link" onclick="document.getElementById('bh365-modern-timeline').scrollIntoView({behavior:'smooth'})">Explore the timeline</button><button class="history-link" onclick="document.getElementById('bh365-music').scrollIntoView({behavior:'smooth'})"><i class="fa-solid fa-headphones"></i> Listen to BH365</button></div></div></div>
+ <div class="history-section" id="bh365-modern-timeline"><div><h2>Black History in the Making</h2><p class="history-sub">Curated facts and dated news milestones · Last reviewed December 18, 2026. This is an editorial collection, not a live news feed. Civil rights entries discuss sensitive subjects in non-graphic language.</p></div>
+ <div class="history-filters" role="group" aria-label="Filter modern Black history">
+ <button class="history-filter" data-history-filter="All" aria-pressed="true">All</button>
+ <button class="history-filter" data-history-filter="Civil rights" aria-pressed="false">Civil rights</button>
+ <button class="history-filter" data-history-filter="Politics" aria-pressed="false">Politics</button>
+ <button class="history-filter" data-history-filter="Culture" aria-pressed="false">Culture</button>
+ <button class="history-filter" data-history-filter="STEM" aria-pressed="false">STEM</button>
+ <button class="history-filter" data-history-filter="Sports" aria-pressed="false">Sports</button>
+ <input id="history-search" class="history-search" type="search" placeholder="Search events or people" aria-label="Search modern Black history">
+ </div><p id="history-results" class="history-sub" role="status" aria-live="polite"></p>
+ <div class="history-grid"><article class="history-card" data-category="Politics"><div class="bf-news-visual" style="height:auto;display:block" aria-label="House: 260 Democrats, 175 Republicans. Senate: 56 Democratic caucus, 44 Republicans."><b>2026 Congress seats</b><div style="font-size:12px;color:#fff;margin-top:6px">House · D 260 / R 175</div><div style="display:flex;height:10px;border-radius:6px;overflow:hidden;margin:4px 0"><span style="width:59.77%;background:#5e98e9"></span><span style="width:40.23%;background:#e28b78"></span></div><div style="font-size:12px;color:#fff">Senate · D caucus 56 / R 44</div><div style="display:flex;height:10px;border-radius:6px;overflow:hidden;margin:4px 0"><span style="width:56%;background:#5e98e9"></span><span style="width:44%;background:#e28b78"></span></div></div>
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><time datetime="2026-12-18">Dec 18, 2026</time><span class="history-category">Politics</span></div>
+ <h3>The Blue Wave: 2026 midterm election results</h3><p>In the Nov. 3 midterms, Democrats won majorities in both chambers of the next Congress. Associated Press results as of Dec. 18 showed 260 Democratic and 175 Republican House seats, a net Democratic gain of 45 seats. In the Senate, 54 Democrats and two independents who caucus with them will form a 56-seat majority against 44 Republicans. The term “Blue Wave” describes the nationwide Democratic gains, not an endorsement of either party.</p><details><summary>Classroom discussion</summary><p>How did the outcome change the balance of power in Congress?</p></details>
+ <a class="source" href="https://apnews.com/hub/elections" target="_blank" rel="noopener noreferrer">Source: AP election results ↗</a>
+ <a class="source" href="https://www.ap.org/the-definitive-source/behind-the-news/calling-control-of-congress-in-the-2026-midterm-elections/" target="_blank" rel="noopener noreferrer">Source: AP analysis of Congress ↗</a>
+ </article><article class="history-card" data-category="Culture"><div class="bf-news-visual" aria-hidden="true"><i class="fa-solid fa-book-open"></i><span>Culture • Historical context</span></div>
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><time datetime="2026-12-03">Dec 3, 2026</time><span class="history-category">Culture</span></div>
+ <h3>Shanita Brackett named museum director</h3><p>The Smithsonian announced Shanita Brackett as director of the National Museum of African American History and Culture. Museum leadership helps shape how collections, scholarship and public education reach future generations.</p><details><summary>Classroom discussion</summary><p>Why do institutions that preserve history matter?</p></details>
+ <a class="source" href="https://www.si.edu/newsdesk/releases/shanita-brackett-named-director-smithsonians-national-museum-african-american" target="_blank" rel="noopener noreferrer">Source: Smithsonian Institution ↗</a>
+ </article><article class="history-card" data-category="Politics"><div class="bf-news-visual" aria-hidden="true"><i class="fa-solid fa-landmark"></i><span>Politics • Historical context</span></div>
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><time datetime="2026-11-30">Nov 30, 2026</time><span class="history-category">Politics</span></div>
+ <h3>Scott Colom: Reconstruction-era milestone in Mississippi</h3><p>Mississippi certified Democrat Scott Colom's U.S. Senate victory on Nov. 30. He is the first Black senator elected from Mississippi since the Reconstruction era and the first Black U.S. senator from Mississippi chosen by popular vote. His election connects contemporary representation to the history of Hiram Revels and Blanche K. Bruce.</p><details><summary>Classroom discussion</summary><p>Why did the direct election of senators change representation?</p></details>
+ <a class="source" href="https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Certification%20of%20Vote%20for%20United%20States%20Senate.pdf" target="_blank" rel="noopener noreferrer">Source: Mississippi Secretary of State ↗</a>
+ <a class="source" href="https://www.reuters.com/world/us/democrat-scott-colom-defeats-incumbent-cindy-hyde-smith-cnn-projects-2026-11-11/" target="_blank" rel="noopener noreferrer">Source: Reuters ↗</a>
+ </article><article class="history-card" data-category="Politics"><div class="bf-news-visual" aria-hidden="true"><i class="fa-solid fa-landmark"></i><span>2026 • Representation milestone</span></div>
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><time datetime="2026-11-03">Nov 3, 2026</time><span class="history-category">Politics</span></div>
+ <h3>Keisha Lance Bottoms: first Black woman elected governor of a U.S. state</h3><p>The Democratic former Atlanta mayor won Georgia's gubernatorial election with 54.34% of the vote. She became the first Black woman elected governor of a U.S. state, and Georgia's first Black and first woman governor-elect. Her victory follows generations of civic leadership and voting-rights activism.</p><details><summary>Classroom discussion</summary><p>How does this milestone connect to Georgia's civil rights history?</p></details>
+ <a class="source" href="https://results.sos.ga.gov/results/public/Georgia/11032026GeneralAndSpecialElection" target="_blank" rel="noopener noreferrer">Source: Georgia official results ↗</a>
+ <a class="source" href="https://www.ap.org/news-highlights/elections/2026/midterms-launch-wave-of-historic-firsts-for-some-states-and-for-the-nation/" target="_blank" rel="noopener noreferrer">Source: Associated Press ↗</a>
+ </article><article class="history-card" data-category="Politics"><div class="bf-news-visual" aria-hidden="true"><i class="fa-solid fa-landmark"></i><span>Politics • Historical context</span></div>
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><time datetime="2026-11-03">Nov 3, 2026</time><span class="history-category">Politics</span></div>
+ <h3>Penny Brown Reynolds: Georgia secretary of state</h3><p>Democrat Penny Brown Reynolds won the Georgia secretary of state race with 55.69% of the vote. She is set to become the state's first Black woman to hold that office.</p><details><summary>Classroom discussion</summary><p>What responsibilities does a secretary of state have?</p></details>
+ <a class="source" href="https://results.sos.ga.gov/results/public/Georgia/11032026GeneralAndSpecialElection" target="_blank" rel="noopener noreferrer">Source: Georgia official results ↗</a>
+ <a class="source" href="https://spokesman-recorder.com/2026/11/09/black-candidates-make-history-2026-election/" target="_blank" rel="noopener noreferrer">Source: Minnesota Spokesman-Recorder ↗</a>
+ </article><article class="history-card" data-category="Politics"><div class="bf-news-visual" aria-hidden="true"><i class="fa-solid fa-landmark"></i><span>2026 • Representation milestone</span></div>
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><time datetime="2026-11-03">Nov 3, 2026</time><span class="history-category">Politics</span></div>
+ <h3>Byron Donalds: Florida's first Black governor-elect</h3><p>Republican Byron Donalds won Florida's gubernatorial race, becoming the state's first Black governor-elect and the nation's first elected Black Republican governor. This historic first took place in the same election as major Democratic gains across the country.</p><details><summary>Classroom discussion</summary><p>Why is representation significant across different political parties?</p></details>
+ <a class="source" href="https://floridaelectionwatch.gov/StateOffices/Governor/" target="_blank" rel="noopener noreferrer">Source: Florida official election results ↗</a>
+ <a class="source" href="https://abcnews.com/Politics/black-candidates-make-history-party-lines-250-years/story?id=137851377" target="_blank" rel="noopener noreferrer">Source: ABC News ↗</a>
+ </article><article class="history-card" data-category="Politics"><div class="bf-news-visual" aria-hidden="true"><i class="fa-solid fa-landmark"></i><span>2026 • Representation milestone</span></div>
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><time datetime="2026-11-03">Nov 3, 2026</time><span class="history-category">Politics</span></div>
+ <h3>David Crowley: Wisconsin's first Black governor-elect</h3><p>Democrat David Crowley, previously Milwaukee County executive, won Wisconsin's gubernatorial election with 53.9% of the certified vote. He became the first Black person elected governor in Wisconsin's history.</p><details><summary>Classroom discussion</summary><p>What experience can local government leaders bring to statewide office?</p></details>
+ <a class="source" href="https://apps.npr.org/2026-election-results/wisconsin.html" target="_blank" rel="noopener noreferrer">Source: NPR certified results ↗</a>
+ <a class="source" href="https://www.ap.org/news-highlights/elections/2026/midterms-launch-wave-of-historic-firsts-for-some-states-and-for-the-nation/" target="_blank" rel="noopener noreferrer">Source: Associated Press ↗</a>
+ </article><article class="history-card" data-category="Politics"><div class="bf-news-visual" aria-hidden="true"><i class="fa-solid fa-landmark"></i><span>2026 • Representation milestone</span></div>
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><time datetime="2026-11-03">Nov 3, 2026</time><span class="history-category">Politics</span></div>
+ <h3>Aaron Ford: Nevada's first Black governor-elect</h3><p>Democrat Aaron Ford, Nevada's attorney general, defeated incumbent Republican Joe Lombardo. His victory marks the first election of a Black governor in Nevada and the first Black governor elected in a state west of the Mississippi River.</p><details><summary>Classroom discussion</summary><p>How can public service experience shape a governor's work?</p></details>
+ <a class="source" href="https://apnews.com/article/07bca480a52cedc4148e0cd1f11e6248" target="_blank" rel="noopener noreferrer">Source: Associated Press ↗</a>
+ <a class="source" href="https://abcnews.com/Politics/black-candidates-make-history-party-lines-250-years/story?id=137851377" target="_blank" rel="noopener noreferrer">Source: ABC News ↗</a>
+ </article><article class="history-card" data-category="Politics"><div class="bf-news-visual" aria-hidden="true"><i class="fa-solid fa-landmark"></i><span>Politics • Historical context</span></div>
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><time datetime="2026-11-03">Nov 3, 2026</time><span class="history-category">Politics</span></div>
+ <h3>Five Black governors: a new national milestone</h3><p>Maryland Democrat Wes Moore won reelection. Along with the winners in Georgia, Florida, Wisconsin and Nevada, his reelection sets the stage for five Black governors to serve at the same time in 2027, a record for U.S. states.</p><details><summary>Classroom discussion</summary><p>Compare this milestone with the election of L. Douglas Wilder in Virginia in 1989.</p></details>
+ <a class="source" href="https://www.ap.org/news-highlights/elections/2026/midterms-launch-wave-of-historic-firsts-for-some-states-and-for-the-nation/" target="_blank" rel="noopener noreferrer">Source: Associated Press ↗</a>
+ <a class="source" href="https://abcnews.com/Politics/black-candidates-make-history-party-lines-250-years/story?id=137851377" target="_blank" rel="noopener noreferrer">Source: ABC News ↗</a>
+ </article><article class="history-card" data-category="Politics"><div class="bf-news-visual" aria-hidden="true"><i class="fa-solid fa-landmark"></i><span>2026 • Representation milestone</span></div>
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><time datetime="2026-11-03">Nov 3, 2026</time><span class="history-category">Politics</span></div>
+ <h3>Stacey Plaskett: U.S. Virgin Islands' first woman governor-elect</h3><p>Democrat Stacey Plaskett, the territory's delegate to Congress, won its gubernatorial election. She became the first woman elected to lead the U.S. Virgin Islands. This territorial milestone is distinct from Bottoms' first in a U.S. state.</p><details><summary>Classroom discussion</summary><p>What is the difference between a U.S. state and a U.S. territory?</p></details>
+ <a class="source" href="https://vivote.gov/wp-content/uploads/2026/11/2026-General-Election-Certification-11.03.2026.pdf" target="_blank" rel="noopener noreferrer">Source: Virgin Islands certified results ↗</a>
+ <a class="source" href="https://newsfeed.wtjx.org/2026-11-04/women-dominate-as-plaskett-daniel-sewer-sarauw-win-respective-races-vialet-tops-stx-senate-race" target="_blank" rel="noopener noreferrer">Source: WTJX public media ↗</a>
+ </article><article class="history-card" data-category="Politics"><div class="bf-news-visual" aria-hidden="true"><i class="fa-solid fa-landmark"></i><span>Politics • Historical context</span></div>
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><time datetime="2026-11-03">Nov 3, 2026</time><span class="history-category">Politics</span></div>
+ <h3>Juliana Stratton: historic Senate representation</h3><p>Illinois Democrat Juliana Stratton won election to the U.S. Senate. When the next Congress convenes, she is expected to join Angela Alsobrooks and Lisa Blunt Rochester, marking the first time three Black women serve together in the U.S. Senate.</p><details><summary>Classroom discussion</summary><p>What is the difference between a senator and a representative?</p></details>
+ <a class="source" href="https://www.ap.org/news-highlights/elections/2026/midterms-launch-wave-of-historic-firsts-for-some-states-and-for-the-nation/" target="_blank" rel="noopener noreferrer">Source: Associated Press ↗</a>
+ <a class="source" href="https://capitolnewsillinois.com/news/stratton-coasts-to-victory-to-become-illinois-newest-u-s-senator/" target="_blank" rel="noopener noreferrer">Source: Capitol News Illinois ↗</a>
+ </article><article class="history-card" data-category="Politics"><div class="bf-news-visual" aria-hidden="true"><i class="fa-solid fa-landmark"></i><span>Politics • Historical context</span></div>
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><time datetime="2026-11-03">Nov 3, 2026</time><span class="history-category">Politics</span></div>
+ <h3>Adrienne Adams and Mike Reichenbach: lieutenant governor milestones</h3><p>New York Democrat Adrienne Adams won election as lieutenant governor, becoming the state's first Black woman elected to the position. In South Carolina, Republican Mike Reichenbach won election as lieutenant governor, a position not held by a Black person in the state since 1876.</p><details><summary>Classroom discussion</summary><p>How have state leadership opportunities changed since Reconstruction?</p></details>
+ <a class="source" href="https://abcnews.com/Politics/black-candidates-make-history-party-lines-250-years/story?id=137851377" target="_blank" rel="noopener noreferrer">Source: ABC News ↗</a>
+ <a class="source" href="https://spokesman-recorder.com/2026/11/09/black-candidates-make-history-2026-election/" target="_blank" rel="noopener noreferrer">Source: Minnesota Spokesman-Recorder ↗</a>
+ </article><article class="history-card" data-category="Politics"><div class="bf-news-visual" aria-hidden="true"><i class="fa-solid fa-landmark"></i><span>Politics • Historical context</span></div>
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><time datetime="2026-11-03">Nov 3, 2026</time><span class="history-category">Politics</span></div>
+ <h3>Representation beyond governors' offices</h3><p>In Minnesota, Cedrick Frazier won election as Hennepin County's first Black county attorney. In Colorado, Melat Kiros won the 1st Congressional District, becoming the first Gen Z woman elected to Congress. These milestones reflect changing representation at local and federal levels.</p><details><summary>Classroom discussion</summary><p>How do local and federal elected officials serve different communities?</p></details>
+ <a class="source" href="https://spokesman-recorder.com/2026/11/09/black-candidates-make-history-2026-election/" target="_blank" rel="noopener noreferrer">Source: Minnesota Spokesman-Recorder ↗</a>
+ </article><article class="history-card" data-category="Politics"><div class="bf-news-visual" aria-hidden="true"><i class="fa-solid fa-landmark"></i><span>2026 • Representation milestone</span></div>
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><time datetime="2026-11-03">Nov 3, 2026</time><span class="history-category">Politics</span></div>
+ <h3>Other historic firsts in the 2026 elections</h3><p>Democrat Deb Haaland became the first Native American woman elected governor of a U.S. state (New Mexico). Minnesota elected Peggy Flanagan as the first Native American woman elected to the U.S. Senate; Michigan elected Abdul El-Sayed as the first Muslim American elected to the Senate; New Hampshire elected Chris Pappas as the first openly gay man elected to the Senate. These results mark wider milestones in civic representation.</p><details><summary>Classroom discussion</summary><p>Why is it important to document historic firsts across communities?</p></details>
+ <a class="source" href="https://www.ap.org/news-highlights/elections/2026/midterms-launch-wave-of-historic-firsts-for-some-states-and-for-the-nation/" target="_blank" rel="noopener noreferrer">Source: Associated Press ↗</a>
+ </article><article class="history-card" data-category="Politics"><div class="bf-news-visual" aria-hidden="true"><i class="fa-solid fa-landmark"></i><span>Politics • Historical context</span></div>
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><time datetime="2026-11-03">Nov 3, 2026</time><span class="history-category">Politics</span></div>
+ <h3>Hakeem Jeffries: possible historic speakership</h3><p>With Democrats winning the House majority, House Democratic leader Hakeem Jeffries is positioned to become the first Black speaker of the U.S. House. As of Dec. 18, the new House has not yet elected its speaker; that selection takes place when the new Congress convenes.</p><details><summary>Classroom discussion</summary><p>Who elects the speaker of the U.S. House, and why is this not yet a completed milestone?</p></details>
+ <a class="source" href="https://abcnews.com/Politics/black-candidates-make-history-party-lines-250-years/story?id=137851377" target="_blank" rel="noopener noreferrer">Source: ABC News ↗</a>
+ <a class="source" href="https://apnews.com/article/ef6199e25927a9ac9f4c18eae0e497cd" target="_blank" rel="noopener noreferrer">Source: Associated Press ↗</a>
+ </article><article class="history-card" data-category="STEM"><div class="bf-news-visual" aria-hidden="true"><i class="fa-solid fa-rocket"></i><span>STEM • Historical context</span></div>
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><time datetime="2026-04-10">Apr 10, 2026</time><span class="history-category">STEM</span></div>
+ <h3>Victor Glover returns from Artemis II</h3><p>NASA astronaut Victor Glover piloted Artemis II, a crewed lunar flyby that returned to Earth on April 10, 2026. The mission marked the first human journey around the Moon in more than 50 years.</p><details><summary>Classroom discussion</summary><p>Explore the difference between a lunar flyby and a lunar landing.</p></details>
+ <a class="source" href="https://www.nasa.gov/mission/artemis-ii/" target="_blank" rel="noopener noreferrer">Source: NASA ↗</a>
+ </article><article class="history-card" data-category="Culture"><div class="bf-news-visual" aria-hidden="true"><i class="fa-solid fa-book-open"></i><span>Culture • Historical context</span></div>
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><time datetime="2025-02-02">Feb 2, 2025</time><span class="history-category">Culture</span></div>
+ <h3>Beyoncé wins Album of the Year</h3><p>Beyoncé’s Cowboy Carter won Album of the Year and Best Country Album at the 2025 Grammy Awards, highlighting the continuing cultural influence of Black artists across musical genres.</p><details><summary>Classroom discussion</summary><p>How can musicians challenge assumptions about a genre?</p></details>
+ <a class="source" href="https://www.grammy.com/albums/cowboy-carter/" target="_blank" rel="noopener noreferrer">Source: Recording Academy ↗</a>
+ </article><article class="history-card" data-category="Sports"><div class="bf-news-visual" aria-hidden="true"><i class="fa-solid fa-medal"></i><span>Sports • Historical context</span></div>
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><time datetime="2024-08-05">Aug 5, 2024</time><span class="history-category">Sports</span></div>
+ <h3>Simone Biles shines in Paris</h3><p>At the Paris Olympics, Biles earned three gold medals (team, all-around and vault) and silver on floor, bringing her career Olympic medal total to 11.</p><details><summary>Classroom discussion</summary><p>What does a team medal teach us about teamwork?</p></details>
+ <a class="source" href="https://www.teamusa.com/paris-2024/olympics/sports/gymnastics" target="_blank" rel="noopener noreferrer">Source: Team USA ↗</a>
+ </article><article class="history-card" data-category="Culture"><div class="bf-news-visual" aria-hidden="true"><i class="fa-solid fa-book-open"></i><span>Culture • Historical context</span></div>
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><time datetime="2023-08-12">Aug 12, 2023</time><span class="history-category">Culture</span></div>
+ <h3>Hip-hop celebrates 50 years</h3><p>The National Museum of African American History and Culture marked hip-hop’s 50th anniversary with a block party on the National Mall, celebrating its music and cultural legacy.</p><details><summary>Classroom discussion</summary><p>Name ways that music can tell a community’s story.</p></details>
+ <a class="source" href="https://nmaahc.si.edu/about/news/national-museum-african-american-history-and-culture-celebrates-50-years-hip-hop-block" target="_blank" rel="noopener noreferrer">Source: Smithsonian NMAAHC ↗</a>
+ </article><article class="history-card" data-category="Civil rights"><div class="bf-news-visual" aria-hidden="true"><i class="fa-solid fa-scale-balanced"></i><span>Civil rights • Historical context</span></div>
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><time datetime="2023-06-16">Jun 16, 2023</time><span class="history-category">Civil rights</span></div>
+ <h3>Minneapolis policing investigation</h3><p>The U.S. Department of Justice released findings from a civil rights investigation of Minneapolis and its police department, documenting patterns of unlawful conduct. These were the department’s findings at that time, not a statement about the status of later proceedings.</p><details><summary>Classroom discussion</summary><p>What is the purpose of public oversight?</p></details>
+ <a class="source" href="https://www.justice.gov/d9/2023-06/minneapolis_findings_report.pdf" target="_blank" rel="noopener noreferrer">Source: U.S. Department of Justice ↗</a>
+ </article><article class="history-card" data-category="Civil rights"><div class="bf-news-visual"><img src="assets/map/ketanji-brown-jackson.webp" alt="Ketanji Brown Jackson"><span>Supreme Court • 2022</span></div>
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><time datetime="2022-06-30">Jun 30, 2022</time><span class="history-category">Civil rights</span></div>
+ <h3>Ketanji Brown Jackson joins the Supreme Court</h3><p>Justice Ketanji Brown Jackson became the first Black woman to serve on the United States Supreme Court when she took her oaths of office.</p><details><summary>Classroom discussion</summary><p>What role does the Supreme Court play in the United States?</p></details>
+ <a class="source" href="https://www.supremecourt.gov/about/oath/oathsofthecurrentcourt.aspx" target="_blank" rel="noopener noreferrer">Source: Supreme Court of the United States ↗</a>
+ </article><article class="history-card" data-category="Civil rights"><div class="bf-news-visual" aria-hidden="true"><i class="fa-solid fa-scale-balanced"></i><span>Civil rights • Historical context</span></div>
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><time datetime="2022-03-29">Mar 29, 2022</time><span class="history-category">Civil rights</span></div>
+ <h3>Emmett Till Antilynching Act enacted</h3><p>Named for Emmett Till, the federal law added specific lynching-related hate-crime provisions to the U.S. Code. Its enactment followed generations of advocacy.</p><details><summary>Classroom discussion</summary><p>Why can changing a law take many years?</p></details>
+ <a class="source" href="https://www.govinfo.gov/app/details/PLAW-117publ107" target="_blank" rel="noopener noreferrer">Source: U.S. Government Publishing Office ↗</a>
+ </article><article class="history-card" data-category="Civil rights"><div class="bf-news-visual" aria-hidden="true"><i class="fa-solid fa-scale-balanced"></i><span>Civil rights • Historical context</span></div>
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><time datetime="2021-06-17">Jun 17, 2021</time><span class="history-category">Civil rights</span></div>
+ <h3>Juneteenth becomes a federal holiday</h3><p>The Juneteenth National Independence Day Act established June 19 as a federal holiday, honoring the history of emancipation and the long work of those who fought for freedom.</p><details><summary>Classroom discussion</summary><p>How can communities commemorate freedom and history?</p></details>
+ <a class="source" href="https://www.govinfo.gov/app/details/PLAW-117publ17" target="_blank" rel="noopener noreferrer">Source: U.S. Government Publishing Office ↗</a>
+ </article><article class="history-card" data-category="Civil rights"><div class="bf-news-visual" aria-hidden="true"><i class="fa-solid fa-scale-balanced"></i><span>Civil rights • Historical context</span></div>
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><time datetime="2021-04-20">Apr 20, 2021</time><span class="history-category">Civil rights</span></div>
+ <h3>Verdict in the George Floyd case</h3><p>A Minnesota jury convicted former officer Derek Chauvin of murder and manslaughter in George Floyd’s death. The verdict represented a significant moment in the ongoing national conversation about accountability and civil rights.</p><details><summary>Classroom discussion</summary><p>How do courts and juries contribute to accountability?</p></details>
+ <a class="source" href="https://www.justice.gov/archives/opa/pr/statement-attorney-general-merrick-b-garland-verdict-chauvin-trial" target="_blank" rel="noopener noreferrer">Source: U.S. Department of Justice ↗</a>
+ </article><article class="history-card" data-category="Civil rights"><div class="bf-news-visual" aria-hidden="true"><i class="fa-solid fa-scale-balanced"></i><span>Civil rights • Historical context</span></div>
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><time datetime="2020-05-25">May 25, 2020</time><span class="history-category">Civil rights</span></div>
+ <h3>Remembering George Floyd</h3><p>George Floyd, a Black man, was killed in Minneapolis during a police encounter. His death prompted widespread demonstrations and renewed conversations about racial justice, policing and equal protection. This entry uses non-graphic language for classroom discussion.</p><details><summary>Classroom discussion</summary><p>Discuss how communities can peacefully advocate for fairness and dignity.</p></details>
+ <a class="source" href="https://www.justice.gov/d9/2023-06/minneapolis_findings_report.pdf" target="_blank" rel="noopener noreferrer">Source: U.S. Department of Justice ↗</a>
+ </article></div>
+ <div class="history-actions"><a class="history-link" href="https://www.smithsonianmag.com/tag/african-american-history-museum/" target="_blank" rel="noopener noreferrer">More Smithsonian news ↗</a><a class="history-link" href="https://www.archives.gov/news/topics/juneteenth" target="_blank" rel="noopener noreferrer">National Archives resources ↗</a></div>
+ </div>
+ <div class="history-section" id="bh365-music"><div><h2>BH365 Music Lounge</h2><p class="history-sub">The curriculum soundtrack produced by Khao blends hip-hop and history. Listen through the publisher’s official video and authorized music outlets. Educators should preview tracks before classroom playback.</p></div>
+ <div class="history-music">
+ <div class="music-panel"><div class="history-kicker">Official music video · Vimeo</div><h3>Black Is Beautiful</h3><p class="history-sub">Khao featuring J Morris and MRK SX</p>
+ <div class="music-video" id="bh365-music-video"><div><button type="button" aria-label="Load official Black Is Beautiful music video" id="bh365-video-load"><i class="fa-solid fa-play"></i></button><p class="history-sub" style="margin-top:12px">Play official video</p></div></div>
+ <div class="history-actions"><button class="history-link" id="bh365-video-stop" type="button" hidden>Stop video</button><a class="history-link" href="https://blackhistory365education.shop/products/black-history-365-the-album-vol-1-2" target="_blank" rel="noopener noreferrer">Watch on BH365's official store ↗</a></div></div>
+ <div class="music-panel"><div class="history-kicker">The official soundtrack</div><h3>Khao Presents BH365</h3>
+ <div class="music-album"><i class="fa-brands fa-apple"></i><div><a href="https://music.apple.com/us/album/khao-presents-bh365-volume-1/1611269232" target="_blank" rel="noopener noreferrer">Volume 1 · Apple Music ↗</a><p class="history-sub">From ancient African civilizations to the Harlem Renaissance and civil rights.</p></div></div>
+ <div class="music-album"><i class="fa-brands fa-apple"></i><div><a href="https://music.apple.com/us/album/khao-presents-bh365-volume-2/1611420416" target="_blank" rel="noopener noreferrer">Volume 2 · Apple Music ↗</a><p class="history-sub">Culture, music, education, sports and other contributions.</p></div></div>
+ <div class="history-actions"><a class="history-link" href="https://blackhistory365education.shop/products/black-history-365-the-album-vol-1-2" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-music"></i> Buy the digital album ↗</a><a class="history-link" href="https://blackhistory365education.shop/products/bh365-album-songbook" target="_blank" rel="noopener noreferrer">Shop the songbook ↗</a><a class="history-link" href="https://www.youtube.com/watch?v=l71hyTcLAb0" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></div>
+ <p class="history-sub">Music remains hosted by its original providers; playback and subscription access depend on their terms. No tracks are copied or redistributed here.</p></div></div></div></section>
     <section id="tab-dashboard" class="module-section hidden bhx-dash">
       <!-- Profile & progress -->
       <div id="dashboard-panel-overview" class="bhx-dash-top">
@@ -2347,7 +2713,31 @@
         </div>
       </div>
     </section>
-  </main>
+  <section id="tab-classroom" class="module-section hidden bh-future">
+ <div class="bf-hero" style="--hero:url('assets/img/exhibits/african-civilizations.jpg')"><div><p class="bf-kicker">BH365 • IMMERSIVE LEARNING</p><h1>History comes alive.</h1><p>Discover, solve and explore with your class. Play on any screen or step into a spatial learning mission.</p><div class="bf-actions"><button data-bf="vr" class="bf-gold">Enter VR classroom</button><button data-bf="ar">Explore in AR</button><button onclick="switchTab('teachers')">Teacher resources</button></div></div></div>
+ <div class="bf-metrics"><div><small>Correct answers</small><strong id="bf-score">0</strong></div><div><small>Questions completed</small><strong id="bf-count">0</strong></div><div><small>Classroom session</small><strong id="bf-team-title">Team 1</strong></div></div>
+ <h2>Choose your mission</h2><div id="bf-missions" class="bf-grid bf-three"></div>
+ <div class="bf-game bf-panel"><div><img id="bf-question-img" class="bf-game-img" alt="Historical context"><div id="bf-visual-caption" class="bf-muted"></div></div><div><p class="bf-kicker" id="bf-mission-label">Mission</p><h2 id="bf-question"></h2><div id="bf-choices" class="bf-choice-grid"></div><div id="bf-feedback" role="status" aria-live="polite"></div><div class="bf-actions"><button data-bf="next" class="bf-gold">Next challenge</button><button data-bf="read">Read aloud</button><button data-bf="restart">Restart mission</button></div></div></div>
+ <div class="bf-panel"><h2>Classroom toolkit</h2><p>Use one device per team or project the questions to a class. Scores are stored on this device only.</p><div class="bf-actions"><label>Team <select id="bf-team"><option>Team 1</option><option>Team 2</option><option>Team 3</option><option>Team 4</option></select></label><button data-bf="export">Export class scores (CSV)</button><button data-bf="share">Copy classroom link</button><button data-bf="print">Print lesson guide</button></div><div id="bf-team-scores"></div><div class="bf-grid"><article><h3>Explore real artifacts</h3><p>Inspect objects, discuss their purpose and compare inventions.</p><button onclick="switchTab('arlab')">Open AR artifact lab</button></article><article><h3>History in context</h3><p>Find places, trace routes and connect people to events.</p><button onclick="switchTab('globalmap')">Open interactive map</button></article><article><h3>Current events discussion</h3><p>Compare primary sources and reflect on civic participation.</p><button onclick="switchTab('historynews')">Open news &amp; facts</button></article></div></div>
+ <div class="bf-panel"><h2>Teacher discussion guide</h2><ol class="bf-guide"><li>Start with a visual: what details can students identify?</li><li>Play a five-question mission in teams. Discuss why each answer matters.</li><li>Explore an artifact or map location, then connect it to a source.</li><li>Ask students to create a short reflection or career connection.</li></ol><p class="bf-muted">Explore supporting collections: <a href="https://www.nps.gov/articles/montgomery-bus-boycott.htm" target="_blank" rel="noopener noreferrer">National Park Service</a> · <a href="https://www.nasa.gov/history/history-makers-and-barrier-breakers-nasa-interns-share-the-women-who-inspire-them/" target="_blank" rel="noopener noreferrer">NASA</a> · <a href="https://nmaahc.si.edu/" target="_blank" rel="noopener noreferrer">Smithsonian NMAAHC</a></p></div>
+</section>
+<section id="tab-glasses" class="module-section hidden bh-future">
+ <div class="bf-hero bf-glasses-hero" style="--hero:url('assets/img/exhibits/harlem-renaissance.jpg')"><div><p class="bf-kicker">BH365 • SPATIAL DASHBOARD</p><h1>Learn in your line of sight.</h1><p>A glanceable, high-contrast dashboard for supported XR hardware and browser-enabled glasses.</p><div class="bf-actions"><button data-bf="hud-vr" class="bf-gold">Launch spatial VR dashboard</button><button data-bf="hud-ar">Launch spatial AR dashboard</button><button data-bf="voice">Voice commands</button></div><p id="bf-xr-status" role="status">Checking browser support…</p></div></div>
+ <div class="bf-hud" id="bf-hud"><div class="bf-hud-head"><span>BH365 / LEARNING HUD</span><span id="bf-hud-clock"></span></div><div class="bf-metrics"><div><small>Current mission</small><strong id="bf-hud-mission">History</strong></div><div><small>Correct</small><strong id="bf-hud-score">0</strong></div><div><small>Answered</small><strong id="bf-hud-count">0</strong></div></div><div class="bf-grid bf-three"><button data-bf="glasses-play"><i class="fa-solid fa-gamepad"></i> Continue mission</button><button onclick="switchTab('museum')"><i class="fa-solid fa-landmark"></i> Museum</button><button onclick="switchTab('arlab')"><i class="fa-solid fa-cube"></i> Artifact explorer / AR</button><button onclick="switchTab('globalmap')"><i class="fa-solid fa-map"></i> World map</button><button onclick="switchTab('historynews')"><i class="fa-solid fa-newspaper"></i> News &amp; music</button><button onclick="switchTab('career')"><i class="fa-solid fa-briefcase"></i> Career portal</button></div><div class="bf-actions"><button data-bf="read">Speak current question</button><button data-bf="contrast">Toggle high contrast</button><button data-bf="fullscreen">Focus / fullscreen</button></div></div><p class="bf-muted">Use touch, keyboard Tab/Enter or controller selection. Voice recognition and immersive mode depend on your device/browser; devices without WebXR can use this dashboard in 2D. Do not use while walking or driving.</p><p id="bf-voice-status" role="status"></p>
+</section>
+<section id="tab-career" class="module-section hidden bh-future">
+ <div class="bf-hero" style="--hero:url('assets/img/exhibits/black-inventors.jpg')"><div><p class="bf-kicker">BH365 • FUTURE READY</p><h1>Your next chapter starts here.</h1><p>Discover career pathways, find education and funding opportunities, and prepare to apply.</p><div class="bf-actions"><a class="bf-gold" href="#bf-opportunities">Explore opportunities</a><a href="#bf-prep">Build your application toolkit</a></div></div></div>
+ <h2>Explore career pathways</h2><div id="bf-pathways" class="bf-grid bf-three"></div>
+ <div id="bf-path-detail" class="bf-panel" aria-live="polite"></div>
+ <h2 id="bf-opportunities">Opportunity finder</h2><p>Search official resource providers and current listings. Always confirm deadlines, cost, eligibility and application details at the source.</p>
+ <div class="bf-actions bf-filters"><input type="search" id="bf-resource-search" placeholder="Search careers, scholarships, training…" aria-label="Search resources"><select id="bf-resource-filter" aria-label="Resource category"><option value="all">All opportunities</option><option>Training</option><option>Certifications</option><option>Jobs</option><option>Scholarships</option><option>Grants</option><option>College prep</option><option>Videos</option><option value="saved">Saved resources</option></select></div><div id="bf-resource-count" role="status"></div><div id="bf-resources" class="bf-grid bf-three"></div>
+ <h2 id="bf-prep">Application studio</h2><div class="bf-grid"><article class="bf-panel"><h3>Resume builder</h3><p>Draft and download a plain-text resume. Your entries stay in this form, not on a server.</p><form id="bf-resume"><label>Name<input name="name" required maxlength="100"></label><label>Professional summary<textarea name="summary" required rows="3"></textarea></label><label>Education and training<textarea name="education" rows="3"></textarea></label><label>Skills and certifications<textarea name="skills" rows="3"></textarea></label><label>Experience and projects<textarea name="experience" rows="4"></textarea></label><button class="bf-gold" type="submit">Download resume</button></form></article>
+ <article class="bf-panel"><h3>Interview practice</h3><p>Practice aloud or draft an answer using the STAR method.</p><h4 id="bf-interview-question"></h4><textarea id="bf-interview-draft" rows="5" aria-label="Practice answer" placeholder="Situation, Task, Action, Result"></textarea><details><summary>Answer coaching</summary><p id="bf-interview-tip"></p></details><div class="bf-actions"><button data-bf="interview-next">Next question</button><button data-bf="interview-read">Read question</button></div></article>
+ <article class="bf-panel"><h3>College &amp; job readiness</h3><p>Track your preparation on this browser.</p><div id="bf-checklist"></div><div class="bf-progress"><span id="bf-check-progress"></span></div><p id="bf-check-count"></p><button data-bf="check-export">Download preparation checklist</button></article>
+ <article class="bf-panel"><h3>Application tracker</h3><p>Add an opportunity and deadline. No account or remote sync.</p><form id="bf-application"><label>Opportunity<input name="title" required maxlength="100"></label><label>Deadline<input type="date" name="date"></label><button class="bf-gold">Add to tracker</button></form><div id="bf-app-list"></div></article></div>
+</section>
+
+</main>
 
   <!-- ===================================================================== -->
   <!-- MODALS: ENCYCLOPEDIA ARCHIVE EXPLORER & VR HEADSET INFO               -->
@@ -2437,10 +2827,12 @@
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
     import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
     import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
     import { Sky } from 'three/addons/objects/Sky.js';
+    import { ADDITIONAL_PIONEERS, POP_CULTURE_QUESTIONS } from './assets/bh365-expansion.js';
 
     // -----------------------------------------------------------------------
     // 1. SAFE STORAGE & GLOBAL APPLICATION STATE
@@ -2659,9 +3051,200 @@
       if (grid) grid.style.gridTemplateColumns = panelKey === 'all' ? '' : '1fr';
     }
 
+    // Curated news filters and consent-based official music video.
+    let historyCategory = 'All';
+    const musicVideoHolder = document.getElementById('bh365-music-video');
+    const musicVideoPlaceholder = musicVideoHolder.innerHTML;
+    function filterHistoryNews() {
+      const q = document.getElementById('history-search').value.toLowerCase().trim();
+      let count = 0;
+      document.querySelectorAll('#tab-historynews .history-card').forEach(card => {
+        card.hidden = !(historyCategory === 'All' || historyCategory === card.dataset.category) ||
+          (q.length > 0 && !card.textContent.toLowerCase().includes(q));
+        if (!card.hidden) count++;
+      });
+      document.getElementById('history-results').textContent = count ? count + (count === 1 ? ' milestone' : ' milestones') : 'No matching milestones. Try another search or category.';
+    }
+    function stopHistoryMusic() {
+      if (!musicVideoHolder.querySelector('iframe')) return;
+      musicVideoHolder.innerHTML = musicVideoPlaceholder;
+      document.getElementById('bh365-video-stop').hidden = true;
+    }
+    function setupHistoryNews() {
+      document.querySelectorAll('[data-history-filter]').forEach(button => button.addEventListener('click', () => {
+        historyCategory = button.dataset.historyFilter;
+        document.querySelectorAll('[data-history-filter]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+        filterHistoryNews();
+      }));
+      document.getElementById('history-search').addEventListener('input', filterHistoryNews);
+      musicVideoHolder.addEventListener('click', event => {
+        if (!event.target.closest('#bh365-video-load')) return;
+        const frame = document.createElement('iframe');
+        frame.src = 'https://player.vimeo.com/video/512012629?h=601c410fbb&autopause=1&autoplay=1';
+        frame.title = 'Khao - Black Is Beautiful (Official Music Video)';
+        frame.allow = 'autoplay; fullscreen; picture-in-picture';
+        frame.allowFullscreen = true;
+        frame.referrerPolicy = 'strict-origin-when-cross-origin';
+        musicVideoHolder.replaceChildren(frame);
+        document.getElementById('bh365-video-stop').hidden = false;
+      });
+      document.getElementById('bh365-video-stop').addEventListener('click', stopHistoryMusic);
+      filterHistoryNews();
+    }
+
+    // BH365 future-ready learning modules, local-only progress.
+    const bfImg = (s) => 'assets/map/' + s + '.webp';
+    const bfEx = (s) => 'assets/img/exhibits/' + s + '.jpg';
+    const bfMissions = [
+      {name:'Freedom & civil rights',img:bfEx('montgomery-boycott'),desc:'Explore resistance, leadership and civic change.',q:[
+       ['Who helped freedom seekers through the Underground Railroad?',['Harriet Tubman','Mae Jemison','Lewis Latimer','Langston Hughes'],0,'Harriet Tubman escaped slavery and returned to help other people reach freedom.',bfImg('harriet-tubman')],
+       ['What event followed Rosa Parks’ 1955 arrest?',['Harlem Renaissance','Montgomery Bus Boycott','Moon landing','March on Washington'],1,'The Montgomery Bus Boycott challenged segregated public transportation.',bfImg('rosa-parks')],
+       ['Which came first?',['1964 Civil Rights Act','1955 Montgomery Bus Boycott','1965 Voting Rights Act','1969 Moon landing'],1,'The boycott began in 1955 and became a landmark civil rights campaign.',bfEx('montgomery-boycott')],
+       ['Who became the first Black woman on the U.S. Supreme Court in 2022?',['Katherine Johnson','Rosa Parks','Ketanji Brown Jackson','Mae Jemison'],2,'Ketanji Brown Jackson joined the Court in 2022.',bfImg('ketanji-brown-jackson')],
+       ['Which law challenged racial discrimination in voting in 1965?',['Voting Rights Act','GI Bill','Social Security Act','Sherman Act'],0,'The Voting Rights Act of 1965 prohibited discriminatory voting practices.',bfEx('montgomery-boycott')]]},
+      {name:'Innovation detective',img:bfEx('black-inventors'),desc:'Match pioneers with remarkable discoveries.',q:[
+       ['Which device is Garrett Morgan known for improving?',['Traffic signal','Printing press','Telescope','Electric guitar'],0,'Morgan patented a three-position traffic signal in 1923.',bfImg('garrett-morgan')],
+       ['Which inventor helped improve carbon filaments for electric lamps?',['Mae Jemison','Lewis Latimer','Langston Hughes','Rosa Parks'],1,'Latimer patented a method for manufacturing carbon filaments in 1882.',bfImg('lewis-latimer')],
+       ['Who calculated flight trajectories for NASA?',['Bessie Coleman','Ketanji Brown Jackson','Katherine Johnson','Harriet Tubman'],2,'Johnson’s mathematical work contributed to early U.S. space missions.',bfImg('katherine-johnson')],
+       ['Who became the first Black woman in space in 1992?',['Mae Jemison','Katherine Johnson','Bessie Coleman','Rosa Parks'],0,'Mae Jemison flew aboard Space Shuttle Endeavour.',bfImg('mae-jemison')],
+       ['Who earned an international pilot license in 1921?',['Rosa Parks','Bessie Coleman','Katherine Johnson','Mae Jemison'],1,'Bessie Coleman earned her license in France after facing discrimination in the U.S.',bfImg('bessie-coleman')]]},
+      {name:'Culture & global history',img:bfEx('harlem-renaissance'),desc:'Connect literature, art and African civilizations.',q:[
+       ['Mansa Musa ruled which West African empire?',['Roman Empire','Mali Empire','Ottoman Empire','Inca Empire'],1,'Mali was a major center of learning and trade.',bfImg('mansa-musa')],
+       ['Which writer became a leading voice of the Harlem Renaissance?',['Lewis Latimer','Garrett Morgan','Langston Hughes','Bessie Coleman'],2,'Langston Hughes wrote poetry, plays and other works that explored Black American life.',bfImg('langston-hughes')],
+       ['Which city was known for its historic manuscripts and scholarship?',['Timbuktu','Chicago','Sydney','Tokyo'],0,'Timbuktu was an important center of learning in West Africa.',bfEx('african-civilizations')],
+       ['Which came first?',['Harlem Renaissance','1992 spaceflight of Mae Jemison','1955 Montgomery Bus Boycott','14th-century reign of Mansa Musa'],3,'Mansa Musa ruled the Mali Empire centuries before the other events.',bfImg('mansa-musa')],
+       ['Which source is best for checking the date of an historical event?',['An anonymous meme','A random comment','A museum or archival record','A fictional film alone'],2,'Reliable archives and museums provide evidence and context.',bfEx('harlem-renaissance')]]}
+    ];
+    const bfPaths=[
+     ['Technology & engineering','katherine-johnson','Katherine Johnson','Explore math and computing','Practice a project','Compare IT and engineering credentials','Apply for internships','Training'],
+     ['Health & science','mae-jemison','Mae Jemison','Explore health/science roles','Build science skills','Check accredited programs and licensing','Find internships','College prep'],
+     ['Skilled trades & aviation','bessie-coleman','Bessie Coleman','Explore trades and aviation','Find an apprenticeship','Verify safety/licensing requirements','Apply for paid training','Jobs'],
+     ['Creative media & business','langston-hughes','Langston Hughes','Choose a creative focus','Build a portfolio','Learn marketing and project skills','Pitch or apply','Training'],
+     ['Law, education & public service','ketanji-brown-jackson','Ketanji Brown Jackson','Explore public service','Compare degrees & requirements','Volunteer or intern','Apply for early career roles','Jobs'],
+     ['Entrepreneurship & invention','garrett-morgan','Garrett Morgan','Identify a customer problem','Prototype a solution','Research business training','Explore eligible funding','Grants']
+    ];
+    const bfResources=[
+     ['Training','CareerOneStop training finder','Find local training, programs and workforce resources.','https://www.careeronestop.org/Toolkit/Training/training.aspx'],
+     ['Training','Registered apprenticeships','Find paid apprenticeship opportunities and learn how to apply.','https://www.apprenticeship.gov/career-seekers'],
+     ['Training','Grow with Google','Online skills training in IT, data, marketing, UX and more. Some programs charge fees.','https://grow.google/certificates/'],
+     ['Certifications','CareerOneStop certification finder','Compare industry credentials, examination requirements and providers.','https://www.careeronestop.org/Toolkit/Training/find-certifications.aspx'],
+     ['Certifications','Google Career Certificates','Explore certificate programs; a certificate is not the same as a professional license.','https://grow.google/certificates/'],
+     ['Jobs','USAJOBS federal jobs','Search current federal job postings and requirements.','https://www.usajobs.gov/'],
+     ['Jobs','USAJOBS early careers','Explore internships and pathways for students and recent graduates.','https://www.usajobs.gov/EarlyCareers'],
+     ['Jobs','Apprenticeship job finder','Search current registered apprenticeship openings.','https://www.apprenticeship.gov/apprenticeship-job-finder'],
+     ['Scholarships','UNCF scholarship directory','Explore published scholarship opportunities and eligibility.','https://uncf.org/scholarships'],
+     ['Scholarships','TMCF open scholarships','Browse open Thurgood Marshall College Fund opportunities.','https://tmcf.org/scholarships/open-scholarships/'],
+     ['Scholarships','TMCF Enterprise Access HBCU Scholarship','2027–28: up to $15,000. Check HBCU enrollment, GPA, FAFSA and financial need requirements.','https://tmcf.org/open-scholarships/2027-2028-tmcf-enterprise-access-hbcu-scholarship/','Listed deadline: Jan 8, 2027 • 11:59 PM ET'],
+     ['Scholarships','TMCF Google ASBC HBCU Bridge Builders','2027–28: up to $2,500 for eligible incoming freshmen. Read the full criteria.','https://tmcf.org/open-scholarships/2027-2028-tmcf-google-asbc-hbcu-bridge-builders-scholarship/','Listed deadline: Apr 23, 2027 • 11:59 PM ET'],
+     ['Grants','Grants.gov opportunities','Search current federal grant notices. Many require an eligible organization, not an individual.','https://www.grants.gov/search-grants/'],
+     ['Grants','Federal grant eligibility','Learn who can apply before preparing a grant proposal.','https://www.grants.gov/learn-grants/grant-eligibility'],
+     ['College prep','FAFSA federal student aid','Start the official financial aid application and review current requirements.','https://studentaid.gov/h/apply-for-aid/fafsa'],
+     ['College prep','College Scorecard','Compare schools, costs, programs and outcomes.','https://collegescorecard.ed.gov/'],
+     ['College prep','Official SAT practice','Prepare with Khan Academy practice materials.','https://www.khanacademy.org/digital-sat'],
+     ['Videos','Certification finder tutorial','CareerOneStop video: how to research professional credentials.','https://www.youtube.com/watch?v=HUReMLm-YDA'],
+     ['Videos','CareerOneStop video overview','Learn how to explore workforce tools and training resources.','https://cloudfront.careeronestop.org/Videos/CareerOneStopTutorialVideos/cos-overview-workforce-professionals-video-AD.aspx'],
+     ['Videos','CareerOneStop occupation profiles','Explore occupational information and career videos.','https://www.careeronestop.org/Toolkit/Careers/Occupations/occupation-profile-help.aspx']
+    ];
+    const bfIcons={'Training':'graduation-cap','Certifications':'certificate','Jobs':'briefcase','Scholarships':'award','Grants':'hand-holding-dollar','College prep':'school','Videos':'circle-play'};
+    const bfReadiness=['Identify two career interests','Compare two education or training programs','Research scholarship and aid eligibility','Prepare resume and portfolio','Request references or recommendations','Practice three interview questions','Review application deadlines','Submit and follow up'];
+    const bfInterview=[['Tell me about yourself.','Connect your education, skills and one relevant achievement to the opportunity.'],['Describe a challenge you solved.','Use STAR: situation, task, actions you personally took, and result.'],['Why are you interested in this opportunity?','Reference the actual program or employer and explain how your goals align.'],['Describe a team project.','Explain your contribution, communication and what the team achieved.'],['Tell me about a skill you are developing.','Show how you practice, seek feedback and measure improvement.']];
+    const bf$ = id=>document.getElementById(id);
+    const bfEscape = s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const bfLoad = (k,d)=>{try{return JSON.parse(localStorage.getItem('bh365_future_'+k))??d}catch{return d}};
+    const bfSave = (k,v)=>{try{localStorage.setItem('bh365_future_'+k,JSON.stringify(v))}catch{}};
+    let bfTeams=bfLoad('teams',{}),bfSaved=bfLoad('saved',[]),bfChecks=bfLoad('checks',[]),bfApps=bfLoad('apps',[]),bfTeam='Team 1',bfMission=0,bfIndex=0,bfAnswer=null,bfPath=0,bfInterviewIndex=0,bfReady=false,bfXr=null;
+    function bfTotals(){return bfTeams[bfTeam]||{correct:0,total:0}}
+    function bfQ(){return bfMissions[bfMission].q[bfIndex]}
+    function bfImageFallback(img){img.onerror=()=>{img.onerror=null;img.src=bfEx('black-inventors')}}
+    function bfRenderGame(){
+      const q=bfQ(),m=bfMissions[bfMission],t=bfTotals();
+      bf$('bf-score').textContent=t.correct;bf$('bf-count').textContent=t.total;bf$('bf-team-title').textContent=bfTeam;
+      bf$('bf-hud-score').textContent=t.correct;bf$('bf-hud-count').textContent=t.total;bf$('bf-hud-mission').textContent=m.name;
+      bf$('bf-mission-label').textContent=m.name+' • '+(bfIndex+1)+'/'+m.q.length;bf$('bf-question').textContent=q[0];bf$('bf-question-img').src=q[4];bfImageFallback(bf$('bf-question-img'));
+      bf$('bf-visual-caption').textContent='BH365 historical archive • '+m.name;
+      bf$('bf-choices').innerHTML=q[1].map((a,i)=>'<button data-bf-answer="'+i+'" '+(bfAnswer!==null?'disabled':'')+' class="'+(bfAnswer!==null&&i===q[2]?'bf-correct':bfAnswer===i?'bf-wrong':'')+'">'+bfEscape(a)+'</button>').join('');
+      bf$('bf-feedback').textContent=bfAnswer===null?'Choose the best answer.':(bfAnswer===q[2]?'Correct! ':'Not quite. Correct answer: '+q[1][q[2]]+'. ')+q[3];
+      document.querySelectorAll('[data-bf-mission]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.bfMission===bfMission)));
+      bf$('bf-team-scores').textContent=['Team 1','Team 2','Team 3','Team 4'].map(n=>n+': '+(bfTeams[n]?.correct||0)+'/'+(bfTeams[n]?.total||0)).join('  •  ');
+      if(bfXr)bfXr.redraw();
+    }
+    function bfChoose(i){if(bfAnswer!==null||i<0||i>3)return;bfAnswer=i;const t=bfTotals();t.total++;if(i===bfQ()[2])t.correct++;bfTeams[bfTeam]=t;bfSave('teams',bfTeams);bfRenderGame()}
+    function bfNext(){if(bfAnswer===null){bf$('bf-feedback').textContent='Choose an answer first.';return}bfIndex=(bfIndex+1)%bfMissions[bfMission].q.length;bfAnswer=null;bfRenderGame()}
+    function bfDownload(name,data,type='text/plain'){const url=URL.createObjectURL(new Blob([data],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+    function bfSpeak(s){if(!('speechSynthesis'in window))return showToast('Read aloud','Unavailable in this browser.');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.rate=.9;speechSynthesis.speak(u)}
+    function bfRead(){const q=bfQ();bfSpeak(q[0]+'. '+q[1].join('. ')+(bfAnswer!==null?'. '+q[3]:''))}
+    function bfRenderPaths(){bf$('bf-pathways').innerHTML=bfPaths.map((p,i)=>'<button class="bf-tile" data-bf-path="'+i+'" aria-pressed="'+(i===bfPath)+'"><img loading="lazy" src="'+bfImg(p[1])+'" alt="'+bfEscape(p[2])+'"><span class="bf-tile-body"><b>'+bfEscape(p[0])+'</b><small>Career inspiration: '+bfEscape(p[2])+'</small></span></button>').join('');bf$('bf-pathways').querySelectorAll('img').forEach(bfImageFallback);const p=bfPaths[bfPath];bf$('bf-path-detail').innerHTML='<h3>'+bfEscape(p[0])+' roadmap</h3><div class="bf-path-list">'+p.slice(3,7).map((v,i)=>'<div class="bf-path-step"><span class="bf-tag">STEP '+(i+1)+'</span><p>'+bfEscape(v)+'</p></div>').join('')+'</div><button data-bf-path-filter="'+bfEscape(p[7])+'">Find matching resources</button>'}
+    function bfRenderResources(){const filter=bf$('bf-resource-filter').value,q=bf$('bf-resource-search').value.trim().toLowerCase();let n=0;bf$('bf-resources').innerHTML=bfResources.map((a,i)=>{if(filter!=='all'&&(filter==='saved'?!bfSaved.includes(i):a[0]!==filter))return '';if(q&&!a.join(' ').toLowerCase().includes(q))return '';n++;return '<article class="bf-resource"><span class="bf-icon"><i class="fa-solid fa-'+bfIcons[a[0]]+'"></i></span><span class="bf-tag">'+a[0]+'</span><h3>'+bfEscape(a[1])+'</h3><p>'+bfEscape(a[2])+'</p>'+(a[4]?'<p class="bf-date">'+bfEscape(a[4])+'</p>':'')+'<div class="bf-actions"><a href="'+a[3]+'" target="_blank" rel="noopener noreferrer">'+(a[0]==='Videos'?'Watch video':'Visit source')+' ↗</a><button data-bf-save="'+i+'" aria-pressed="'+bfSaved.includes(i)+'">'+(bfSaved.includes(i)?'Saved ✓':'Save')+'</button></div></article>'}).join('');bf$('bf-resource-count').textContent=n+' resources • official external sources';if(!n)bf$('bf-resources').innerHTML='<p>No results. Try another keyword or category.</p>'}
+    function bfRenderPrep(){bf$('bf-checklist').innerHTML=bfReadiness.map((v,i)=>'<label><input type="checkbox" data-bf-check="'+i+'" '+(bfChecks.includes(i)?'checked':'')+'> '+bfEscape(v)+'</label>').join('');bf$('bf-check-progress').style.width=(bfChecks.length/bfReadiness.length*100)+'%';bf$('bf-check-count').textContent=bfChecks.length+' of '+bfReadiness.length+' complete';bf$('bf-interview-question').textContent=bfInterview[bfInterviewIndex][0];bf$('bf-interview-tip').textContent=bfInterview[bfInterviewIndex][1];bf$('bf-app-list').innerHTML=bfApps.map((a,i)=>'<div class="bf-app-row"><b>'+bfEscape(a.title)+'</b><p>'+bfEscape(a.date||'No deadline')+'</p><label>Status<select data-bf-app="'+i+'">'+['Planning','In progress','Submitted','Follow-up','Closed'].map(s=>'<option '+(a.status===s?'selected':'')+'>'+s+'</option>').join('')+'</select></label><button data-bf-remove="'+i+'">Remove</button></div>').join('')||'<p class="bf-muted">No applications tracked yet.</p>'}
+    function bfVoice(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){bf$('bf-voice-status').textContent='Voice commands are not supported on this browser.';return}try{const r=new R();r.lang='en-US';r.onresult=e=>{const s=e.results[0][0].transcript.toLowerCase();const map={'classroom':'classroom','museum':'museum','artifact':'arlab','career':'career','map':'globalmap','news':'historynews','dashboard':'glasses'};const match=Object.keys(map).find(k=>s.includes(k));if(match)switchTab(map[match]);bf$('bf-voice-status').textContent=match?'Opened '+match:'Try “museum”, “classroom”, “career”, “map”, or “news”.'};r.onerror=()=>bf$('bf-voice-status').textContent='Voice recognition could not start; use dashboard buttons.';r.onend=()=>{};bf$('bf-voice-status').textContent='Listening: say museum, classroom, career, map, or news.';r.start()}catch{bf$('bf-voice-status').textContent='Unable to start voice recognition.'}}
+    function bfInit(){
+     if(bfReady)return;bfReady=true;
+     bf$('bf-missions').innerHTML=bfMissions.map((m,i)=>'<button class="bf-tile" data-bf-mission="'+i+'"><img src="'+m.img+'" alt=""><span class="bf-tile-body"><b>'+m.name+'</b><small>'+m.desc+'</small></span></button>').join('');
+     bfRenderGame();bfRenderPaths();bfRenderResources();bfRenderPrep();
+     bf$('bf-resource-search').addEventListener('input',bfRenderResources);bf$('bf-resource-filter').addEventListener('change',bfRenderResources);
+     bf$('bf-team').addEventListener('change',e=>{bfTeam=e.target.value;bfAnswer=null;bfIndex=0;bfRenderGame()});
+     bf$('bf-resume').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);bfDownload('BH365-resume.txt',f.get('name')+'\n\nSUMMARY\n'+f.get('summary')+'\n\nEDUCATION & TRAINING\n'+f.get('education')+'\n\nSKILLS & CERTIFICATIONS\n'+f.get('skills')+'\n\nEXPERIENCE & PROJECTS\n'+f.get('experience'));});
+     bf$('bf-application').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);bfApps.push({title:String(f.get('title')).trim(),date:f.get('date'),status:'Planning'});bfSave('apps',bfApps);e.target.reset();bfRenderPrep()});
+     bf$('tab-career').addEventListener('change',e=>{const d=e.target.dataset;if(d.bfCheck!==undefined){const i=+d.bfCheck;bfChecks=e.target.checked?[...new Set([...bfChecks,i])]:bfChecks.filter(v=>v!==i);bfSave('checks',bfChecks);bfRenderPrep()}if(d.bfApp!==undefined){bfApps[+d.bfApp].status=e.target.value;bfSave('apps',bfApps)}});
+     document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b||!b.closest('.bh-future'))return;const d=b.dataset,k=d.bf;
+      if(d.bfMission!==undefined){bfMission=+d.bfMission;bfIndex=0;bfAnswer=null;bfRenderGame()}
+      if(d.bfAnswer!==undefined)bfChoose(+d.bfAnswer);
+      if(d.bfPath!==undefined){bfPath=+d.bfPath;bfRenderPaths()}
+      if(d.bfPathFilter){bf$('bf-resource-filter').value=d.bfPathFilter;bf$('bf-resource-search').value='';bfRenderResources();bf$('bf-opportunities').scrollIntoView()}
+      if(d.bfSave!==undefined){const i=+d.bfSave;bfSaved=bfSaved.includes(i)?bfSaved.filter(v=>v!==i):[...bfSaved,i];bfSave('saved',bfSaved);bfRenderResources()}
+      if(d.bfRemove!==undefined){bfApps.splice(+d.bfRemove,1);bfSave('apps',bfApps);bfRenderPrep()}
+      if(k==='next')bfNext();if(k==='restart'){bfIndex=0;bfAnswer=null;bfRenderGame()}if(k==='read')bfRead();
+      if(k==='export')bfDownload('BH365-class-scores.csv','Team,Correct,Answered\n'+['Team 1','Team 2','Team 3','Team 4'].map(n=>n+','+(bfTeams[n]?.correct||0)+','+(bfTeams[n]?.total||0)).join('\n'),'text/csv');
+      if(k==='share'){const u=new URL(location.href);u.search='?tab=classroom';u.hash='';if(navigator.clipboard)navigator.clipboard.writeText(u.href).then(()=>showToast('Classroom','Link copied')).catch(()=>prompt('Copy classroom link',u.href));else prompt('Copy classroom link',u.href)}
+      if(k==='print')window.print();if(k==='voice')bfVoice();if(k==='contrast')bf$('bf-hud').classList.toggle('bf-contrast');if(k==='fullscreen'){if(document.fullscreenElement)document.exitFullscreen?.();else bf$('bf-hud').requestFullscreen?.().catch(()=>showToast('Fullscreen','Unavailable in this browser'))}
+      if(k==='glasses-play')switchTab('classroom');
+      if(k==='interview-next'){bfInterviewIndex=(bfInterviewIndex+1)%bfInterview.length;bf$('bf-interview-draft').value='';bfRenderPrep()}if(k==='interview-read')bfSpeak(bfInterview[bfInterviewIndex][0]);
+      if(k==='check-export')bfDownload('BH365-readiness-checklist.txt',bfReadiness.map((v,i)=>(bfChecks.includes(i)?'[x] ':'[ ] ')+v).join('\n'));
+      if(['vr','ar','hud-vr','hud-ar'].includes(k))bfStartXR(k.includes('ar')?'immersive-ar':'immersive-vr',k.startsWith('hud'));
+     });
+     bf$('bf-hud-clock').textContent=new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+     if(navigator.xr)Promise.all(['immersive-vr','immersive-ar'].map(k=>navigator.xr.isSessionSupported(k).catch(()=>false))).then(([v,a])=>bf$('bf-xr-status').textContent='Immersive VR: '+(v?'available':'not available')+' • AR: '+(a?'available':'not available')+'. 2D dashboard always available.');else bf$('bf-xr-status').textContent='WebXR not detected. Use the 2D dashboard.';
+    }
+    async function bfStartXR(mode,hud){
+      if(bfXr)return;
+      if(!navigator.xr){showToast('XR unavailable','Use the interactive 2D dashboard or classroom.');return}
+      let session,renderer,overlay,scene,root,controllerList=[],texture,geometry,material,canvas,ctx,actionRects=[],placed=false;
+      try{
+        session=await navigator.xr.requestSession(mode,{optionalFeatures:['local-floor','hand-tracking']});
+        overlay=document.createElement('div');overlay.className='bf-xr-overlay';const exit=document.createElement('button');exit.textContent='Exit XR';exit.onclick=()=>session.end();overlay.append(exit);document.body.append(overlay);
+        renderer=new THREE.WebGLRenderer({alpha:mode==='immersive-ar',antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.xr.enabled=true;renderer.xr.setReferenceSpaceType('local');renderer.outputColorSpace=THREE.SRGBColorSpace;overlay.prepend(renderer.domElement);
+        scene=new THREE.Scene();if(mode==='immersive-vr')scene.background=new THREE.Color(0x122421);else renderer.setClearColor(0x000000,0);
+        const cam=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.05,100);root=new THREE.Group();root.visible=false;scene.add(root);
+        canvas=document.createElement('canvas');canvas.width=1280;canvas.height=800;ctx=canvas.getContext('2d');texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;material=new THREE.MeshBasicMaterial({map:texture,transparent:true});geometry=new THREE.PlaneGeometry(1.75,1.094);const panel=new THREE.Mesh(geometry,material);root.add(panel);
+        let isHud=hud;const images=new Map();const ray=new THREE.Raycaster(),rot=new THREE.Matrix4();
+        function wrapped(txt,x,y,max,spacing,font,color){ctx.font=font;ctx.fillStyle=color;const words=String(txt).split(/\s+/);let l='';for(const w of words){const test=l?l+' '+w:w;if(ctx.measureText(test).width>max&&l){ctx.fillText(l,x,y);y+=spacing;l=w}else l=test}if(l)ctx.fillText(l,x,y);return y+spacing}
+        function tile(x,y,w,h,label,fn,fill='#264e45'){ctx.fillStyle=fill;ctx.fillRect(x,y,w,h);ctx.strokeStyle='#91bda1';ctx.lineWidth=2;ctx.strokeRect(x,y,w,h);wrapped(label,x+20,y+40,w-40,35,'700 28px sans-serif','#fff6df');actionRects.push({x,y,w,h,fn})}
+        function redraw(){actionRects=[];ctx.fillStyle='#112822';ctx.fillRect(0,0,1280,800);ctx.strokeStyle='#d8ba72';ctx.lineWidth=5;ctx.strokeRect(8,8,1264,784);ctx.fillStyle='#f1d088';ctx.font='bold 34px sans-serif';ctx.fillText('BH365   /   '+(isHud?'SPATIAL DASHBOARD':'IMMERSIVE CLASSROOM'),34,56);tile(1065,20,175,64,'Exit XR',()=>session.end(),'#773c37');
+          if(isHud){ctx.fillStyle='#fff';ctx.font='bold 54px sans-serif';ctx.fillText('History. Culture. Your future.',36,142);ctx.font='30px sans-serif';ctx.fillStyle='#d9eccc';ctx.fillText(bfTeam+'  •  '+bfTotals().correct+' correct  /  '+bfTotals().total+' answered',36,205);tile(36,245,590,130,'Continue current mission',()=>{isHud=false;redraw()});tile(650,245,590,130,'Freedom & civil rights',()=>{bfMission=0;bfIndex=0;bfAnswer=null;isHud=false;bfRenderGame()});tile(36,400,590,130,'Innovation detective',()=>{bfMission=1;bfIndex=0;bfAnswer=null;isHud=false;bfRenderGame()});tile(650,400,590,130,'Culture & global history',()=>{bfMission=2;bfIndex=0;bfAnswer=null;isHud=false;bfRenderGame()});tile(36,555,590,120,'Open career portal (2D)',()=>{session.end();switchTab('career')});tile(650,555,590,120,'Open artifact lab (2D)',()=>{session.end();switchTab('arlab')});}
+          else {const q=bfQ(),m=bfMissions[bfMission];ctx.fillStyle='#d9eccc';ctx.font='26px sans-serif';ctx.fillText(m.name+'  •  '+(bfIndex+1)+' / '+m.q.length+'  •  '+bfTotals().correct+' correct',36,112);
+           wrapped(q[0],36,160,940,46,'bold 39px sans-serif','#fff');
+           let im=images.get(q[4]);if(!im){im=new Image();images.set(q[4],im);im.onload=()=>{if(bfXr)redraw()};im.src=q[4]}if(im.complete&&im.naturalWidth){const sz=Math.min(im.naturalWidth,im.naturalHeight);ctx.drawImage(im,(im.naturalWidth-sz)/2,(im.naturalHeight-sz)/2,sz,sz,1020,110,175,155)}
+           q[1].forEach((a,i)=>tile(36+(i%2)*610,280+Math.floor(i/2)*112,590,94,a,()=>bfChoose(i),bfAnswer!==null&&i===q[2]?'#17654b':bfAnswer===i?'#793b35':'#264e45'));
+           if(bfAnswer!==null)wrapped((bfAnswer===q[2]?'Correct! ':'Answer: '+q[1][q[2]]+'. ')+q[3],36,525,1180,29,'26px sans-serif','#fff2cf');else{ctx.fillStyle='#b3d3c8';ctx.font='28px sans-serif';ctx.fillText('Point at an answer and select.',36,530)}
+           tile(36,668,350,86,'Dashboard',()=>{isHud=true;redraw()});tile(422,668,350,86,'Read aloud',bfRead);tile(808,668,432,86,'Next challenge',bfNext,'#6a532b');}
+          texture.needsUpdate=true;
+        }
+        function pick(controller){rot.identity().extractRotation(controller.matrixWorld);ray.ray.origin.setFromMatrixPosition(controller.matrixWorld);ray.ray.direction.set(0,0,-1).applyMatrix4(rot);const hit=ray.intersectObject(panel,false)[0];if(!hit?.uv)return;const x=hit.uv.x*1280,y=(1-hit.uv.y)*800;const a=actionRects.find(v=>x>=v.x&&x<=v.x+v.w&&y>=v.y&&y<=v.y+v.h);if(a)a.fn()}
+        for(let i=0;i<2;i++){const c=renderer.xr.getController(i);const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3(0,0,-1)]),new THREE.LineBasicMaterial({color:0xffdf91}));line.scale.z=3;c.add(line);c.addEventListener('select',()=>pick(c));scene.add(c);controllerList.push(c)}
+        bfXr={redraw};redraw();
+        session.addEventListener('end',()=>{renderer.setAnimationLoop(null);controllerList.forEach(c=>{c.children.forEach(l=>{l.geometry?.dispose();l.material?.dispose()})});geometry.dispose();material.dispose();texture.dispose();renderer.dispose();overlay.remove();bfXr=null;},{once:true});
+        await renderer.xr.setSession(session);
+        renderer.setAnimationLoop(()=>{renderer.render(scene,cam);if(!placed){const xc=renderer.xr.getCamera(cam);if(xc.cameras?.length){const head=xc.cameras[0];root.position.setFromMatrixPosition(head.matrixWorld);root.quaternion.setFromRotationMatrix(head.matrixWorld);root.position.add(new THREE.Vector3(0,0,-1.95).applyQuaternion(root.quaternion));root.visible=true;placed=true}}});
+      }catch(err){console.warn('BH365 spatial learning',err);if(session)try{await session.end()}catch{};renderer?.setAnimationLoop(null);renderer?.dispose();overlay?.remove();bfXr=null;showToast('XR could not start','Continue in 2D.')}
+    }
+    function bfActivate(tab){
+      if(['classroom','glasses','career'].includes(tab)){bfInit();if(tab==='glasses'){bf$('bf-hud-clock').textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});bfRenderGame()}}
+    }
+
     function switchTab(tabId) {
       if (!document.getElementById(`tab-${tabId}`)) tabId = 'home';
       const changed = state.activeTab !== tabId;
+      if (changed && tabId !== 'historynews') stopHistoryMusic();
       state.activeTab = tabId;
       document.querySelectorAll('.module-section').forEach(sec => sec.classList.toggle('hidden', sec.id !== `tab-${tabId}`));
       document.querySelectorAll('.nav-tab-btn').forEach(btn => {
@@ -2672,6 +3255,7 @@
       document.body.dataset.tab = tabId;
       if (changed) { window.scrollTo({ top: 0 }); if (typeof stopNarration === 'function') stopNarration(); }
 
+      bfActivate(tabId);
       if (tabId === 'museum') resizeMuseumRenderer();
       if (tabId === 'arlab') resizeLabRenderer();
       if (tabId === 'dashboard') updateDashboardStats();
@@ -3340,6 +3924,7 @@
         }
       ]
     };
+    Object.assign(ATLANTIC_MAP.pins, ADDITIONAL_PIONEERS);
 
     // Clickable routes and pioneer markers share one map selector and detail panel.
     function initializeInteractiveMap() {
@@ -3377,7 +3962,7 @@
         const cx = x + pin.offset[0];
         const cy = y + pin.offset[1];
         return `
-          <g class="map-item" data-map-item="${id}" role="button" tabindex="0" aria-pressed="false">
+          <g class="map-item" data-map-item="${id}" role="button" tabindex="0" aria-pressed="false"${pin.funFact ? ' display="none"' : ''}>
             <line class="map-pin-lead" x1="${x}" y1="${y}" x2="${cx}" y2="${cy}"/>
             <circle class="map-pin-dot" cx="${x}" cy="${y}" r="6"/>
             <rect class="map-pin-chip" x="${cx - 22}" y="${cy - 16}" width="44" height="32" rx="8"/>
@@ -3448,13 +4033,30 @@
         const active = item.dataset.mapItem === selection;
         item.classList.toggle('is-selected', active);
         item.setAttribute('aria-pressed', String(active));
+        // The new profiles share several cities. Show the selected marker at its location.
+        if (ADDITIONAL_PIONEERS[item.dataset.mapItem]) {
+          if (active) item.removeAttribute('display');
+          else item.setAttribute('display', 'none');
+        }
       });
-      document.getElementById('map-selection-kind').textContent = pin ? 'Historical figure' : 'Slave-trade route';
+      document.getElementById('map-selection-kind').textContent = pin ? pin.field || 'Historical figure' : 'Slave-trade route';
       document.getElementById('map-selection-title').textContent = title;
       document.getElementById('map-selection-subtitle').textContent = pin ? `${pin.place} · ${pin.dates}` : 'Atlantic crossing · 1501–1866 data period';
       document.getElementById('map-selection-description').textContent = pin?.bio || route.description;
       document.getElementById('map-selection-figure').hidden = !pin;
-      document.getElementById('map-visit-exhibit').hidden = !pin;
+      const fact = document.getElementById('map-selection-fun-fact');
+      fact.hidden = !pin?.funFact;
+      fact.querySelector('span').textContent = pin?.funFact || '';
+      const video = document.getElementById('map-selection-video');
+      video.hidden = !pin?.video;
+      if (pin?.video) {
+        video.href = pin.video.url;
+        video.textContent = `Watch video · ${pin.video.label} ↗`;
+      } else {
+        video.removeAttribute('href');
+        video.textContent = '';
+      }
+      document.getElementById('map-visit-exhibit').hidden = !pin?.exhibitId;
       document.getElementById('map-selection-status').textContent = title;
 
       const credits = document.getElementById('map-selection-links');
@@ -3477,7 +4079,7 @@
         document.getElementById('map-selection-caption').textContent = pin.caption;
         for (const source of pin.sources) link(source.label, source.url);
         note(pin.credit + ' Scaled and converted to WebP.');
-        link('Image record', pin.source);
+        link(pin.imageType === 'artifact' ? 'Patent record' : 'Image record', pin.source);
         link(pin.rights, pin.rightsUrl);
         if (pin.useNote) note(pin.useNote);
       } else {
@@ -3510,9 +4112,10 @@
     // -----------------------------------------------------------------------
     function createProceduralMarbleTexture() {
       const c = document.createElement('canvas');
-      c.width = 512; c.height = 512;
+      c.width = 1024; c.height = 1024;
       const ctx = c.getContext('2d');
-      ctx.fillStyle = '#121212';
+      ctx.scale(2,2);
+      ctx.fillStyle = '#27231f';
       ctx.fillRect(0, 0, 512, 512);
       // Veins in emerald, crimson, and warm gold
       for (let i = 0; i < 24; i++) {
@@ -3528,6 +4131,14 @@
         }
         ctx.stroke();
       }
+      // Fine stone grain and subtle floor tile joints.
+      for(let i=0;i<18000;i++){
+        const x=(i*137.31)%512, y=(i*71.97)%512;
+        ctx.fillStyle=i%2?'rgba(255,240,214,.045)':'rgba(0,0,0,.07)';
+        ctx.fillRect(x,y,1.1,1.1);
+      }
+      ctx.strokeStyle='rgba(190,168,135,.18)';ctx.lineWidth=.8;
+      for(let i=64;i<512;i+=64){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i,512);ctx.stroke();ctx.beginPath();ctx.moveTo(0,i);ctx.lineTo(512,i);ctx.stroke();}
       // Compass rose rings
       ctx.strokeStyle = 'rgba(255,255,255,0.45)';
       ctx.lineWidth = 3;
@@ -3535,6 +4146,7 @@
       ctx.strokeStyle = 'rgba(247, 134, 30,0.45)';
       ctx.beginPath(); ctx.arc(256, 256, 150, 0, Math.PI * 2); ctx.stroke();
       const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
       return tex;
     }
 
@@ -3886,7 +4498,7 @@
     // EXHIBIT MEDIA: narrated films + recorded narration, shown on a 3D media
     // station beside the focused exhibit (works in VR, on desktop and on phones)
     // -----------------------------------------------------------------------
-    const FILM_URL = id => ASSET_BASE + 'films/' + id + '.mp4';
+    const FILM_URL = id => new URL(`${ASSET_BASE}films/${id}.mp4?v=museum-voice-1`, document.baseURI).href;
     const POSTER_URL = id => ASSET_BASE + 'films/' + id + '.jpg';
     const NARRATION_URL = (id, grade) => ASSET_BASE + 'audio/' + id + '-' + grade + '.mp3';
     const filmVideo = document.createElement('video');
@@ -4022,7 +4634,7 @@
       const v = document.getElementById('ar-film');
       if (!id || !v) return;
       narrationPause();
-      if (!v.src.endsWith(id + '.mp4')) { v.src = FILM_URL(id); v.poster = POSTER_URL(id); }
+      if (v.src !== FILM_URL(id)) { v.src = FILM_URL(id); v.poster = POSTER_URL(id); }
       const show = !v.classList.contains('show');
       v.classList.toggle('show', show);
       if (show) v.play().catch(() => {}); else v.pause();
@@ -4031,7 +4643,7 @@
     function playExhibitFilm() {
       const id = mediaStationExhibit || state.selectedExhibitId;
       narrationPause();
-      if (!filmVideo.src.endsWith(id + '.mp4')) filmVideo.src = FILM_URL(id);
+      if (filmVideo.src !== FILM_URL(id)) filmVideo.src = FILM_URL(id);
       if (!filmTexture) { filmTexture = new THREE.VideoTexture(filmVideo); filmTexture.colorSpace = THREE.SRGBColorSpace; }
       if (filmVideo.paused) {
         filmVideo.play().then(() => {
@@ -4177,9 +4789,9 @@
       museumDolly.add(museumCamera);
       museumScene.add(museumDolly);
 
-      museumRenderer = new THREE.WebGLRenderer({ antialias: true });
+      museumRenderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
       museumRenderer.setSize(container.clientWidth, container.clientHeight);
-      museumRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      museumRenderer.setPixelRatio(graphicsDPR());
       setupMuseumRendering();
       museumRenderer.xr.enabled = true;
       museumRenderer.xr.setReferenceSpaceType('local-floor');
@@ -4193,7 +4805,7 @@
         museumDolly.position.set(0, 0, 0);
         museumDolly.rotation.set(0, 0, 0);
         resetMuseumCamera();
-        resizeMuseumRenderer();
+        syncGraphicsMode();
       });
       [0, 1].forEach(i => {
         const ctrl = museumRenderer.xr.getController(i);
@@ -4220,6 +4832,10 @@
       worldRoots.amphitheater = buildAmphitheaterWorld();
       worldRoots.hall = buildPresentationHallWorld();
       worldRoots.trivia = buildTriviaArenaWorld();
+      enrichRotunda(worldRoots.rotunda);
+      enrichAmphitheater(worldRoots.amphitheater);
+      enrichHall(worldRoots.hall);
+      enrichTrivia(worldRoots.trivia);
       mediaStation = buildMediaStation();
       worldRoots.rotunda.add(mediaStation);
 
@@ -4228,6 +4844,7 @@
         museumScene.add(grp);
       });
       applyWorldAtmosphere(state.virtualEnv);
+      syncGraphicsMode();
 
       // Click-to-Inspect Raycaster for Museum Display Cases
       const raycaster = new THREE.Raycaster();
@@ -4284,7 +4901,13 @@
     const texPromises = {};
     const hdrPromises = {};
     const glbPromises = {};
+    // Models in assets/models are Draco-compressed (about 3x smaller downloads).
+    // The decoder lives in assets/libs/draco so it also works offline (Quest builds).
+    const dracoLoader = new DRACOLoader();
+    dracoLoader.setDecoderPath(ASSET_BASE + 'libs/draco/');
+    dracoLoader.setDecoderConfig({ type: 'wasm' });
     const gltfLoader = new GLTFLoader();
+    gltfLoader.setDRACOLoader(dracoLoader);
     let museumPMREM = null;
     let roomEnvTex = null;
     let hallScreenCanvas = null, hallScreenTex = null;
@@ -4652,7 +5275,239 @@
       return t;
     }
 
+    // BH365 Heritage Edition: a shared, lightweight material and lighting layer.
+    // Desktop bloom is optional; XR always renders directly to its native framebuffer.
+    const graphicsPrefs = ['auto', 'cinematic', 'performance'];
+    let graphicsMode = graphicsPrefs.includes(safeGet('bh365_graphics')) ? safeGet('bh365_graphics') : 'auto';
+    let museumComposer = null, composerPending = false, composerUnavailable = false;
+    const lowPowerGraphics = () => matchMedia('(pointer: coarse)').matches ||
+      /OculusBrowser|Quest/i.test(navigator.userAgent) || (navigator.deviceMemory && navigator.deviceMemory <= 4);
+    const cinematicGraphics = () => graphicsMode === 'cinematic' || (graphicsMode === 'auto' && !lowPowerGraphics());
+    const graphicsDPR = () => Math.min(devicePixelRatio || 1, cinematicGraphics() ? 1.75 : 1.15);
+    function syncGraphicsMode() {
+      const select = document.getElementById('museum-graphics');
+      if (select) select.value = graphicsMode;
+      if (!museumRenderer || museumRenderer.xr.isPresenting) return;
+      museumRenderer.setPixelRatio(graphicsDPR());
+      Object.values(worldRoots).forEach(root => root.traverse(n => {
+        if (!n.isLight || !n.castShadow || !n.shadow) return;
+        const size = cinematicGraphics() ? 2048 : 1024;
+        if (n.shadow.mapSize.x !== size) {
+          n.shadow.mapSize.set(size, size);
+          if (n.shadow.map) { n.shadow.map.dispose(); n.shadow.map = null; }
+          n.shadow.needsUpdate = true;
+        }
+      }));
+      resizeMuseumRenderer();
+    }
+    window.setMuseumGraphics = function setMuseumGraphics(value) {
+      if (!graphicsPrefs.includes(value)) return;
+      graphicsMode = value; safeSet('bh365_graphics', value); syncGraphicsMode();
+    };
+    async function prepareMuseumComposer() {
+      if (museumComposer || composerPending || composerUnavailable || !cinematicGraphics()) return;
+      composerPending = true;
+      try {
+        const [{ EffectComposer }, { RenderPass }, { UnrealBloomPass }, { OutputPass }] = await Promise.all([
+          import('three/addons/postprocessing/EffectComposer.js'),
+          import('three/addons/postprocessing/RenderPass.js'),
+          import('three/addons/postprocessing/UnrealBloomPass.js'),
+          import('three/addons/postprocessing/OutputPass.js')
+        ]);
+        const size = museumRenderer.getSize(new THREE.Vector2());
+        const target = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 2 });
+        const composer = new EffectComposer(museumRenderer, target);
+        composer.addPass(new RenderPass(museumScene, museumCamera));
+        composer.addPass(new UnrealBloomPass(size, 0.22, 0.35, 1.15));
+        composer.addPass(new OutputPass());
+        composer.setPixelRatio(graphicsDPR());
+        composer.setSize(size.x, size.y);
+        museumComposer = composer;
+      } catch (err) { composerUnavailable = true; console.warn('BH365: direct rendering fallback', err); }
+      finally { composerPending = false; }
+    }
+    function renderEnhancedMuseum(xrOn) {
+      if (!xrOn && cinematicGraphics() && !composerUnavailable) {
+        if (museumComposer) {
+          try { museumComposer.render(); return; }
+          catch (err) {
+            composerUnavailable = true;
+            museumComposer.dispose(); museumComposer = null;
+            museumRenderer.setRenderTarget(null);
+            console.warn('BH365: post-processing disabled', err);
+          }
+        } else prepareMuseumComposer();
+      }
+      museumRenderer.render(museumScene, museumCamera);
+    }
+
+    // Seamless, deterministic micro-surface maps: detail without new download weight.
+    const surfaceMaps = new Map();
+    function heritageSurface(kind) {
+      if (surfaceMaps.has(kind)) return surfaceMaps.get(kind);
+      const size = 128, heights = new Float32Array(size * size);
+      const isFabric = kind === 'fabric', isMetal = kind === 'metal';
+      for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+        const u = x / size * Math.PI * 2, v = y / size * Math.PI * 2;
+        const grain = Math.sin(u * 11 + Math.sin(v * 7)) * Math.cos(v * 13 - u * 3);
+        heights[y*size+x] = isFabric ? Math.sin(u*24)*Math.sin(v*24)*0.45 + grain*0.08 :
+          isMetal ? Math.sin(u*42 + 0.15*Math.sin(v*5))*0.13 + grain*0.04 :
+          Math.sin(u*7+Math.sin(v*4))*Math.cos(v*9)*0.25 + grain*0.16;
+      }
+      const normals = new Uint8Array(size*size*4), roughness = new Uint8Array(size*size*4);
+      const h = (x,y) => heights[((y+size)%size)*size+(x+size)%size];
+      for (let y=0;y<size;y++) for(let x=0;x<size;x++) {
+        const dx=(h(x-1,y)-h(x+1,y))*0.65, dy=(h(x,y-1)-h(x,y+1))*0.65, z=1;
+        const l=Math.hypot(dx,dy,z), i=(y*size+x)*4;
+        normals.set([128+127*dx/l,128+127*dy/l,128+127/l,255],i);
+        const r=Math.round(223+heights[y*size+x]*48);
+        roughness.set([r,r,r,255],i);
+      }
+      const make = data => {
+        const t = new THREE.DataTexture(data,size,size,THREE.RGBAFormat);
+        t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(4,4);
+        t.magFilter=THREE.LinearFilter; t.minFilter=THREE.LinearMipmapLinearFilter;
+        t.generateMipmaps=true; t.needsUpdate=true; return t;
+      };
+      const result={normal:make(normals),roughness:make(roughness)};
+      surfaceMaps.set(kind,result); return result;
+    }
+    function detailSurface(material, kind, scale = 0.28) {
+      const maps=heritageSurface(kind);
+      if (!material.normalMap && !material.bumpMap) {
+        material.normalMap=maps.normal; material.normalScale.set(scale,scale);
+      }
+      if (!material.roughnessMap) material.roughnessMap=maps.roughness;
+      return material;
+    }
+    let contactTexture, glowTexture;
+    function radialTexture(glow=false) {
+      if (glow ? glowTexture : contactTexture) return glow ? glowTexture : contactTexture;
+      const c=document.createElement('canvas'); c.width=c.height=128;
+      const ctx=c.getContext('2d'), g=ctx.createRadialGradient(64,64,4,64,64,64);
+      g.addColorStop(0,glow?'rgba(255,255,255,.7)':'rgba(0,0,0,.54)');
+      g.addColorStop(.48,glow?'rgba(255,255,255,.16)':'rgba(0,0,0,.25)');
+      g.addColorStop(1,glow?'rgba(255,255,255,0)':'rgba(0,0,0,0)');
+      ctx.fillStyle=g; ctx.fillRect(0,0,128,128);
+      const t=new THREE.CanvasTexture(c);
+      if(glow) glowTexture=t; else contactTexture=t;
+      return t;
+    }
+    function contactAO(root,x,z,w,d,y=.018) {
+      const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshBasicMaterial({
+        map:radialTexture(),transparent:true,depthWrite:false,opacity:.85,polygonOffset:true,polygonOffsetFactor:-1
+      }));
+      m.rotation.x=-Math.PI/2; m.position.set(x,y,z);
+      m.raycast=()=>{}; root.add(m);
+    }
+    function warmGlow(root,x,y,z,size,color=0xffbe74) {
+      const s=new THREE.Sprite(new THREE.SpriteMaterial({map:radialTexture(true),color,transparent:true,
+        opacity:.48,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));
+      s.position.set(x,y,z); s.scale.set(size,size,1); s.raycast=()=>{}; root.add(s);
+    }
+    const worldDust = new Map();
+    function addWorldDust(root, id, radius, height, color) {
+      const n=110, data=new Float32Array(n*3);
+      for(let i=0;i<n;i++){
+        const a=i*2.399963, r=radius*Math.sqrt((i+.5)/n);
+        data[i*3]=Math.cos(a)*r; data[i*3+1]=.7+((i*37)%101)/101*height; data[i*3+2]=Math.sin(a)*r;
+      }
+      const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(data,3));
+      const p=new THREE.Points(g,new THREE.PointsMaterial({ color,size:.045,map:radialTexture(true),transparent:true,
+        opacity:.28,depthWrite:false,blending:THREE.AdditiveBlending }));
+      p.raycast=()=>{}; root.add(p); worldDust.set(id,p);
+    }
+    function updateWorldDust(t, xrOn) {
+      const p=worldDust.get(state.virtualEnv); if(!p) return;
+      p.visible=!xrOn && cinematicGraphics() && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if(p.visible && state.floatingMode!=='paused') {p.rotation.y=t*.009; p.position.y=Math.sin(t*.35)*.22;}
+    }
+    function addGalleryLighting(root, fill=.65, rim=.85) {
+      const cool=new THREE.DirectionalLight(0xB6D4FF,fill); cool.position.set(-8,6,7);
+      const edge=new THREE.DirectionalLight(0xF9BE79,rim); edge.position.set(2,8,-9);
+      root.add(cool,edge);
+    }
+    function heritageRing(root, radius, y, thickness, material) {
+      const r=new THREE.Mesh(new THREE.TorusGeometry(radius,thickness,8,96),material);
+      r.rotation.x=Math.PI/2;r.position.y=y;root.add(r);return r;
+    }
+    function enrichRotunda(root) {
+      addGalleryLighting(root,.7,.6);
+      const brass=detailSurface(new THREE.MeshStandardMaterial({color:0xB68947,roughness:.4,metalness:.85}),'metal');
+      const stone=detailSurface(new THREE.MeshStandardMaterial({color:0x37332D,roughness:.68}),'stone');
+      heritageRing(root,14.95,.15,.12,stone);
+      heritageRing(root,14.95,6.75,.055,brass);
+      heritageRing(root,14.94,7.55,.065,brass);
+      heritageRing(root,13.15,.025,.032,brass);
+      heritageRing(root,4.05,.028,.025,brass);
+      contactAO(root,0,0,5,5);
+      const frameGeo=new THREE.BoxGeometry(3.45,2.55,.14);
+      const photoGeo=new THREE.PlaneGeometry(3.16,2.10);
+      const names=['african-civilizations','underground-railroad','black-inventors','garrett-morgan','harlem-renaissance','montgomery-boycott'];
+      names.forEach((id,i)=>{
+        // Frames are mounted on the wall, behind the circulation area.
+        const angle=(i+.5)*Math.PI/3, x=Math.cos(angle)*14.6,z=Math.sin(angle)*14.6;
+        const frame=new THREE.Group();frame.position.set(x,4.65,z);frame.rotation.y=Math.atan2(-x,-z);
+        frame.add(new THREE.Mesh(frameGeo,brass));
+        const mat=new THREE.MeshStandardMaterial({color:0x30251B,roughness:.85,metalness:0,envMapIntensity:.35});
+        const photo=new THREE.Mesh(photoGeo,mat);photo.position.z=.081;frame.add(photo);
+        texLoader.load(ASSET_BASE+'img/exhibits/'+id+'.jpg',t=>{
+          t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;mat.map=t;mat.color.set(0xffffff);mat.needsUpdate=true;
+        },undefined,()=>{});
+        const plaque=new THREE.Mesh(new THREE.PlaneGeometry(2.5,.24),new THREE.MeshBasicMaterial({
+          map:createCanvasLabelTexture((EXHIBITS.find(e=>e.id===id)?.shortTitle||id).toUpperCase(),'#171410','#F5D6A0','#A87B40')
+        })); plaque.position.set(0,-1.13,.083);frame.add(plaque);
+        root.add(frame);
+      });
+      EXHIBITS.forEach(e=>contactAO(root,e.pedestalPos.x,e.pedestalPos.z,3.1,3.1));
+      addWorldDust(root,'rotunda',12,7,0xFFE0A9);
+    }
+    function enrichAmphitheater(root) {
+      addGalleryLighting(root,.5,.32);
+      const adobe=detailSurface(new THREE.MeshStandardMaterial({color:0xA57D55,roughness:.96}),'stone',.46);
+      const wood=detailSurface(new THREE.MeshStandardMaterial({color:0x624528,roughness:.9}),'stone');
+      // Low, distant architectural silhouettes are stylized scenery, not replicas of a particular monument.
+      const box=new THREE.BoxGeometry(1,1,1), post=new THREE.BoxGeometry(.12,.12,.75);
+      for(let i=0;i<12;i++){
+        const a=Math.PI+(i/11)*Math.PI,x=Math.cos(a)*29,z=Math.sin(a)*29-4;
+        const h=2.7+(i%4)*.65,s=new THREE.Mesh(box,adobe);
+        s.scale.set(3.7,h,3.1);s.position.set(x,h/2,z);root.add(s);
+        for(let j=-1;j<=1;j++){const p=new THREE.Mesh(post,wood);p.position.set(x+j*1.05,h*.82,z+1.65);root.add(p);}
+      }
+      [-3.4,3.4].forEach(x=>warmGlow(root,x,1.85,-1.6,1.25));
+      addWorldDust(root,'amphitheater',20,5,0xFFD3A0);
+    }
+    function enrichHall(root) {
+      addGalleryLighting(root,.78,.7);
+      const panel=detailSurface(new THREE.MeshStandardMaterial({color:0x392B24,roughness:.91}),'fabric');
+      const trim=detailSurface(new THREE.MeshStandardMaterial({color:0xB18B53,metalness:.8,roughness:.38}),'metal');
+      const panelGeo=new THREE.BoxGeometry(.16,4.8,1.7), slatGeo=new THREE.BoxGeometry(.18,4.8,.035);
+      for(const side of [-1,1]) for(let i=0;i<9;i++){
+        const z=-9.8+i*2.3;
+        const p=new THREE.Mesh(panelGeo,panel);p.position.set(side*11.84,3.6,z);root.add(p);
+        const s=new THREE.Mesh(slatGeo,trim);s.position.set(side*11.7,3.6,z+.84);root.add(s);
+      }
+      [-3.3,3.3].forEach(x=>[-1.2,2.2].forEach(z=>contactAO(root,x,z,3,1.8)));
+      for(let i=-2;i<=2;i++) warmGlow(root,i*3.6,7.21,-3,1.25);
+    }
+    function enrichTrivia(root) {
+      addGalleryLighting(root,.37,.25);
+      const mat=detailSurface(new THREE.MeshStandardMaterial({color:0x26334C,metalness:.45,roughness:.52}),'metal');
+      const stripe=detailSurface(new THREE.MeshStandardMaterial({color:0xC39B61,metalness:.72,roughness:.35}),'metal');
+      const geom=new THREE.BoxGeometry(.18,6.5,.32);
+      for(let i=0;i<24;i++){
+        const a=i*Math.PI/12,x=Math.cos(a)*18.78,z=-3+Math.sin(a)*18.78;
+        const rib=new THREE.Mesh(geom,i%3===0?stripe:mat);rib.position.set(x,4.2,z);rib.rotation.y=-a;root.add(rib);
+      }
+      [-5.15,-2.7,2.7,5.15].forEach(x=>contactAO(root,x,-2.3,2.6,1.8,.463));
+      contactAO(root,0,-4.7,2.5,1.8,.463);
+      for(let i=-3;i<=3;i++) warmGlow(root,i*1.65,6.58,-7.03,.64,i%2?0x719AFF:0xFFD088);
+      addWorldDust(root,'trivia',13,7,0x8CAEFF);
+    }
+
+
     function setupMuseumRendering() {
+      museumRenderer.outputColorSpace = THREE.SRGBColorSpace;
       museumRenderer.toneMapping = THREE.ACESFilmicToneMapping;
       museumRenderer.toneMappingExposure = 1.05;
       museumRenderer.shadowMap.enabled = true;
@@ -4706,16 +5561,17 @@
       // Polished marble floor with compass-rose inlay and a lacquer clearcoat
       const marble = createProceduralMarbleTexture();
       marble.colorSpace = THREE.SRGBColorSpace;
+      marble.anisotropy = 8;
       const floor = new THREE.Mesh(
         new THREE.CircleGeometry(15.2, 96),
-        new THREE.MeshPhysicalMaterial({ map: marble, roughness: 0.2, metalness: 0.05, clearcoat: 0.85, clearcoatRoughness: 0.1 })
+        detailSurface(new THREE.MeshPhysicalMaterial({ map: marble, roughness: 0.35, metalness: 0.02, clearcoat: 0.45, clearcoatRoughness: 0.25 }), 'stone', 0.13)
       );
       floor.rotation.x = -Math.PI / 2;
       floor.receiveShadow = true;
       root.add(floor);
 
       // Brick drum wall, orange cornice band, dome and glowing oculus
-      const wallMat = applyPBR(new THREE.MeshStandardMaterial({ color: 0xB89C86, roughness: 0.95, side: THREE.BackSide }),
+      const wallMat = applyPBR(new THREE.MeshStandardMaterial({ color: 0xD4BA9B, roughness: 0.93, side: THREE.BackSide }),
         { map: 'brick_diffuse.webp', bumpMap: 'brick_bump.webp', roughnessMap: 'brick_roughness.webp' }, [14, 2.2]);
       const wall = new THREE.Mesh(new THREE.CylinderGeometry(15.2, 15.2, 8, 96, 1, true), wallMat);
       wall.position.y = 4;
@@ -4725,7 +5581,7 @@
       cornice.position.y = 7.85;
       const dome = new THREE.Mesh(
         new THREE.SphereGeometry(15.2, 64, 24, 0, Math.PI * 2, 0, Math.PI / 2),
-        new THREE.MeshStandardMaterial({ color: 0x2A2018, roughness: 0.9, side: THREE.BackSide })
+        detailSurface(new THREE.MeshStandardMaterial({ color: 0x4B3A29, roughness: 0.9, side: THREE.BackSide }), 'stone', 0.2)
       );
       dome.position.y = 8;
       const oculus = new THREE.Mesh(new THREE.CircleGeometry(2.4, 48), new THREE.MeshBasicMaterial({ color: 0xFFF1DE }));
@@ -4734,8 +5590,8 @@
       root.add(wall, cornice, dome, oculus);
 
       // Colonnade: stone shafts with bases and orange capitals
-      const stoneMat = new THREE.MeshPhysicalMaterial({ color: 0x1D1A17, roughness: 0.35, clearcoat: 0.4 });
-      const capMat = new THREE.MeshStandardMaterial({ color: 0xC2410C, metalness: 0.35, roughness: 0.35 });
+      const stoneMat = detailSurface(new THREE.MeshPhysicalMaterial({ color: 0x4A3F34, roughness: 0.58, clearcoat: 0.15 }), 'stone');
+      const capMat = detailSurface(new THREE.MeshStandardMaterial({ color: 0xB88B52, metalness: 0.75, roughness: 0.4 }), 'metal');
       for (let i = 0; i < 12; i++) {
         const angle = (i / 12) * Math.PI * 2 + Math.PI / 12;
         const px = Math.cos(angle) * 13.4, pz = Math.sin(angle) * 13.4;
@@ -4768,9 +5624,9 @@
       museumAnimatedParts.push({ type: 'floatingOrb', group: armillaryGroup, ring2, ring3, coreOrb, baseY: 2.15, amp: 0.16, speed: 1.5, phase: 0.4 });
 
       // Six exhibit vitrines
-      const plinthMat = new THREE.MeshPhysicalMaterial({ color: 0x15120F, roughness: 0.28, clearcoat: 0.6 });
-      const velvetMat = new THREE.MeshStandardMaterial({ color: 0x3A1404, roughness: 0.95 });
-      const glassMat = new THREE.MeshPhysicalMaterial({ color: 0xFFFFFF, roughness: 0.02, metalness: 0, transparent: true, opacity: 0.16, clearcoat: 1, envMapIntensity: 1.6, depthWrite: false, side: THREE.DoubleSide });
+      const plinthMat = detailSurface(new THREE.MeshPhysicalMaterial({ color: 0x2B231B, roughness: 0.44, clearcoat: 0.35 }), 'stone');
+      const velvetMat = detailSurface(new THREE.MeshStandardMaterial({ color: 0x4B2218, roughness: 0.98 }), 'fabric', 0.35);
+      const glassMat = new THREE.MeshPhysicalMaterial({ color: 0xFFFFFF, roughness: 0.02, metalness: 0, transparent: true, opacity: 0.09, clearcoat: 1, envMapIntensity: 1.15, depthWrite: false, side: THREE.DoubleSide });
       EXHIBITS.forEach((ex, exIdx) => {
         const group = new THREE.Group();
         group.position.set(ex.pedestalPos.x, 0, ex.pedestalPos.z);
@@ -4817,7 +5673,7 @@
         haloGroup.add(haloRing, beaconNode);
 
         // Gallery spotlight from the ceiling onto the artifact
-        const spot = new THREE.SpotLight(0xFFE8CC, 38, 10, Math.PI / 10, 0.55, 2);
+        const spot = new THREE.SpotLight(0xFFE8CC, 48, 12, Math.PI / 8, 0.72, 2);
         spot.position.set(0, 7.2, 0.6);
         spot.target = artifactMesh;
 
@@ -5131,8 +5987,8 @@
       const root = new THREE.Group();
       root.name = 'BH365 Trivia Arena';
       const unitBox = new THREE.BoxGeometry(1, 1, 1);
-      const slate = new THREE.MeshStandardMaterial({ color: 0x171E34, metalness: 0.32, roughness: 0.43 });
-      const steel = new THREE.MeshStandardMaterial({ color: 0x384967, metalness: 0.48, roughness: 0.32 });
+      const slate = detailSurface(new THREE.MeshStandardMaterial({ color: 0x202A43, metalness: 0.32, roughness: 0.46 }), "stone");
+      const steel = detailSurface(new THREE.MeshStandardMaterial({ color: 0x53617B, metalness: 0.65, roughness: 0.37 }), "metal");
       const stageDeck = new THREE.MeshStandardMaterial({ color: 0x222956, metalness: 0.22, roughness: 0.38 });
       const gold = new THREE.MeshBasicMaterial({ color: 0xFBC678, toneMapped: false });
       const blue = new THREE.MeshBasicMaterial({ color: 0x668EFF, toneMapped: false });
@@ -5140,6 +5996,7 @@
       const box = (parent, size, position, material) => {
         const mesh = new THREE.Mesh(unitBox, material);
         mesh.scale.set(...size);
+        if (material.isMeshStandardMaterial) {mesh.castShadow=true;mesh.receiveShadow=true;}
         mesh.position.set(...position);
         parent.add(mesh);
         return mesh;
@@ -5162,13 +6019,19 @@
       key.position.set(-4, 8, 6);
       const rim = new THREE.DirectionalLight(0x8BA6FF, 1.3);
       rim.position.set(6, 7, -8);
+      key.castShadow = true;
+      key.shadow.mapSize.set(2048, 2048);
+      Object.assign(key.shadow.camera,{left:-12,right:12,top:12,bottom:-12,near:1,far:35});
+      key.shadow.normalBias=.035;
       root.add(key, rim);
 
       const floor = new THREE.Mesh(new THREE.CircleGeometry(19, 64), new THREE.MeshStandardMaterial({
-        color: 0x070F25, metalness: 0.18, roughness: 0.62
+        color: 0x111B30, metalness: 0.16, roughness: 0.65
       }));
       floor.rotation.x = -Math.PI / 2;
       floor.position.z = -3;
+      floor.receiveShadow = true;
+      detailSurface(floor.material, "stone", .2);
       root.add(floor);
       const arenaWall = new THREE.Mesh(
         new THREE.CylinderGeometry(19, 19, 9.8, 64, 1, true),
@@ -5266,7 +6129,7 @@
       // Tiered spectator sections in front of the stage, facing the contestants, with an open center aisle.
       const rows = 4;
       const seatsPerSide = 12;
-      const seatMaterial = new THREE.MeshStandardMaterial({ color: 0x2C3757, roughness: 0.74 });
+      const seatMaterial = detailSurface(new THREE.MeshStandardMaterial({ color: 0x364562, roughness: 0.84 }), "fabric");
       const tierMaterial = new THREE.MeshStandardMaterial({ color: 0x20283F, roughness: 0.8, side: THREE.DoubleSide });
       const seats = new THREE.InstancedMesh(unitBox, seatMaterial, rows * seatsPerSide * 6);
       seats.name = 'Audience Seating';
@@ -5316,8 +6179,8 @@
       if (!arenaStageDisplay) return;
       const { main, stands } = arenaStageDisplay;
       const solo = document.getElementById('trivia-mode-select')?.value === 'solo';
-      const finished = triviaState.qIdx >= TRIVIA_QUESTIONS.length;
-      const question = triviaState.active ? TRIVIA_QUESTIONS[triviaState.qIdx] : null;
+      const finished = triviaState.qIdx >= triviaState.questions.length;
+      const question = triviaState.active ? triviaState.questions[triviaState.qIdx] : null;
       const turn = solo ? 0 : triviaState.turnIdx % stands.length;
       const winner = finished ? triviaState.teams.reduce((lead, team) => team.score > lead.score ? team : lead) : null;
       const ctx = main.canvas.getContext('2d');
@@ -5345,7 +6208,7 @@
       ctx.fillStyle = '#A8C6FF';
       ctx.font = '700 32px system-ui';
       const footer = question
-        ? `QUESTION ${triviaState.qIdx + 1} OF ${TRIVIA_QUESTIONS.length}  •  ${triviaState.timeLeft}s  •  ${solo ? 'Solo Scholar' : triviaState.teams[turn].name}`
+        ? `QUESTION ${triviaState.qIdx + 1} OF ${triviaState.questions.length}  •  ${triviaState.timeLeft}s  •  ${solo ? 'Solo Scholar' : triviaState.teams[turn].name}`
         : (winner ? `${solo ? 'Solo Scholar' : winner.name}  •  ${winner.score} PTS` : 'BLACK HISTORY TRIVIA SHOWDOWN');
       ctx.fillText(footer, width / 2, 355);
       main.texture.needsUpdate = true;
@@ -5528,7 +6391,8 @@
       }
 
       if (!xrOn) museumControls.update();
-      museumRenderer.render(museumScene, museumCamera);
+      updateWorldDust(t, xrOn);
+      renderEnhancedMuseum(xrOn);
     }
 
     function resizeMuseumRenderer() {
@@ -5538,7 +6402,12 @@
       museumCamera.aspect = container.clientWidth / container.clientHeight;
       museumCamera.fov = museumCamera.aspect < 0.9 ? 66 : 50;
       museumCamera.updateProjectionMatrix();
+      if (museumRenderer.xr.isPresenting) return;
       museumRenderer.setSize(container.clientWidth, container.clientHeight);
+      if (museumComposer && !museumRenderer.xr.isPresenting) {
+        museumComposer.setPixelRatio(graphicsDPR());
+        museumComposer.setSize(container.clientWidth, container.clientHeight);
+      }
     }
 
     function renderMuseumPills() {
@@ -5617,7 +6486,7 @@
       const ex = EXHIBITS.find(e => e.id === exhibitId) || EXHIBITS[0];
       document.getElementById('drawer-exhibit-chapter').textContent = ex.chapter;
       const df = document.getElementById('drawer-film');
-      if (df && !df.src.endsWith(ex.id + '.mp4')) { df.pause(); df.poster = POSTER_URL(ex.id); df.src = FILM_URL(ex.id); }
+      if (df && df.src !== FILM_URL(ex.id)) { df.pause(); df.poster = POSTER_URL(ex.id); df.src = FILM_URL(ex.id); }
       const shop = BH365_SHOP_BY_GRADE[state.gradeBand] || BH365_SHOP_BY_GRADE.elementary;
       const bookLink = document.getElementById('drawer-book-link');
       if (bookLink) bookLink.href = shop.url;
@@ -5853,13 +6722,14 @@
       labRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
       labRenderer.xr.enabled = true;
       labRenderer.setSize(container.clientWidth, container.clientHeight);
-      labRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      labRenderer.setPixelRatio(graphicsDPR());
       container.appendChild(labRenderer.domElement);
 
       labControls = new OrbitControls(labCamera, labRenderer.domElement);
       labControls.enableDamping = true;
       labControls.target.set(0, 0.45, 0);
 
+      labRenderer.outputColorSpace = THREE.SRGBColorSpace;
       labRenderer.toneMapping = THREE.ACESFilmicToneMapping;
       labRenderer.shadowMap.enabled = true;
       labRenderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -5869,10 +6739,11 @@
       const keyLight = new THREE.DirectionalLight(0xFFF3D1, 1.6);
       keyLight.position.set(2.5, 5, 3);
       keyLight.castShadow = true;
-      keyLight.shadow.mapSize.set(1024, 1024);
+      keyLight.shadow.mapSize.set(cinematicGraphics() ? 2048 : 1024, cinematicGraphics() ? 2048 : 1024);
       Object.assign(keyLight.shadow.camera, { left: -1.5, right: 1.5, top: 1.5, bottom: -1.5, near: 0.5, far: 12 });
       keyLight.shadow.normalBias = 0.02;
       labScene.add(keyLight);
+      addGalleryLighting(labScene,.62,.8);
       labShadowCatcher = new THREE.Mesh(new THREE.CircleGeometry(1.6, 64), new THREE.ShadowMaterial({ opacity: 0.35 }));
       labShadowCatcher.rotation.x = -Math.PI / 2;
       labShadowCatcher.position.y = -0.04;
@@ -6264,7 +7135,7 @@
       if (ext === 'obj') {
         new OBJLoader().load(url, obj => normalizeImportedModel(obj));
       } else {
-        new GLTFLoader().load(url, gltf => normalizeImportedModel(gltf.scene));
+        gltfLoader.load(url, gltf => normalizeImportedModel(gltf.scene));
       }
     }
 
@@ -6274,7 +7145,7 @@
       if (url.toLowerCase().endsWith('.obj')) {
         new OBJLoader().load(url, obj => normalizeImportedModel(obj), undefined, () => showToast('Load Error', 'Ensure CORS is enabled on the model URL.'));
       } else {
-        new GLTFLoader().load(url, gltf => normalizeImportedModel(gltf.scene), undefined, () => showToast('Load Error', 'Ensure CORS is enabled on the .glb/.gltf URL.'));
+        gltfLoader.load(url, gltf => normalizeImportedModel(gltf.scene), undefined, () => showToast('Load Error', 'Ensure CORS is enabled on the .glb/.gltf URL.'));
       }
     }
 
@@ -6291,6 +7162,7 @@
     ];
 
     const triviaState = {
+      questions: TRIVIA_QUESTIONS,
       active: false,
       qIdx: 0,
       timeLeft: 20,
@@ -6341,12 +7213,31 @@
       triviaState.qIdx = 0;
       triviaState.turnIdx = 0;
       triviaState.teams.forEach(t => t.score = 0);
+      document.getElementById('trivia-q-counter').textContent = 'Ready to play';
+      document.getElementById('trivia-timer').textContent = '20';
+      document.getElementById('trivia-question-text').textContent = 'Press Start / Restart Match to play.';
+      document.getElementById('trivia-feedback-banner').classList.add('hidden');
+      document.querySelectorAll('.trivia-opt-label').forEach((label, index) => {
+        label.textContent = `Option ${String.fromCharCode(65 + index)} (Key ${index + 1})`;
+      });
       renderTriviaScoreboard();
     }
 
     function startTriviaMatch() {
       resetTriviaMatch();
-      drawTriviaRound();
+      const round = document.getElementById('trivia-round-select').value;
+      const bank = POP_CULTURE_QUESTIONS[round];
+      if (bank) {
+        const shuffled = [...bank];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        triviaState.questions = shuffled.slice(0, 8);
+      } else {
+        drawTriviaRound();
+        triviaState.questions = TRIVIA_QUESTIONS;
+      }
       triviaState.active = true;
       loadTriviaQuestion();
     }
@@ -6355,7 +7246,7 @@
       clearInterval(triviaState.timerId);
       triviaState.timerId = null;
       triviaState.advanceId = null;
-      if (triviaState.qIdx >= TRIVIA_QUESTIONS.length) {
+      if (triviaState.qIdx >= triviaState.questions.length) {
         triviaState.active = false;
         const winner = [...triviaState.teams].sort((a, b) => b.score - a.score)[0];
         document.getElementById('trivia-question-text').textContent = `Match Complete! Champion: ${winner.name} (${winner.score} pts)`;
@@ -6363,12 +7254,12 @@
         awardScholarXP(150, `Completed BH365 VR Trivia Showdown!`, 'VR Trivia Champion');
         return;
       }
-      const qObj = TRIVIA_QUESTIONS[triviaState.qIdx];
+      const qObj = triviaState.questions[triviaState.qIdx];
       const mode = document.getElementById('trivia-mode-select')?.value || 'teams';
       const activeTeam = mode === 'solo' ? 'Solo Scholar' : triviaState.teams[triviaState.turnIdx % 4].name;
       triviaState.timeLeft = 20;
 
-      document.getElementById('trivia-q-counter').textContent = `Question ${triviaState.qIdx + 1} of ${TRIVIA_QUESTIONS.length} • Active Turn: ${activeTeam}`;
+      document.getElementById('trivia-q-counter').textContent = `Question ${triviaState.qIdx + 1} of ${triviaState.questions.length} • Active Turn: ${activeTeam}`;
       document.getElementById('trivia-timer').textContent = '20';
       document.getElementById('trivia-question-text').textContent = qObj.q;
       document.getElementById('trivia-feedback-banner').classList.add('hidden');
@@ -6392,7 +7283,7 @@
       if (!triviaState.active || triviaState.timerId === null) return;
       clearInterval(triviaState.timerId);
       triviaState.timerId = null;
-      const qObj = TRIVIA_QUESTIONS[triviaState.qIdx];
+      const qObj = triviaState.questions[triviaState.qIdx];
       const mode = document.getElementById('trivia-mode-select')?.value || 'teams';
       const teamIdx = mode === 'solo' ? 0 : (triviaState.turnIdx % 4);
       const fb = document.getElementById('trivia-feedback-banner');
@@ -6411,7 +7302,8 @@
       renderTriviaScoreboard();
       triviaState.qIdx++;
       triviaState.turnIdx++;
-      triviaState.advanceId = setTimeout(loadTriviaQuestion, 1500);
+      if (qObj.explanation) fb.textContent += ` ${qObj.explanation}`;
+      triviaState.advanceId = setTimeout(loadTriviaQuestion, qObj.explanation ? 3200 : 1500);
     }
 
     // 6 Structured Grade-Adaptive Learning Modules + Flip Flashcards
@@ -8826,7 +9718,8 @@
       ['harriet-tubman', 0.22], ['frederick-douglass', 0.25], ['katherine-johnson', 0.2], ['nelson-mandela', 0.3],
       ['mansa-musa', 0.35], ['mary-seacole', 0.3], ['langston-hughes', 0.3], ['wangari-maathai', 0.25],
       ['toussaint-louverture', 0.3], ['josephine-baker', 0.12], ['saint-georges', 0.25], ['marcus-garvey', 0.3],
-      ['garrett-morgan', 0.3], ['rosa-parks', 0.4], ['zumbi', 0.2]
+      ['garrett-morgan', 0.3], ['rosa-parks', 0.4], ['zumbi', 0.2],
+      ...Object.values(ADDITIONAL_PIONEERS).filter(pin => !pin.imageType).map(pin => [pin.id, 0.28])
     ].filter(([id]) => ATLANTIC_MAP.pins[id]).map(([id, focus]) => ({ id, focus, name: ATLANTIC_MAP.pins[id].name, region: ATLANTIC_MAP.pins[id].region, dates: ATLANTIC_MAP.pins[id].dates || '' }));
 
     function renderPioneerStrip() {
@@ -8907,7 +9800,7 @@
     // Shared lightweight renderer setup for the hero and the dashboard viewer
     function makeFloatRenderer(canvas) {
       const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
+      renderer.setPixelRatio(Math.min(graphicsDPR(),1.6));
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.15;
@@ -8916,7 +9809,8 @@
       scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
       scene.add(new THREE.HemisphereLight(0xFFE8D1, 0x1A0E06, 0.6));
       const key = new THREE.DirectionalLight(0xFFD2A0, 2.2); key.position.set(3, 4, 5); scene.add(key);
-      const rim = new THREE.PointLight(0xF7861E, 30, 14, 2); rim.position.set(-2.5, 1.5, -2); scene.add(rim);
+      const fill = new THREE.DirectionalLight(0xC4DEFF,.7); fill.position.set(-4,2,4); scene.add(fill);
+      const rim = new THREE.PointLight(0xF9B968, 24, 14, 2); rim.position.set(-2.5, 1.5, -2); scene.add(rim);
       return { renderer, scene };
     }
 
@@ -9204,6 +10098,7 @@
     window.bh365Debug = () => ({ museumScene, labScene, museumRenderer });
 
     window.addEventListener('load', () => {
+      setupHistoryNews();
       initializeInteractiveMap();
       document.querySelectorAll('[data-narration]').forEach(group => {
         group.addEventListener('click', event => {
@@ -9244,13 +10139,16 @@
       const qExhibit = params.get('exhibit');
       const qTab = params.get('tab');
       const qWorld = params.get('world');
+      const qPioneer = params.get('pioneer');
       if (qGrade && ['prek', 'elementary', 'middle', 'high'].includes(qGrade)) {
         setGradeBand(qGrade);
       }
-      if (qTab && ['home', 'museum', 'globalmap', 'arlab', 'stemlab', 'videos', 'dashboard', 'events', 'bookmarks', 'shop', 'teachers'].includes(qTab)) {
+      if (qTab && ['home', 'museum', 'globalmap', 'arlab', 'stemlab', 'videos', 'historynews', 'dashboard', 'events', 'bookmarks', 'shop', 'teachers', 'classroom', 'glasses', 'career'].includes(qTab)) {
         switchTab(qTab);
       }
       if (qTab === 'museum' && WORLD_ORDER.includes(qWorld)) switchVirtualEnvironment(qWorld);
+      if (qPioneer && Object.hasOwn(ATLANTIC_MAP.pins, qPioneer)) openPioneer(qPioneer);
+      if (location.hash === '#bh365-shop') openBH365Shop();
       if (qExhibit && EXHIBITS.some(e => e.id === qExhibit)) {
         switchTab('museum');
         focusMuseumExhibit(qExhibit);

@@ -1,7 +1,7 @@
 # Asset Credits
 
 All assets were downloaded from their original sources and resized/compressed for the web
-(glTF models: textures resized to 1024 px and converted to WebP, geometry quantized with glTF-Transform).
+(glTF models: textures resized to 1024 px and converted to WebP, geometry quantized and Draco-compressed with glTF-Transform).
 
 ## 3D models — Khronos glTF Sample Assets (github.com/KhronosGroup/glTF-Sample-Assets)
 | File | Model | Author / Owner | License |
