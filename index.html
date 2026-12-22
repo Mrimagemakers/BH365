@@ -626,6 +626,134 @@
     .bmu-actions { display: grid; gap: 8px; margin-top: 18px; }
     .bmu-actions .bxp-btn { justify-content: center; padding: 12px; }
     @media (prefers-reduced-motion: reduce) { .bmu-burst { animation: none; } .bmu-card { transition: none; } }
+    /* ===== Live events ===== */
+    .bxe { background: radial-gradient(ellipse at 85% 0%, rgba(247,134,30,.14), transparent 55%), #0E0B09; color: #F5EDE3; min-height: calc(100vh - 59px); }
+    .bxe.hidden { display: none; }
+    .bxe-wrap { max-width: 1320px; margin: 0 auto; padding: 40px 20px 56px; display: grid; gap: 18px; }
+    .bxe-wrap[hidden], .bxe-room[hidden] { display: none; }
+    .bxe-lobby { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+    .bxe-side { display: grid; gap: 18px; }
+    .bxe-h2 { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 800; color: #FFF4E8; }
+    .bxe-h2 i { color: #F7861E; }
+    .bxe-types { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .bxe-type { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: center; text-align: left; padding: 12px; border-radius: 14px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); transition: border-color .2s, background .2s; }
+    .bxe-type i { grid-row: span 2; width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #F7861E; background: rgba(247,134,30,.12); font-size: 16px; }
+    .bxe-type b { font-size: 14px; color: #FFF4E8; } .bxe-type small { font-size: 11.5px; color: #A89B8C; }
+    .bxe-type.is-on { border-color: #F7861E; background: rgba(247,134,30,.12); } .bxe-type.is-on i { color: #140B04; background: #F7861E; }
+    .bxe-2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; }
+    .bms-field textarea { width: 100%; padding: 10px 12px; border-radius: 10px; font-size: 14px; color: #F5EDE3; background: #0E0B09; border: 1px solid rgba(255,255,255,.14); resize: vertical; font-family: inherit; }
+    .bxe-create { justify-content: center; padding: 12px; font-size: 14px; }
+    .bxe-mine { display: grid; gap: 8px; }
+    .bxe-evrow { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.04); }
+    .bxe-evrow > i { color: #F7861E; } .bxe-evrow b { display: block; font-size: 14px; color: #FFF4E8; } .bxe-evrow small { font-size: 12px; color: #A89B8C; }
+    .bxe-row { display: flex; gap: 8px; align-items: center; }
+    .bxe-wrapbtns { flex-wrap: wrap; }
+    .bxe-input { flex: 1; min-width: 0; padding: 10px 12px; border-radius: 10px; font-size: 14px; color: #F5EDE3; background: #0E0B09; border: 1px solid rgba(255,255,255,.14); }
+    .bxe-input:focus, .bms-field textarea:focus { outline: 2px solid #F7861E; outline-offset: 1px; }
+    .bxe-how ul { display: grid; gap: 8px; } .bxe-how li { font-size: 13px; line-height: 1.5; color: #CFC3B5; padding-left: 14px; position: relative; }
+    .bxe-how li::before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: #F7861E; }
+    .bxe-banner { display: flex; gap: 14px; align-items: center; padding: 16px 18px; border-radius: 16px; background: linear-gradient(90deg, rgba(247,134,30,.2), rgba(247,134,30,.06)); border: 1px solid rgba(247,134,30,.5); }
+    .bxe-banner[hidden] { display: none; }
+    .bxe-banner i { font-size: 24px; color: #FFB25E; } .bxe-banner b { display: block; color: #FFF4E8; } .bxe-banner span { font-size: 13px; color: #CFC3B5; }
+    .bxe-back { justify-self: start; }
+    .bxe-invite { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 18px; align-items: start; }
+    .bxe-title { font-family: 'Archivo Black', Impact, sans-serif; font-size: clamp(26px, 3.2vw, 40px); line-height: 1.08; color: #FFF4E8; }
+    .bxe-links { display: grid; gap: 10px; }
+    .bxe-link { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px; border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); }
+    .bxe-link > i { font-size: 18px; color: #F7861E; width: 26px; text-align: center; }
+    .bxe-link b { display: block; font-size: 14px; color: #FFF4E8; } .bxe-link small { display: block; font-size: 12px; color: #A89B8C; }
+    .bxe-link code { display: block; margin-top: 4px; font: 500 11px/1.35 'JetBrains Mono', monospace; color: #8F8376; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bxe-qr { justify-items: center; text-align: center; } .bxe-qr #evi-qr { padding: 12px; background: #fff; border-radius: 12px; }
+    a.bxp-btn { text-decoration: none; }
+    /* room */
+    .bxe.is-room { min-height: 0; }
+    .bxe-room { display: grid; grid-template-columns: minmax(0, 1fr) 380px; height: calc(100vh - 59px); min-height: 560px; }
+    .bxe-stagewrap { position: relative; min-width: 0; background: #0B0806; }
+    .bxe-stage { position: absolute; inset: 0; } .bxe-stage canvas { display: block; width: 100%; height: 100%; }
+    .bxe-stagebar { position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; align-items: center; gap: 10px; pointer-events: none; }
+    .bxe-stagebar > * { pointer-events: auto; }
+    .bxe-live { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; background: rgba(14,11,9,.85); border: 1px solid rgba(255,255,255,.12); margin-right: auto; }
+    .bxe-dot { width: 10px; height: 10px; border-radius: 50%; background: #6B5A4A; }
+    .bxe-dot.is-on { background: #EF4444; box-shadow: 0 0 0 0 rgba(239,68,68,.6); animation: bxeLive 1.6s infinite; }
+    @keyframes bxeLive { 70% { box-shadow: 0 0 0 10px rgba(239,68,68,0); } 100% { box-shadow: 0 0 0 0 rgba(239,68,68,0); } }
+    .bxe-react { display: flex; gap: 6px; padding: 5px; border-radius: 999px; background: rgba(14,11,9,.85); border: 1px solid rgba(255,255,255,.12); }
+    .bxe-react button { width: 38px; height: 38px; border-radius: 50%; color: #FFB25E; font-size: 16px; transition: transform .15s, background .15s; }
+    .bxe-react button:hover { background: rgba(247,134,30,.2); transform: scale(1.12); }
+    .bxe-float { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .bxe-pop { position: absolute; bottom: 70px; font-size: 30px; color: #FFB25E; text-shadow: 0 4px 14px rgba(247,134,30,.6); animation: bxePop 2.6s ease-out forwards; }
+    @keyframes bxePop { 0% { opacity: 0; transform: translateY(0) scale(.6); } 15% { opacity: 1; transform: translateY(-30px) scale(1.15); } 100% { opacity: 0; transform: translateY(-340px) scale(1) rotate(12deg); } }
+    .bxe-gate { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(5,3,2,.62); backdrop-filter: blur(4px); }
+    .bxe-gate[hidden] { display: none; }
+    .bxe-gatecard { width: min(440px, 100%); display: grid; gap: 12px; padding: 26px; border-radius: 22px; background: linear-gradient(180deg, #2A170C, #140E0A 70%); border: 1px solid #F7861E; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+    .bxe-gatecard h2 { font-family: 'Archivo Black', Impact, sans-serif; font-size: 28px; line-height: 1.1; color: #FFF4E8; }
+    .bxe-gatedesc { font-size: 14px; line-height: 1.55; color: #CFC3B5; }
+    .bxe-gatecard .bxp-btn { justify-content: center; padding: 12px; }
+    .bxe-panel { display: flex; flex-direction: column; min-height: 0; background: #15100D; border-left: 1px solid rgba(255,255,255,.08); }
+    .bxe-panel-head { display: flex; gap: 10px; align-items: flex-start; justify-content: space-between; padding: 16px 16px 10px; }
+    .bxe-panel-head h2 { font-size: 17px; font-weight: 800; line-height: 1.25; color: #FFF4E8; }
+    .bxe-panel-head .bxp-btn { flex: none; padding: 7px 10px; font-size: 12px; }
+    .bxe-tabs { display: flex; gap: 4px; padding: 0 12px 10px; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .bxe-tabs button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 8px 4px; border-radius: 10px; font-size: 12.5px; font-weight: 700; color: #A89B8C; }
+    .bxe-tabs button[hidden] { display: none; }
+    .bxe-tabs button.is-on { color: #140B04; background: #F7861E; }
+    .bxe-tabs b { font-size: 11px; } #ev-unread { color: #EF4444; font-size: 18px; line-height: 0; }
+    .bxe-pane { flex: 1; min-height: 0; overflow-y: auto; padding: 14px 16px 18px; display: grid; gap: 10px; align-content: start; }
+    .bxe-pane[hidden] { display: none; }
+    .bxe-pane h3 { font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #FFB25E; margin-top: 4px; }
+    .bxe-room[data-role="guest"] .bxe-hostonly, .bxe-room[data-role="cohost"] .bxe-hostonly { display: none; }
+    .bxe-room[data-role="host"] .bxe-guestonly { display: none; }
+    .bxe-room[data-role="guest"] .bxe-hostctl, .bxe-room[data-role="guest"] .bxe-slidenav button { display: none; }
+    .bxe-hostonly { display: grid; gap: 10px; }
+    .bxe-golive { justify-content: center; padding: 12px; font-size: 14px; }
+    .bxe-golive.is-live { background: #3A1410; color: #FCA5A5; border: 1px solid #EF4444; }
+    .bxe-drop { display: flex; gap: 12px; align-items: center; padding: 14px; border-radius: 14px; border: 1.5px dashed rgba(247,134,30,.5); background: rgba(247,134,30,.05); cursor: pointer; transition: background .2s; }
+    .bxe-drop:hover, .bxe-drop.is-over { background: rgba(247,134,30,.14); }
+    .bxe-drop > i { font-size: 22px; color: #F7861E; } .bxe-drop b { display: block; font-size: 13.5px; color: #FFF4E8; } .bxe-drop small { font-size: 11.5px; color: #A89B8C; }
+    .bxe-slides { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .bxe-thumb { position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #241A12; border: 2px solid transparent; }
+    .bxe-thumb.is-on { border-color: #F7861E; }
+    .bxe-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .bxe-thumb > b { position: absolute; left: 4px; bottom: 3px; font-size: 10px; color: #fff; background: rgba(0,0,0,.6); padding: 0 5px; border-radius: 4px; }
+    .bxe-thumb > i { position: absolute; right: 5px; bottom: 4px; font-size: 11px; color: #fff; }
+    .bxe-titlethumb { display: flex; align-items: center; justify-content: center; height: 100%; font-size: 11px; font-weight: 700; color: #FFB25E; background: linear-gradient(135deg, #2A170C, #3A1C0B); }
+    .bxe-del { position: absolute; top: 2px; right: 4px; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; line-height: 1; color: #fff; background: rgba(0,0,0,.7); }
+    .bxe-slidenav { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .bxe-tracks { display: grid; gap: 6px; }
+    .bxe-track { position: relative; display: flex; align-items: center; gap: 10px; padding: 9px 30px 9px 12px; border-radius: 10px; text-align: left; font-size: 13px; color: #E9DDCF; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); }
+    .bxe-track.is-on { border-color: rgba(247,134,30,.6); background: rgba(247,134,30,.1); } .bxe-track i { color: #F7861E; }
+    .bxe-track span:not(.bxe-del) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .bxe-track .bxe-del { top: 50%; transform: translateY(-50%); right: 6px; }
+    .bxe-audiobar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .bxe-audiobar .bxp-btn { padding: 8px 11px; }
+    .bxe-vol { display: flex; align-items: center; gap: 6px; margin-left: auto; color: #A89B8C; } .bxe-vol input { width: 80px; accent-color: #F7861E; }
+    .bxe-people { display: grid; gap: 6px; }
+    .bxe-people li { display: grid; grid-template-columns: auto 1fr auto auto; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 12px; background: rgba(255,255,255,.04); }
+    .bxe-people li b { font-size: 13.5px; color: #FFF4E8; } .bxe-people li small { font-size: 11.5px; color: #A89B8C; }
+    .bxe-av { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; color: #140B04; background: #CFC3B5; text-transform: uppercase; }
+    .bxe-av.host { background: #F7861E; } .bxe-av.co { background: #FFB25E; }
+    .bxe-handup { color: #FBBF24; animation: bxeWave 1s ease-in-out infinite; } @keyframes bxeWave { 50% { transform: rotate(-18deg); } }
+    .bxe-pact { display: flex; gap: 4px; } .bxe-pact button { width: 28px; height: 28px; border-radius: 8px; color: #CFC3B5; background: rgba(255,255,255,.06); }
+    .bxe-pact button:hover { color: #fff; background: rgba(239,68,68,.3); }
+    #ev-hand.is-on { color: #140B04; background: #FBBF24; }
+    .bxe-chatpane { grid-template-rows: 1fr auto auto; align-content: stretch; }
+    .bxe-chat { min-height: 200px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+    .bxe-msg { max-width: 88%; padding: 8px 12px; border-radius: 14px 14px 14px 4px; background: rgba(255,255,255,.06); }
+    .bxe-msg.me { align-self: flex-end; border-radius: 14px 14px 4px 14px; background: rgba(247,134,30,.18); }
+    .bxe-msg b { font-size: 11.5px; color: #FFB25E; } .bxe-msg b.host { color: #F7861E; } .bxe-msg p { font-size: 13.5px; line-height: 1.45; color: #F5EDE3; word-wrap: break-word; }
+    .bxe-sys { align-self: center; font-size: 11.5px; color: #8F8376; text-align: center; }
+    .bxe-sig { width: 100%; aspect-ratio: 3 / 1; border-radius: 12px; background: #FBF4E6; touch-action: none; cursor: crosshair; }
+    .bxe-plates { display: grid; gap: 10px; } .bxe-plates figure { display: grid; gap: 6px; } .bxe-plates img { width: 100%; border-radius: 10px; }
+    .bxe-invitebox .bxe-link { grid-template-columns: auto minmax(0, 1fr); } .bxe-invitebox .bxe-link .bxp-btn { grid-column: 1 / -1; justify-content: center; }
+    @media (max-width: 1000px) {
+      .bxe-lobby, .bxe-invite { grid-template-columns: 1fr; }
+      .bxe-room { grid-template-columns: 1fr; grid-template-rows: 46vh auto; height: auto; }
+      .bxe-stagewrap { min-height: 46vh; }
+      .bxe-panel { border-left: 0; border-top: 1px solid rgba(255,255,255,.08); }
+      .bxe-pane { max-height: none; overflow: visible; }
+      .bxe-react button { width: 34px; height: 34px; }
+    }
+    @media (max-width: 600px) { .bxe-types { grid-template-columns: 1fr; } .bxe-2 { grid-template-columns: 1fr; } .bxe-link { grid-template-columns: auto minmax(0, 1fr); } .bxe-link .bxp-btn { grid-column: 1 / -1; justify-content: center; } }
+    @media (prefers-reduced-motion: reduce) { .bxe-pop, .bxe-dot.is-on, .bxe-handup { animation: none; } .bxe-pop { display: none; } }
     /* ===== Shop page ===== */
     .bxs { background: radial-gradient(ellipse at 80% 0%, rgba(247,134,30,.16), transparent 55%), #0E0B09; color: #F5EDE3; min-height: calc(100vh - 59px); }
     .bxs.hidden { display: none; }
@@ -696,6 +824,7 @@
         <button type="button" data-tab="stemlab" class="nav-tab-btn" onclick="switchTab('stemlab')"><i class="fa-solid fa-gamepad"></i><span>Games</span></button>
         <button type="button" data-tab="videos" class="nav-tab-btn" onclick="switchTab('videos')"><i class="fa-solid fa-film"></i><span>Books &amp; Media</span></button>
         <button type="button" data-tab="dashboard" class="nav-tab-btn" onclick="switchTab('dashboard')"><i class="fa-solid fa-gauge-high"></i><span>My Dashboard</span></button>
+        <button type="button" data-tab="events" class="nav-tab-btn" onclick="switchTab('events')"><i class="fa-solid fa-microphone-lines"></i><span>Events</span></button>
         <button type="button" data-tab="bookmarks" class="nav-tab-btn" onclick="switchTab('bookmarks')"><i class="fa-solid fa-bookmark"></i><span>Bookmarks</span></button>
         <button type="button" data-tab="shop" class="nav-tab-btn" onclick="switchTab('shop')"><i class="fa-solid fa-bag-shopping"></i><span>Shop</span></button>
         <button type="button" data-tab="teachers" class="nav-tab-btn" onclick="switchTab('teachers')"><i class="fa-solid fa-chalkboard-user"></i><span>Teachers</span></button>
@@ -1825,6 +1954,181 @@
     <!-- =================================================================== -->
     <!-- MODULE 7: TEACHER RESOURCE CENTER, BH365 SOCIAL & PARTNERSHIP PILOT -->
     <!-- =================================================================== -->
+    <section id="tab-events" class="module-section hidden bxe">
+      <!-- LOBBY -->
+      <div id="ev-lobby" class="bxe-wrap">
+        <header class="bms-head">
+          <span class="bhx-eyebrow"><span class="bhx-dot"></span>Live events</span>
+          <h1>Host it <span>live</span></h1>
+          <p>Run book signings, author presentations, read-alouds and class meetings on a 3D stage. Upload your slides, video and audio, invite your audience with one link, and bring in guest hosts.</p>
+        </header>
+        <div id="ev-host-invite-banner" class="bxe-banner" hidden></div>
+        <div class="bxe-lobby">
+          <div class="bms-panel">
+            <h2 class="bxe-h2"><i class="fa-solid fa-calendar-plus"></i> Create an event</h2>
+            <div class="bxe-types" id="ev-types"></div>
+            <label class="bms-field">Event title<input id="ev-title" type="text" maxlength="80" placeholder="e.g. Meet the Author: Black History 365"></label>
+            <div class="bxe-2">
+              <label class="bms-field">Date &amp; start time<input id="ev-when" type="datetime-local"></label>
+              <label class="bms-field">Length<select id="ev-len"><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60" selected>1 hour</option><option value="90">1½ hours</option><option value="120">2 hours</option></select></label>
+            </div>
+            <label class="bms-field">Host name (shown to guests)<input id="ev-host" type="text" maxlength="40" placeholder="e.g. Darnell E. Clark"></label>
+            <label class="bms-field">What guests can expect <small>(optional)</small><textarea id="ev-desc" rows="3" maxlength="300" placeholder="A reading from the book, Q&amp;A, then personalized signed bookplates for everyone in line."></textarea></label>
+            <label class="bms-field">Featured book <small>(optional)</small><select id="ev-book"><option value="">None</option></select></label>
+            <button type="button" class="bxp-btn bxe-create" id="ev-create"><i class="fa-solid fa-wand-magic-sparkles"></i> Create event &amp; get invite links</button>
+          </div>
+          <div class="bxe-side">
+            <div class="bms-panel">
+              <h2 class="bxe-h2"><i class="fa-solid fa-calendar-days"></i> My events</h2>
+              <div id="ev-mine" class="bxe-mine"></div>
+            </div>
+            <div class="bms-panel">
+              <h2 class="bxe-h2"><i class="fa-solid fa-door-open"></i> Have an invite?</h2>
+              <p class="bxp-muted">Paste the invite link you received.</p>
+              <div class="bxe-row"><input id="ev-join-link" type="url" placeholder="https://…/BH365/?event=…" class="bxe-input"><button type="button" class="bxp-btn" id="ev-join-go">Join</button></div>
+            </div>
+            <div class="bms-panel bxe-how">
+              <h2 class="bxe-h2"><i class="fa-solid fa-circle-info"></i> How live events work</h2>
+              <ul>
+                <li><b>Go live</b> from your host room. Guests who open your invite link connect straight to your browser.</li>
+                <li><b>Your files stay with you.</b> Slides, video and audio are sent from your device to guests during the event; nothing is uploaded to a server.</li>
+                <li><b>Guest hosts</b> get a co-host link that lets them run slides and audio with you, or a host-invite link to set up their own event.</li>
+                <li>Keep this tab open while you host. Best for up to about 30 guests.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INVITE PANEL -->
+      <div id="ev-invite" class="bxe-wrap" hidden>
+        <button type="button" class="bxp-btn ghost bxe-back" data-ev-nav="lobby"><i class="fa-solid fa-arrow-left"></i> All events</button>
+        <div class="bxe-invite">
+          <div class="bms-panel">
+            <span class="bxp-kicker" id="evi-type"></span>
+            <h2 class="bxe-title" id="evi-title"></h2>
+            <p class="bxp-muted" id="evi-when"></p>
+            <div class="bxe-links" id="evi-links"></div>
+            <div class="bxe-row bxe-wrapbtns">
+              <button type="button" class="bxp-btn" data-ev-nav="room"><i class="fa-solid fa-tower-broadcast"></i> Open my host room</button>
+              <button type="button" class="bxp-btn ghost" id="evi-ics"><i class="fa-solid fa-calendar-check"></i> Add to calendar (.ics)</button>
+              <a class="bxp-btn ghost" id="evi-mail" href="#"><i class="fa-solid fa-envelope"></i> Email the invite</a>
+              <button type="button" class="bxp-btn ghost" id="evi-delete"><i class="fa-solid fa-trash"></i> Delete</button>
+            </div>
+          </div>
+          <div class="bms-panel bxe-qr">
+            <div id="evi-qr"></div>
+            <p class="bxp-muted">Guests can scan this to join. Print it on a flyer or put it on a slide.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROOM -->
+      <div id="ev-room" class="bxe-room" hidden>
+        <div class="bxe-stagewrap">
+          <div id="ev-stage" class="bxe-stage" aria-label="3D event stage"></div>
+          <div class="bxe-stagebar">
+            <div class="bxe-live"><span id="ev-live-dot" class="bxe-dot"></span><span id="ev-live-text">Not live</span></div>
+            <div class="bxe-react" id="ev-react-btns">
+              <button type="button" data-ev-react="clap" title="Applause" aria-label="Applause"><i class="fa-solid fa-hands-clapping"></i></button>
+              <button type="button" data-ev-react="heart" title="Love it" aria-label="Love it"><i class="fa-solid fa-heart"></i></button>
+              <button type="button" data-ev-react="star" title="Brilliant" aria-label="Brilliant"><i class="fa-solid fa-star"></i></button>
+              <button type="button" data-ev-react="book" title="Want the book" aria-label="Want the book"><i class="fa-solid fa-book-open"></i></button>
+            </div>
+            <button type="button" class="bxp-btn ghost" id="ev-fullscreen" aria-label="Full screen"><i class="fa-solid fa-expand"></i></button>
+          </div>
+          <div id="ev-float" class="bxe-float" aria-hidden="true"></div>
+          <div id="ev-gate" class="bxe-gate" hidden>
+            <div class="bxe-gatecard">
+              <span class="bxp-kicker" id="evg-type"></span>
+              <h2 id="evg-title"></h2>
+              <p class="bxp-muted" id="evg-meta"></p>
+              <p id="evg-desc" class="bxe-gatedesc"></p>
+              <label class="bms-field">Your name (shown to the host and guests)<input id="evg-name" type="text" maxlength="30" placeholder="First name"></label>
+              <button type="button" class="bxp-btn" id="evg-join"><i class="fa-solid fa-right-to-bracket"></i> Join the event</button>
+              <p class="bxp-muted" id="evg-status"></p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="bxe-panel">
+          <div class="bxe-panel-head">
+            <div><span class="bxp-kicker" id="evr-type"></span><h2 id="evr-title"></h2><p class="bxp-muted" id="evr-host"></p></div>
+            <button type="button" class="bxp-btn ghost" id="evr-leave"><i class="fa-solid fa-arrow-right-from-bracket"></i> Leave</button>
+          </div>
+          <div class="bxe-tabs" role="tablist">
+            <button type="button" class="is-on" data-ev-pane="present" id="evt-present"><i class="fa-solid fa-display"></i> Screen</button>
+            <button type="button" data-ev-pane="people"><i class="fa-solid fa-users"></i> People <b id="ev-count">0</b></button>
+            <button type="button" data-ev-pane="chat"><i class="fa-solid fa-comments"></i> Chat <b id="ev-unread" hidden>•</b></button>
+            <button type="button" data-ev-pane="sign" id="evt-sign"><i class="fa-solid fa-signature"></i> Signing</button>
+          </div>
+
+          <!-- Screen / presentation -->
+          <div class="bxe-pane" data-pane="present">
+            <div class="bxe-hostonly">
+              <button type="button" class="bxp-btn bxe-golive" id="ev-golive"><i class="fa-solid fa-tower-broadcast"></i> Go live</button>
+              <h3>Screens</h3>
+              <label class="bxe-drop" id="ev-drop-slides"><input type="file" id="ev-up-slides" accept="image/*,video/mp4,video/webm" multiple hidden><i class="fa-solid fa-images"></i><span><b>Add slides, photos or a video</b><small>JPG, PNG, WebP, MP4 or WebM. Export PowerPoint/Keynote/Google Slides as images first.</small></span></label>
+            </div>
+            <div id="ev-slides" class="bxe-slides"></div>
+            <div class="bxe-slidenav">
+              <button type="button" class="bxp-btn ghost" data-ev-slide="-1" aria-label="Previous screen"><i class="fa-solid fa-chevron-left"></i></button>
+              <span id="ev-slide-pos" class="bxp-muted">Title card</span>
+              <button type="button" class="bxp-btn ghost" data-ev-slide="1" aria-label="Next screen"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+            <div class="bxe-hostonly">
+              <h3>Audio</h3>
+              <label class="bxe-drop"><input type="file" id="ev-up-audio" accept="audio/*" multiple hidden><i class="fa-solid fa-music"></i><span><b>Add music, narration or sound</b><small>MP3, M4A, WAV or OGG, up to 25 MB each.</small></span></label>
+            </div>
+            <div id="ev-tracks" class="bxe-tracks"></div>
+            <div class="bxe-audiobar">
+              <button type="button" class="bxp-btn ghost bxe-hostctl" data-ev-audio="play" aria-label="Play"><i class="fa-solid fa-play"></i></button>
+              <button type="button" class="bxp-btn ghost bxe-hostctl" data-ev-audio="pause" aria-label="Pause"><i class="fa-solid fa-pause"></i></button>
+              <button type="button" class="bxp-btn ghost bxe-hostctl" data-ev-audio="stop" aria-label="Stop"><i class="fa-solid fa-stop"></i></button>
+              <span id="ev-now" class="bxp-muted">No audio playing</span>
+              <label class="bxe-vol" title="Volume on this device"><i class="fa-solid fa-volume-high"></i><input type="range" id="ev-vol" min="0" max="1" step="0.05" value="0.9" aria-label="Volume"></label>
+            </div>
+          </div>
+
+          <!-- People -->
+          <div class="bxe-pane" data-pane="people" hidden>
+            <ul id="ev-people" class="bxe-people"></ul>
+            <div class="bxe-hostonly bxe-invitebox">
+              <h3>Invite more people</h3>
+              <div id="ev-room-links" class="bxe-links"></div>
+            </div>
+            <button type="button" class="bxp-btn ghost bxe-guestonly" id="ev-hand"><i class="fa-solid fa-hand"></i> Raise hand</button>
+          </div>
+
+          <!-- Chat -->
+          <div class="bxe-pane bxe-chatpane" data-pane="chat" hidden>
+            <div id="ev-chat" class="bxe-chat" aria-live="polite"></div>
+            <form id="ev-chat-form" class="bxe-row"><input id="ev-chat-text" class="bxe-input" maxlength="300" placeholder="Say hello or ask a question…" autocomplete="off"><button class="bxp-btn" aria-label="Send"><i class="fa-solid fa-paper-plane"></i></button></form>
+            <label class="bms-check bxe-hostonly"><input type="checkbox" id="ev-chat-lock"> Pause guest chat</label>
+          </div>
+
+          <!-- Signing -->
+          <div class="bxe-pane" data-pane="sign" hidden>
+            <div class="bxe-guestonly">
+              <p class="bxp-muted">Get in line for a personalized, signed digital bookplate from the host.</p>
+              <button type="button" class="bxp-btn" id="ev-line"><i class="fa-solid fa-pen-nib"></i> Get in the signing line</button>
+              <p id="ev-line-pos" class="bxp-muted"></p>
+              <div id="ev-my-plates" class="bxe-plates"></div>
+            </div>
+            <div class="bxe-hostonly">
+              <h3>Signing line <b id="ev-q-count">0</b></h3>
+              <ul id="ev-queue" class="bxe-people"></ul>
+              <h3>Your signature</h3>
+              <canvas id="ev-sig" class="bxe-sig" width="600" height="200" aria-label="Signature pad: draw your signature"></canvas>
+              <div class="bxe-row"><button type="button" class="bxp-btn ghost" id="ev-sig-clear"><i class="fa-solid fa-eraser"></i> Clear</button><span class="bxp-muted">Draw once; it’s reused for every bookplate.</span></div>
+              <label class="bms-field">Dedication<textarea id="ev-dedic" rows="2" maxlength="160">Keep reading, keep dreaming, keep making history!</textarea></label>
+              <button type="button" class="bxp-btn" id="ev-sign-next"><i class="fa-solid fa-signature"></i> Sign for the next guest</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
     <section id="tab-bookmarks" class="module-section hidden bms">
       <div class="bms-wrap">
         <header class="bms-head">
@@ -2376,6 +2680,8 @@
       if (tabId === 'globalmap') centerSelectedMapItem();
       if (tabId === 'shop') initShop();
       if (tabId === 'bookmarks') initBookmarkStudio();
+      if (tabId === 'events') initEvents();
+      if (typeof evStageActive === 'function') evStageActive(tabId === 'events' && !document.getElementById('ev-room')?.hidden);
     }
 
     function setGradeBand(grade) {
@@ -3439,16 +3745,16 @@
         mccoy.position.set(0, 0.26, 0.14);
         registerPart(mccoy, new THREE.Vector3(0, 0.35, 0.3));
 
-        placeGLB(root, 'LatimerCarbonFilamentLamp', {
+        placeGLB(root, 'MeshyLatimerBulb', {
           height: 0.47, pos: [-0.35, 0.14, -0.04], rotY: 0,
           explode: [-0.35, 0.3, 0.15], hide: lampGroup
         });
-        placeGLB(root, 'WoodsInductionTelegraph', {
-          height: 0.29, pos: [0.33, 0.14, -0.08], rotY: 0,
+        placeGLB(root, 'MeshyTelegraphKey', {
+          height: 0.2, pos: [0.33, 0.14, -0.06], rotY: -0.35,
           explode: [0.35, 0.28, 0.15], hide: teleGroup
         });
-        placeGLB(root, 'McCoySteamLubricator', {
-          height: 0.36, pos: [0, 0.14, 0.18], rotY: 0,
+        placeGLB(root, 'MeshyMcCoyLubricator', {
+          height: 0.36, pos: [0, 0.14, 0.18], rotY: 0.3,
           explode: [0, 0.35, 0.3], hide: mccoy
         });
       } else if (exhibitId === 'harlem-renaissance') {
@@ -4287,7 +4593,7 @@
         if (showFallbackWhenExploded) parent.userData.explodedFallback = { model: wrap, parts: hide };
         if (hide) [].concat(hide).forEach(h => { if (h) h.visible = false; });
         parent.add(wrap);
-        if (typeof labCurrentMesh !== 'undefined' && parent === labCurrentMesh) applyLabVisualStates();
+        if (typeof labCurrentMesh !== 'undefined' && (parent === labCurrentMesh || parent.parent === labCurrentMesh)) { applyLabVisualStates(); clearTimeout(parent.userData.fitT); parent.userData.fitT = setTimeout(() => fitLabCamera(), 120); }
       }).catch(() => { /* keep the procedural version */ });
     }
 
@@ -5532,8 +5838,11 @@
       const container = document.getElementById('lab-canvas-container');
       const sel = document.getElementById('lab-artifact-select');
       if (sel) {
-        sel.innerHTML = `<optgroup label="BH365 Exhibit Artifacts">${EXHIBITS.map(ex => `<option value="${ex.id}">${ex.title}</option>`).join('')}</optgroup>`
-          + `<optgroup label="3D Model Library (PenGame originals + free CC0 / CC BY)"><option value="proc:boxcar">1860s Wooden Boxcar (reconstruction)</option>${FREE_MODELS.map(m => `<option value="glb:${m.file}">${m.title}</option>`).join('')}</optgroup>`;
+        const short = t => t.replace(/\s*\((PenGame \/ Meshy AI|CC0|CC BY 4\.0)\)\s*$/, '');
+        const own = FREE_MODELS.filter(m => /Meshy/.test(m.credit)), props = FREE_MODELS.filter(m => !/Meshy/.test(m.credit));
+        sel.innerHTML = `<optgroup label="Exhibit displays">${EXHIBITS.map(ex => `<option value="${ex.id}">${ex.title}</option>`).join('')}<option value="proc:boxcar">1860s Wooden Boxcar (reconstruction)</option></optgroup>`
+          + `<optgroup label="Single artifacts (PenGame originals)">${own.map(m => `<option value="glb:${m.file}">${short(m.title)}</option>`).join('')}</optgroup>`
+          + `<optgroup label="Reading corner & props (free CC0 / CC BY)">${props.map(m => `<option value="glb:${m.file}">${short(m.title)}</option>`).join('')}</optgroup>`;
       }
       if (!container) return;
 
@@ -5592,13 +5901,38 @@
       { file: 'MeshyStarChart', title: 'Polaris Star-Chart Scroll (PenGame / Meshy AI)', height: 0.9, note: 'Find the Big Dipper and follow its pointer stars to Polaris. Small text on the chart was generated by AI and is decorative.', credit: 'PenGame Publishing, made with Meshy AI' },
       { file: 'Lantern', title: 'Street Lantern (CC0)', height: 1.1, note: 'A 19th-century-style wooden street lantern. Ask: how did people find their way at night before electric streetlights?', credit: 'sbtron / Microsoft, CC0' },
       { file: 'AntiqueCamera', title: 'Antique Tripod Camera (CC0)', height: 1.1, note: 'Large-format cameras like this captured portraits of the Harlem Renaissance. Photographer James Van Der Zee documented Harlem life for decades.', credit: 'Maximilian Kamps, CC0' },
-      { file: 'BoomBox', title: 'Boombox (CC0)', height: 0.6, note: 'Portable stereos carried hip-hop from block parties to the world. Compare how music spread in the 1920s (records, radio) and the 1980s.', credit: 'Microsoft, CC0' },
       { file: 'SheenChair', title: 'Velvet Reading Chair (CC0)', height: 0.9, note: 'Use this chair in AR to set up a storytelling corner for read-alouds.', credit: 'Eric Chadwick, CC0' },
       { file: 'ChairDamaskPurplegold', title: 'Damask Parlor Chair (CC BY 4.0)', height: 0.9, note: 'Parlor furniture like this filled Harlem salons where writers and artists gathered.', credit: 'Eric Chadwick / Wayfair, CC BY 4.0' },
       { file: 'GlamVelvetSofa', title: 'Velvet Sofa (CC BY 4.0)', height: 0.9, note: 'A lounge sofa from the Presentation Hall.', credit: 'Eric Chadwick / Wayfair, CC BY 4.0' },
       { file: 'SheenWoodLeatherSofa', title: 'Wood & Leather Sofa (CC BY 4.0)', height: 0.9, note: 'A museum-bench style sofa from the Presentation Hall.', credit: 'Eric Chadwick / DGG, CC BY 4.0 (with CC0 parts)' },
       { file: 'TrafficCone', title: 'Traffic Cone (CC BY 4.0)', height: 0.6, note: 'Pair with the Garrett Morgan exhibit: how do modern cones, signs, and signals build on his safety ideas?', credit: 'hinndia, CC BY 4.0' }
     ];
+
+    // Frame the current artifact so it fills the view (re-run as GLB parts finish loading)
+    let labFitAnim = null;
+    function fitLabCamera(instant = false) {
+      if (!labCurrentMesh || !labCamera || !labControls || state.arActive || state.labExploded) return;
+      const box = new THREE.Box3().setFromObject(labCurrentMesh);
+      if (box.isEmpty()) return;
+      const size = box.getSize(new THREE.Vector3()), center = box.getCenter(new THREE.Vector3());
+      const radius = Math.max(size.x, size.y * 1.15, size.z) / 2;
+      const fov = THREE.MathUtils.degToRad(labCamera.fov), aspect = labCamera.aspect || 1.6;
+      const dist = Math.max(0.6, (radius / Math.sin(Math.min(fov, fov * aspect) / 2)) * 1.05);
+      const dir = labCamera.position.clone().sub(labControls.target).normalize();
+      if (!isFinite(dir.length()) || dir.length() < 0.5) dir.set(0, 0.42, 0.91).normalize();
+      const toPos = center.clone().add(dir.multiplyScalar(dist)), toTarget = center.clone();
+      if (labShadowCatcher) { labShadowCatcher.scale.setScalar(Math.max(0.6, radius * 1.4)); }
+      labControls.minDistance = dist * 0.35; labControls.maxDistance = dist * 3;
+      if (instant || REDUCED_MOTION) { labCamera.position.copy(toPos); labControls.target.copy(toTarget); labControls.update(); return; }
+      const fromPos = labCamera.position.clone(), fromTarget = labControls.target.clone(), t0 = performance.now();
+      cancelAnimationFrame(labFitAnim);
+      const step = now => {
+        const k = Math.min(1, (now - t0) / 650), e = 1 - Math.pow(1 - k, 3);
+        labCamera.position.lerpVectors(fromPos, toPos, e); labControls.target.lerpVectors(fromTarget, toTarget, e); labControls.update();
+        if (k < 1) labFitAnim = requestAnimationFrame(step);
+      };
+      labFitAnim = requestAnimationFrame(step);
+    }
 
     function selectLabArtifact(exhibitId) {
       state.selectedLabExhibitId = exhibitId;
@@ -5615,6 +5949,7 @@
         labScene.add(labCurrentMesh);
         buildLabHotspots(null);
         document.getElementById('lab-hotspot-title').textContent = '1860s Wooden Boxcar (reconstruction)';
+        setTimeout(() => fitLabCamera(), 30);
         document.getElementById('lab-hotspot-desc').textContent = 'Plank sides with outside timber bracing, iron truss rods, a sliding door, archbar trucks and a hand brake wheel. In 1849 Henry “Box” Brown escaped slavery by having himself shipped north in a crate. Built in code for this exhibit.';
         return;
       }
@@ -5638,6 +5973,7 @@
       labScene.add(labCurrentMesh);
       applyLabVisualStates();
       buildLabHotspots(exhibitId);
+      setTimeout(() => fitLabCamera(), 30);
     }
 
     function buildLabHotspots(exhibitId) {
@@ -7203,6 +7539,612 @@
       bmFillItems(); renderBookmarkStudio(); renderBookmarkCollection();
     }
 
+
+    // ============================ LIVE EVENTS ============================
+    const EV_TYPES = {
+      signing: { name: 'Book signing', icon: 'fa-pen-nib', venue: 'signing', blurb: 'Readings, Q&A and signed digital bookplates' },
+      presentation: { name: 'Author presentation', icon: 'fa-person-chalkboard', venue: 'auditorium', blurb: 'Slides, video and audio on the big screen' },
+      reading: { name: 'Read-aloud', icon: 'fa-book-open-reader', venue: 'auditorium', blurb: 'Story time with pictures and music' },
+      meeting: { name: 'Class or team meeting', icon: 'fa-people-group', venue: 'classroom', blurb: 'Share screens and talk it through' }
+    };
+    const EV_REACT_ICON = { clap: 'fa-hands-clapping', heart: 'fa-heart', star: 'fa-star', book: 'fa-book-open' };
+    const EV_SITE = () => { try { return new URL('.', location.href).href.replace(/\?.*$/, ''); } catch { return 'https://mrimagemakers.github.io/BH365/'; } };
+    const evRand = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => 'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join('');
+    const b64u = { enc: o => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''),
+                   dec: s => JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/'))))) };
+    const evLoad = () => { try { return JSON.parse(safeGet('bh365_events') || '[]'); } catch { return []; } };
+    const evSave = list => safeSet('bh365_events', JSON.stringify(list));
+    const evPublic = e => ({ v: 1, t: e.type, ti: e.title, w: e.when, l: e.len, h: e.host, d: e.desc, b: e.book, r: e.room });
+    function evLink(e, role) {
+      const u = new URL(EV_SITE());
+      u.searchParams.set('event', b64u.enc(evPublic(e)));
+      if (role === 'cohost') u.searchParams.set('k', e.cokey);
+      return u.toString();
+    }
+    function evHostInviteLink(e) {
+      const u = new URL(EV_SITE());
+      u.searchParams.set('tab', 'events'); u.searchParams.set('hostinvite', b64u.enc({ from: e ? e.host : (safeGet('bh365_ev_name') || ''), t: e ? e.type : 'presentation' }));
+      return u.toString();
+    }
+    const evWhen = e => { if (!e.when) return 'Date to be announced'; const d = new Date(e.when); return isNaN(d) ? e.when : d.toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ` · ${e.len || 60} min`; };
+
+    const ev = { type: 'signing', current: null, role: 'none', peer: null, conns: new Map(), hostConn: null, live: false,
+      slides: [], slideIdx: -1, tracks: [], trackId: null, audio: new Audio(), people: new Map(), queue: [], hand: false,
+      myName: safeGet('bh365_ev_name') || '', chatLocked: false, unread: 0, pane: 'present', cokey: null, plates: [] };
+    ev.audio.crossOrigin = 'anonymous'; ev.audio.preload = 'auto';
+
+    // ---------- lobby ----------
+    function evRenderLobby() {
+      document.getElementById('ev-types').innerHTML = Object.entries(EV_TYPES).map(([k, t]) => `<button type="button" class="bxe-type${k === ev.type ? ' is-on' : ''}" data-ev-type="${k}"><i class="fa-solid ${t.icon}"></i><b>${t.name}</b><small>${t.blurb}</small></button>`).join('');
+      const list = evLoad();
+      document.getElementById('ev-mine').innerHTML = list.length ? list.map(e => `<div class="bxe-evrow"><i class="fa-solid ${EV_TYPES[e.type]?.icon || 'fa-calendar'}"></i><div><b>${escHTML(e.title)}</b><small>${escHTML(EV_TYPES[e.type]?.name || '')} · ${escHTML(evWhen(e))}${e.joined ? ' · invited' : ''}</small></div>
+        <button type="button" class="bxp-btn ghost" data-ev-open="${e.id}">${e.joined ? 'Join' : 'Manage'}</button></div>`).join('') : '<p class="bxp-muted">No events yet. Create one, or open an invite link you received.</p>';
+    }
+    function evShow(view) {
+      ['lobby', 'invite', 'room'].forEach(v => { document.getElementById(`ev-${v}`).hidden = v !== view; });
+      document.getElementById('tab-events').classList.toggle('is-room', view === 'room');
+      if (view === 'lobby') evRenderLobby();
+      evStageActive(view === 'room');
+      window.scrollTo({ top: 0 });
+    }
+    function evCreate() {
+      const title = document.getElementById('ev-title').value.trim(), host = document.getElementById('ev-host').value.trim();
+      if (!title || !host) { showToast('Almost there', 'Add an event title and the host name.'); (title ? document.getElementById('ev-host') : document.getElementById('ev-title')).focus(); return; }
+      const e = { id: evRand(8), room: evRand(10), cokey: evRand(12), type: ev.type, title, host, when: document.getElementById('ev-when').value, len: +document.getElementById('ev-len').value,
+        desc: document.getElementById('ev-desc').value.trim(), book: document.getElementById('ev-book').value, created: Date.now() };
+      safeSet('bh365_ev_name', host);
+      const list = evLoad(); list.unshift(e); evSave(list.slice(0, 30));
+      awardScholarXP(40, `Event created: “${title}”.`);
+      evOpenInvite(e);
+    }
+    function evLinksHTML(e) {
+      const rows = [
+        ['Guest invite', 'Anyone with this link can join as an audience member.', evLink(e, 'guest'), 'fa-user-group'],
+        ['Co-host invite', 'Give to a guest speaker. They can run slides and audio with you.', evLink(e, 'cohost'), 'fa-user-tie'],
+        ['Host-your-own invite', 'Invite someone to set up and host their own event.', evHostInviteLink(e), 'fa-microphone-lines']
+      ];
+      return rows.map(([t, d, url, ic]) => `<div class="bxe-link"><i class="fa-solid ${ic}"></i><div><b>${t}</b><small>${d}</small><code>${escHTML(url)}</code></div><button type="button" class="bxp-btn ghost" data-ev-copy="${escHTML(url)}"><i class="fa-solid fa-copy"></i> Copy</button></div>`).join('');
+    }
+    function evOpenInvite(e) {
+      ev.current = e;
+      document.getElementById('evi-type').textContent = EV_TYPES[e.type]?.name || 'Event';
+      document.getElementById('evi-title').textContent = e.title;
+      document.getElementById('evi-when').textContent = `${evWhen(e)} · Hosted by ${e.host}`;
+      document.getElementById('evi-links').innerHTML = evLinksHTML(e);
+      const box = document.getElementById('evi-qr'); box.innerHTML = '';
+      if (window.QRCode) new window.QRCode(box, { text: evLink(e, 'guest'), width: 180, height: 180, colorDark: '#0A0A0A', colorLight: '#FFFFFF', correctLevel: window.QRCode.CorrectLevel.M });
+      const body = `You're invited to ${e.title}${e.host ? ' with ' + e.host : ''}.\n\nWhen: ${evWhen(e)}\n${e.desc ? '\n' + e.desc + '\n' : ''}\nJoin here: ${evLink(e, 'guest')}\n\nOpens in your web browser on a computer, tablet or phone.`;
+      document.getElementById('evi-mail').href = `mailto:?subject=${encodeURIComponent('Invitation: ' + e.title)}&body=${encodeURIComponent(body)}`;
+      evShow('invite');
+    }
+    function evICS(e) {
+      const pad = n => String(n).padStart(2, '0');
+      const fmt = d => `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}00Z`;
+      const start = e.when ? new Date(e.when) : new Date(Date.now() + 86400000), end = new Date(start.getTime() + (e.len || 60) * 60000);
+      const esc = s => String(s || '').replace(/[\\,;]/g, m => '\\' + m).replace(/\n/g, '\\n');
+      const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//PenGame//BH365 Companion//EN', 'BEGIN:VEVENT', `UID:${e.id}@bh365-companion`, `DTSTAMP:${fmt(new Date())}`, `DTSTART:${fmt(start)}`, `DTEND:${fmt(end)}`,
+        `SUMMARY:${esc(e.title)}`, `DESCRIPTION:${esc((e.desc ? e.desc + '\n\n' : '') + 'Join: ' + evLink(e, 'guest'))}`, `URL:${evLink(e, 'guest')}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = `${e.title.replace(/[^\w]+/g, '_').slice(0, 40)}.ics`; document.body.appendChild(a); a.click(); a.remove();
+    }
+
+    // ---------- 3D stage ----------
+    const evs = { renderer: null, scene: null, camera: null, controls: null, screen: null, screenTex: null, bars: [], analyser: null, freq: null, raf: 0, seats: [], venue: null, spot: null, built: false };
+    function evTitleCard() {
+      const c = document.createElement('canvas'); c.width = 1600; c.height = 900; const g = c.getContext('2d'), e = ev.current || {};
+      const bg = g.createLinearGradient(0, 0, 1600, 900); bg.addColorStop(0, '#1C120B'); bg.addColorStop(1, '#3A1C0B'); g.fillStyle = bg; g.fillRect(0, 0, 1600, 900);
+      g.fillStyle = '#F7861E'; g.fillRect(0, 0, 1600, 14); g.fillRect(0, 886, 1600, 14);
+      g.textAlign = 'center'; g.fillStyle = '#FFB25E'; g.font = '700 40px "Space Grotesk", sans-serif'; g.fillText((EV_TYPES[e.type]?.name || 'Live event').toUpperCase(), 800, 250);
+      g.fillStyle = '#FFF4E8'; g.font = '400 88px "Archivo Black", Impact, sans-serif';
+      const words = String(e.title || 'Welcome').split(' '); let line = '', y = 380, lines = [];
+      words.forEach(w => { const t = line ? line + ' ' + w : w; if (g.measureText(t).width > 1400 && line) { lines.push(line); line = w; } else line = t; }); lines.push(line);
+      lines.slice(0, 3).forEach((l, i) => g.fillText(l, 800, y + i * 100));
+      g.fillStyle = '#E9DDCF'; g.font = '500 40px "Space Grotesk", sans-serif'; g.fillText(e.host ? `Hosted by ${e.host}` : '', 800, y + lines.slice(0, 3).length * 100 + 40);
+      g.fillStyle = '#A89B8C'; g.font = '500 30px "Space Grotesk", sans-serif'; g.fillText('BH365 × PenGame · Live', 800, 820);
+      return c;
+    }
+    function evSetScreen(src) {
+      if (!evs.screen) return;
+      const old = evs.screenTex;
+      let tex, aspect = 16 / 9;
+      if (src instanceof HTMLVideoElement) { tex = new THREE.VideoTexture(src); aspect = (src.videoWidth / src.videoHeight) || aspect; }
+      else { tex = src instanceof HTMLCanvasElement ? new THREE.CanvasTexture(src) : new THREE.Texture(src); tex.needsUpdate = true; aspect = (src.width / src.height) || aspect; }
+      tex.colorSpace = THREE.SRGBColorSpace;
+      // letterbox inside the 16:9 screen
+      const sw = 6.4, sh = 3.6; let w = sw, h = sw / aspect; if (h > sh) { h = sh; w = sh * aspect; }
+      evs.screen.scale.set(w / sw, h / sh, 1);
+      evs.screen.material.map = tex; evs.screen.material.needsUpdate = true; evs.screenTex = tex;
+      if (old && old !== tex) old.dispose();
+    }
+    function evBuildStage() {
+      const host = document.getElementById('ev-stage');
+      evs.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+      evs.renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); evs.renderer.outputColorSpace = THREE.SRGBColorSpace; evs.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      host.appendChild(evs.renderer.domElement);
+      const s = evs.scene = new THREE.Scene(); s.background = new THREE.Color(0x0B0806); s.fog = new THREE.Fog(0x0B0806, 14, 30);
+      evs.camera = new THREE.PerspectiveCamera(46, 1.6, 0.1, 80); evs.camera.position.set(0, 4.4, 12.6);
+      evs.controls = new OrbitControls(evs.camera, evs.renderer.domElement); evs.controls.target.set(0, 2.3, -1.2); evs.controls.enableDamping = true; evs.controls.addEventListener('start', () => { evs.userMoved = true; });
+      evs.controls.minDistance = 5; evs.controls.maxDistance = 18; evs.controls.maxPolarAngle = Math.PI * 0.52; evs.controls.minAzimuthAngle = -0.8; evs.controls.maxAzimuthAngle = 0.8;
+      s.add(new THREE.HemisphereLight(0xFFE7CC, 0x2A1A10, 0.9));
+      const house = new THREE.PointLight(0xFFB070, 18, 14, 1.6); house.position.set(0, 5, 6); s.add(house);
+      const spot = evs.spot = new THREE.SpotLight(0xFFD7A8, 60, 20, 0.55, 0.5, 1.4); spot.position.set(0, 8, 5); spot.target.position.set(0, 0.6, -0.8); s.add(spot, spot.target);
+      const fill = new THREE.DirectionalLight(0xFFB070, 0.5); fill.position.set(-5, 6, 8); s.add(fill);
+      const wood = new THREE.MeshStandardMaterial({ color: 0x5A3520, roughness: 0.55 }), dark = new THREE.MeshStandardMaterial({ color: 0x1A1410, roughness: 0.9 });
+      const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({ color: 0x17100C, roughness: 0.95 })); floor.rotation.x = -Math.PI / 2; s.add(floor);
+      const stage = new THREE.Mesh(new THREE.BoxGeometry(12, 0.5, 4.2), wood); stage.position.set(0, 0.25, -1.4); s.add(stage);
+      const edge = new THREE.Mesh(new THREE.BoxGeometry(12, 0.05, 0.05), new THREE.MeshBasicMaterial({ color: 0xF7861E })); edge.position.set(0, 0.5, 0.71); s.add(edge);
+      const wall = new THREE.Mesh(new THREE.PlaneGeometry(30, 12), dark); wall.position.set(0, 6, -3.6); s.add(wall);
+      [-7.2, 7.2].forEach(x => { const cur = new THREE.Mesh(new THREE.BoxGeometry(2, 9, 0.3), new THREE.MeshStandardMaterial({ color: 0x6E1A0E, roughness: 0.8 })); cur.position.set(x, 4.5, -3.2); s.add(cur); });
+      // big screen + frame + glow
+      const frame = new THREE.Mesh(new THREE.BoxGeometry(6.8, 4.0, 0.12), new THREE.MeshStandardMaterial({ color: 0x0A0A0A, roughness: 0.4, metalness: 0.4 })); frame.position.set(0, 3.55, -3.35); s.add(frame);
+      evs.screen = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 3.6), new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false })); evs.screen.position.set(0, 3.55, -3.28); s.add(evs.screen);
+      const glow = new THREE.Mesh(new THREE.PlaneGeometry(9, 6), new THREE.MeshBasicMaterial({ color: 0xF7861E, transparent: true, opacity: 0.08, depthWrite: false })); glow.position.set(0, 3.55, -3.45); s.add(glow);
+      // audio visualizer bars along the stage lip
+      const barMat = new THREE.MeshBasicMaterial({ color: 0xF7861E, toneMapped: false });
+      for (let i = 0; i < 32; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.16, 1, 0.08), barMat); b.position.set(-5.4 + i * 0.35, 0.52, 0.66); b.scale.y = 0.02; s.add(b); evs.bars.push(b); }
+      // seats facing the stage
+      const seatMat = new THREE.MeshStandardMaterial({ color: 0x6A3F26, roughness: 0.65 }), seatOn = new THREE.MeshStandardMaterial({ color: 0xF7861E, emissive: 0x7A3A06, roughness: 0.5 });
+      for (let r = 0; r < 4; r++) for (let c = 0; c < 10; c++) {
+        const seat = new THREE.Group(); const x = (c - 4.5) * 1.05, z = 2.6 + r * 1.25;
+        const base = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.45, 0.7), seatMat); base.position.y = 0.23 + r * 0.18;
+        const back = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.75, 0.12), seatMat); back.position.set(0, 0.6 + r * 0.18, 0.34);
+        seat.add(base, back); seat.position.set(x, 0, z); seat.rotation.y = -x * 0.04; seat.userData = { base, back }; s.add(seat); evs.seats.push(seat);
+      }
+      evs.seatMat = seatMat; evs.seatOn = seatOn;
+      evs.venue = new THREE.Group(); s.add(evs.venue);
+      evs.built = true;
+      const ro = new ResizeObserver(() => evResize()); ro.observe(host); evResize();
+    }
+    function evBuildVenue(kind) {
+      const g = evs.venue; g.clear();
+      const wood = new THREE.MeshStandardMaterial({ color: 0x7A4A2A, roughness: 0.5 }), cloth = new THREE.MeshStandardMaterial({ color: 0x8A2A12, roughness: 0.85 }), brass = new THREE.MeshStandardMaterial({ color: 0xC9A04A, metalness: 0.8, roughness: 0.3 });
+      if (kind === 'signing') {
+        const table = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.9, 1.2), cloth); table.position.set(0, 0.95, -0.6); g.add(table);
+        const top = new THREE.Mesh(new THREE.BoxGeometry(3.3, 0.06, 1.3), wood); top.position.set(0, 1.42, -0.6); g.add(top);
+        const colors = [0xF7861E, 0x1B5E20, 0xB71C1C, 0x0D47A1, 0xF4C430];
+        for (let i = 0; i < 6; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.08, 0.7), new THREE.MeshStandardMaterial({ color: colors[i % 5], roughness: 0.6 })); b.position.set(-1.1, 1.49 + i * 0.085, -0.6); b.rotation.y = (i % 2 ? 0.08 : -0.06); g.add(b); }
+        const open = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.04, 0.6), new THREE.MeshStandardMaterial({ color: 0xFBF4E6 })); open.position.set(0.5, 1.47, -0.45); open.rotation.y = 0.15; g.add(open);
+        const pen = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.4, 8), brass); pen.rotation.z = Math.PI / 2.4; pen.position.set(0.75, 1.52, -0.35); g.add(pen);
+        placeGLB(g, 'SheenChair', { height: 1.1, pos: [0, 0.5, -1.7], rotY: 0 });
+      } else if (kind === 'classroom') {
+        const desk = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.9, 1), wood); desk.position.set(-2.4, 0.95, -1); g.add(desk);
+        placeGLB(g, 'MeshyHarlemCollection', { height: 0.55, pos: [-2.4, 1.4, -1], rotY: 0.3 });
+        const board = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.1, 0.06), new THREE.MeshStandardMaterial({ color: 0x1F3A2A, roughness: 0.9 })); board.position.set(4.6, 2.0, -2.4); board.rotation.y = -0.4; g.add(board);
+      } else {
+        const pod = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.55, 1.3, 6), wood); pod.position.set(3.4, 1.15, -0.6); g.add(pod);
+        const lip = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.06, 0.7), brass); lip.position.set(3.4, 1.82, -0.6); lip.rotation.x = 0.25; g.add(lip);
+        const badge = new THREE.Mesh(new THREE.CircleGeometry(0.28, 32), new THREE.MeshBasicMaterial({ color: 0xF7861E })); badge.position.set(3.4, 1.25, -0.08); g.add(badge);
+        placeGLB(g, 'MeshyStormLantern', { height: 0.6, pos: [-4.2, 0.5, -1.2], rotY: 0.4 });
+      }
+    }
+    function evResize() {
+      if (!evs.renderer) return;
+      const host = document.getElementById('ev-stage'), w = host.clientWidth, h = host.clientHeight; if (!w || !h) return;
+      evs.renderer.setSize(w, h, false); evs.camera.aspect = w / h;
+      if (!evs.userMoved) evs.camera.position.set(0, w / h < 1 ? 5.2 : 4.4, w / h < 1 ? 17 : 12.6); evs.camera.updateProjectionMatrix();
+    }
+    function evStageActive(on) {
+      cancelAnimationFrame(evs.raf);
+      if (!on || !evs.renderer) return;
+      let last = performance.now();
+      const tick = now => {
+        const dt = Math.min(0.05, (now - last) / 1000); last = now; const t = now / 1000;
+        evs.controls.update();
+        if (evs.analyser) {
+          evs.analyser.getByteFrequencyData(evs.freq);
+          evs.bars.forEach((b, i) => { const v = evs.freq[Math.floor(i * evs.freq.length / evs.bars.length * 0.7)] / 255; b.scale.y += ((0.02 + v * 2.2) - b.scale.y) * Math.min(1, dt * 14); b.position.y = 0.52 + b.scale.y / 2; });
+        } else evs.bars.forEach((b, i) => { b.scale.y = 0.04 + (Math.sin(t * 2 + i * 0.5) + 1) * 0.03; b.position.y = 0.52 + b.scale.y / 2; });
+        evs.spot.intensity = 55 + Math.sin(t * 0.8) * 6;
+        evs.renderer.render(evs.scene, evs.camera);
+        evs.raf = requestAnimationFrame(tick);
+      };
+      evs.raf = requestAnimationFrame(tick);
+    }
+    function evSeatGuests() {
+      const n = ev.role === 'host' ? ev.people.size : ev.people.size;
+      evs.seats.forEach((s, i) => { const on = i < n; s.userData.base.material = on ? evs.seatOn : evs.seatMat; s.userData.back.material = on ? evs.seatOn : evs.seatMat; });
+    }
+
+    // ---------- media ----------
+    async function evImageFromBlob(blob) { const url = URL.createObjectURL(blob); const img = new Image(); img.src = url; await img.decode(); return img; }
+    async function evShrinkImage(file) {
+      const img = await evImageFromBlob(file); const max = 1920, k = Math.min(1, max / Math.max(img.width, img.height));
+      if (k === 1 && file.size < 900000) return { blob: file, mime: file.type, img };
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.86)); return { blob, mime: 'image/jpeg', img: await evImageFromBlob(blob) };
+    }
+    async function evAddSlideBlob(blob, mime, name, broadcast = true) {
+      const s = { id: evRand(6), name, mime, blob };
+      if (mime.startsWith('video/')) {
+        const v = document.createElement('video'); v.src = URL.createObjectURL(blob); v.muted = true; v.loop = true; v.playsInline = true; v.crossOrigin = 'anonymous';
+        await new Promise(r => { v.onloadeddata = r; v.onerror = r; }); s.video = v;
+        const c = document.createElement('canvas'); c.width = 320; c.height = 180; try { c.getContext('2d').drawImage(v, 0, 0, 320, 180); } catch {} s.thumb = c.toDataURL('image/jpeg', 0.7);
+      } else { s.img = await evImageFromBlob(blob); s.thumb = s.img.src; }
+      ev.slides.push(s); evRenderSlides();
+      if (broadcast) evSendFile('slide', s);
+      return s;
+    }
+    async function evUploadSlides(files) {
+      for (const f of files) {
+        if (f.type.startsWith('video/')) { if (f.size > 40e6) { showToast('Video too large', `${f.name} is over 40 MB. Trim or compress it first.`); continue; } await evAddSlideBlob(f, f.type, f.name); }
+        else if (f.type.startsWith('image/')) { const { blob, mime } = await evShrinkImage(f); await evAddSlideBlob(blob, mime, f.name); }
+      }
+      if (ev.slideIdx < 0 && ev.slides.length) evGoSlide(0);
+    }
+    function evRenderSlides() {
+      const el = document.getElementById('ev-slides');
+      el.innerHTML = `<button type="button" class="bxe-thumb${ev.slideIdx === -1 ? ' is-on' : ''}" data-ev-goto="-1"><span class="bxe-titlethumb">Title card</span></button>` + ev.slides.map((s, i) => `<button type="button" class="bxe-thumb${ev.slideIdx === i ? ' is-on' : ''}" data-ev-goto="${i}" title="${escHTML(s.name)}"><img src="${s.thumb}" alt="">${s.video ? '<i class="fa-solid fa-film"></i>' : ''}<b>${i + 1}</b>${ev.role === 'host' ? `<span class="bxe-del" data-ev-delslide="${i}" title="Remove">×</span>` : ''}</button>`).join('');
+      document.getElementById('ev-slide-pos').textContent = ev.slideIdx < 0 ? 'Title card' : `Screen ${ev.slideIdx + 1} of ${ev.slides.length}`;
+    }
+    function evGoSlide(i, fromRemote = false) {
+      i = Math.max(-1, Math.min(ev.slides.length - 1, i));
+      ev.slides.forEach(s => s.video && s.video.pause());
+      ev.slideIdx = i; const s = ev.slides[i];
+      if (!s) evSetScreen(evTitleCard());
+      else if (s.video) { s.video.currentTime = 0; s.video.muted = false; s.video.play().catch(() => { s.video.muted = true; s.video.play().catch(() => {}); }); evSetScreen(s.video); }
+      else evSetScreen(s.img);
+      evRenderSlides();
+      if (!fromRemote) evCommand({ type: 'show', idx: i, id: s ? s.id : null });
+    }
+    async function evUploadAudio(files) {
+      for (const f of files) {
+        if (!f.type.startsWith('audio/')) continue;
+        if (f.size > 25e6) { showToast('Audio too large', `${f.name} is over 25 MB.`); continue; }
+        const t = { id: evRand(6), name: f.name.replace(/\.[^.]+$/, ''), mime: f.type, blob: f, url: URL.createObjectURL(f) };
+        ev.tracks.push(t); evSendFile('audio', t);
+        if (!ev.trackId) ev.trackId = t.id;
+      }
+      evRenderTracks();
+    }
+    function evRenderTracks() {
+      document.getElementById('ev-tracks').innerHTML = ev.tracks.map(t => `<button type="button" class="bxe-track${t.id === ev.trackId ? ' is-on' : ''}" data-ev-track="${t.id}"><i class="fa-solid ${t.id === ev.trackId && !ev.audio.paused ? 'fa-volume-high' : 'fa-music'}"></i><span>${escHTML(t.name)}</span>${ev.role === 'host' ? `<span class="bxe-del" data-ev-deltrack="${t.id}" title="Remove">×</span>` : ''}</button>`).join('') || '<p class="bxp-muted">No audio added yet.</p>';
+      const t = ev.tracks.find(x => x.id === ev.trackId);
+      document.getElementById('ev-now').textContent = t ? `${ev.audio.paused ? 'Ready' : 'Playing'}: ${t.name}` : 'No audio playing';
+    }
+    function evAnalyser() {
+      if (evs.analyser) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)(); const src = ctx.createMediaElementSource(ev.audio); const an = ctx.createAnalyser(); an.fftSize = 128;
+        src.connect(an); an.connect(ctx.destination); evs.analyser = an; evs.freq = new Uint8Array(an.frequencyBinCount); evs.actx = ctx;
+      } catch { /* visualizer is optional */ }
+    }
+    function evAudio(action, id, at = 0, fromRemote = false) {
+      const t = ev.tracks.find(x => x.id === (id || ev.trackId));
+      if (action === 'select') { ev.trackId = id; evRenderTracks(); return; }
+      if (!t && action === 'play') { showToast('No audio yet', ev.role === 'host' ? 'Add an audio file first.' : 'Waiting for the host’s audio.'); return; }
+      evAnalyser(); evs.actx?.resume?.();
+      if (action === 'play') {
+        if (ev.audio.dataset.id !== t.id) { ev.audio.src = t.url; ev.audio.dataset.id = t.id; }
+        ev.trackId = t.id; if (fromRemote) ev.audio.currentTime = at;
+        ev.audio.play().catch(() => showToast('Tap to hear audio', 'Your browser blocked sound. Tap the play button to listen.'));
+      } else if (action === 'pause') ev.audio.pause();
+      else if (action === 'stop') { ev.audio.pause(); ev.audio.currentTime = 0; }
+      evRenderTracks();
+      if (!fromRemote) evCommand({ type: 'audio', action, id: t?.id, at: ev.audio.currentTime });
+    }
+    ev.audio.addEventListener('ended', () => evRenderTracks());
+
+    // ---------- live connection (PeerJS over WebRTC) ----------
+    function evLoadPeer() {
+      if (window.Peer) return Promise.resolve();
+      return new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js'; s.onload = res; s.onerror = () => rej(new Error('peerjs')); document.head.appendChild(s); });
+    }
+    function evPeerOpts() {
+      const q = new URLSearchParams(location.search);
+      return q.get('peerhost') ? { host: q.get('peerhost'), port: +q.get('peerport') || 9000, path: '/', secure: false, debug: 1 } : { debug: 1 };
+    }
+    const evHostId = e => `bh365-ev-${e.room}`;
+    function evSetLive(on, text) {
+      ev.live = on;
+      document.getElementById('ev-live-dot').classList.toggle('is-on', on);
+      document.getElementById('ev-live-text').textContent = text || (on ? 'Live' : 'Not live');
+      const b = document.getElementById('ev-golive');
+      if (b) b.innerHTML = on ? '<i class="fa-solid fa-circle-stop"></i> End event' : '<i class="fa-solid fa-tower-broadcast"></i> Go live';
+      b?.classList.toggle('is-live', on);
+    }
+    async function evGoLive() {
+      if (ev.live) { evBroadcast({ type: 'ended' }); setTimeout(() => { ev.peer?.destroy(); ev.peer = null; ev.conns.clear(); ev.people.clear(); evRenderPeople(); evSetLive(false, 'Event ended'); }, 300); return; }
+      evSetLive(false, 'Connecting…');
+      try { await evLoadPeer(); } catch { evSetLive(false, 'Could not load the live service'); showToast('Live service unavailable', 'Check your internet connection and try again.'); return; }
+      const peer = ev.peer = new window.Peer(evHostId(ev.current), evPeerOpts());
+      peer.on('open', () => { evSetLive(true, 'Live · waiting for guests'); evChatSys('You are live. Share your guest link to let people in.'); awardScholarXP(30, `You went live with “${ev.current.title}”.`); });
+      peer.on('error', err => { evSetLive(false, err.type === 'unavailable-id' ? 'Already live in another tab' : 'Connection problem'); showToast('Could not go live', err.type === 'unavailable-id' ? 'This event is already live in another window.' : 'Check your connection and try again.'); });
+      peer.on('connection', conn => evHostAccept(conn));
+    }
+    function evHostAccept(conn) {
+      conn.on('open', () => {});
+      conn.on('data', msg => evHostOnData(conn, msg));
+      conn.on('close', () => { const p = ev.people.get(conn.peer); ev.conns.delete(conn.peer); ev.people.delete(conn.peer); ev.queue = ev.queue.filter(id => id !== conn.peer); if (p) evChatSys(`${p.name} left.`); evSyncRoster(); });
+    }
+    function evHostOnData(conn, msg) {
+      if (!msg || typeof msg !== 'object') return;
+      const who = ev.people.get(conn.peer);
+      if (msg.type === 'hello') {
+        const name = String(msg.name || 'Guest').replace(/[<>]/g, '').slice(0, 30) || 'Guest';
+        const role = msg.key && msg.key === ev.current.cokey ? 'cohost' : 'guest';
+        ev.conns.set(conn.peer, conn); ev.people.set(conn.peer, { id: conn.peer, name, role, hand: false });
+        conn.send({ type: 'welcome', role, event: evPublic(ev.current), chatLocked: ev.chatLocked });
+        ev.slides.forEach(s => evSendFileTo(conn, 'slide', s));
+        ev.tracks.forEach(t => evSendFileTo(conn, 'audio', t));
+        conn.send({ type: 'show', idx: ev.slideIdx, id: ev.slides[ev.slideIdx]?.id || null });
+        if (!ev.audio.paused && ev.trackId) conn.send({ type: 'audio', action: 'play', id: ev.trackId, at: ev.audio.currentTime });
+        evChatSys(`${name} joined${role === 'cohost' ? ' as co-host' : ''}.`); evSyncRoster();
+        return;
+      }
+      if (!who) return;
+      if (msg.type === 'chat') { if (ev.chatLocked && who.role === 'guest') return; const m = { type: 'chat', from: who.name, role: who.role, text: String(msg.text || '').slice(0, 300), ts: Date.now() }; evChatAdd(m); evBroadcast(m); }
+      else if (msg.type === 'hand') { who.hand = !!msg.up; if (who.hand) evChatSys(`${who.name} raised a hand.`); evSyncRoster(); }
+      else if (msg.type === 'react') { if (EV_REACT_ICON[msg.kind]) { evFloat(msg.kind); evBroadcast({ type: 'react', kind: msg.kind }, conn.peer); } }
+      else if (msg.type === 'queue') { if (msg.join && !ev.queue.includes(conn.peer)) ev.queue.push(conn.peer); if (!msg.join) ev.queue = ev.queue.filter(id => id !== conn.peer); evSyncRoster(); }
+      else if (who.role === 'cohost' && msg.type === 'cmd') {
+        if (msg.cmd.type === 'show') evGoSlide(msg.cmd.idx);
+        else if (msg.cmd.type === 'audio') evAudio(msg.cmd.action, msg.cmd.id);
+      }
+    }
+    function evBroadcast(msg, except) { ev.conns.forEach((c, id) => { if (id !== except && c.open) try { c.send(msg); } catch {} }); }
+    function evCommand(cmd) {
+      if (ev.role === 'host') evBroadcast(cmd);
+      else if (ev.role === 'cohost' && ev.hostConn?.open) ev.hostConn.send({ type: 'cmd', cmd });
+    }
+    async function evSendFileTo(conn, kind, item) {
+      if (!conn?.open) return;
+      const buf = await item.blob.arrayBuffer();
+      conn.send({ type: 'file', kind, id: item.id, name: item.name, mime: item.mime, data: buf });
+    }
+    function evSendFile(kind, item) { if (ev.role === 'host') ev.conns.forEach(c => evSendFileTo(c, kind, item)); }
+    function evSyncRoster() {
+      const list = [...ev.people.values()];
+      document.getElementById('ev-count').textContent = list.length;
+      evBroadcast({ type: 'roster', list, queue: ev.queue.map(id => ({ id, name: ev.people.get(id)?.name })) });
+      evRenderPeople(list); evRenderQueue(); evSeatGuests();
+      if (ev.live) evSetLive(true, `Live · ${list.length} guest${list.length === 1 ? '' : 's'}`);
+    }
+    function evRenderPeople(list = [...ev.people.values()]) {
+      const el = document.getElementById('ev-people');
+      const host = ev.current ? `<li><span class="bxe-av host">${escHTML((ev.current.host || 'H')[0])}</span><b>${escHTML(ev.current.host || 'Host')}</b><small>Host</small></li>` : '';
+      el.innerHTML = host + list.map(p => `<li><span class="bxe-av${p.role === 'cohost' ? ' co' : ''}">${escHTML(p.name[0] || '?')}</span><b>${escHTML(p.name)}</b><small>${p.role === 'cohost' ? 'Co-host' : 'Guest'}</small>${p.hand ? '<i class="fa-solid fa-hand bxe-handup" title="Hand raised"></i>' : ''}${ev.role === 'host' ? `<span class="bxe-pact">${p.hand ? `<button type="button" data-ev-lower="${p.id}" title="Lower hand"><i class="fa-solid fa-hand-point-down"></i></button>` : ''}<button type="button" data-ev-kick="${p.id}" title="Remove from event"><i class="fa-solid fa-user-xmark"></i></button></span>` : ''}</li>`).join('');
+      document.getElementById('ev-count').textContent = list.length;
+    }
+
+    // guest side
+    async function evGuestJoin() {
+      const name = document.getElementById('evg-name').value.trim();
+      if (!name) { document.getElementById('evg-name').focus(); return; }
+      ev.myName = name; safeSet('bh365_ev_name', name);
+      const st = document.getElementById('evg-status'); st.textContent = 'Connecting…';
+      evAnalyser(); evs.actx?.resume?.();
+      try { await evLoadPeer(); } catch { st.textContent = 'Could not reach the live service. Check your connection.'; return; }
+      ev.peer?.destroy();
+      const peer = ev.peer = new window.Peer(evPeerOpts());
+      peer.on('open', () => {
+        ev.ended = false;
+        const conn = ev.hostConn = peer.connect(evHostId(ev.current), { reliable: true, serialization: 'binary' });
+        const timer = setTimeout(() => { if (!conn.open) st.textContent = 'The host isn’t live yet. This page will connect as soon as they go live.'; }, 6000);
+        conn.on('open', () => { clearTimeout(timer); conn.send({ type: 'hello', name, key: ev.cokey }); });
+        conn.on('data', msg => evGuestOnData(msg));
+        conn.on('close', () => { if (!ev.ended) evSetLive(false, 'Disconnected from the host'); });
+      });
+      peer.on('error', err => {
+        if (err.type === 'peer-unavailable') { st.textContent = 'The host isn’t live yet. Retrying in a few seconds…'; clearTimeout(ev.retry); ev.retry = setTimeout(evGuestJoin, 6000); }
+        else st.textContent = 'Connection problem. Try again in a moment.';
+      });
+    }
+    async function evGuestOnData(msg) {
+      if (!msg || typeof msg !== 'object') return;
+      if (msg.type === 'welcome') {
+        ev.role = msg.role; document.getElementById('ev-gate').hidden = true; evApplyRole();
+        evSetLive(true, 'Live'); evChatSys(`Welcome, ${ev.myName}! You’re in.${msg.role === 'cohost' ? ' You can run screens and audio as co-host.' : ''}`);
+        ev.chatLocked = msg.chatLocked; evChatLockUI();
+        const list = evLoad(); if (!list.some(e => e.room === ev.current.room)) { list.unshift({ ...ev.current, joined: true }); evSave(list.slice(0, 30)); }
+      } else if (msg.type === 'file') {
+        const blob = new Blob([msg.data], { type: msg.mime });
+        if (msg.kind === 'slide' && !ev.slides.some(s => s.id === msg.id)) { const s = await evAddSlideBlob(blob, msg.mime, msg.name, false); s.id = msg.id; if (ev.pendingShow === msg.id) evGoSlide(ev.slides.length - 1, true); }
+        if (msg.kind === 'audio' && !ev.tracks.some(t => t.id === msg.id)) { ev.tracks.push({ id: msg.id, name: msg.name, mime: msg.mime, blob, url: URL.createObjectURL(blob) }); evRenderTracks(); if (ev.pendingAudio?.id === msg.id) { evAudio('play', msg.id, ev.pendingAudio.at, true); ev.pendingAudio = null; } }
+      } else if (msg.type === 'show') {
+        const i = msg.id ? ev.slides.findIndex(s => s.id === msg.id) : -1;
+        if (msg.id && i < 0) ev.pendingShow = msg.id; else evGoSlide(i, true);
+      } else if (msg.type === 'audio') {
+        if (msg.action === 'play' && !ev.tracks.some(t => t.id === msg.id)) ev.pendingAudio = { id: msg.id, at: msg.at };
+        else evAudio(msg.action, msg.id, msg.at || 0, true);
+      } else if (msg.type === 'chat') evChatAdd(msg);
+      else if (msg.type === 'sys') evChatSys(msg.text);
+      else if (msg.type === 'react') evFloat(msg.kind);
+      else if (msg.type === 'roster') {
+        ev.people = new Map(msg.list.map(p => [p.id, p])); evRenderPeople(msg.list); evSeatGuests();
+        const pos = msg.queue.findIndex(q => q.id === ev.peer?.id);
+        document.getElementById('ev-line-pos').textContent = pos >= 0 ? (pos === 0 ? 'You’re next! The host is signing for you.' : `You’re number ${pos + 1} in line.`) : '';
+        document.getElementById('ev-line').innerHTML = pos >= 0 ? '<i class="fa-solid fa-person-walking-arrow-right"></i> Leave the line' : '<i class="fa-solid fa-pen-nib"></i> Get in the signing line';
+        ev.inLine = pos >= 0;
+      } else if (msg.type === 'lock') { ev.chatLocked = msg.on; evChatLockUI(); evChatSys(msg.on ? 'The host paused guest chat.' : 'Chat is open again.'); }
+      else if (msg.type === 'plate') { ev.plates.push(msg.data); evRenderPlates(); showToast('You got a signed bookplate!', 'Find it under Signing. Download it and print it for your book.'); evPane('sign'); awardScholarXP(50, 'You received a signed bookplate.', 'Signed by the Author'); }
+      else if (msg.type === 'kicked') { evSetLive(false, 'Removed by host'); ev.peer?.destroy(); showToast('You left the event', 'The host removed you from this event.'); }
+      else if (msg.type === 'lower') { ev.hand = false; evHandUI(); }
+      else if (msg.type === 'ended') { ev.ended = true; evSetLive(false, 'Event ended'); evChatSys('The host ended the event. Thanks for coming!'); ev.audio.pause(); }
+    }
+
+    // ---------- chat, reactions, hands ----------
+    function evChatAdd(m) {
+      const el = document.getElementById('ev-chat');
+      el.insertAdjacentHTML('beforeend', `<div class="bxe-msg${m.from === ev.myName ? ' me' : ''}"><b class="${m.role || ''}">${escHTML(m.from)}${m.role === 'host' ? ' · host' : m.role === 'cohost' ? ' · co-host' : ''}</b><p>${escHTML(m.text)}</p></div>`);
+      el.scrollTop = el.scrollHeight;
+      if (ev.pane !== 'chat') { document.getElementById('ev-unread').hidden = false; }
+    }
+    function evChatSys(text) { const el = document.getElementById('ev-chat'); el.insertAdjacentHTML('beforeend', `<div class="bxe-sys">${escHTML(text)}</div>`); el.scrollTop = el.scrollHeight; if (ev.role === 'host') evBroadcast({ type: 'sys', text }); }
+    function evChatSend(text) {
+      text = text.trim(); if (!text) return;
+      if (ev.role === 'host') { const m = { type: 'chat', from: ev.current.host, role: 'host', text, ts: Date.now() }; evChatAdd(m); evBroadcast(m); }
+      else if (ev.hostConn?.open) { if (ev.chatLocked && ev.role === 'guest') return; ev.hostConn.send({ type: 'chat', text }); }
+      else evChatSys('You’re not connected yet.');
+    }
+    function evChatLockUI() { const i = document.getElementById('ev-chat-text'); const lock = ev.chatLocked && ev.role === 'guest'; i.disabled = lock; i.placeholder = lock ? 'The host paused chat' : 'Say hello or ask a question…'; }
+    function evFloat(kind) {
+      const el = document.getElementById('ev-float'); const i = document.createElement('i');
+      i.className = `fa-solid ${EV_REACT_ICON[kind]} bxe-pop`; i.style.left = `${15 + Math.random() * 70}%`; el.appendChild(i); setTimeout(() => i.remove(), 2600);
+    }
+    function evReact(kind) { evFloat(kind); if (ev.role === 'host') evBroadcast({ type: 'react', kind }); else ev.hostConn?.open && ev.hostConn.send({ type: 'react', kind }); }
+    function evHandUI() { const b = document.getElementById('ev-hand'); b.innerHTML = ev.hand ? '<i class="fa-solid fa-hand-back-fist"></i> Lower hand' : '<i class="fa-solid fa-hand"></i> Raise hand'; b.classList.toggle('is-on', ev.hand); }
+
+    // ---------- book signing ----------
+    const sig = { drawing: false, has: false };
+    function evSigInit() {
+      const c = document.getElementById('ev-sig'), g = c.getContext('2d');
+      g.lineWidth = 4; g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = '#140B04';
+      const pt = e => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) * c.width / r.width, (e.clientY - r.top) * c.height / r.height]; };
+      c.addEventListener('pointerdown', e => { sig.drawing = true; c.setPointerCapture(e.pointerId); g.beginPath(); g.moveTo(...pt(e)); });
+      c.addEventListener('pointermove', e => { if (!sig.drawing) return; g.lineTo(...pt(e)); g.stroke(); sig.has = true; });
+      ['pointerup', 'pointercancel'].forEach(t => c.addEventListener(t, () => { sig.drawing = false; }));
+    }
+    function evRenderQueue() {
+      const q = ev.queue.map(id => ev.people.get(id)).filter(Boolean);
+      document.getElementById('ev-q-count').textContent = q.length;
+      document.getElementById('ev-queue').innerHTML = q.map((p, i) => `<li><span class="bxe-av">${i + 1}</span><b>${escHTML(p.name)}</b><small>${i === 0 ? 'Next up' : 'Waiting'}</small></li>`).join('') || '<li class="bxp-muted">Nobody in line yet.</li>';
+    }
+    async function evMakePlate(guest) {
+      const W = 1200, H = 1600, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'), e = ev.current;
+      g.fillStyle = '#FBF4E6'; g.fillRect(0, 0, W, H);
+      g.strokeStyle = '#E2541A'; g.lineWidth = 10; g.strokeRect(40, 40, W - 80, H - 80); g.lineWidth = 3; g.strokeRect(62, 62, W - 124, H - 124);
+      g.textAlign = 'center'; g.fillStyle = '#9A4A10'; g.font = '700 34px "Space Grotesk", sans-serif'; g.fillText('THIS BOOK BELONGS TO', W / 2, 220);
+      g.fillStyle = '#1B120B'; g.font = '400 96px "Archivo Black", Impact, sans-serif'; g.fillText(guest, W / 2, 340, W - 200);
+      g.strokeStyle = '#E2541A'; g.lineWidth = 3; g.beginPath(); g.moveTo(240, 380); g.lineTo(W - 240, 380); g.stroke();
+      g.fillStyle = '#1B120B'; g.font = 'italic 500 46px "Space Grotesk", Georgia, serif';
+      const words = `To ${guest}, ${document.getElementById('ev-dedic').value.trim()}`.split(/\s+/); let line = '', y = 520;
+      words.forEach(w => { const t = line ? line + ' ' + w : w; if (g.measureText(t).width > W - 260 && line) { g.fillText(line, W / 2, y); y += 66; line = w; } else line = t; }); g.fillText(line, W / 2, y);
+      const sc = document.getElementById('ev-sig'); if (sig.has) g.drawImage(sc, W / 2 - 390, y + 60, 780, 260);
+      g.fillStyle = '#1B120B'; g.font = '700 42px "Space Grotesk", sans-serif'; g.fillText(`— ${e.host}`, W / 2, y + 380);
+      g.fillStyle = '#9A4A10'; g.font = '600 32px "Space Grotesk", sans-serif'; g.fillText(e.title, W / 2, H - 260, W - 200);
+      g.fillText(new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }), W / 2, H - 210);
+      g.fillStyle = '#1B120B'; g.font = '400 40px "Archivo Black", Impact, sans-serif'; g.fillText('BH365 × PenGame', W / 2, H - 130);
+      return c.toDataURL('image/jpeg', 0.9);
+    }
+    async function evSignNext() {
+      const id = ev.queue[0], p = ev.people.get(id);
+      if (!p) { showToast('Nobody in line', 'Guests can join the signing line from their Signing tab.'); return; }
+      if (!sig.has) { showToast('Add your signature', 'Draw your signature in the box first.'); return; }
+      const data = await evMakePlate(p.name);
+      ev.conns.get(id)?.send({ type: 'plate', data });
+      ev.queue.shift(); evChatSys(`${ev.current.host} signed a bookplate for ${p.name}.`); evSyncRoster();
+    }
+    function evRenderPlates() {
+      document.getElementById('ev-my-plates').innerHTML = ev.plates.map((d, i) => `<figure><img src="${d}" alt="Signed bookplate"><a class="bxp-btn" href="${d}" download="BH365_signed_bookplate_${i + 1}.jpg"><i class="fa-solid fa-download"></i> Download</a></figure>`).join('');
+    }
+
+    // ---------- room ----------
+    function evApplyRole() {
+      const room = document.getElementById('ev-room');
+      room.dataset.role = ev.role;
+      document.getElementById('evr-leave').innerHTML = ev.role === 'host' ? '<i class="fa-solid fa-arrow-left"></i> Event details' : '<i class="fa-solid fa-arrow-right-from-bracket"></i> Leave';
+      evRenderSlides(); evRenderTracks(); evChatLockUI();
+    }
+    function evEnterRoom(e, role) {
+      ev.current = e; ev.role = role;
+      if (!evs.built) { evBuildStage(); evSigInit(); }
+      evBuildVenue(EV_TYPES[e.type]?.venue || 'auditorium');
+      document.getElementById('evr-type').textContent = EV_TYPES[e.type]?.name || 'Event';
+      document.getElementById('evr-title').textContent = e.title;
+      document.getElementById('evr-host').textContent = `${evWhen(e)} · Hosted by ${e.host}`;
+      document.getElementById('evt-sign').hidden = e.type !== 'signing';
+      document.getElementById('ev-room-links').innerHTML = role === 'host' ? evLinksHTML(e) : '';
+      evShow('room'); evApplyRole(); evPane('present');
+      if (ev.slideIdx < 0 || !ev.slides[ev.slideIdx]) evSetScreen(evTitleCard());
+      evRenderPeople(); evSetLive(ev.live && role === 'host', ev.live ? undefined : 'Not live');
+      if (role !== 'host') {
+        const gate = document.getElementById('ev-gate'); gate.hidden = false;
+        document.getElementById('evg-type').textContent = (EV_TYPES[e.type]?.name || 'Event') + (role === 'cohost' ? ' · co-host invite' : '');
+        document.getElementById('evg-title').textContent = e.title;
+        document.getElementById('evg-meta').textContent = `${evWhen(e)} · Hosted by ${e.host}`;
+        document.getElementById('evg-desc').textContent = e.desc || EV_TYPES[e.type]?.blurb || '';
+        document.getElementById('evg-name').value = ev.myName; document.getElementById('evg-status').textContent = '';
+      }
+      setTimeout(evResize, 50);
+    }
+    function evLeave() {
+      if (ev.role === 'host') { evOpenInvite(ev.current); return; }
+      clearTimeout(ev.retry); ev.peer?.destroy(); ev.peer = null; ev.hostConn = null; ev.audio.pause();
+      ev.slides = []; ev.tracks = []; ev.slideIdx = -1; ev.people.clear(); ev.role = 'none';
+      document.getElementById('ev-chat').innerHTML = ''; evSetLive(false); evShow('lobby');
+    }
+    function evPane(p) {
+      ev.pane = p;
+      document.querySelectorAll('[data-ev-pane]').forEach(b => b.classList.toggle('is-on', b.dataset.evPane === p));
+      document.querySelectorAll('#ev-room .bxe-pane').forEach(x => { x.hidden = x.dataset.pane !== p; });
+      if (p === 'chat') document.getElementById('ev-unread').hidden = true;
+    }
+    function evFromParams(params) {
+      const raw = params.get('event'), hi = params.get('hostinvite');
+      if (hi) {
+        try { const d = b64u.dec(hi); if (EV_TYPES[d.t]) ev.type = d.t;
+          const b = document.getElementById('ev-host-invite-banner'); b.hidden = false;
+          b.innerHTML = `<i class="fa-solid fa-envelope-open-text"></i><div><b>${d.from ? escHTML(String(d.from).slice(0, 40)) + ' invited you' : 'You’re invited'} to host an event.</b><span>Fill in the details below to set up your own ${escHTML(EV_TYPES[ev.type].name.toLowerCase())} and get your invite links.</span></div>`;
+        } catch {}
+        switchTab('events'); return true;
+      }
+      if (!raw) return false;
+      let d; try { d = b64u.dec(raw); } catch { return false; }
+      if (!d || !d.r || !/^[a-z0-9]{6,16}$/.test(d.r)) return false;
+      const e = { id: 'j' + d.r, room: d.r, type: EV_TYPES[d.t] ? d.t : 'presentation', title: String(d.ti || 'Live event').slice(0, 80), when: d.w || '', len: +d.l || 60, host: String(d.h || 'Host').slice(0, 40), desc: String(d.d || '').slice(0, 300), book: d.b || '' };
+      const mine = evLoad().find(x => x.room === e.room && !x.joined);
+      switchTab('events');
+      if (mine) { evOpenInvite(mine); return true; }
+      ev.cokey = params.get('k') || null;
+      evEnterRoom(e, ev.cokey ? 'cohost' : 'guest');
+      return true;
+    }
+    function initEvents() {
+      const root = document.getElementById('tab-events'); if (!root) return;
+      if (root.dataset.ready) return; root.dataset.ready = '1';
+      document.getElementById('ev-book').insertAdjacentHTML('beforeend', SHOP_PRODUCTS.filter(p => p.c === 'books').map(p => `<option value="${p.h}">${escHTML(p.n)}</option>`).join(''));
+      const host = document.getElementById('ev-host'); host.value = safeGet('bh365_ev_name') || '';
+      const when = new Date(Date.now() + 7 * 86400000); when.setMinutes(0, 0, 0); when.setHours(18);
+      document.getElementById('ev-when').value = new Date(when.getTime() - when.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+      root.addEventListener('click', e => {
+        const t = e.target.closest('button, a[data-ev-nav]'); if (!t) return;
+        const d = t.dataset;
+        if (d.evType) { ev.type = d.evType; evRenderLobby(); }
+        else if (t.id === 'ev-create') evCreate();
+        else if (d.evOpen) { const x = evLoad().find(y => y.id === d.evOpen); if (x) x.joined ? evFromParams(new URLSearchParams({ event: b64u.enc(evPublic(x)) })) : evOpenInvite(x); }
+        else if (d.evNav === 'lobby') evShow('lobby');
+        else if (d.evNav === 'room') evEnterRoom(ev.current, 'host');
+        else if (d.evCopy) { navigator.clipboard?.writeText(d.evCopy).then(() => showToast('Link copied', 'Paste it into an email, text or class page.'), () => showToast('Copy this link', d.evCopy)); }
+        else if (t.id === 'evi-ics') evICS(ev.current);
+        else if (t.id === 'evi-delete') { if (confirm('Delete this event from your list? Guests with the link won’t be able to join you.')) { evSave(evLoad().filter(x => x.id !== ev.current.id)); evShow('lobby'); } }
+        else if (t.id === 'ev-join-go') { try { const u = new URL(document.getElementById('ev-join-link').value.trim()); if (!evFromParams(u.searchParams)) showToast('That link didn’t work', 'Check that you pasted the whole invite link.'); } catch { showToast('That link didn’t work', 'Paste the full invite link, starting with https://'); } }
+        else if (t.id === 'evg-join') evGuestJoin();
+        else if (t.id === 'evr-leave') evLeave();
+        else if (t.id === 'ev-golive') evGoLive();
+        else if (d.evPane) evPane(d.evPane);
+        else if (d.evDelslide !== undefined) { e.stopPropagation(); const i = +d.evDelslide; ev.slides.splice(i, 1); if (ev.slideIdx >= ev.slides.length) ev.slideIdx = ev.slides.length - 1; evGoSlide(ev.slideIdx); }
+        else if (d.evGoto !== undefined) { if (ev.role === 'host' || ev.role === 'cohost') evGoSlide(+d.evGoto); }
+        else if (d.evSlide) { if (ev.role === 'host' || ev.role === 'cohost') evGoSlide(ev.slideIdx + +d.evSlide); }
+        else if (d.evDeltrack) { e.stopPropagation(); ev.tracks = ev.tracks.filter(x => x.id !== d.evDeltrack); if (ev.trackId === d.evDeltrack) { evAudio('stop'); ev.trackId = ev.tracks[0]?.id || null; } evRenderTracks(); }
+        else if (d.evTrack) { if (ev.role === 'host' || ev.role === 'cohost') { ev.trackId = d.evTrack; evAudio('play', d.evTrack); } }
+        else if (d.evAudio) { if (ev.role === 'host' || ev.role === 'cohost') evAudio(d.evAudio); }
+        else if (d.evReact) evReact(d.evReact);
+        else if (t.id === 'ev-hand') { ev.hand = !ev.hand; evHandUI(); ev.hostConn?.open && ev.hostConn.send({ type: 'hand', up: ev.hand }); }
+        else if (d.evLower) { const p = ev.people.get(d.evLower); if (p) { p.hand = false; ev.conns.get(p.id)?.send({ type: 'lower' }); evSyncRoster(); } }
+        else if (d.evKick) { const c = ev.conns.get(d.evKick); if (c && confirm(`Remove ${ev.people.get(d.evKick)?.name || 'this guest'} from the event?`)) { c.send({ type: 'kicked' }); setTimeout(() => c.close(), 200); } }
+        else if (t.id === 'ev-line') { ev.hostConn?.open && ev.hostConn.send({ type: 'queue', join: !ev.inLine }); }
+        else if (t.id === 'ev-sig-clear') { const c = document.getElementById('ev-sig'); c.getContext('2d').clearRect(0, 0, c.width, c.height); sig.has = false; }
+        else if (t.id === 'ev-sign-next') evSignNext();
+        else if (t.id === 'ev-fullscreen') { const s = document.querySelector('.bxe-stagewrap'); document.fullscreenElement ? document.exitFullscreen() : s.requestFullscreen?.(); }
+      });
+      document.getElementById('ev-up-slides').addEventListener('change', e => { evUploadSlides([...e.target.files]); e.target.value = ''; });
+      document.getElementById('ev-up-audio').addEventListener('change', e => { evUploadAudio([...e.target.files]); e.target.value = ''; });
+      const drop = document.getElementById('ev-drop-slides');
+      ['dragover', 'dragenter'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('is-over'); }));
+      ['dragleave', 'drop'].forEach(t => drop.addEventListener(t, () => drop.classList.remove('is-over')));
+      drop.addEventListener('drop', e => { e.preventDefault(); evUploadSlides([...e.dataTransfer.files]); });
+      document.getElementById('ev-chat-form').addEventListener('submit', e => { e.preventDefault(); const i = document.getElementById('ev-chat-text'); evChatSend(i.value); i.value = ''; });
+      document.getElementById('ev-chat-lock').addEventListener('change', e => { ev.chatLocked = e.target.checked; evBroadcast({ type: 'lock', on: ev.chatLocked }); evChatSys(ev.chatLocked ? 'Guest chat paused.' : 'Guest chat reopened.'); });
+      document.getElementById('ev-vol').addEventListener('input', e => { ev.audio.volume = +e.target.value; ev.slides.forEach(s => s.video && (s.video.volume = +e.target.value)); });
+      document.getElementById('evg-name').addEventListener('keydown', e => { if (e.key === 'Enter') evGuestJoin(); });
+      document.addEventListener('keydown', e => {
+        if (state.activeTab !== 'events' || document.getElementById('ev-room').hidden || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) return;
+        if ((ev.role === 'host' || ev.role === 'cohost') && (e.key === 'ArrowRight' || e.key === 'PageDown')) evGoSlide(ev.slideIdx + 1);
+        if ((ev.role === 'host' || ev.role === 'cohost') && (e.key === 'ArrowLeft' || e.key === 'PageUp')) evGoSlide(ev.slideIdx - 1);
+      });
+      window.addEventListener('beforeunload', e => { if (ev.role === 'host' && ev.live) { e.preventDefault(); e.returnValue = ''; } });
+      evRenderLobby();
+    }
+
     function openBH365Shop() { switchTab('shop'); }
 
     function playBH365Video(i, btn) {
@@ -8305,7 +9247,7 @@
       if (qGrade && ['prek', 'elementary', 'middle', 'high'].includes(qGrade)) {
         setGradeBand(qGrade);
       }
-      if (qTab && ['home', 'museum', 'globalmap', 'arlab', 'stemlab', 'videos', 'dashboard', 'bookmarks', 'shop', 'teachers'].includes(qTab)) {
+      if (qTab && ['home', 'museum', 'globalmap', 'arlab', 'stemlab', 'videos', 'dashboard', 'events', 'bookmarks', 'shop', 'teachers'].includes(qTab)) {
         switchTab(qTab);
       }
       if (qTab === 'museum' && WORLD_ORDER.includes(qWorld)) switchVirtualEnvironment(qWorld);
@@ -8314,6 +9256,7 @@
         focusMuseumExhibit(qExhibit);
       }
       handleBookmarkScan(params);
+      evFromParams(params);
     });
   </script>
   <div id="bm-unlock" class="bmu" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="bmu-title">
