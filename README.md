@@ -30,6 +30,27 @@ Exhibit ids: `underground-railroad`, `garrett-morgan`, `montgomery-boycott`, `bl
 - Models in `assets/models` are Draco-compressed (Dec 2026: 39.6 MB down to 12.9 MB, same look). The decoder is in `assets/libs/draco` so it also works offline.
   To add a new model, compress it first: `npx @gltf-transform/cli draco in.glb assets/models/Name.glb --method edgebreaker` (uncompressed models still load).
 
+## Graphics engine (v0.3)
+Five quality tiers in the museum toolbar (**Graphics** menu). **Auto** picks one for the device; anyone can override it, and the choice is remembered.
+
+| Tier | Meant for | What it turns on |
+|---|---|---|
+| Performance | Quest 2, older phones, low-end Chromebooks | Lower resolution, 1K shadows, no post effects, strongest foveation in VR |
+| Balanced | Quest 3 / 3S, modern phones, Chromebooks | Bloom, color grade, light shafts, dust, 1K shadows |
+| High | Most laptops and desktops | + GTAO ambient occlusion, 2K shadows, 4x MSAA |
+| Ultra | Gaming PCs (RTX / Radeon RX / Apple M Pro-Max) | + SMAA, 4K shadows, 16x anisotropic textures |
+| Cinematic | Trailers, store art, screenshots | Everything at maximum, film grain, fixed full resolution |
+
+- **Adaptive resolution:** on every tier except Cinematic, the pixel ratio steps down when frames run long (over 24 ms) and back up when there's headroom.
+- **VR:** headsets always render straight to the headset with no post effects (comfort and frame timing). Fixed foveated rendering is set per tier for the museum, AR Lab and spatial-learning sessions.
+- **Photo button:** saves the current view as a PNG up to 3840 px wide with every effect on, with no interface on top.
+- **Sankoré stage sky:** Golden Hour, Midday, Dusk and Night (stars, moonlight, braziers take over), plus wind-blown sand.
+- **Rotunda:** volumetric-style light shaft and light pool under the oculus.
+- QA: `window.__bh365Gfx.status()` in the console reports the tier, pixel ratio, FPS and frame time.
+- Before/after: `docs/graphics/before-after-v0.3.jpg`.
+
+Not done in this pass, and why: photo-scanned assets (Megascans/Fab/Sketchfab) need licenses picked and paid for. Skeletal character animation needs character models the site doesn't have yet. KTX2 textures: the site's 9 textures are already small WebP files, so the gain is minimal. Google Photorealistic 3D Tiles / Cesium need API keys and billing, and they don't fit an indoor museum.
+
 ## Editing styles
 Tailwind CSS is compiled and inlined (no CDN). After changing classes in `index.html`, run `npm install` once, then `npm run build:css`.
 
@@ -37,7 +58,7 @@ Tailwind CSS is compiled and inlined (no CDN). After changing classes in `index.
 Grade-matched book links in the exhibit guide, plus a full "BH365 Books & Products" section (Videos & Media tab) linking to blackhistory365education.shop collections.
 
 ## Deploying
-GitHub Pages → Settings → Pages → Deploy from branch `main`, folder `/`. **This repo is private; Pages on a private repo needs a paid GitHub plan** (or make the repo public).
+GitHub Pages → Settings → Pages → Deploy from branch `main`, folder `/`. Live at https://mrimagemakers.github.io/BH365/.
 
 ## Before pilot launch
 - Replace placeholder read-aloud narration with licensed BH365 chapter text.

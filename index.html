@@ -709,11 +709,18 @@
               <i class="fa-solid fa-wand-magic-sparkles"></i>
               <span id="museum-float-mode-label">Float: Harmonic</span>
             </button>
-            <select id="museum-graphics" aria-label="Museum graphics quality" title="Auto adapts to device; Cinematic enables desktop bloom" onchange="setMuseumGraphics(this.value)">
+            <select id="museum-graphics" aria-label="Museum graphics quality" title="Auto picks a tier for this device; you can override it" onchange="setMuseumGraphics(this.value)">
               <option value="auto">Graphics: Auto</option>
-              <option value="cinematic">Cinematic</option>
               <option value="performance">Performance</option>
+              <option value="balanced">Balanced</option>
+              <option value="high">High</option>
+              <option value="ultra">Ultra</option>
+              <option value="cinematic">Cinematic</option>
             </select>
+            <button type="button" onclick="captureMuseumPhoto()" title="Save a high-resolution still of this view"
+                    class="px-3 py-1.5 rounded-xl museum-glass text-xs font-semibold text-amber-300 hover:text-flame-300 border border-amber-400/35 flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-camera"></i><span>Photo</span>
+            </button>
             <button onclick="triggerEnterVR()"
                     class="px-3 py-1.5 rounded-xl bg-rust-600 hover:bg-rust-500 text-white text-xs font-bold flex items-center gap-1.5 shadow transition">
               <i class="fa-solid fa-vr-cardboard"></i> Enter VR Headset
@@ -759,6 +766,9 @@
               </button>
               <button onclick="turnStageBookPage(1)" class="px-3 py-2 rounded-xl bg-ink-800 hover:bg-ink-700 border border-slate-700 text-xs font-bold">
                 Next <i class="fa-solid fa-chevron-right"></i>
+              </button>
+              <button type="button" onclick="cycleStageSky()" title="Change the time of day" class="px-3 py-2 rounded-xl bg-ink-800 hover:bg-ink-700 border border-slate-700 text-xs font-bold">
+                <i class="fa-solid fa-sun"></i> <span id="stage-sky-label">Sky: Golden Hour</span>
               </button>
             </div>
           </div>
@@ -2542,7 +2552,7 @@
       try{
         session=await navigator.xr.requestSession(mode,{optionalFeatures:['local-floor','hand-tracking']});
         overlay=document.createElement('div');overlay.className='bf-xr-overlay';const exit=document.createElement('button');exit.textContent='Exit XR';exit.onclick=()=>session.end();overlay.append(exit);document.body.append(overlay);
-        renderer=new THREE.WebGLRenderer({alpha:mode==='immersive-ar',antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.xr.enabled=true;renderer.xr.setReferenceSpaceType('local');renderer.outputColorSpace=THREE.SRGBColorSpace;overlay.prepend(renderer.domElement);
+        renderer=new THREE.WebGLRenderer({alpha:mode==='immersive-ar',antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.xr.enabled=true;renderer.xr.setFoveation?.(tierCfg().fov);renderer.xr.setReferenceSpaceType('local');renderer.outputColorSpace=THREE.SRGBColorSpace;overlay.prepend(renderer.domElement);
         scene=new THREE.Scene();if(mode==='immersive-vr')scene.background=new THREE.Color(0x122421);else renderer.setClearColor(0x000000,0);
         const cam=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.05,100);root=new THREE.Group();root.visible=false;scene.add(root);
         canvas=document.createElement('canvas');canvas.width=1280;canvas.height=800;ctx=canvas.getContext('2d');texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;material=new THREE.MeshBasicMaterial({map:texture,transparent:true});geometry=new THREE.PlaneGeometry(1.75,1.094);const panel=new THREE.Mesh(geometry,material);root.add(panel);
@@ -4168,6 +4178,7 @@
         grp.visible = key === state.virtualEnv;
         museumScene.add(grp);
       });
+      enhanceAtmospheres();
       applyWorldAtmosphere(state.virtualEnv);
       syncGraphicsMode();
 
@@ -4600,62 +4611,222 @@
       return t;
     }
 
-    // BH365 Heritage Edition: a shared, lightweight material and lighting layer.
-    // Desktop bloom is optional; XR always renders directly to its native framebuffer.
-    const graphicsPrefs = ['auto', 'cinematic', 'performance'];
-    let graphicsMode = graphicsPrefs.includes(safeGet('bh365_graphics')) ? safeGet('bh365_graphics') : 'auto';
-    let museumComposer = null, composerPending = false, composerUnavailable = false;
-    const lowPowerGraphics = () => matchMedia('(pointer: coarse)').matches ||
-      /OculusBrowser|Quest/i.test(navigator.userAgent) || (navigator.deviceMemory && navigator.deviceMemory <= 4);
-    const cinematicGraphics = () => graphicsMode === 'cinematic' || (graphicsMode === 'auto' && !lowPowerGraphics());
-    const graphicsDPR = () => Math.min(devicePixelRatio || 1, cinematicGraphics() ? 1.75 : 1.15);
+    // BH365 Heritage Edition graphics engine (v0.3)
+    // Five quality tiers, device auto-detection with manual override, adaptive resolution,
+    // and a post-processing chain (GTAO ambient occlusion, bloom, color grade, SMAA).
+    // XR always renders straight to the headset framebuffer (no post FX) and uses
+    // fixed foveated rendering on Quest, scaled by tier.
+    const GFX_TIERS = {
+      performance: { label: 'Performance', dpr: 1.0,  minDpr: 0.6,  shadow: 1024, bloom: false, ao: false, smaa: false, grade: false, grain: 0,     msaa: 0, dust: 0,   shafts: false, aniso: 2,  fov: 1.0,  adaptive: true },
+      balanced:    { label: 'Balanced',    dpr: 1.25, minDpr: 0.75, shadow: 1024, bloom: true,  ao: false, smaa: false, grade: true,  grain: 0,     msaa: 2, dust: 0.6, shafts: true,  aniso: 4,  fov: 0.6,  adaptive: true },
+      high:        { label: 'High',        dpr: 1.6,  minDpr: 0.85, shadow: 2048, bloom: true,  ao: true,  smaa: false, grade: true,  grain: 0,     msaa: 4, dust: 1,   shafts: true,  aniso: 8,  fov: 0.35, adaptive: true },
+      ultra:       { label: 'Ultra',       dpr: 2.0,  minDpr: 1.0,  shadow: 4096, bloom: true,  ao: true,  smaa: true,  grade: true,  grain: 0,     msaa: 4, dust: 1,   shafts: true,  aniso: 16, fov: 0.2,  adaptive: true },
+      cinematic:   { label: 'Cinematic',   dpr: 2.5,  minDpr: 2.5,  shadow: 4096, bloom: true,  ao: true,  smaa: true,  grade: true,  grain: 0.022, msaa: 4, dust: 1,   shafts: true,  aniso: 16, fov: 0,    adaptive: false }
+    };
+    const graphicsPrefs = ['auto', 'performance', 'balanced', 'high', 'ultra', 'cinematic'];
+    // Migrate the v0.2 three-way setting (auto / cinematic / performance).
+    let graphicsMode = (() => {
+      const v3 = safeGet('bh365_gfx_tier');
+      if (graphicsPrefs.includes(v3)) return v3;
+      const old = safeGet('bh365_graphics');
+      return old === 'performance' ? 'performance' : old === 'cinematic' ? 'high' : 'auto';
+    })();
+    function detectGraphicsTier() {
+      const ua = navigator.userAgent || '';
+      if (/Quest 3|Quest Pro/i.test(ua)) return 'balanced';
+      if (/OculusBrowser|Quest|Pico/i.test(ua)) return 'performance';
+      let gpu = '';
+      try {
+        const gl = document.createElement('canvas').getContext('webgl');
+        const ext = gl && gl.getExtension('WEBGL_debug_renderer_info');
+        gpu = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : '';
+      } catch {}
+      if (/swiftshader|llvmpipe|software|microsoft basic/i.test(gpu)) return 'performance';
+      const mem = navigator.deviceMemory || 8, cores = navigator.hardwareConcurrency || 4;
+      if (matchMedia('(pointer: coarse)').matches) return mem >= 6 && cores >= 6 ? 'balanced' : 'performance';
+      if (/CrOS/.test(ua) || mem <= 4 || cores <= 2) return 'balanced';
+      if (/RTX|Radeon RX|Radeon Pro|GTX 1[6-9]|Arc\(TM\) A|Apple M\d (Pro|Max|Ultra)/i.test(gpu)) return 'ultra';
+      return 'high';
+    }
+    const detectedTier = detectGraphicsTier();
+    const resolvedTier = () => graphicsMode === 'auto' ? detectedTier : graphicsMode;
+    const tierCfg = () => GFX_TIERS[resolvedTier()];
+    const lowPowerGraphics = () => resolvedTier() === 'performance';
+    const cinematicGraphics = () => resolvedTier() !== 'performance';
+    const graphicsDPR = () => Math.min(devicePixelRatio || 1, tierCfg().dpr);
+    const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let museumComposer = null, composerPending = false, composerUnavailable = false, composerTier = null;
+    let gtaoPass = null, gradePass = null;
+    const adaptive = { dpr: null, ema: 16.7, last: 0, checkAt: 0, frames: 0, fps: 0, fpsAt: 0 };
+    const currentMuseumDPR = () => adaptive.dpr ?? graphicsDPR();
+
+    function setMuseumPixelRatio(dpr) {
+      adaptive.dpr = dpr;
+      if (!museumRenderer || museumRenderer.xr.isPresenting) return;
+      museumRenderer.setPixelRatio(dpr);
+      resizeMuseumRenderer();
+    }
+
+    function tuneTextures(root, aniso) {
+      const max = museumRenderer.capabilities.getMaxAnisotropy ? museumRenderer.capabilities.getMaxAnisotropy() : 1;
+      const a = Math.max(1, Math.min(aniso, max));
+      root.traverse(n => {
+        const mats = n.material ? (Array.isArray(n.material) ? n.material : [n.material]) : [];
+        mats.forEach(m => ['map', 'normalMap', 'roughnessMap', 'bumpMap', 'clearcoatNormalMap'].forEach(k => {
+          const t = m[k];
+          if (t && t.isTexture && t.anisotropy !== a) { t.anisotropy = a; t.needsUpdate = true; }
+        }));
+      });
+    }
+
     function syncGraphicsMode() {
       const select = document.getElementById('museum-graphics');
-      if (select) select.value = graphicsMode;
-      if (!museumRenderer || museumRenderer.xr.isPresenting) return;
+      if (select) {
+        select.value = graphicsMode;
+        const autoOpt = select.querySelector('option[value="auto"]');
+        if (autoOpt) autoOpt.textContent = `Graphics: Auto (${GFX_TIERS[detectedTier].label})`;
+      }
+      const cfg = tierCfg();
+      if (!museumRenderer) return;
+      museumRenderer.xr.setFoveation?.(cfg.fov);
+      if (museumRenderer.xr.isPresenting) return;
+      adaptive.dpr = null; adaptive.ema = 16.7;
       museumRenderer.setPixelRatio(graphicsDPR());
-      Object.values(worldRoots).forEach(root => root.traverse(n => {
-        if (!n.isLight || !n.castShadow || !n.shadow) return;
-        const size = cinematicGraphics() ? 2048 : 1024;
-        if (n.shadow.mapSize.x !== size) {
-          n.shadow.mapSize.set(size, size);
-          if (n.shadow.map) { n.shadow.map.dispose(); n.shadow.map = null; }
-          n.shadow.needsUpdate = true;
-        }
-      }));
+      Object.values(worldRoots).forEach(root => {
+        root.traverse(n => {
+          if (!n.isLight || !n.castShadow || !n.shadow) return;
+          const size = Math.min(cfg.shadow, museumRenderer.capabilities.maxTextureSize || 4096);
+          if (n.shadow.mapSize.x !== size) {
+            n.shadow.mapSize.set(size, size);
+            if (n.shadow.map) { n.shadow.map.dispose(); n.shadow.map = null; }
+            n.shadow.needsUpdate = true;
+          }
+          n.shadow.radius = cfg.shadow >= 4096 ? 3 : 2;
+        });
+        tuneTextures(root, cfg.aniso);
+      });
+      // Rebuild the post chain whenever the tier's effect set changes.
+      if (museumComposer && composerTier !== resolvedTier()) {
+        museumComposer.dispose(); museumComposer = null; gtaoPass = null; gradePass = null;
+      }
+      updateSkyButton();
       resizeMuseumRenderer();
     }
     window.setMuseumGraphics = function setMuseumGraphics(value) {
       if (!graphicsPrefs.includes(value)) return;
-      graphicsMode = value; safeSet('bh365_graphics', value); syncGraphicsMode();
+      graphicsMode = value; safeSet('bh365_gfx_tier', value); syncGraphicsMode();
+      if (typeof showToast === 'function') showToast('Graphics: ' + (value === 'auto' ? `Auto (${GFX_TIERS[detectedTier].label})` : GFX_TIERS[value].label),
+        value === 'cinematic' ? 'Maximum quality for screenshots and trailers. Use Photo to save a 4K still.' : 'Quality adapts automatically if the frame rate drops.');
     };
+
+    // Filmic grade: gentle contrast, warm highlights / cool shadows, vignette and optional grain.
+    const BH365GradeShader = {
+      uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uGrain: { value: 0 }, uVignette: { value: 0.32 },
+        uContrast: { value: 1.06 }, uSaturation: { value: 1.05 } },
+      vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime, uGrain, uVignette, uContrast, uSaturation; varying vec2 vUv;
+        float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+        void main(){
+          vec4 src = texture2D(tDiffuse, vUv); vec3 c = src.rgb;
+          float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
+          c = mix(vec3(l), c, uSaturation);
+          c = (c - 0.5) * uContrast + 0.5;
+          c += mix(vec3(-0.006, 0.0, 0.014), vec3(0.018, 0.008, -0.012), smoothstep(0.15, 0.85, l));
+          float d = distance(vUv, vec2(0.5));
+          c *= 1.0 - uVignette * smoothstep(0.38, 0.9, d);
+          c += (hash(vUv * 1024.0 + uTime) - 0.5) * uGrain;
+          gl_FragColor = vec4(clamp(c, 0.0, 1.0), src.a);
+        }`
+    };
+
     async function prepareMuseumComposer() {
-      if (museumComposer || composerPending || composerUnavailable || !cinematicGraphics()) return;
+      const cfg = tierCfg();
+      if (museumComposer || composerPending || composerUnavailable || !cfg.bloom) return;
       composerPending = true;
       try {
-        const [{ EffectComposer }, { RenderPass }, { UnrealBloomPass }, { OutputPass }] = await Promise.all([
+        const mods = await Promise.all([
           import('three/addons/postprocessing/EffectComposer.js'),
           import('three/addons/postprocessing/RenderPass.js'),
           import('three/addons/postprocessing/UnrealBloomPass.js'),
-          import('three/addons/postprocessing/OutputPass.js')
+          import('three/addons/postprocessing/OutputPass.js'),
+          import('three/addons/postprocessing/ShaderPass.js'),
+          cfg.ao ? import('three/addons/postprocessing/GTAOPass.js') : null,
+          cfg.smaa ? import('three/addons/postprocessing/SMAAPass.js') : null
         ]);
+        const [{ EffectComposer }, { RenderPass }, { UnrealBloomPass }, { OutputPass }, { ShaderPass }] = mods;
         const size = museumRenderer.getSize(new THREE.Vector2());
-        const target = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 2 });
+        const target = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: cfg.msaa });
         const composer = new EffectComposer(museumRenderer, target);
         composer.addPass(new RenderPass(museumScene, museumCamera));
-        composer.addPass(new UnrealBloomPass(size, 0.22, 0.35, 1.15));
+        if (cfg.ao && mods[5]) {
+          const { GTAOPass } = mods[5];
+          gtaoPass = new GTAOPass(museumScene, museumCamera, size.x, size.y);
+          gtaoPass.updateGtaoMaterial({ radius: 0.45, distanceExponent: 1.4, thickness: 1.2, distanceFallOff: 1.0, scale: 1.1, samples: resolvedTier() === 'high' ? 12 : 16 });
+          gtaoPass.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 16 });
+          gtaoPass.blendIntensity = 0.9;
+          // Glass, sprites, glows and particles must not cast ambient occlusion.
+          const baseOverride = gtaoPass.overrideVisibility.bind(gtaoPass);
+          gtaoPass.overrideVisibility = function () {
+            baseOverride();
+            this.scene.traverse(o => {
+              if (!o.visible) return;
+              const m = o.material;
+              if (o.isSprite || o.userData.noAO || (m && !Array.isArray(m) && (m.transmission > 0 || (m.transparent && (m.opacity < 0.75 || m.depthWrite === false)))))
+                o.visible = false;
+            });
+          };
+          composer.addPass(gtaoPass);
+        }
+        composer.addPass(new UnrealBloomPass(size, resolvedTier() === 'cinematic' ? 0.28 : 0.22, 0.38, 1.1));
         composer.addPass(new OutputPass());
-        composer.setPixelRatio(graphicsDPR());
+        if (cfg.grade) {
+          gradePass = new ShaderPass(BH365GradeShader);
+          gradePass.uniforms.uGrain.value = cfg.grain;
+          gradePass.uniforms.uVignette.value = resolvedTier() === 'balanced' ? 0.22 : 0.32;
+          composer.addPass(gradePass);
+        }
+        if (cfg.smaa && mods[6]) {
+          const { SMAAPass } = mods[6];
+          composer.addPass(new SMAAPass(size.x * currentMuseumDPR(), size.y * currentMuseumDPR()));
+        }
+        composer.setPixelRatio(currentMuseumDPR());
         composer.setSize(size.x, size.y);
         museumComposer = composer;
+        composerTier = resolvedTier();
       } catch (err) { composerUnavailable = true; console.warn('BH365: direct rendering fallback', err); }
       finally { composerPending = false; }
     }
+
+    // Adaptive resolution: step the pixel ratio down when frames run long, back up when there's headroom.
+    function updateAdaptiveResolution(now) {
+      const dt = adaptive.last ? now - adaptive.last : 16.7;
+      adaptive.last = now;
+      adaptive.frames++;
+      if (now - adaptive.fpsAt > 1000) {
+        if (adaptive.fpsAt) adaptive.fps = Math.round(adaptive.frames * 1000 / (now - adaptive.fpsAt) * 10) / 10;
+        adaptive.frames = 0; adaptive.fpsAt = now;
+      }
+      if (dt > 1500) return; // tab or museum was hidden; don't count the gap
+      adaptive.ema += (Math.min(dt, 120) - adaptive.ema) * 0.08;
+      const cfg = tierCfg();
+      if (!cfg.adaptive || now < adaptive.checkAt) return;
+      adaptive.checkAt = now + 1500;
+      const cap = graphicsDPR(), dpr = currentMuseumDPR();
+      if (adaptive.ema > 24 && dpr > cfg.minDpr + 0.01) setMuseumPixelRatio(Math.max(cfg.minDpr, +(dpr - 0.15).toFixed(2)));
+      else if (adaptive.ema < 14.5 && dpr < cap - 0.01) setMuseumPixelRatio(Math.min(cap, +(dpr + 0.1).toFixed(2)));
+    }
+
     function renderEnhancedMuseum(xrOn) {
-      if (!xrOn && cinematicGraphics() && !composerUnavailable) {
-        if (museumComposer) {
-          try { museumComposer.render(); return; }
-          catch (err) {
+      const now = performance.now();
+      if (!xrOn) updateAdaptiveResolution(now);
+      updateAtmosphereFX(now * 0.001, xrOn);
+      if (!xrOn && tierCfg().bloom && !composerUnavailable) {
+        if (museumComposer && composerTier === resolvedTier()) {
+          try {
+            if (gradePass) gradePass.uniforms.uTime.value = (now * 0.001) % 100;
+            museumComposer.render(); return;
+          } catch (err) {
             composerUnavailable = true;
             museumComposer.dispose(); museumComposer = null;
             museumRenderer.setRenderTarget(null);
@@ -4665,6 +4836,155 @@
       }
       museumRenderer.render(museumScene, museumCamera);
     }
+
+    // Photo mode: re-render the current view at up to 4K with the full effect chain and download it.
+    window.captureMuseumPhoto = async function captureMuseumPhoto() {
+      if (!museumRenderer || museumRenderer.xr.isPresenting) return;
+      const size = museumRenderer.getSize(new THREE.Vector2());
+      const photoDPR = Math.min(3, 3840 / Math.max(1, size.x));
+      const prevDPR = currentMuseumDPR();
+      try {
+        museumRenderer.setPixelRatio(photoDPR);
+        if (museumComposer) { museumComposer.setPixelRatio(photoDPR); museumComposer.setSize(size.x, size.y); museumComposer.render(); }
+        else museumRenderer.render(museumScene, museumCamera);
+        const blob = await new Promise(res => museumRenderer.domElement.toBlob(res, 'image/png'));
+        if (blob) {
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = `BH365-${state.virtualEnv}-${Date.now()}.png`;
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+          if (typeof showToast === 'function') showToast('Photo saved', `${Math.round(size.x * photoDPR)}×${Math.round(size.y * photoDPR)} PNG downloaded.`);
+        }
+      } finally {
+        museumRenderer.setPixelRatio(prevDPR);
+        resizeMuseumRenderer();
+      }
+    };
+
+    // ---- Atmosphere: oculus light shaft (rotunda) and time-of-day sky + wind-blown sand (Sankoré) ----
+    function makeLightShaft({ topRadius, bottomRadius, height, color = 0xFFE6C4, intensity = 0.22 }) {
+      const geo = new THREE.CylinderGeometry(topRadius, bottomRadius, height, 48, 1, true);
+      const mat = new THREE.ShaderMaterial({
+        uniforms: { uColor: { value: new THREE.Color(color) }, uIntensity: { value: intensity }, uTime: { value: 0 } },
+        vertexShader: `varying vec2 vUv; varying vec3 vN; varying vec3 vV;
+          void main(){ vUv = uv; vec4 mv = modelViewMatrix * vec4(position, 1.0);
+            vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`,
+        fragmentShader: `uniform vec3 uColor; uniform float uIntensity, uTime; varying vec2 vUv; varying vec3 vN; varying vec3 vV;
+          float hash(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); }
+          float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
+            return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y); }
+          void main(){
+            float edge = pow(abs(dot(normalize(vN), normalize(vV))), 1.6);
+            float fall = smoothstep(0.0, 0.35, vUv.y) * (0.55 + 0.45 * vUv.y);
+            float motes = 0.75 + 0.25 * noise(vec2(vUv.x * 24.0, vUv.y * 6.0 - uTime * 0.12));
+            gl_FragColor = vec4(uColor * uIntensity * edge * fall * motes, 1.0);
+          }`,
+        transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, toneMapped: false
+      });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.raycast = () => {}; mesh.userData.noAO = true; mesh.renderOrder = 2;
+      return mesh;
+    }
+    const atmosphereFX = { shafts: [], sand: null, stars: null };
+    const SKY_PRESETS = {
+      golden:  { label: 'Golden Hour', elev: 6,   az: 205, turbidity: 6,  rayleigh: 1.4, mie: 0.004, g: 0.84, sun: 0xFFB070, sunI: 2.5, hemiSky: 0xFFD8A8, hemiGnd: 0x3A2410, hemiI: 0.62, fog: 0xC9925F, near: 40, far: 140, exposure: 0.62, env: 'venice_sunset_1k', fire: 0.8 },
+      midday:  { label: 'Midday',      elev: 62,  az: 160, turbidity: 3,  rayleigh: 0.9, mie: 0.003, g: 0.8,  sun: 0xFFF4E0, sunI: 3.2, hemiSky: 0xCFE3FF, hemiGnd: 0x6B4A2A, hemiI: 0.75, fog: 0xD8C3A0, near: 55, far: 170, exposure: 0.5,  env: 'venice_sunset_1k', fire: 0.35 },
+      dusk:    { label: 'Dusk',        elev: -2,  az: 215, turbidity: 10, rayleigh: 3.0, mie: 0.006, g: 0.9,  sun: 0xFF7A45, sunI: 1.1, hemiSky: 0x7A6A9A, hemiGnd: 0x2A1608, hemiI: 0.5,  fog: 0x6E4A55, near: 30, far: 120, exposure: 0.8,  env: 'venice_sunset_1k', fire: 1.3 },
+      night:   { label: 'Night',       elev: -18, az: 215, turbidity: 2,  rayleigh: 0.3, mie: 0.002, g: 0.8,  sun: 0x9DB4FF, sunI: 0.4,  hemiSky: 0x2B3A66, hemiGnd: 0x0A0806, hemiI: 0.28, fog: 0x070B18, near: 25, far: 110, exposure: 0.85, env: 'moonless_golf_1k', fire: 2.2, bg: 0x060A16 }
+    };
+    const SKY_ORDER = ['golden', 'midday', 'dusk', 'night'];
+    let skyPreset = SKY_ORDER.includes(safeGet('bh365_sky')) ? safeGet('bh365_sky') : 'golden';
+    function updateSkyButton() {
+      const lbl = document.getElementById('stage-sky-label');
+      if (lbl) lbl.textContent = 'Sky: ' + SKY_PRESETS[skyPreset].label;
+    }
+    function applySkyPreset(id) {
+      const root = worldRoots.amphitheater; if (!root) return;
+      const p = SKY_PRESETS[id], ud = root.userData;
+      if (!ud.sky || !ud.sun) return;
+      const dir = new THREE.Vector3().setFromSphericalCoords(1, THREE.MathUtils.degToRad(90 - p.elev), THREE.MathUtils.degToRad(p.az));
+      const u = ud.sky.material.uniforms;
+      u.sunPosition.value.copy(dir); u.turbidity.value = p.turbidity; u.rayleigh.value = p.rayleigh;
+      u.mieCoefficient.value = p.mie; u.mieDirectionalG.value = p.g;
+      // Light from the sun, or from the moon side once it has set.
+      const lightDir = p.elev > 0 ? dir.clone() : new THREE.Vector3(-dir.x, 0.6, -dir.z).normalize();
+      ud.sun.position.copy(lightDir).multiplyScalar(30); ud.sun.position.y = Math.max(ud.sun.position.y, 6);
+      ud.sun.color.set(p.sun); ud.sun.intensity = p.sunI;
+      if (ud.hemi) { ud.hemi.color.set(p.hemiSky); ud.hemi.groundColor.set(p.hemiGnd); ud.hemi.intensity = p.hemiI; }
+      museumAnimatedParts.forEach(it => { if (it.type === 'fireLight' && root.getObjectById(it.light.id)) { it.base = (it.origBase ??= it.base) * p.fire; } });
+      if (atmosphereFX.stars) atmosphereFX.stars.visible = id === 'night' || id === 'dusk';
+      if (atmosphereFX.stars) atmosphereFX.stars.material.opacity = id === 'night' ? 0.9 : 0.35;
+      WORLD_ATMOSPHERE.amphitheater.fog = () => new THREE.Fog(p.fog, p.near, p.far);
+      WORLD_ATMOSPHERE.amphitheater.exposure = p.exposure;
+      WORLD_ATMOSPHERE.amphitheater.env = p.env;
+      WORLD_ATMOSPHERE.amphitheater.bg = p.bg ?? null;
+      ud.sky.visible = !p.bg;
+      if (state.virtualEnv === 'amphitheater') applyWorldAtmosphere('amphitheater');
+    }
+    window.cycleStageSky = function cycleStageSky() {
+      skyPreset = SKY_ORDER[(SKY_ORDER.indexOf(skyPreset) + 1) % SKY_ORDER.length];
+      safeSet('bh365_sky', skyPreset); applySkyPreset(skyPreset); updateSkyButton();
+    };
+    function enhanceAtmospheres() {
+      const rot = worldRoots.rotunda;
+      if (rot && !rot.userData.shaft) {
+        const shaft = makeLightShaft({ topRadius: 2.3, bottomRadius: 3.4, height: 22.6, intensity: 0.2 });
+        shaft.position.y = 11.6; rot.add(shaft); rot.userData.shaft = shaft; atmosphereFX.shafts.push(shaft);
+        const pool = new THREE.Mesh(new THREE.CircleGeometry(3.4, 48), new THREE.MeshBasicMaterial({ map: radialTexture(true), color: 0xFFE6C4,
+          transparent: true, opacity: 0.16, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
+        pool.rotation.x = -Math.PI / 2; pool.position.y = 0.03; pool.raycast = () => {}; pool.userData.noAO = true;
+        rot.add(pool); atmosphereFX.shafts.push(pool);
+      }
+      const amp = worldRoots.amphitheater;
+      if (amp && !atmosphereFX.sand) {
+        const n = 420, pos = new Float32Array(n * 3), seed = new Float32Array(n);
+        for (let i = 0; i < n; i++) {
+          pos[i*3] = (Math.random() - 0.5) * 60; pos[i*3+1] = 0.15 + Math.pow(Math.random(), 2.2) * 3.2; pos[i*3+2] = (Math.random() - 0.5) * 50 - 4;
+          seed[i] = Math.random();
+        }
+        const g = new THREE.BufferGeometry();
+        g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+        g.userData.seed = seed; g.userData.base = pos.slice();
+        const sand = new THREE.Points(g, new THREE.PointsMaterial({ color: 0xE9C79A, size: 0.06, map: radialTexture(true),
+          transparent: true, opacity: 0.45, depthWrite: false, sizeAttenuation: true }));
+        sand.raycast = () => {}; amp.add(sand); atmosphereFX.sand = sand;
+        const sn = 900, sp = new Float32Array(sn * 3);
+        for (let i = 0; i < sn; i++) {
+          const v = new THREE.Vector3().setFromSphericalCoords(100, Math.acos(Math.random() * 0.92), Math.random() * Math.PI * 2);
+          sp.set([v.x, v.y, v.z], i * 3);
+        }
+        const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp, 3));
+        const stars = new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xFFFFFF, size: 0.35, sizeAttenuation: true, transparent: true,
+          opacity: 0.9, depthWrite: false, fog: false, map: radialTexture(true), toneMapped: false }));
+        stars.raycast = () => {}; stars.visible = false; amp.add(stars); atmosphereFX.stars = stars;
+        applySkyPreset(skyPreset);
+      }
+      updateSkyButton();
+    }
+    function updateAtmosphereFX(t, xrOn) {
+      const cfg = tierCfg();
+      atmosphereFX.shafts.forEach(s => { s.visible = cfg.shafts; if (s.material.uniforms) s.material.uniforms.uTime.value = t; });
+      const sand = atmosphereFX.sand;
+      if (sand) {
+        sand.visible = cfg.dust > 0 && !reducedMotion() && state.virtualEnv === 'amphitheater';
+        if (sand.visible) {
+          const a = sand.geometry.attributes.position, base = sand.geometry.userData.base, seed = sand.geometry.userData.seed;
+          const count = Math.floor(seed.length * Math.min(1, cfg.dust)); sand.geometry.setDrawRange(0, count);
+          for (let i = 0; i < count; i++) {
+            const s = seed[i], x = ((base[i*3] + 30 + t * (1.2 + s * 2.4)) % 60) - 30;
+            a.array[i*3] = x; a.array[i*3+1] = base[i*3+1] + Math.sin(t * (0.8 + s) + s * 20) * 0.12;
+          }
+          a.needsUpdate = true;
+        }
+      }
+    }
+
+    window.__bh365Gfx = {
+      status: () => ({ mode: graphicsMode, tier: resolvedTier(), detected: detectedTier, dpr: currentMuseumDPR(), fps: adaptive.fps,
+        frameMs: +adaptive.ema.toFixed(1), postFX: !!museumComposer, ao: !!gtaoPass, sky: skyPreset }),
+      tiers: GFX_TIERS
+    };
 
     // Seamless, deterministic micro-surface maps: detail without new download weight.
     const surfaceMaps = new Map();
@@ -5064,7 +5384,9 @@
       sun.shadow.mapSize.set(2048, 2048);
       Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, near: 1, far: 70 });
       sun.shadow.normalBias = 0.04;
-      root.add(sun, new THREE.HemisphereLight(0xFFD8A8, 0x3A2410, 0.7));
+      const hemi = new THREE.HemisphereLight(0xFFD8A8, 0x3A2410, 0.7);
+      root.add(sun, hemi);
+      Object.assign(root.userData, { sky, sun, hemi });
 
       // Desert sand with dunes
       const sandMat = applyPBR(new THREE.MeshStandardMaterial({ map: makeNoiseTexture('#D7B184', ['#B98E5E', '#E8C99E', '#A87C4F', '#F1DAB4']), roughness: 1 }), { bumpMap: 'disturb.webp' }, [10, 10]);
@@ -5730,7 +6052,7 @@
       if (museumRenderer.xr.isPresenting) return;
       museumRenderer.setSize(container.clientWidth, container.clientHeight);
       if (museumComposer && !museumRenderer.xr.isPresenting) {
-        museumComposer.setPixelRatio(graphicsDPR());
+        museumComposer.setPixelRatio(currentMuseumDPR());
         museumComposer.setSize(container.clientWidth, container.clientHeight);
       }
     }
@@ -6043,6 +6365,7 @@
 
       labRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
       labRenderer.xr.enabled = true;
+      labRenderer.xr.setFoveation?.(tierCfg().fov);
       labRenderer.setSize(container.clientWidth, container.clientHeight);
       labRenderer.setPixelRatio(graphicsDPR());
       container.appendChild(labRenderer.domElement);
@@ -6061,7 +6384,7 @@
       const keyLight = new THREE.DirectionalLight(0xFFF3D1, 1.6);
       keyLight.position.set(2.5, 5, 3);
       keyLight.castShadow = true;
-      keyLight.shadow.mapSize.set(cinematicGraphics() ? 2048 : 1024, cinematicGraphics() ? 2048 : 1024);
+      keyLight.shadow.mapSize.setScalar(Math.min(tierCfg().shadow, 2048));
       Object.assign(keyLight.shadow.camera, { left: -1.5, right: 1.5, top: 1.5, bottom: -1.5, near: 0.5, far: 12 });
       keyLight.shadow.normalBias = 0.02;
       labScene.add(keyLight);
